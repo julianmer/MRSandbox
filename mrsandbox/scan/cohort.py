@@ -27,7 +27,7 @@ import numpy as np
 
 from mrsandbox.params import Empirical
 from mrsandbox.phantom import Brain
-from mrsandbox.scan.calibrations import Calibration
+from mrsandbox.scan.calibrations import Calibration, stale
 from mrsandbox.scan.profile import ScannerProfile
 
 # the package's cohorts: the repository's data/cohorts in a source checkout; an installed package
@@ -259,17 +259,37 @@ def package():
 
 def rows(leaf, within=()):
     """Every reading of `leaf` in the package's cohorts (those named in `within`, else all)
-    that did not fail, as [(cohort name, subject, Calibration)]."""
+    that did not fail and holds under this twin (scan.calibrations stale), as [(cohort name,
+    subject, Calibration)]."""
     return [(cohort.name, member.subject, record)
             for cohort in package() if not within or cohort.name in within
             for member in cohort.members for record in member.profile.records
-            if record.leaf == leaf and not record.failed]
+            if record.leaf == leaf and not record.failed and not stale(record)]
 
 
 def leaves():
     """The leaves the package's cohorts hold readings of."""
     return sorted({record.leaf for cohort in package() for member in cohort.members
                    for record in member.profile.records})
+
+
+def withheld(leaf):
+    """The readings of `leaf` in the package's cohorts inverted under an earlier twin than this
+    package's (scan.calibrations stale), which no pool serves until they are inverted again:
+    {cohort name: how many}."""
+    return _withheld(id(package())).get(leaf, {})
+
+
+@functools.lru_cache(maxsize=None)
+def _withheld(database):
+    found = {}
+    for cohort in package():
+        for member in cohort.members:
+            for record in member.profile.records:
+                if not record.failed and stale(record):
+                    held = found.setdefault(record.leaf, {})
+                    held[cohort.name] = held.get(cohort.name, 0) + 1
+    return found
 
 
 def stated(trait):
@@ -416,6 +436,7 @@ def forget():
     a package whose cohorts were rebuilt in this process."""
     _pooled.cache_clear()
     _holding.cache_clear()
+    _withheld.cache_clear()
 
 
 def pooled(leaf, scanner, channels=None, within=(), subject=None, method=None):
@@ -462,7 +483,8 @@ def _pool(leaf, scanner, channels=None, within=(), subject=None, methods=None):
     found = [(cohort.name, member, record)
              for cohort in package() for member in cohort.members
              if not within or cohort.name in within or (cohort.name, member.subject) in within
-             for record in member.profile.records if record.leaf == leaf and not record.failed]
+             for record in member.profile.records
+             if record.leaf == leaf and not record.failed and not stale(record)]
     tissue = _under(leaf, RELAXATION) is not None
     asked = dict(field_t=float(scanner.b0_t), vendor=None if tissue else scanner.vendor,
                  model=None if tissue else scanner.model,

@@ -36,27 +36,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.46,
+      "value": 14.62,
       "prior": [
-       10.85,
-       18.08
+       10.96,
+       18.27
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.2,
-       "implied_value": 13.88,
+       "implied_value": 13.76,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 41.2,
-        "implied_value": 14.46
+        "implied_value": 14.62
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.35,
+        "lineshape.gauss_hz": 4.2,
         "water.adjusted_residual": 0.004858,
-        "acquisition.delay_s": -0.0002472,
+        "acquisition.delay_s": -0.0002337,
         "acquisition.eddy_transient_rad": 0.0225
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -102,7 +103,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -111,15 +112,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.35,
+      "value": 4.2,
       "prior": [
-       3.26,
-       5.44
+       3.15,
+       5.25
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.76,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -163,7 +165,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -229,7 +231,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -238,16 +240,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002472,
+      "value": -0.0002337,
       "prior": [
-       -0.000309,
-       -0.0001854
+       -0.0002921,
+       -0.0001752
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -247.2,
+       "delay_us": -233.7,
        "creatine_phase_deg": -8.9,
-       "intrinsic_phase_deg": 2.7,
+       "intrinsic_phase_deg": 2.0,
+       "twin": 1,
        "creatine_offset_hz": 130.3
       },
       "source": {
@@ -295,7 +298,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -362,7 +365,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -425,7 +428,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -471,7 +474,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -517,7 +520,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -563,7 +566,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -609,7 +612,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -655,7 +658,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -701,7 +704,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -1089,27 +1092,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 10.74,
+      "value": 10.77,
       "prior": [
-       8.06,
-       13.43
+       8.08,
+       13.47
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.7,
-       "implied_value": 10.57,
+       "implied_value": 10.46,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 52.0,
-        "implied_value": 10.74
+        "implied_value": 10.77
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.66,
+        "lineshape.gauss_hz": 4.53,
         "water.adjusted_residual": -0.001562,
-        "acquisition.delay_s": 4.3e-05,
+        "acquisition.delay_s": 6.81e-05,
         "acquisition.eddy_transient_rad": -0.1052
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -1155,7 +1159,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1164,15 +1168,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.66,
+      "value": 4.53,
       "prior": [
-       3.5,
-       5.83
+       3.4,
+       5.66
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.14,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -1216,7 +1221,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1282,7 +1287,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1291,16 +1296,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 4.3e-05,
+      "value": 6.81e-05,
       "prior": [
-       3.23e-05,
-       5.38e-05
+       5.11e-05,
+       8.52e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 43.0,
+       "delay_us": 68.1,
        "creatine_phase_deg": -20.3,
-       "intrinsic_phase_deg": -22.3,
+       "intrinsic_phase_deg": -23.5,
+       "twin": 1,
        "creatine_offset_hz": 130.5
       },
       "source": {
@@ -1348,7 +1354,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -1415,7 +1421,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1478,7 +1484,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -1524,7 +1530,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1570,7 +1576,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1616,7 +1622,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -1662,7 +1668,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1708,7 +1714,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -1754,7 +1760,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -2142,27 +2148,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 12.24,
+      "value": 12.33,
       "prior": [
-       9.18,
-       15.3
+       9.25,
+       15.41
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.2,
-       "implied_value": 12.45,
+       "implied_value": 12.33,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 46.4,
-        "implied_value": 12.24
+        "implied_value": 12.33
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.36,
+        "lineshape.gauss_hz": 4.2,
         "water.adjusted_residual": 0.015296,
-        "acquisition.delay_s": -8.1e-06,
+        "acquisition.delay_s": 1.49e-05,
         "acquisition.eddy_transient_rad": 0.0464
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -2208,7 +2215,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2217,15 +2224,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.36,
+      "value": 4.2,
       "prior": [
-       3.27,
-       5.45
+       3.15,
+       5.25
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.77,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -2269,7 +2277,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2335,7 +2343,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2344,16 +2352,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.1e-06,
+      "value": 1.49e-05,
       "prior": [
-       -1.02e-05,
-       -6.1e-06
+       1.12e-05,
+       1.86e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -8.1,
+       "delay_us": 14.9,
        "creatine_phase_deg": -3.0,
-       "intrinsic_phase_deg": -2.7,
+       "intrinsic_phase_deg": -3.7,
+       "twin": 1,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -2401,7 +2410,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -2468,7 +2477,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2531,7 +2540,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -2577,7 +2586,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2623,7 +2632,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2669,7 +2678,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -2715,7 +2724,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2761,7 +2770,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2807,7 +2816,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -3195,27 +3204,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.46,
+      "value": 13.57,
       "prior": [
-       10.1,
-       16.83
+       10.18,
+       16.97
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 15.5,
-       "implied_value": 11.48,
+       "implied_value": 11.36,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 45.2,
-        "implied_value": 13.46
+        "implied_value": 13.57
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.44,
+        "lineshape.gauss_hz": 3.31,
         "water.adjusted_residual": -0.004338,
-        "acquisition.delay_s": -0.0003535,
+        "acquisition.delay_s": -0.0003133,
         "acquisition.eddy_transient_rad": 0.2067
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -3261,7 +3271,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3270,15 +3280,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.44,
+      "value": 3.31,
       "prior": [
-       2.58,
-       4.3
+       2.48,
+       4.14
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.6,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -3322,7 +3333,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3388,7 +3399,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3397,16 +3408,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003535,
+      "value": -0.0003133,
       "prior": [
-       -0.0004419,
-       -0.0002651
+       -0.0003917,
+       -0.000235
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -353.5,
+       "delay_us": -313.3,
        "creatine_phase_deg": -10.6,
-       "intrinsic_phase_deg": 6.0,
+       "intrinsic_phase_deg": 4.1,
+       "twin": 1,
        "creatine_offset_hz": 130.0
       },
       "source": {
@@ -3454,7 +3466,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -3521,7 +3533,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3584,7 +3596,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -3630,7 +3642,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3676,7 +3688,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3722,7 +3734,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -3768,7 +3780,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3814,7 +3826,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -3860,7 +3872,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -4248,27 +4260,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 12.54,
+      "value": 12.59,
       "prior": [
-       9.41,
-       15.68
+       9.45,
+       15.74
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.0,
-       "implied_value": 11.96,
+       "implied_value": 11.83,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 45.5,
-        "implied_value": 12.54
+        "implied_value": 12.59
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.8,
+        "lineshape.gauss_hz": 5.65,
         "water.adjusted_residual": -0.000875,
-        "acquisition.delay_s": -0.000157,
+        "acquisition.delay_s": -0.0001095,
         "acquisition.eddy_transient_rad": 0.1246
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -4314,7 +4327,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4323,15 +4336,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.8,
+      "value": 5.65,
       "prior": [
-       4.35,
-       7.25
+       4.24,
+       7.06
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.61,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -4375,7 +4389,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4441,7 +4455,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4450,16 +4464,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.000157,
+      "value": -0.0001095,
       "prior": [
-       -0.0001962,
-       -0.0001177
+       -0.0001368,
+       -8.21e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -157.0,
+       "delay_us": -109.5,
        "creatine_phase_deg": -20.1,
-       "intrinsic_phase_deg": -12.7,
+       "intrinsic_phase_deg": -15.0,
+       "twin": 1,
        "creatine_offset_hz": 130.9
       },
       "source": {
@@ -4507,7 +4522,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -4574,7 +4589,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4637,7 +4652,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -4683,7 +4698,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4729,7 +4744,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4775,7 +4790,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -4821,7 +4836,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4867,7 +4882,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4913,7 +4928,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -5301,27 +5316,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.53,
+      "value": 14.62,
       "prior": [
-       10.9,
-       18.16
+       10.97,
+       18.28
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.5,
-       "implied_value": 13.46,
+       "implied_value": 13.29,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 39.1,
-        "implied_value": 14.53
+        "implied_value": 14.62
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.57,
+        "lineshape.gauss_hz": 3.44,
         "water.adjusted_residual": -0.001163,
-        "acquisition.delay_s": 2.92e-05,
+        "acquisition.delay_s": 4.93e-05,
         "acquisition.eddy_transient_rad": 0.0926
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -5367,7 +5383,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5376,15 +5392,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.57,
+      "value": 3.44,
       "prior": [
-       2.68,
-       4.46
+       2.58,
+       4.3
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.75,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -5428,7 +5445,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5494,7 +5511,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5503,16 +5520,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 2.92e-05,
+      "value": 4.93e-05,
       "prior": [
-       2.19e-05,
-       3.66e-05
+       3.7e-05,
+       6.16e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 29.2,
+       "delay_us": 49.3,
        "creatine_phase_deg": -18.6,
-       "intrinsic_phase_deg": -20.0,
+       "intrinsic_phase_deg": -20.9,
+       "twin": 1,
        "creatine_offset_hz": 130.4
       },
       "source": {
@@ -5560,7 +5578,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -5627,7 +5645,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5690,7 +5708,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -5736,7 +5754,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5782,7 +5800,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5828,7 +5846,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -5874,7 +5892,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5920,7 +5938,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -5966,7 +5984,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -6354,27 +6372,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.61,
+      "value": 13.64,
       "prior": [
-       10.21,
-       17.01
+       10.23,
+       17.05
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.3,
-       "implied_value": 13.79,
+       "implied_value": 13.64,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 44.1,
-        "implied_value": 13.61
+        "implied_value": 13.64
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.73,
+        "lineshape.gauss_hz": 3.59,
         "water.adjusted_residual": 0.007243,
-        "acquisition.delay_s": -0.0003533,
+        "acquisition.delay_s": -0.0003324,
         "acquisition.eddy_transient_rad": -0.0963
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -6420,7 +6439,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6429,15 +6448,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.73,
+      "value": 3.59,
       "prior": [
-       2.8,
-       4.66
+       2.69,
+       4.49
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.94,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -6481,7 +6501,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6547,7 +6567,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6556,16 +6576,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003533,
+      "value": -0.0003324,
       "prior": [
-       -0.0004416,
-       -0.000265
+       -0.0004155,
+       -0.0002493
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -353.3,
+       "delay_us": -332.4,
        "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": 8.4,
+       "intrinsic_phase_deg": 7.4,
+       "twin": 1,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -6613,7 +6634,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -6680,7 +6701,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6743,7 +6764,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -6789,7 +6810,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6835,7 +6856,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6881,7 +6902,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -6927,7 +6948,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6973,7 +6994,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7019,7 +7040,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -7407,27 +7428,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.32,
+      "value": 14.29,
       "prior": [
-       10.74,
-       17.9
+       10.72,
+       17.87
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.9,
-       "implied_value": 14.15,
+       "implied_value": 14.0,
        "naa_found_at_ppm": 1.99,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 41.3,
-        "implied_value": 14.32
+        "implied_value": 14.29
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.16,
+        "lineshape.gauss_hz": 3.02,
         "water.adjusted_residual": -0.00207,
-        "acquisition.delay_s": -9.84e-05,
+        "acquisition.delay_s": -4.27e-05,
         "acquisition.eddy_transient_rad": 0.0302
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -7473,7 +7495,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7482,15 +7504,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.16,
+      "value": 3.02,
       "prior": [
-       2.37,
-       3.95
+       2.27,
+       3.77
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.25,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -7534,7 +7557,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7600,7 +7623,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7609,16 +7632,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -9.84e-05,
+      "value": -4.27e-05,
       "prior": [
-       -0.000123,
-       -7.38e-05
+       -5.34e-05,
+       -3.2e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -98.4,
+       "delay_us": -42.7,
        "creatine_phase_deg": -12.5,
-       "intrinsic_phase_deg": -7.9,
+       "intrinsic_phase_deg": -10.5,
+       "twin": 1,
        "creatine_offset_hz": 130.0
       },
       "source": {
@@ -7666,7 +7690,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -7733,7 +7757,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7796,7 +7820,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -7842,7 +7866,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7888,7 +7912,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -7934,7 +7958,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -7980,7 +8004,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8026,7 +8050,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8072,7 +8096,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -8460,27 +8484,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.09,
+      "value": 14.17,
       "prior": [
-       10.57,
-       17.62
+       10.63,
+       17.72
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.8,
-       "implied_value": 13.98,
+       "implied_value": 13.84,
        "naa_found_at_ppm": 1.99,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 39.6,
-        "implied_value": 14.09
+        "implied_value": 14.17
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.68,
+        "lineshape.gauss_hz": 3.54,
         "water.adjusted_residual": 0.007059,
-        "acquisition.delay_s": 0.0001096,
+        "acquisition.delay_s": 0.0001322,
         "acquisition.eddy_transient_rad": -0.007
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -8526,7 +8551,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8535,15 +8560,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.68,
+      "value": 3.54,
       "prior": [
-       2.76,
-       4.6
+       2.66,
+       4.42
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.9,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -8587,7 +8613,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8653,7 +8679,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8662,16 +8688,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001096,
+      "value": 0.0001322,
       "prior": [
-       8.22e-05,
-       0.0001369
+       9.92e-05,
+       0.0001653
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 109.6,
+       "delay_us": 132.2,
        "creatine_phase_deg": -4.8,
-       "intrinsic_phase_deg": -9.9,
+       "intrinsic_phase_deg": -11.0,
+       "twin": 1,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -8719,7 +8746,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -8786,7 +8813,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8849,7 +8876,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -8895,7 +8922,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8941,7 +8968,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8987,7 +9014,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -9033,7 +9060,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9079,7 +9106,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9125,7 +9152,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -9513,27 +9540,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.92,
+      "value": 14.1,
       "prior": [
-       10.44,
-       17.39
+       10.57,
+       17.62
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.5,
-       "implied_value": 12.68,
+       "implied_value": 12.55,
        "naa_found_at_ppm": 2.005,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 43.2,
-        "implied_value": 13.92
+        "implied_value": 14.1
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.65,
+        "lineshape.gauss_hz": 3.52,
         "water.adjusted_residual": 0.008146,
-        "acquisition.delay_s": -0.0002345,
+        "acquisition.delay_s": -0.0002363,
         "acquisition.eddy_transient_rad": 0.0673
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -9579,7 +9607,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9588,15 +9616,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.65,
+      "value": 3.52,
       "prior": [
-       2.74,
-       4.56
+       2.64,
+       4.4
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.85,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -9640,7 +9669,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9706,7 +9735,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9715,16 +9744,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002345,
+      "value": -0.0002363,
       "prior": [
-       -0.0002931,
-       -0.0001759
+       -0.0002954,
+       -0.0001772
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -234.5,
+       "delay_us": -236.3,
        "creatine_phase_deg": -1.0,
-       "intrinsic_phase_deg": 9.9,
+       "intrinsic_phase_deg": 10.0,
+       "twin": 1,
        "creatine_offset_hz": 129.7
       },
       "source": {
@@ -9772,7 +9802,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -9839,7 +9869,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9902,7 +9932,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -9948,7 +9978,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -9994,7 +10024,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10040,7 +10070,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -10086,7 +10116,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10132,7 +10162,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10178,7 +10208,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -10566,27 +10596,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 12.23,
+      "value": 12.42,
       "prior": [
-       9.17,
-       15.29
+       9.32,
+       15.53
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 15.4,
-       "implied_value": 10.62,
+       "implied_value": 10.6,
        "naa_found_at_ppm": 1.99,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 49.8,
-        "implied_value": 12.23
+        "implied_value": 12.42
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.08,
+        "lineshape.gauss_hz": 3.9,
         "water.adjusted_residual": 0.007136,
-        "acquisition.delay_s": -0.0003879,
+        "acquisition.delay_s": -0.0003781,
         "acquisition.eddy_transient_rad": 0.1605
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -10632,7 +10663,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10641,15 +10672,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.08,
+      "value": 3.9,
       "prior": [
-       3.06,
-       5.1
+       2.92,
+       4.88
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.38,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -10693,7 +10725,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10759,7 +10791,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10768,16 +10800,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003879,
+      "value": -0.0003781,
       "prior": [
-       -0.0004849,
-       -0.000291
+       -0.0004726,
+       -0.0002836
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -387.9,
+       "delay_us": -378.1,
        "creatine_phase_deg": -9.1,
-       "intrinsic_phase_deg": 9.1,
+       "intrinsic_phase_deg": 8.6,
+       "twin": 1,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -10825,7 +10858,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -10892,7 +10925,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10955,7 +10988,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -11001,7 +11034,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11047,7 +11080,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11093,7 +11126,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -11139,7 +11172,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11185,7 +11218,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11231,7 +11264,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -11619,27 +11652,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 11.6,
+      "value": 11.65,
       "prior": [
-       8.7,
-       14.5
+       8.74,
+       14.56
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 14.1,
-       "implied_value": 11.3,
+       "implied_value": 11.12,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 48.2,
-        "implied_value": 11.6
+        "implied_value": 11.65
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.93,
+        "lineshape.gauss_hz": 3.82,
         "water.adjusted_residual": 0.008386,
-        "acquisition.delay_s": 4.53e-05,
+        "acquisition.delay_s": 7.08e-05,
         "acquisition.eddy_transient_rad": 0.1335
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -11685,7 +11719,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11694,15 +11728,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.93,
+      "value": 3.82,
       "prior": [
-       2.95,
-       4.91
+       2.86,
+       4.77
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.22,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -11746,7 +11781,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11812,7 +11847,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -11821,16 +11856,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 4.53e-05,
+      "value": 7.08e-05,
       "prior": [
-       3.4e-05,
-       5.66e-05
+       5.31e-05,
+       8.86e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 45.3,
+       "delay_us": 70.8,
        "creatine_phase_deg": 1.2,
-       "intrinsic_phase_deg": -1.0,
+       "intrinsic_phase_deg": -2.1,
+       "twin": 1,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -11878,7 +11914,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -11945,7 +11981,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12008,7 +12044,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -12054,7 +12090,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12100,7 +12136,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12146,7 +12182,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -12192,7 +12228,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12238,7 +12274,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12284,7 +12320,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -12672,27 +12708,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.74,
+      "value": 13.89,
       "prior": [
-       10.3,
-       17.17
+       10.42,
+       17.36
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.0,
-       "implied_value": 12.93,
+       "implied_value": 12.8,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 44.6,
-        "implied_value": 13.74
+        "implied_value": 13.89
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.89,
+        "lineshape.gauss_hz": 3.75,
         "water.adjusted_residual": 0.004062,
-        "acquisition.delay_s": -0.0003997,
+        "acquisition.delay_s": -0.0003669,
         "acquisition.eddy_transient_rad": 0.0987
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -12738,7 +12775,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12747,15 +12784,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.89,
+      "value": 3.75,
       "prior": [
-       2.92,
-       4.86
+       2.81,
+       4.69
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.14,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -12799,7 +12837,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12865,7 +12903,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12874,16 +12912,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003997,
+      "value": -0.0003669,
       "prior": [
-       -0.0004996,
-       -0.0002998
+       -0.0004587,
+       -0.0002752
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -399.7,
+       "delay_us": -366.9,
        "creatine_phase_deg": -11.9,
-       "intrinsic_phase_deg": 6.9,
+       "intrinsic_phase_deg": 5.3,
+       "twin": 1,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -12931,7 +12970,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -12998,7 +13037,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13061,7 +13100,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -13107,7 +13146,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13153,7 +13192,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13199,7 +13238,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -13245,7 +13284,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13291,7 +13330,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13337,7 +13376,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -13725,27 +13764,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.95,
+      "value": 14.99,
       "prior": [
-       11.22,
-       18.69
+       11.24,
+       18.74
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.7,
-       "implied_value": 14.42,
+       "implied_value": 14.23,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 40.4,
-        "implied_value": 14.95
+        "implied_value": 14.99
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.8,
+        "lineshape.gauss_hz": 3.66,
         "water.adjusted_residual": -0.001971,
-        "acquisition.delay_s": -0.0003067,
+        "acquisition.delay_s": -0.0002515,
         "acquisition.eddy_transient_rad": -0.0165
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -13791,7 +13831,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13800,15 +13840,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.8,
+      "value": 3.66,
       "prior": [
-       2.85,
-       4.75
+       2.75,
+       4.58
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.02,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -13852,7 +13893,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13918,7 +13959,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -13927,16 +13968,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003067,
+      "value": -0.0002515,
       "prior": [
-       -0.0003833,
-       -0.00023
+       -0.0003144,
+       -0.0001887
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -306.7,
+       "delay_us": -251.5,
        "creatine_phase_deg": -24.0,
-       "intrinsic_phase_deg": -9.5,
+       "intrinsic_phase_deg": -12.1,
+       "twin": 1,
        "creatine_offset_hz": 130.7
       },
       "source": {
@@ -13984,7 +14026,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -14051,7 +14093,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14114,7 +14156,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -14160,7 +14202,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14206,7 +14248,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14252,7 +14294,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -14298,7 +14340,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14344,7 +14386,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14390,7 +14432,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -14778,27 +14820,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.23,
+      "value": 13.22,
       "prior": [
        9.92,
-       16.54
+       16.53
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.5,
-       "implied_value": 12.93,
+       "implied_value": 12.78,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 44.4,
-        "implied_value": 13.23
+        "implied_value": 13.22
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.44,
+        "lineshape.gauss_hz": 3.31,
         "water.adjusted_residual": -0.006328,
-        "acquisition.delay_s": -9.52e-05,
+        "acquisition.delay_s": -5.66e-05,
         "acquisition.eddy_transient_rad": -0.0502
-       }
+       },
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -14844,7 +14887,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14853,15 +14896,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.44,
+      "value": 3.31,
       "prior": [
-       2.58,
-       4.3
+       2.48,
+       4.14
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.6,
-       "twin_without_broadening_hz": 3.65
+       "twin_without_broadening_hz": 3.8,
+       "twin": 1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -14905,7 +14949,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14971,7 +15015,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the water exponentials (broad within 0.4 ppm of the carrier, narrow within 0.15 ppm) at t = 0 over the reference FID at t = 0",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14980,16 +15024,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -9.52e-05,
+      "value": -5.66e-05,
       "prior": [
-       -0.000119,
-       -7.14e-05
+       -7.08e-05,
+       -4.25e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -95.2,
+       "delay_us": -56.6,
        "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": -3.7,
+       "intrinsic_phase_deg": -5.5,
+       "twin": 1,
        "creatine_offset_hz": 129.9
       },
       "source": {
@@ -15037,7 +15082,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -15104,7 +15149,7 @@
        ]
       },
       "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the exponentials within 0.4 ppm of the carrier split at 0.7 of the reference's amplitude-weighted T2*",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -15167,7 +15212,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the reference's mean FID; its unwrapped phase against the line through 20 to 60 ms, the file's axis sign undone",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -15213,7 +15258,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -15259,7 +15304,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -15305,7 +15350,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -15351,7 +15396,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -15397,7 +15442,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -15443,7 +15488,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "09/11/26",
+      "date": "26/11/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,

@@ -369,17 +369,18 @@ def calibrations(scanner=None, records=(), channels=None, subject=None, within=(
     (scan.cohort.pooled; `channels` the receive array's count, `subject` the person's
     traits, a healthy adult unless named, `within` the population's cohorts and subjects,
     every row unless named); for the others the typed record that names its
-    preset, else the leaf's fallback. `records` are the scanner's own (scan.profile) and
-    outrank all."""
+    preset, else the leaf's fallback, one inverted under an earlier twin withheld (stale).
+    `records` are the scanner's own (scan.profile) and outrank all."""
     from mrsandbox.hardware.scanners import Scanner
     from mrsandbox.scan import cohort
 
     name = getattr(scanner, "name", scanner)
+    typed = [record for record in CALIBRATIONS if not stale(record)]
     chosen = {}
-    for record in CALIBRATIONS:
+    for record in typed:
         if record.fallback:
             chosen.setdefault(record.leaf, record)
-    for record in CALIBRATIONS:
+    for record in typed:
         if name in record.presets:
             chosen[record.leaf] = record
     if scanner is not None:

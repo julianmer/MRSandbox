@@ -22,14 +22,17 @@ import pytest
 from mrsandbox import Empirical, Fixed, Press, Scanner
 from mrsandbox.scan import Cohort, Member, ScannerProfile
 from mrsandbox.scan import cohort as cohorts
-from mrsandbox.scan.calibrations import Calibration, calibrations
+from mrsandbox.scan.calibrations import TWIN_VERSION, Calibration, calibrations
 
 PLACE, SIZE = (0.0, -35.0, 20.0), (30.0, 30.0, 30.0)
 
 
-def record(leaf, value, vendor="siemens", model="TrioTim", field_t=2.89, channels=32, failed=""):
+def record(leaf, value, vendor="siemens", model="TrioTim", field_t=2.89, channels=32, failed="",
+           twin=TWIN_VERSION):
+    # a reading inverted through the twin of version `twin`: this package's unless said
     return Calibration(leaf=leaf, value=value, prior=tuple(sorted((0.75 * value, 1.25 * value))),
-                       measured={}, source={"dataset": "a cohort", "citation": None, "url": None},
+                       measured={"twin": twin},
+                       source={"dataset": "a cohort", "citation": None, "url": None},
                        scanner={"vendor": vendor, "model": model, "software": None,
                                 "field_t": field_t},
                        coil={"channels": (channels,), "name": None},
@@ -161,6 +164,20 @@ class TestPooled:
                                   "field_t": 2.89}
         assert (pooled.source["dataset"] == "pooled over 5 subjects of 1 cohort: trio"
                 and pooled.sequence["family"] == "Press")
+
+    def test_a_row_inverted_under_an_earlier_twin_is_withheld(self, monkeypatch):
+        # a reading inverted through an earlier twin (scan.calibrations stale) is neither listed
+        # nor pooled until it is inverted again, and the leaf's withheld count names it
+        self.database(monkeypatch)
+        trio, ge = cohorts.package()
+        old = Member("S8", ScannerProfile(Scanner.preset("siemens_trio_3t"),
+                                          (record("noise.sigma", 100.0, twin=0),)), PLACE, SIZE)
+        monkeypatch.setattr(cohorts, "package", lambda: (Cohort("trio", trio.members + (old,)), ge))
+        cohorts.forget()
+        pooled = cohorts.pooled("noise.sigma", Scanner.preset("siemens_trio_3t"), channels=32)
+        assert pooled.value == np.median(self.TRIO) and pooled.measured["subjects"] == 5
+        assert "S8" not in {subject for _, subject, _ in cohorts.rows("noise.sigma")}
+        assert cohorts.withheld("noise.sigma") == {"trio": 1}
 
     def test_the_pool_is_as_specific_as_the_scanner(self, monkeypatch):
         self.database(monkeypatch)
@@ -304,8 +321,8 @@ class TestPooled:
         served = calibrations("siemens_trio_3t", channels=32)
         assert served["noise.sigma"] == cohorts.pooled(
             "noise.sigma", Scanner.preset("siemens_trio_3t"), channels=32)
-        assert (served["water.adjusted_residual"].measured["subjects"] == 5
-                and served["conc.Cr"].source["dataset"].startswith("Big GABA"))
+        # the typed creatine record was inverted under an earlier twin: withheld
+        assert served["water.adjusted_residual"].measured["subjects"] == 5 and "conc.Cr" not in served
         own = record("noise.sigma", 8.0)
         assert calibrations("siemens_trio_3t", records=(own,), channels=32)["noise.sigma"] is own
 

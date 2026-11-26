@@ -29,7 +29,7 @@ from mrsandbox.database.gudmundson import PooledValue
 from mrsandbox.database.relaxation import (BOUDREAU, R2_PRIME_3T, WATER, WATER_FIELDS,
                                            WATER_T2_3T)
 from mrsandbox.hardware.scanners import Scanner
-from mrsandbox.scan.calibrations import calibrations
+from mrsandbox.scan.calibrations import CALIBRATIONS, calibrations, stale
 from mrsandbox.params import (Clipped, Empirical, Fixed, Mixture, Normal, Params, PerTissue, Priors,
                               Sourced, Uniform)
 
@@ -580,7 +580,8 @@ def _sourced(leaf, served, make, literature=None, cited=None):
     both = literature is not None and record is not None
     provenance = {**({"literature": cited} if literature is not None else {}),
                   **({"pooled": _cited(record)} if record is not None else {}),
-                  **({"mixed": f"{cited}; {_cited(record)}: each an equal voice"} if both else {})}
+                  **({"mixed": f"{cited}; {_cited(record)}: each an equal voice"} if both else {}),
+                  **_withheld(leaf)}
     return Sourced(literature=literature, pooled=None if record is None else _spread(record, make),
                    mixed=_mixed((literature,), record, make) if both else None,
                    chosen="literature" if literature is not None else "pooled",
@@ -615,6 +616,21 @@ def _cited(record):
     return f"{record.source['dataset']}, {record.date}"
 
 
+def _withheld(*leaves):
+    """What a leaf says of the readings it is not served: those of `leaves` inverted under an
+    earlier twin than this package's (scan.calibrations stale), typed records and the cohorts'
+    rows alike, withheld until they are inverted again; {} with none."""
+    from mrsandbox.scan import cohort
+
+    held = [_cited(record) for leaf in leaves for record in CALIBRATIONS
+            if record.leaf == leaf and stale(record)]
+    held += [f"{n} of {name}" for leaf in leaves for name, n in cohort.withheld(leaf).items()]
+    if not held:
+        return {}
+    return {"withheld": "readings inverted under an earlier twin than this package's, withheld "
+                        "until inverted again: " + "; ".join(held)}
+
+
 #****************#
 #   per tissue   #
 #****************#
@@ -638,7 +654,8 @@ def _per_tissue(leaf, served, literature, studies=None, cited=WATER_CITED):
     return Sourced(literature=literature, pooled=pooled, mixed=mixed, chosen="literature",
                    provenance={"literature": cited, "pooled": held,
                                "mixed": f"the literature's studies and {held}, each an equal "
-                                        "voice"})
+                                        "voice",
+                               **_withheld(*(f"{leaf}.{tissue}" for tissue in TISSUES))})
 
 
 #**********************#

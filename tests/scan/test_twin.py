@@ -18,7 +18,7 @@
 #*************#
 import pytest
 
-from mrsandbox import Brain, Press, Scanner, VirtualScan
+from mrsandbox import Brain, Params, Press, Scanner, VirtualScan
 from mrsandbox.phantom.water import Unsuppressed
 from mrsandbox.scan.calibrate import MacromoleculeReading, NoiseReading, SpectrumReading, _echo_top
 from mrsandbox.scan.calibrations import TWIN_VERSION, stale
@@ -27,9 +27,13 @@ from mrsandbox.scan.calibrations import TWIN_VERSION, stale
 # noise level an SNR of 40 (150 apodized) implies, the 0.9 ppm peak over NAA per draw, and the
 # water's echo tops at TE 68 and 144 over TE 30's
 FINGERPRINTS = {
-    1: {"naa_fwhm_hz": 3.6525, "creatine_over_naa": 0.63508, "sigma": (2.4392, 1.7685),
-        "peak_over_naa": (0.13421, 0.17617), "tops": (0.68073, 0.36132)},
+    1: {"naa_fwhm_hz": 3.6580, "creatine_over_naa": 0.60311, "sigma": (2.3573, 1.6056),
+        "peak_over_naa": (0.12725, 0.16923), "tops": (0.68073, 0.36132)},
 }
+# the leaves the readers invert, held: the gate sees the physics, not the rows it serves (a
+# rebuild moves them, and a drawn delay or residual moves the width and the ratio)
+HELD = Params(noise=dict(sigma=0.0), acquisition=dict(delay_s=0.0, eddy_transient_rad=0.0),
+              oov=dict(fraction=0.0), water=dict(adjusted_residual=0.0))
 
 
 #**************************************************************************************************#
@@ -46,7 +50,7 @@ class TestTwin:
         expected = FINGERPRINTS[TWIN_VERSION]
         brain, scanner = Brain.load("icbm152"), Scanner.preset("generic_3t")
         place = dict(position_mm=(0.0, -20.0, 20.0), size_mm=20.0)
-        voxel = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0)).voxel(**place)
+        voxel = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0), params=HELD).voxel(**place)
         f0 = voxel._f0_mhz()
         width = SpectrumReading(naa_fwhm_hz=8.0, creatine_over_naa=0.6, transients=64, coils=1,
                                 npoints=2048, bandwidth_hz=4000.0, f0_mhz=f0,
@@ -64,7 +68,7 @@ class TestTwin:
         truth, tops = voxel.sample(0), []
         for te in (0.030, 0.068, 0.144):
             reference = VirtualScan(brain, scanner, Press(0.011, te - 0.011, tr_s=2.0),
-                                    water=Unsuppressed()).voxel(**place)
+                                    water=Unsuppressed(), params=HELD).voxel(**place)
             tops.append(_echo_top(reference._water_parts(
                 truth, reference.scan.engine, reference.design(truth), reference._f0_mhz(),
                 reference._diffusion_factor(truth)), 1.0 / 4000.0))

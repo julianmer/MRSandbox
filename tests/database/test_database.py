@@ -325,8 +325,9 @@ class TestFieldPriors:
                 and isinstance(tree.acquisition.delay_s.pooled, Empirical))
         assert (tree.conc.Cr.provenance["literature"].startswith("de Graaf")
                 and "big_gaba_trio" in tree.noise.sigma.provenance["pooled"])
+        # the typed creatine record was inverted under an earlier twin: withheld, the leaf says so
+        assert tree.conc.Cr.pooled is None and "Big GABA" in tree.conc.Cr.provenance["withheld"]
         measured = tree.select("pooled")
-        assert measured.conc.Cr.chosen == "pooled" and measured.conc.Cr == tree.conc.Cr.pooled
         assert (isinstance(measured.lineshape.gauss_hz, Sourced)
                 and measured.lineshape.gauss_hz.chosen == "pooled")
         literature = tree.select("literature")

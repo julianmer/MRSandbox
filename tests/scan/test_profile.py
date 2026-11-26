@@ -113,7 +113,8 @@ class TestScannerProfile:
         scan = profile.scan(Brain.load("icbm152"), Press(te1_s=0.011, te2_s=0.024))
         assert (scan.params.noise.sigma.low, scan.params.noise.sigma.high) == (7.0, 9.0)
         transfer = {f"mt.rate.{name}" for name in ("Cr", "PCr", "NAA", "NAAG", "PCho", "GPC")}
-        assert set(profile.calibrations()) == {"conc.Cr", *transfer, *cohorts.leaves()}
+        # the typed creatine record was inverted under an earlier twin: withheld
+        assert set(profile.calibrations()) == {*transfer, *cohorts.leaves()}
         # sixteen participants: the median lies between the two in the middle
         rate = profile.calibrations()["mt.rate.Cr"]
         middle = sorted(rate.measured["values"])[7:9]
@@ -178,7 +179,7 @@ class TestScannerProfile:
             "coils.partner_correlation", "run.drift_hz_per_min", "run.ar_sigma_hz",
             "run.phase_jitter_deg", "run.amp_jitter_frac"}
         assert len(profile.coils) == 32 and abs(profile.coils.noise_gain(PLACE, SIZE) - 1.0) < 1e-6
-        assert records["conc.Cr"].carried_by == "subject"
+        assert "conc.Cr" not in records       # the typed creatine record, stale, withheld
 
         # saved and loaded, it is the same scanner: records, array, and the scan's header
         profile.save(tmp_path / "profile.json")
