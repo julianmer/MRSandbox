@@ -32,25 +32,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.78,
+      "value": 4.92,
       "prior": [
-       3.58,
-       5.97
+       3.69,
+       6.15
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 60.3,
-       "implied_value": 4.73,
+       "implied_value": 4.91,
        "naa_found_at_ppm": 1.976,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 218.6,
-        "implied_value": 4.78
+        "implied_value": 4.92
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.69
+        "lineshape.gauss_hz": 9.86
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -101,16 +101,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.69,
+      "value": 9.86,
       "prior": [
-       7.27,
-       12.11
+       7.39,
+       12.32
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 14.22,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -2083,25 +2083,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.5,
+      "value": 4.63,
       "prior": [
-       3.37,
-       5.62
+       3.47,
+       5.79
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 57.3,
-       "implied_value": 4.44,
+       "implied_value": 4.6,
        "naa_found_at_ppm": 1.969,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 223.6,
-        "implied_value": 4.5
+        "implied_value": 4.63
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 12.08
+        "lineshape.gauss_hz": 12.15
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -2152,16 +2152,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 12.08,
+      "value": 12.15,
       "prior": [
-       9.06,
-       15.1
+       9.11,
+       15.19
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 17.43,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -4134,25 +4134,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.79,
+      "value": 4.93,
       "prior": [
-       3.59,
-       5.99
+       3.7,
+       6.16
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 53.5,
-       "implied_value": 4.71,
+       "implied_value": 4.88,
        "naa_found_at_ppm": 1.962,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 209.2,
-        "implied_value": 4.79
+        "implied_value": 4.93
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 12.3
+        "lineshape.gauss_hz": 12.37
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -4203,16 +4203,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 12.3,
+      "value": 12.37,
       "prior": [
-       9.23,
-       15.38
+       9.28,
+       15.46
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 17.74,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -6185,25 +6185,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 29.85,
+      "value": 30.72,
       "prior": [
-       22.39,
-       37.31
+       23.04,
+       38.4
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 10.1,
-       "implied_value": 28.2,
+       "implied_value": 29.27,
        "naa_found_at_ppm": 2.127,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 35.0,
-        "implied_value": 29.85
+        "implied_value": 30.72
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.74
+        "lineshape.gauss_hz": 9.9
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -6250,20 +6250,20 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (4.89): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.74,
+      "value": 9.9,
       "prior": [
-       7.3,
-       12.18
+       7.43,
+       12.38
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 14.28,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -6308,7 +6308,7 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (4.89): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
      },
      {
       "leaf": "coils.partner_correlation",
@@ -8236,25 +8236,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 17.04,
+      "value": 17.54,
       "prior": [
-       12.78,
-       21.3
+       13.16,
+       21.93
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 15.4,
-       "implied_value": 17.5,
+       "implied_value": 18.19,
        "naa_found_at_ppm": 2.035,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 60.3,
-        "implied_value": 17.04
+        "implied_value": 17.54
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 10.76
+        "lineshape.gauss_hz": 10.82
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -8301,20 +8301,20 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (4.89): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 10.76,
+      "value": 10.82,
       "prior": [
-       8.07,
-       13.45
+       8.12,
+       13.53
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 15.6,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -8359,7 +8359,7 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (4.89): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
      },
      {
       "leaf": "coils.partner_correlation",
@@ -10287,25 +10287,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.26,
+      "value": 5.41,
       "prior": [
-       3.94,
-       6.57
+       4.06,
+       6.76
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 52.0,
-       "implied_value": 5.07,
+       "implied_value": 5.24,
        "naa_found_at_ppm": 2.054,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 193.8,
-        "implied_value": 5.26
+        "implied_value": 5.41
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 11.25
+        "lineshape.gauss_hz": 11.38
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -10356,16 +10356,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 11.25,
+      "value": 11.38,
       "prior": [
-       8.44,
-       14.06
+       8.54,
+       14.23
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 16.32,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -12338,25 +12338,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.89,
+      "value": 5.03,
       "prior": [
-       3.67,
-       6.11
+       3.78,
+       6.29
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 63.2,
-       "implied_value": 4.71,
+       "implied_value": 4.9,
        "naa_found_at_ppm": 2.035,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 216.2,
-        "implied_value": 4.89
+        "implied_value": 5.03
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.98
+        "lineshape.gauss_hz": 9.13
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -12407,16 +12407,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.98,
+      "value": 9.13,
       "prior": [
-       6.74,
-       11.23
+       6.85,
+       11.41
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.25,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -14389,25 +14389,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 30.94,
+      "value": 31.85,
       "prior": [
-       23.21,
-       38.68
+       23.89,
+       39.81
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 9.6,
-       "implied_value": 31.04,
+       "implied_value": 32.29,
        "naa_found_at_ppm": 2.054,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 34.2,
-        "implied_value": 30.94
+        "implied_value": 31.85
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.01
+        "lineshape.gauss_hz": 9.17
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -14454,20 +14454,20 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (4.89): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.01,
+      "value": 9.17,
       "prior": [
-       6.76,
-       11.26
+       6.88,
+       11.46
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.3,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -14512,7 +14512,7 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (4.89): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
      },
      {
       "leaf": "coils.partner_correlation",
@@ -16440,25 +16440,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.29,
+      "value": 4.41,
       "prior": [
-       3.21,
-       5.36
+       3.31,
+       5.52
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 72.7,
-       "implied_value": 4.16,
+       "implied_value": 4.34,
        "naa_found_at_ppm": 1.956,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 247.8,
-        "implied_value": 4.29
+        "implied_value": 4.41
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.71
+        "lineshape.gauss_hz": 8.86
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -16509,16 +16509,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.71,
+      "value": 8.86,
       "prior": [
-       6.53,
-       10.89
+       6.64,
+       11.07
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 12.93,
-       "twin_without_broadening_hz": 3.97,
-       "twin": 1
+       "twin_without_broadening_hz": 4.0,
+       "twin": 3
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",

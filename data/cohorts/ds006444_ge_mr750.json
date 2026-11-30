@@ -34,25 +34,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.07,
+      "value": 8.1,
       "prior": [
-       5.3,
-       8.83
+       6.08,
+       10.13
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.1,
-       "implied_value": 6.96,
+       "implied_value": 7.65,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.3,
-        "implied_value": 7.07
+        "implied_value": 8.1
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.2
+        "lineshape.gauss_hz": 6.24
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -103,16 +103,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.2,
+      "value": 6.24,
       "prior": [
-       4.65,
-       7.75
+       4.68,
+       7.8
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.71,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -2087,25 +2087,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.1,
+      "value": 8.14,
       "prior": [
-       5.32,
-       8.87
+       6.11,
+       10.18
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.0,
-       "implied_value": 7.04,
+       "implied_value": 7.73,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.6,
-        "implied_value": 7.1
+        "implied_value": 8.14
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.84
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -2164,8 +2164,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.25,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -4140,25 +4140,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.46,
+      "value": 6.26,
       "prior": [
-       4.09,
-       6.82
+       4.69,
+       7.82
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.0,
-       "implied_value": 5.86,
+       "implied_value": 6.43,
        "naa_found_at_ppm": 1.946,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 154.9,
-        "implied_value": 5.46
+        "implied_value": 6.26
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.03
+        "lineshape.gauss_hz": 6.07
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -4209,16 +4209,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.03,
+      "value": 6.07,
       "prior": [
-       4.52,
-       7.54
+       4.55,
+       7.59
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.5,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -6193,25 +6193,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.17,
+      "value": 7.07,
       "prior": [
-       4.63,
-       7.71
+       5.31,
+       8.84
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.0,
-       "implied_value": 6.47,
+       "implied_value": 7.11,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 136.9,
-        "implied_value": 6.17
+        "implied_value": 7.07
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.07
+        "lineshape.gauss_hz": 6.1
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -6262,16 +6262,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.07,
+      "value": 6.1,
       "prior": [
-       4.55,
-       7.59
+       4.57,
+       7.62
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.56,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -8246,25 +8246,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.74,
+      "value": 6.58,
       "prior": [
-       4.3,
-       7.17
+       4.93,
+       8.22
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.7,
-       "implied_value": 6.08,
+       "implied_value": 6.69,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 147.6,
-        "implied_value": 5.74
+        "implied_value": 6.58
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.99
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -8323,8 +8323,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.44,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -10299,25 +10299,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.41,
+      "value": 7.35,
       "prior": [
-       4.81,
-       8.01
+       5.51,
+       9.19
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.3,
-       "implied_value": 6.51,
+       "implied_value": 7.26,
        "naa_found_at_ppm": 1.946,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 129.0,
-        "implied_value": 6.41
+        "implied_value": 7.35
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 7.13
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -10376,8 +10376,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.83,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -12352,25 +12352,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.92,
+      "value": 6.8,
       "prior": [
-       4.44,
-       7.4
+       5.1,
+       8.49
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.2,
-       "implied_value": 6.01,
+       "implied_value": 6.71,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 139.9,
-        "implied_value": 5.92
+        "implied_value": 6.8
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.05
+        "lineshape.gauss_hz": 7.01
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -12421,16 +12421,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.05,
+      "value": 7.01,
       "prior": [
-       5.29,
-       8.81
+       5.26,
+       8.76
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.71,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -14405,25 +14405,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.89,
+      "value": 6.76,
       "prior": [
-       4.42,
-       7.37
+       5.07,
+       8.45
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 37.4,
-       "implied_value": 5.88,
+       "implied_value": 6.52,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 141.7,
-        "implied_value": 5.89
+        "implied_value": 6.76
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 6.65
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -14482,8 +14482,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.23,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -16458,25 +16458,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.53,
+      "value": 8.5,
       "prior": [
-       5.65,
-       9.42
+       6.37,
+       10.62
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.0,
-       "implied_value": 8.05,
+       "implied_value": 8.79,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 114.1,
-        "implied_value": 7.53
+        "implied_value": 8.5
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.18
+        "lineshape.gauss_hz": 5.21
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -16527,16 +16527,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.18,
+      "value": 5.21,
       "prior": [
-       3.88,
-       6.47
+       3.91,
+       6.51
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.48,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -18511,25 +18511,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.14,
+      "value": 8.05,
       "prior": [
-       5.35,
-       8.92
+       6.03,
+       10.06
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.9,
-       "implied_value": 7.7,
+       "implied_value": 8.41,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 120.7,
-        "implied_value": 7.14
+        "implied_value": 8.05
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.08
+        "lineshape.gauss_hz": 5.11
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -18580,16 +18580,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.08,
+      "value": 5.11,
       "prior": [
-       3.81,
-       6.35
+       3.83,
+       6.39
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.36,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -20564,25 +20564,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.19,
+      "value": 7.1,
       "prior": [
-       4.65,
-       7.74
+       5.33,
+       8.88
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.9,
-       "implied_value": 6.15,
+       "implied_value": 6.8,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 135.7,
-        "implied_value": 6.19
+        "implied_value": 7.1
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 6.32
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -20641,8 +20641,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.83,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -22617,25 +22617,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.4,
+      "value": 8.35,
       "prior": [
-       5.55,
-       9.25
+       6.26,
+       10.43
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.8,
-       "implied_value": 7.21,
+       "implied_value": 7.91,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 115.2,
-        "implied_value": 7.4
+        "implied_value": 8.35
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.65
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -22694,8 +22694,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.01,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -24670,25 +24670,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.17,
+      "value": 7.08,
       "prior": [
-       4.63,
-       7.71
+       5.31,
+       8.85
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.9,
-       "implied_value": 6.21,
+       "implied_value": 6.87,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 135.7,
-        "implied_value": 6.17
+        "implied_value": 7.08
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 6.52
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -24747,8 +24747,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.08,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -26723,25 +26723,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.46,
+      "value": 7.41,
       "prior": [
-       4.85,
-       8.08
+       5.56,
+       9.26
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.6,
-       "implied_value": 6.37,
+       "implied_value": 7.0,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.8,
-        "implied_value": 6.46
+        "implied_value": 7.41
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.06
+        "lineshape.gauss_hz": 6.09
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -26792,16 +26792,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.06,
+      "value": 6.09,
       "prior": [
-       4.54,
-       7.57
+       4.57,
+       7.61
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.54,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -28776,25 +28776,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.56,
+      "value": 7.51,
       "prior": [
-       4.92,
-       8.2
+       5.64,
+       9.39
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.6,
-       "implied_value": 6.5,
+       "implied_value": 7.11,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 129.4,
-        "implied_value": 6.56
+        "implied_value": 7.51
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.89
+        "lineshape.gauss_hz": 5.93
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -28845,16 +28845,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.89,
+      "value": 5.93,
       "prior": [
-       4.42,
-       7.36
+       4.45,
+       7.41
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.34,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -30829,25 +30829,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.67,
+      "value": 7.52,
       "prior": [
-       5.0,
-       8.33
+       5.64,
+       9.4
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.7,
-       "implied_value": 6.63,
+       "implied_value": 7.27,
        "naa_found_at_ppm": 2.004,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 127.7,
-        "implied_value": 6.67
+        "implied_value": 7.52
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.68
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -30906,8 +30906,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.05,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -32882,25 +32882,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.07,
+      "value": 7.97,
       "prior": [
-       5.3,
-       8.84
+       5.98,
+       9.96
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.2,
-       "implied_value": 7.32,
+       "implied_value": 7.99,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 121.0,
-        "implied_value": 7.07
+        "implied_value": 7.97
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.42
+        "lineshape.gauss_hz": 5.46
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -32951,16 +32951,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.42,
+      "value": 5.46,
       "prior": [
-       4.06,
-       6.78
+       4.09,
+       6.83
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.76,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -34935,25 +34935,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.16,
+      "value": 8.21,
       "prior": [
-       5.37,
-       8.95
+       6.16,
+       10.27
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.3,
-       "implied_value": 7.23,
+       "implied_value": 7.94,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 118.7,
-        "implied_value": 7.16
+        "implied_value": 8.21
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.76
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -35012,8 +35012,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.13,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -36988,25 +36988,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.29,
+      "value": 7.1,
       "prior": [
-       4.72,
-       7.86
+       5.32,
+       8.87
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.4,
-       "implied_value": 6.47,
+       "implied_value": 7.09,
        "naa_found_at_ppm": 2.004,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 135.8,
-        "implied_value": 6.29
+        "implied_value": 7.1
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.5
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -37065,8 +37065,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.83,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -39041,25 +39041,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.51,
+      "value": 7.46,
       "prior": [
-       4.88,
-       8.13
+       5.59,
+       9.32
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.5,
-       "implied_value": 6.69,
+       "implied_value": 7.33,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.3,
-        "implied_value": 6.51
+        "implied_value": 7.46
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.91
+        "lineshape.gauss_hz": 5.94
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -39110,16 +39110,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.91,
+      "value": 5.94,
       "prior": [
-       4.43,
-       7.39
+       4.46,
+       7.43
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.36,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -41094,25 +41094,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.51,
+      "value": 6.31,
       "prior": [
-       4.13,
-       6.88
+       4.74,
+       7.89
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 42.4,
-       "implied_value": 5.62,
+       "implied_value": 6.18,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 154.1,
-        "implied_value": 5.51
+        "implied_value": 6.31
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.87
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -41171,8 +41171,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.31,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -43147,25 +43147,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.91,
+      "value": 6.66,
       "prior": [
-       4.43,
-       7.38
+       5.0,
+       8.33
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.3,
-       "implied_value": 6.07,
+       "implied_value": 6.66,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 144.3,
-        "implied_value": 5.91
+        "implied_value": 6.66
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.62
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -43224,8 +43224,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.96,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -45200,25 +45200,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.2,
+      "value": 8.26,
       "prior": [
-       5.4,
-       9.0
+       6.19,
+       10.32
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.7,
-       "implied_value": 6.88,
+       "implied_value": 7.56,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 117.9,
-        "implied_value": 7.2
+        "implied_value": 8.26
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.85
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -45277,8 +45277,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.27,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -47253,25 +47253,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.21,
+      "value": 8.14,
       "prior": [
-       5.41,
-       9.02
+       6.1,
+       10.17
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.2,
-       "implied_value": 7.14,
+       "implied_value": 7.83,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.3,
-        "implied_value": 7.21
+        "implied_value": 8.14
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 5.14
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -47330,8 +47330,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.42,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -49306,25 +49306,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.44,
+      "value": 7.39,
       "prior": [
-       4.83,
-       8.05
+       5.54,
+       9.23
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.4,
-       "implied_value": 6.68,
+       "implied_value": 7.35,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.8,
-        "implied_value": 6.44
+        "implied_value": 7.39
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.21
+        "lineshape.gauss_hz": 6.24
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -49375,16 +49375,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.21,
+      "value": 6.24,
       "prior": [
-       4.66,
-       7.76
+       4.68,
+       7.8
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.72,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -51359,25 +51359,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.33,
+      "value": 7.26,
       "prior": [
-       4.75,
-       7.91
+       5.44,
+       9.07
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.8,
-       "implied_value": 6.56,
+       "implied_value": 7.24,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 132.9,
-        "implied_value": 6.33
+        "implied_value": 7.26
        },
        "twin_held_at": {
         "lineshape.gauss_hz": 6.29
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -51436,8 +51436,8 @@
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.79,
-       "twin_without_broadening_hz": 3.58,
-       "twin": 1
+       "twin_without_broadening_hz": 3.63,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",

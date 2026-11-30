@@ -34,28 +34,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.54,
+      "value": 6.57,
       "prior": [
-       4.9,
-       8.17
+       4.93,
+       8.21
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.2,
-       "implied_value": 6.18,
+       "implied_value": 6.23,
        "naa_found_at_ppm": 2.004,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 155.6,
-        "implied_value": 6.54
+        "implied_value": 6.57
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.06,
+        "lineshape.gauss_hz": 8.97,
         "water.adjusted_residual": 0.015074,
-        "acquisition.delay_s": -0.0001944,
+        "acquisition.delay_s": -0.0001972,
         "acquisition.eddy_transient_rad": 0.0235
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -106,16 +106,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.06,
+      "value": 8.97,
       "prior": [
-       6.79,
-       11.33
+       6.73,
+       11.21
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.87,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -328,17 +328,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001944,
+      "value": -0.0001972,
       "prior": [
-       -0.0002429,
-       -0.0001458
+       -0.0002466,
+       -0.0001479
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -194.4,
+       "delay_us": -197.2,
        "creatine_phase_deg": -3.7,
-       "intrinsic_phase_deg": 5.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 5.5,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -2337,28 +2337,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.35,
+      "value": 6.41,
       "prior": [
-       4.76,
-       7.94
+       4.81,
+       8.01
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 48.1,
-       "implied_value": 5.93,
+       "implied_value": 6.0,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 170.0,
-        "implied_value": 6.35
+        "implied_value": 6.41
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.74,
+        "lineshape.gauss_hz": 6.67,
         "water.adjusted_residual": 0.016482,
-        "acquisition.delay_s": -0.0002505,
+        "acquisition.delay_s": -0.000269,
         "acquisition.eddy_transient_rad": 0.0417
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -2409,16 +2409,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.74,
+      "value": 6.67,
       "prior": [
-       5.05,
-       8.43
+       5.0,
+       8.34
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.46,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -2631,17 +2631,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002505,
+      "value": -0.000269,
       "prior": [
-       -0.0003131,
-       -0.0001879
+       -0.0003363,
+       -0.0002018
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -250.5,
+       "delay_us": -269.0,
        "creatine_phase_deg": -4.5,
-       "intrinsic_phase_deg": 7.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 8.1,
+       "twin": 3,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -4640,28 +4640,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.87,
+      "value": 5.93,
       "prior": [
-       4.4,
-       7.33
+       4.45,
+       7.42
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 49.3,
-       "implied_value": 6.04,
+       "implied_value": 6.12,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 176.7,
-        "implied_value": 5.87
+        "implied_value": 5.93
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.94,
+        "lineshape.gauss_hz": 5.87,
         "water.adjusted_residual": 0.025687,
-        "acquisition.delay_s": -8.04e-05,
+        "acquisition.delay_s": -0.0001027,
         "acquisition.eddy_transient_rad": 0.0466
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -4712,16 +4712,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.94,
+      "value": 5.87,
       "prior": [
-       4.46,
-       7.43
+       4.4,
+       7.34
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.62,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -4934,17 +4934,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.04e-05,
+      "value": -0.0001027,
       "prior": [
-       -0.0001006,
-       -6.03e-05
+       -0.0001284,
+       -7.7e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -80.4,
+       "delay_us": -102.7,
        "creatine_phase_deg": 1.7,
-       "intrinsic_phase_deg": 5.5,
-       "twin": 1,
+       "intrinsic_phase_deg": 6.5,
+       "twin": 3,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -6943,28 +6943,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 9.88,
+      "value": 9.84,
       "prior": [
-       7.41,
-       12.35
+       7.38,
+       12.3
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.2,
-       "implied_value": 10.67,
+       "implied_value": 10.71,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 115.3,
-        "implied_value": 9.88
+        "implied_value": 9.84
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.74,
+        "lineshape.gauss_hz": 4.69,
         "water.adjusted_residual": 0.010683,
-        "acquisition.delay_s": -0.0002724,
+        "acquisition.delay_s": -0.0002493,
         "acquisition.eddy_transient_rad": 0.0093
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -7015,16 +7015,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.74,
+      "value": 4.69,
       "prior": [
-       3.56,
-       5.93
+       3.52,
+       5.86
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.34,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -7237,17 +7237,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002724,
+      "value": -0.0002493,
       "prior": [
-       -0.0003405,
-       -0.0002043
+       -0.0003116,
+       -0.0001869
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -272.4,
+       "delay_us": -249.3,
        "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": 4.5,
-       "twin": 1,
+       "intrinsic_phase_deg": 3.5,
+       "twin": 3,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -9246,28 +9246,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.37,
+      "value": 7.4,
       "prior": [
-       5.53,
-       9.22
+       5.55,
+       9.25
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 37.5,
-       "implied_value": 7.05,
+       "implied_value": 7.1,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 147.9,
-        "implied_value": 7.37
+        "implied_value": 7.4
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.93,
+        "lineshape.gauss_hz": 7.85,
         "water.adjusted_residual": 0.011425,
-        "acquisition.delay_s": -0.0003744,
+        "acquisition.delay_s": -0.0003758,
         "acquisition.eddy_transient_rad": 0.0461
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -9318,16 +9318,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.93,
+      "value": 7.85,
       "prior": [
-       5.95,
-       9.91
+       5.89,
+       9.81
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.71,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -9540,17 +9540,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003744,
+      "value": -0.0003758,
       "prior": [
-       -0.0004681,
-       -0.0002808
+       -0.0004698,
+       -0.0002819
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -374.4,
+       "delay_us": -375.8,
        "creatine_phase_deg": -9.8,
-       "intrinsic_phase_deg": 7.7,
-       "twin": 1,
+       "intrinsic_phase_deg": 7.8,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -11557,7 +11557,7 @@
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 37.4,
-       "implied_value": 7.16,
+       "implied_value": 7.2,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -11565,12 +11565,12 @@
         "implied_value": 7.19
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.37,
+        "lineshape.gauss_hz": 7.29,
         "water.adjusted_residual": 0.015805,
-        "acquisition.delay_s": -0.0002208,
+        "acquisition.delay_s": -0.0002092,
         "acquisition.eddy_transient_rad": 0.0716
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -11621,16 +11621,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.37,
+      "value": 7.29,
       "prior": [
-       5.53,
-       9.21
+       5.47,
+       9.11
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.11,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -11843,17 +11843,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002208,
+      "value": -0.0002092,
       "prior": [
-       -0.0002759,
-       -0.0001656
+       -0.0002615,
+       -0.0001569
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -220.8,
+       "delay_us": -209.2,
        "creatine_phase_deg": -4.8,
-       "intrinsic_phase_deg": 5.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 5.0,
+       "twin": 3,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -13852,28 +13852,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.84,
+      "value": 6.88,
       "prior": [
-       5.13,
-       8.55
+       5.16,
+       8.6
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 41.5,
-       "implied_value": 6.95,
+       "implied_value": 7.01,
        "naa_found_at_ppm": 2.004,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 155.0,
-        "implied_value": 6.84
+        "implied_value": 6.88
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.47,
+        "lineshape.gauss_hz": 6.4,
         "water.adjusted_residual": 0.020774,
-        "acquisition.delay_s": -0.0001856,
+        "acquisition.delay_s": -0.0001924,
         "acquisition.eddy_transient_rad": 0.0626
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -13924,16 +13924,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.47,
+      "value": 6.4,
       "prior": [
-       4.85,
-       8.09
+       4.8,
+       8.0
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.17,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -14146,17 +14146,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001856,
+      "value": -0.0001924,
       "prior": [
-       -0.000232,
-       -0.0001392
+       -0.0002404,
+       -0.0001443
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -185.6,
+       "delay_us": -192.4,
        "creatine_phase_deg": -2.5,
-       "intrinsic_phase_deg": 6.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 6.5,
+       "twin": 3,
        "creatine_offset_hz": 129.9
       },
       "source": {
@@ -16155,28 +16155,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.42,
+      "value": 5.45,
       "prior": [
-       4.06,
-       6.77
+       4.09,
+       6.81
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 71.9,
-       "implied_value": 6.37,
+       "implied_value": 6.41,
        "naa_found_at_ppm": 1.983,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 326.7,
-        "implied_value": 5.42
+        "implied_value": 5.45
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.15,
+        "lineshape.gauss_hz": 8.11,
         "water.adjusted_residual": 0.035553,
-        "acquisition.delay_s": 0.0002444,
+        "acquisition.delay_s": 0.0002363,
         "acquisition.eddy_transient_rad": -0.1235
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -16227,16 +16227,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.15,
+      "value": 8.11,
       "prior": [
-       6.11,
-       10.19
+       6.08,
+       10.14
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.96,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -16347,17 +16347,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002444,
+      "value": 0.0002363,
       "prior": [
-       0.0001833,
-       0.0003055
+       0.0001772,
+       0.0002954
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 244.4,
+       "delay_us": 236.3,
        "creatine_phase_deg": 10.4,
-       "intrinsic_phase_deg": -1.0,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.6,
+       "twin": 3,
        "creatine_offset_hz": 129.0
       },
       "source": {
@@ -16845,28 +16845,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.0,
+      "value": 6.04,
       "prior": [
-       4.5,
-       7.5
+       4.53,
+       7.55
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 63.3,
-       "implied_value": 7.09,
+       "implied_value": 7.15,
        "naa_found_at_ppm": 1.983,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 289.7,
-        "implied_value": 6.0
+        "implied_value": 6.04
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.31,
+        "lineshape.gauss_hz": 8.23,
         "water.adjusted_residual": 0.03738,
-        "acquisition.delay_s": 0.0002763,
+        "acquisition.delay_s": 0.0002698,
         "acquisition.eddy_transient_rad": -0.1267
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -16917,16 +16917,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.31,
+      "value": 8.23,
       "prior": [
-       6.23,
-       10.39
+       6.17,
+       10.29
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.11,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -17037,17 +17037,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002763,
+      "value": 0.0002698,
       "prior": [
-       0.0002072,
-       0.0003453
+       0.0002024,
+       0.0003373
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 276.3,
+       "delay_us": 269.8,
        "creatine_phase_deg": 11.8,
-       "intrinsic_phase_deg": -1.1,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.8,
+       "twin": 3,
        "creatine_offset_hz": 129.4
       },
       "source": {
@@ -17535,28 +17535,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.04,
+      "value": 6.07,
       "prior": [
-       4.53,
-       7.55
+       4.55,
+       7.59
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 69.3,
-       "implied_value": 7.3,
+       "implied_value": 7.36,
        "naa_found_at_ppm": 1.993,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 296.6,
-        "implied_value": 6.04
+        "implied_value": 6.07
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.92,
+        "lineshape.gauss_hz": 6.85,
         "water.adjusted_residual": 0.037543,
-        "acquisition.delay_s": 0.0002855,
+        "acquisition.delay_s": 0.0002801,
         "acquisition.eddy_transient_rad": -0.1062
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -17607,16 +17607,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.92,
+      "value": 6.85,
       "prior": [
-       5.19,
-       8.65
+       5.14,
+       8.56
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.66,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -17727,17 +17727,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002855,
+      "value": 0.0002801,
       "prior": [
-       0.0002141,
-       0.0003568
+       0.0002101,
+       0.0003501
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 285.5,
+       "delay_us": 280.1,
        "creatine_phase_deg": 11.7,
-       "intrinsic_phase_deg": -1.5,
-       "twin": 1,
+       "intrinsic_phase_deg": -1.3,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -18225,28 +18225,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.76,
+      "value": 5.79,
       "prior": [
-       4.32,
-       7.2
+       4.34,
+       7.24
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 68.6,
-       "implied_value": 7.37,
+       "implied_value": 7.44,
        "naa_found_at_ppm": 1.993,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 302.8,
-        "implied_value": 5.76
+        "implied_value": 5.79
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.76,
+        "lineshape.gauss_hz": 6.68,
         "water.adjusted_residual": 0.036893,
-        "acquisition.delay_s": 0.0003708,
+        "acquisition.delay_s": 0.0003649,
         "acquisition.eddy_transient_rad": -0.1429
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -18297,16 +18297,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.76,
+      "value": 6.68,
       "prior": [
-       5.07,
-       8.45
+       5.01,
+       8.35
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.48,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -18417,17 +18417,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003708,
+      "value": 0.0003649,
       "prior": [
-       0.0002781,
-       0.0004635
+       0.0002737,
+       0.0004561
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 370.8,
+       "delay_us": 364.9,
        "creatine_phase_deg": 13.9,
-       "intrinsic_phase_deg": -3.3,
-       "twin": 1,
+       "intrinsic_phase_deg": -3.0,
+       "twin": 3,
        "creatine_offset_hz": 128.9
       },
       "source": {
@@ -18915,28 +18915,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.18,
+      "value": 5.23,
       "prior": [
-       3.88,
-       6.47
+       3.92,
+       6.54
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 90.1,
-       "implied_value": 6.43,
+       "implied_value": 6.5,
        "naa_found_at_ppm": 1.983,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 372.3,
-        "implied_value": 5.18
+        "implied_value": 5.23
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.85,
+        "lineshape.gauss_hz": 5.78,
         "water.adjusted_residual": 0.034808,
-        "acquisition.delay_s": 0.000185,
+        "acquisition.delay_s": 0.0001661,
         "acquisition.eddy_transient_rad": -0.1429
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -18987,16 +18987,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.85,
+      "value": 5.78,
       "prior": [
-       4.39,
-       7.31
+       4.33,
+       7.23
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.53,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -19107,17 +19107,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000185,
+      "value": 0.0001661,
       "prior": [
-       0.0001387,
-       0.0002312
+       0.0001246,
+       0.0002077
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 185.0,
+       "delay_us": 166.1,
        "creatine_phase_deg": 7.1,
-       "intrinsic_phase_deg": -1.5,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.6,
+       "twin": 3,
        "creatine_offset_hz": 129.5
       },
       "source": {
@@ -19605,28 +19605,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.3,
+      "value": 5.35,
       "prior": [
-       3.97,
-       6.62
+       4.01,
+       6.69
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 96.5,
-       "implied_value": 6.2,
+       "implied_value": 6.28,
        "naa_found_at_ppm": 1.964,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 377.6,
-        "implied_value": 5.3
+        "implied_value": 5.35
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.71,
+        "lineshape.gauss_hz": 5.64,
         "water.adjusted_residual": 0.03631,
-        "acquisition.delay_s": 9.56e-05,
+        "acquisition.delay_s": 7.63e-05,
         "acquisition.eddy_transient_rad": -0.1386
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -19677,16 +19677,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.71,
+      "value": 5.64,
       "prior": [
-       4.28,
-       7.14
+       4.23,
+       7.05
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.37,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -19797,17 +19797,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 9.56e-05,
+      "value": 7.63e-05,
       "prior": [
-       7.17e-05,
-       0.0001196
+       5.73e-05,
+       9.54e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 95.6,
+       "delay_us": 76.3,
        "creatine_phase_deg": 4.9,
-       "intrinsic_phase_deg": 0.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.3,
+       "twin": 3,
        "creatine_offset_hz": 129.9
       },
       "source": {
@@ -20295,28 +20295,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.2,
+      "value": 6.23,
       "prior": [
-       4.65,
-       7.75
+       4.67,
+       7.79
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 82.2,
-       "implied_value": 7.44,
+       "implied_value": 7.5,
        "naa_found_at_ppm": 1.993,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 328.5,
-        "implied_value": 6.2
+        "implied_value": 6.23
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.58,
+        "lineshape.gauss_hz": 5.52,
         "water.adjusted_residual": 0.036155,
-        "acquisition.delay_s": 5.38e-05,
+        "acquisition.delay_s": 4.89e-05,
         "acquisition.eddy_transient_rad": -0.1233
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -20367,16 +20367,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.58,
+      "value": 5.52,
       "prior": [
-       4.19,
-       6.97
+       4.14,
+       6.9
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.24,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -20487,17 +20487,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.38e-05,
+      "value": 4.89e-05,
       "prior": [
-       4.04e-05,
-       6.73e-05
+       3.66e-05,
+       6.11e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 53.8,
+       "delay_us": 48.9,
        "creatine_phase_deg": 3.9,
-       "intrinsic_phase_deg": 1.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.6,
+       "twin": 3,
        "creatine_offset_hz": 129.9
       },
       "source": {
@@ -20985,28 +20985,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.45,
+      "value": 4.48,
       "prior": [
-       3.34,
-       5.56
+       3.36,
+       5.6
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 88.0,
-       "implied_value": 5.16,
+       "implied_value": 5.21,
        "naa_found_at_ppm": 1.974,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 395.8,
-        "implied_value": 4.45
+        "implied_value": 4.48
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.25,
+        "lineshape.gauss_hz": 8.17,
         "water.adjusted_residual": 0.036262,
-        "acquisition.delay_s": 0.0002521,
+        "acquisition.delay_s": 0.0002463,
         "acquisition.eddy_transient_rad": -0.1312
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -21057,16 +21057,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.25,
+      "value": 8.17,
       "prior": [
-       6.19,
-       10.31
+       6.13,
+       10.21
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.04,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -21177,17 +21177,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002521,
+      "value": 0.0002463,
       "prior": [
-       0.0001891,
-       0.0003151
+       0.0001847,
+       0.0003079
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 252.1,
+       "delay_us": 246.3,
        "creatine_phase_deg": 10.6,
-       "intrinsic_phase_deg": -1.1,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.8,
+       "twin": 3,
        "creatine_offset_hz": 129.1
       },
       "source": {
@@ -21675,28 +21675,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.97,
+      "value": 5.0,
       "prior": [
-       3.73,
-       6.22
+       3.75,
+       6.25
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 92.9,
-       "implied_value": 5.95,
+       "implied_value": 6.01,
        "naa_found_at_ppm": 1.964,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 364.0,
-        "implied_value": 4.97
+        "implied_value": 5.0
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.99,
+        "lineshape.gauss_hz": 5.92,
         "water.adjusted_residual": 0.03506,
-        "acquisition.delay_s": 0.0003278,
+        "acquisition.delay_s": 0.0003228,
         "acquisition.eddy_transient_rad": -0.129
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -21747,16 +21747,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.99,
+      "value": 5.92,
       "prior": [
-       4.49,
-       7.49
+       4.44,
+       7.4
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.68,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -21867,17 +21867,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003278,
+      "value": 0.0003228,
       "prior": [
-       0.0002459,
-       0.0004098
+       0.0002421,
+       0.0004035
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 327.8,
+       "delay_us": 322.8,
        "creatine_phase_deg": 13.1,
-       "intrinsic_phase_deg": -2.2,
-       "twin": 1,
+       "intrinsic_phase_deg": -1.9,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -22365,28 +22365,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.69,
+      "value": 4.75,
       "prior": [
-       3.52,
-       5.87
+       3.56,
+       5.93
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 85.7,
-       "implied_value": 5.4,
+       "implied_value": 5.47,
        "naa_found_at_ppm": 2.002,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 357.4,
-        "implied_value": 4.69
+        "implied_value": 4.75
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.59,
+        "lineshape.gauss_hz": 7.51,
         "water.adjusted_residual": 0.032273,
-        "acquisition.delay_s": 0.0003878,
+        "acquisition.delay_s": 0.0003709,
         "acquisition.eddy_transient_rad": -0.1007
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -22437,16 +22437,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.59,
+      "value": 7.51,
       "prior": [
-       5.69,
-       9.49
+       5.63,
+       9.39
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.36,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -22557,17 +22557,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003878,
+      "value": 0.0003709,
       "prior": [
-       0.0002908,
-       0.0004847
+       0.0002781,
+       0.0004636
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 387.8,
+       "delay_us": 370.9,
        "creatine_phase_deg": 15.8,
-       "intrinsic_phase_deg": -2.2,
-       "twin": 1,
+       "intrinsic_phase_deg": -1.4,
+       "twin": 3,
        "creatine_offset_hz": 128.8
       },
       "source": {
@@ -23055,28 +23055,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.06,
+      "value": 5.09,
       "prior": [
-       3.8,
-       6.33
+       3.82,
+       6.37
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 80.8,
-       "implied_value": 5.84,
+       "implied_value": 5.89,
        "naa_found_at_ppm": 1.983,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 369.7,
-        "implied_value": 5.06
+        "implied_value": 5.09
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.23,
+        "lineshape.gauss_hz": 8.14,
         "water.adjusted_residual": 0.036042,
-        "acquisition.delay_s": 0.000106,
+        "acquisition.delay_s": 0.0001005,
         "acquisition.eddy_transient_rad": -0.1278
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -23127,16 +23127,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.23,
+      "value": 8.14,
       "prior": [
-       6.17,
-       10.29
+       6.11,
+       10.18
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.0,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -23247,17 +23247,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000106,
+      "value": 0.0001005,
       "prior": [
-       7.95e-05,
-       0.0001325
+       7.54e-05,
+       0.0001257
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 106.0,
+       "delay_us": 100.5,
        "creatine_phase_deg": 6.6,
-       "intrinsic_phase_deg": 1.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.9,
+       "twin": 3,
        "creatine_offset_hz": 130.0
       },
       "source": {
@@ -23745,28 +23745,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.4,
+      "value": 5.41,
       "prior": [
-       4.05,
-       6.75
+       4.06,
+       6.76
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 81.7,
-       "implied_value": 6.14,
+       "implied_value": 6.18,
        "naa_found_at_ppm": 1.983,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 345.9,
-        "implied_value": 5.4
+        "implied_value": 5.41
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.34,
+        "lineshape.gauss_hz": 7.26,
         "water.adjusted_residual": 0.033935,
-        "acquisition.delay_s": 0.0001629,
+        "acquisition.delay_s": 0.0001686,
         "acquisition.eddy_transient_rad": -0.1183
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -23817,16 +23817,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.34,
+      "value": 7.26,
       "prior": [
-       5.5,
-       9.18
+       5.45,
+       9.07
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.08,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -23937,17 +23937,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001629,
+      "value": 0.0001686,
       "prior": [
-       0.0001222,
-       0.0002036
+       0.0001264,
+       0.0002107
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 162.9,
+       "delay_us": 168.6,
        "creatine_phase_deg": 8.4,
-       "intrinsic_phase_deg": 0.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.6,
+       "twin": 3,
        "creatine_offset_hz": 129.7
       },
       "source": {
@@ -24435,28 +24435,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.12,
+      "value": 5.14,
       "prior": [
-       3.84,
-       6.39
+       3.86,
+       6.43
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 83.2,
-       "implied_value": 6.28,
+       "implied_value": 6.33,
        "naa_found_at_ppm": 1.985,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 326.5,
-        "implied_value": 5.12
+        "implied_value": 5.14
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.07,
+        "lineshape.gauss_hz": 6.01,
         "water.adjusted_residual": 0.031042,
-        "acquisition.delay_s": 0.0004262,
+        "acquisition.delay_s": 0.0004213,
         "acquisition.eddy_transient_rad": 0.1099
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -24507,16 +24507,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.07,
+      "value": 6.01,
       "prior": [
-       4.55,
-       7.59
+       4.51,
+       7.51
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.76,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -24729,17 +24729,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004262,
+      "value": 0.0004213,
       "prior": [
-       0.0003196,
-       0.0005327
+       0.000316,
+       0.0005267
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 426.2,
+       "delay_us": 421.3,
        "creatine_phase_deg": 19.1,
-       "intrinsic_phase_deg": -0.8,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.6,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -26738,28 +26738,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.12,
+      "value": 4.15,
       "prior": [
-       3.09,
-       5.15
+       3.11,
+       5.18
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 95.7,
-       "implied_value": 4.88,
+       "implied_value": 4.92,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 384.8,
-        "implied_value": 4.12
+        "implied_value": 4.15
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.04,
+        "lineshape.gauss_hz": 6.97,
         "water.adjusted_residual": 0.030324,
-        "acquisition.delay_s": 0.0004885,
+        "acquisition.delay_s": 0.0004825,
         "acquisition.eddy_transient_rad": 0.1017
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -26810,16 +26810,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.04,
+      "value": 6.97,
       "prior": [
-       5.28,
-       8.8
+       5.23,
+       8.71
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.77,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -27032,17 +27032,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004885,
+      "value": 0.0004825,
       "prior": [
-       0.0003663,
-       0.0006106
+       0.0003619,
+       0.0006032
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 488.5,
+       "delay_us": 482.5,
        "creatine_phase_deg": 20.8,
-       "intrinsic_phase_deg": -1.9,
-       "twin": 1,
+       "intrinsic_phase_deg": -1.6,
+       "twin": 3,
        "creatine_offset_hz": 128.9
       },
       "source": {
@@ -29041,28 +29041,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.05,
+      "value": 5.07,
       "prior": [
-       3.78,
-       6.31
+       3.8,
+       6.34
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 96.8,
-       "implied_value": 5.4,
+       "implied_value": 5.45,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 340.6,
-        "implied_value": 5.05
+        "implied_value": 5.07
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.21,
+        "lineshape.gauss_hz": 6.14,
         "water.adjusted_residual": 0.021245,
-        "acquisition.delay_s": 0.0003558,
+        "acquisition.delay_s": 0.0003534,
         "acquisition.eddy_transient_rad": 0.0985
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -29113,16 +29113,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.21,
+      "value": 6.14,
       "prior": [
-       4.66,
-       7.76
+       4.6,
+       7.67
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.9,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -29335,17 +29335,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003558,
+      "value": 0.0003534,
       "prior": [
-       0.0002668,
-       0.0004447
+       0.000265,
+       0.0004417
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 355.8,
+       "delay_us": 353.4,
        "creatine_phase_deg": 17.3,
-       "intrinsic_phase_deg": 0.7,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.8,
+       "twin": 3,
        "creatine_offset_hz": 129.5
       },
       "source": {
@@ -31344,28 +31344,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.3,
+      "value": 5.33,
       "prior": [
-       3.98,
-       6.63
+       4.0,
+       6.66
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 99.4,
-       "implied_value": 5.97,
+       "implied_value": 6.03,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 320.2,
-        "implied_value": 5.3
+        "implied_value": 5.33
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.06,
+        "lineshape.gauss_hz": 5.0,
         "water.adjusted_residual": 0.024774,
-        "acquisition.delay_s": 0.0004163,
+        "acquisition.delay_s": 0.0004122,
         "acquisition.eddy_transient_rad": 0.0951
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -31416,16 +31416,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.06,
+      "value": 5.0,
       "prior": [
-       3.79,
-       6.32
+       3.75,
+       6.25
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.68,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -31638,17 +31638,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004163,
+      "value": 0.0004122,
       "prior": [
-       0.0003122,
-       0.0005204
+       0.0003092,
+       0.0005153
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 416.3,
+       "delay_us": 412.2,
        "creatine_phase_deg": 18.3,
-       "intrinsic_phase_deg": -1.1,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.9,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -33647,28 +33647,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.13,
+      "value": 4.15,
       "prior": [
-       3.1,
-       5.16
+       3.11,
+       5.19
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 93.1,
-       "implied_value": 5.02,
+       "implied_value": 5.07,
        "naa_found_at_ppm": 1.985,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 355.9,
-        "implied_value": 4.13
+        "implied_value": 4.15
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.6,
+        "lineshape.gauss_hz": 6.53,
         "water.adjusted_residual": -0.029253,
-        "acquisition.delay_s": 0.0006878,
+        "acquisition.delay_s": 0.000683,
         "acquisition.eddy_transient_rad": 0.16
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -33719,16 +33719,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.6,
+      "value": 6.53,
       "prior": [
-       4.95,
-       8.25
+       4.9,
+       8.16
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.31,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -33941,17 +33941,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0006878,
+      "value": 0.000683,
       "prior": [
-       0.0005159,
-       0.0008598
+       0.0005122,
+       0.0008537
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 687.8,
+       "delay_us": 683.0,
        "creatine_phase_deg": 27.4,
-       "intrinsic_phase_deg": -4.4,
-       "twin": 1,
+       "intrinsic_phase_deg": -4.2,
+       "twin": 3,
        "creatine_offset_hz": 128.5
       },
       "source": {
@@ -35950,28 +35950,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.59,
+      "value": 4.61,
       "prior": [
-       3.44,
-       5.73
+       3.46,
+       5.76
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 97.2,
-       "implied_value": 4.95,
+       "implied_value": 5.0,
        "naa_found_at_ppm": 1.985,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 356.5,
-        "implied_value": 4.59
+        "implied_value": 4.61
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.89,
+        "lineshape.gauss_hz": 6.82,
         "water.adjusted_residual": 0.023887,
-        "acquisition.delay_s": 0.0004178,
+        "acquisition.delay_s": 0.0004141,
         "acquisition.eddy_transient_rad": 0.121
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -36022,16 +36022,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.89,
+      "value": 6.82,
       "prior": [
-       5.17,
-       8.61
+       5.12,
+       8.53
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.62,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -36244,17 +36244,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004178,
+      "value": 0.0004141,
       "prior": [
-       0.0003134,
-       0.0005223
+       0.0003106,
+       0.0005176
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 417.8,
+       "delay_us": 414.1,
        "creatine_phase_deg": 19.0,
-       "intrinsic_phase_deg": -0.4,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.2,
+       "twin": 3,
        "creatine_offset_hz": 128.8
       },
       "source": {
@@ -38253,28 +38253,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.85,
+      "value": 5.89,
       "prior": [
-       4.39,
-       7.32
+       4.42,
+       7.37
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 65.8,
-       "implied_value": 6.69,
+       "implied_value": 6.78,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 265.9,
-        "implied_value": 5.85
+        "implied_value": 5.89
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.65,
+        "lineshape.gauss_hz": 7.53,
         "water.adjusted_residual": 0.027248,
-        "acquisition.delay_s": 0.000516,
+        "acquisition.delay_s": 0.0005113,
         "acquisition.eddy_transient_rad": 0.0511
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -38325,16 +38325,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.65,
+      "value": 7.53,
       "prior": [
-       5.74,
-       9.56
+       5.65,
+       9.41
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.39,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -38547,17 +38547,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000516,
+      "value": 0.0005113,
       "prior": [
-       0.000387,
-       0.0006451
+       0.0003835,
+       0.0006392
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 516.0,
+       "delay_us": 511.3,
        "creatine_phase_deg": 21.9,
-       "intrinsic_phase_deg": -2.2,
-       "twin": 1,
+       "intrinsic_phase_deg": -2.0,
+       "twin": 3,
        "creatine_offset_hz": 129.5
       },
       "source": {
@@ -40556,28 +40556,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.77,
+      "value": 4.8,
       "prior": [
-       3.58,
-       5.96
+       3.6,
+       6.0
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 88.8,
-       "implied_value": 5.5,
+       "implied_value": 5.55,
        "naa_found_at_ppm": 1.966,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 338.9,
-        "implied_value": 4.77
+        "implied_value": 4.8
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.64,
+        "lineshape.gauss_hz": 6.57,
         "water.adjusted_residual": 0.030308,
-        "acquisition.delay_s": 0.0004888,
+        "acquisition.delay_s": 0.0004842,
         "acquisition.eddy_transient_rad": 0.0662
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -40628,16 +40628,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.64,
+      "value": 6.57,
       "prior": [
-       4.98,
-       8.3
+       4.93,
+       8.21
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.37,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -40850,17 +40850,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004888,
+      "value": 0.0004842,
       "prior": [
-       0.0003666,
-       0.0006109
+       0.0003631,
+       0.0006052
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 488.8,
+       "delay_us": 484.2,
        "creatine_phase_deg": 20.0,
-       "intrinsic_phase_deg": -2.7,
-       "twin": 1,
+       "intrinsic_phase_deg": -2.5,
+       "twin": 3,
        "creatine_offset_hz": 129.1
       },
       "source": {
@@ -42859,28 +42859,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.96,
+      "value": 5.01,
       "prior": [
-       3.72,
-       6.2
+       3.76,
+       6.27
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 83.3,
-       "implied_value": 5.25,
+       "implied_value": 5.31,
        "naa_found_at_ppm": 2.013,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 312.5,
-        "implied_value": 4.96
+        "implied_value": 5.01
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.71,
+        "lineshape.gauss_hz": 7.63,
         "water.adjusted_residual": 0.017297,
-        "acquisition.delay_s": 0.0005008,
+        "acquisition.delay_s": 0.0004844,
         "acquisition.eddy_transient_rad": 0.0924
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -42931,16 +42931,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.71,
+      "value": 7.63,
       "prior": [
-       5.78,
-       9.64
+       5.72,
+       9.54
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.47,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -43153,17 +43153,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005008,
+      "value": 0.0004844,
       "prior": [
-       0.0003756,
-       0.000626
+       0.0003633,
+       0.0006054
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 500.8,
+       "delay_us": 484.4,
        "creatine_phase_deg": 23.0,
-       "intrinsic_phase_deg": -0.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 128.6
       },
       "source": {
@@ -45162,28 +45162,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.18,
+      "value": 4.23,
       "prior": [
-       3.13,
-       5.22
+       3.17,
+       5.28
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 95.1,
-       "implied_value": 5.04,
+       "implied_value": 5.1,
        "naa_found_at_ppm": 1.985,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 371.8,
-        "implied_value": 4.18
+        "implied_value": 4.23
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.63,
+        "lineshape.gauss_hz": 6.56,
         "water.adjusted_residual": 0.027045,
-        "acquisition.delay_s": 0.0005789,
+        "acquisition.delay_s": 0.000559,
         "acquisition.eddy_transient_rad": 0.084
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -45234,16 +45234,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.63,
+      "value": 6.56,
       "prior": [
-       4.97,
-       8.29
+       4.92,
+       8.2
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.36,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -45456,17 +45456,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005789,
+      "value": 0.000559,
       "prior": [
-       0.0004342,
-       0.0007236
+       0.0004192,
+       0.0006987
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 578.9,
+       "delay_us": 559.0,
        "creatine_phase_deg": 22.7,
-       "intrinsic_phase_deg": -4.1,
-       "twin": 1,
+       "intrinsic_phase_deg": -3.2,
+       "twin": 3,
        "creatine_offset_hz": 128.6
       },
       "source": {
@@ -47465,28 +47465,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.03,
+      "value": 5.05,
       "prior": [
-       3.77,
-       6.28
+       3.79,
+       6.32
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 82.9,
-       "implied_value": 5.19,
+       "implied_value": 5.24,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 325.0,
-        "implied_value": 5.03
+        "implied_value": 5.05
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.29,
+        "lineshape.gauss_hz": 8.21,
         "water.adjusted_residual": 0.015753,
-        "acquisition.delay_s": 0.0003575,
+        "acquisition.delay_s": 0.0003538,
         "acquisition.eddy_transient_rad": 0.1057
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -47537,16 +47537,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.29,
+      "value": 8.21,
       "prior": [
-       6.22,
-       10.36
+       6.16,
+       10.26
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.09,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -47759,17 +47759,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003575,
+      "value": 0.0003538,
       "prior": [
-       0.0002681,
-       0.0004469
+       0.0002654,
+       0.0004423
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 357.5,
+       "delay_us": 353.8,
        "creatine_phase_deg": 18.5,
-       "intrinsic_phase_deg": 1.9,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.1,
+       "twin": 3,
        "creatine_offset_hz": 128.8
       },
       "source": {
@@ -49768,28 +49768,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 3.79,
+      "value": 3.81,
       "prior": [
-       2.84,
-       4.74
+       2.86,
+       4.76
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 101.7,
-       "implied_value": 4.45,
+       "implied_value": 4.49,
        "naa_found_at_ppm": 1.985,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 397.2,
-        "implied_value": 3.79
+        "implied_value": 3.81
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.03,
+        "lineshape.gauss_hz": 6.95,
         "water.adjusted_residual": 0.030823,
-        "acquisition.delay_s": 0.0005734,
+        "acquisition.delay_s": 0.0005697,
         "acquisition.eddy_transient_rad": 0.2241
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -49840,16 +49840,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.03,
+      "value": 6.95,
       "prior": [
-       5.27,
-       8.79
+       5.21,
+       8.69
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.75,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.43,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -50062,17 +50062,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005734,
+      "value": 0.0005697,
       "prior": [
-       0.0004301,
-       0.0007168
+       0.0004273,
+       0.0007122
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 573.4,
+       "delay_us": 569.7,
        "creatine_phase_deg": 23.1,
-       "intrinsic_phase_deg": -3.4,
-       "twin": 1,
+       "intrinsic_phase_deg": -3.3,
+       "twin": 3,
        "creatine_offset_hz": 128.7
       },
       "source": {
@@ -52071,28 +52071,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.19,
+      "value": 5.21,
       "prior": [
-       3.89,
-       6.48
+       3.91,
+       6.52
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 83.8,
-       "implied_value": 6.55,
+       "implied_value": 6.64,
        "naa_found_at_ppm": 1.989,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 369.2,
-        "implied_value": 5.19
+        "implied_value": 5.21
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.24,
+        "lineshape.gauss_hz": 5.14,
         "water.adjusted_residual": 0.031669,
-        "acquisition.delay_s": 0.0002573,
+        "acquisition.delay_s": 0.0002536,
         "acquisition.eddy_transient_rad": -0.128
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -52143,16 +52143,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.24,
+      "value": 5.14,
       "prior": [
-       3.93,
-       6.55
+       3.85,
+       6.42
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.86,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -52263,17 +52263,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002573,
+      "value": 0.0002536,
       "prior": [
-       0.000193,
-       0.0003217
+       0.0001902,
+       0.000317
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 257.3,
+       "delay_us": 253.6,
        "creatine_phase_deg": 13.3,
-       "intrinsic_phase_deg": 1.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.5,
+       "twin": 3,
        "creatine_offset_hz": 129.9
       },
       "source": {
@@ -52761,28 +52761,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.23,
+      "value": 7.27,
       "prior": [
-       5.42,
-       9.03
+       5.45,
+       9.08
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 48.9,
-       "implied_value": 8.37,
+       "implied_value": 8.44,
        "naa_found_at_ppm": 1.989,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 229.1,
-        "implied_value": 7.23
+        "implied_value": 7.27
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.71,
+        "lineshape.gauss_hz": 7.63,
         "water.adjusted_residual": 0.024014,
-        "acquisition.delay_s": 0.0004107,
+        "acquisition.delay_s": 0.0004057,
         "acquisition.eddy_transient_rad": -0.0093
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -52833,16 +52833,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.71,
+      "value": 7.63,
       "prior": [
-       5.78,
-       9.64
+       5.72,
+       9.54
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.47,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -52953,17 +52953,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004107,
+      "value": 0.0004057,
       "prior": [
-       0.000308,
-       0.0005134
+       0.0003042,
+       0.0005071
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 410.7,
+       "delay_us": 405.7,
        "creatine_phase_deg": 19.0,
-       "intrinsic_phase_deg": -0.1,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.2,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -53451,28 +53451,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.84,
+      "value": 5.9,
       "prior": [
-       4.38,
-       7.3
+       4.42,
+       7.37
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 55.8,
-       "implied_value": 6.91,
+       "implied_value": 6.99,
        "naa_found_at_ppm": 1.974,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 276.6,
-        "implied_value": 5.84
+        "implied_value": 5.9
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.31,
+        "lineshape.gauss_hz": 8.22,
         "water.adjusted_residual": 0.02845,
-        "acquisition.delay_s": 0.000424,
+        "acquisition.delay_s": 0.0004101,
         "acquisition.eddy_transient_rad": 0.005
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -53523,16 +53523,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.31,
+      "value": 8.22,
       "prior": [
-       6.23,
-       10.39
+       6.17,
+       10.28
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.11,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -53643,17 +53643,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000424,
+      "value": 0.0004101,
       "prior": [
-       0.000318,
-       0.00053
+       0.0003075,
+       0.0005126
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 424.0,
+       "delay_us": 410.1,
        "creatine_phase_deg": 19.2,
-       "intrinsic_phase_deg": -0.5,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.2,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -54141,28 +54141,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.67,
+      "value": 6.74,
       "prior": [
-       5.0,
-       8.34
+       5.06,
+       8.43
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 67.1,
-       "implied_value": 7.52,
+       "implied_value": 7.64,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 286.4,
-        "implied_value": 6.67
+        "implied_value": 6.74
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.06,
+        "lineshape.gauss_hz": 5.96,
         "water.adjusted_residual": 0.025727,
-        "acquisition.delay_s": 0.0001939,
+        "acquisition.delay_s": 0.0001773,
         "acquisition.eddy_transient_rad": -0.0523
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -54213,16 +54213,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.06,
+      "value": 5.96,
       "prior": [
-       4.54,
-       7.57
+       4.47,
+       7.45
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.74,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -54333,17 +54333,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001939,
+      "value": 0.0001773,
       "prior": [
-       0.0001454,
-       0.0002424
+       0.0001329,
+       0.0002216
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 193.9,
+       "delay_us": 177.3,
        "creatine_phase_deg": 10.8,
-       "intrinsic_phase_deg": 1.7,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.5,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -54831,28 +54831,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.98,
+      "value": 6.04,
       "prior": [
-       4.48,
-       7.47
+       4.53,
+       7.54
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 55.2,
-       "implied_value": 7.06,
+       "implied_value": 7.15,
        "naa_found_at_ppm": 1.989,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 272.9,
-        "implied_value": 5.98
+        "implied_value": 6.04
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.27,
+        "lineshape.gauss_hz": 8.18,
         "water.adjusted_residual": 0.031014,
-        "acquisition.delay_s": 0.0004097,
+        "acquisition.delay_s": 0.0003958,
         "acquisition.eddy_transient_rad": -0.013
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -54903,16 +54903,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.27,
+      "value": 8.18,
       "prior": [
-       6.2,
-       10.34
+       6.13,
+       10.22
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.05,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -55023,17 +55023,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004097,
+      "value": 0.0003958,
       "prior": [
-       0.0003073,
-       0.0005121
+       0.0002969,
+       0.0004948
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 409.7,
+       "delay_us": 395.8,
        "creatine_phase_deg": 18.7,
-       "intrinsic_phase_deg": -0.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.2,
+       "twin": 3,
        "creatine_offset_hz": 129.3
       },
       "source": {
@@ -55521,28 +55521,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.78,
+      "value": 5.81,
       "prior": [
-       4.34,
-       7.23
+       4.36,
+       7.26
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 71.7,
-       "implied_value": 7.07,
+       "implied_value": 7.14,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 323.1,
-        "implied_value": 5.78
+        "implied_value": 5.81
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.87,
+        "lineshape.gauss_hz": 5.8,
         "water.adjusted_residual": 0.030117,
-        "acquisition.delay_s": 0.0002845,
+        "acquisition.delay_s": 0.0002808,
         "acquisition.eddy_transient_rad": -0.1514
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -55593,16 +55593,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.87,
+      "value": 5.8,
       "prior": [
-       4.4,
-       7.34
+       4.35,
+       7.25
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.57,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -55713,17 +55713,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002845,
+      "value": 0.0002808,
       "prior": [
-       0.0002134,
-       0.0003556
+       0.0002106,
+       0.000351
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 284.5,
+       "delay_us": 280.8,
        "creatine_phase_deg": 13.8,
-       "intrinsic_phase_deg": 0.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.7,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -56211,28 +56211,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.08,
+      "value": 6.1,
       "prior": [
-       4.56,
-       7.59
+       4.58,
+       7.63
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 65.4,
-       "implied_value": 7.29,
+       "implied_value": 7.35,
        "naa_found_at_ppm": 1.974,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 295.4,
-        "implied_value": 6.08
+        "implied_value": 6.1
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.34,
+        "lineshape.gauss_hz": 6.27,
         "water.adjusted_residual": 0.028641,
-        "acquisition.delay_s": 0.0003187,
+        "acquisition.delay_s": 0.0003152,
         "acquisition.eddy_transient_rad": -0.0245
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -56283,16 +56283,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.34,
+      "value": 6.27,
       "prior": [
-       4.75,
-       7.92
+       4.7,
+       7.84
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.04,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -56403,17 +56403,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003187,
+      "value": 0.0003152,
       "prior": [
-       0.000239,
-       0.0003984
+       0.0002364,
+       0.0003939
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 318.7,
+       "delay_us": 315.2,
        "creatine_phase_deg": 15.1,
-       "intrinsic_phase_deg": 0.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.4,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -56901,28 +56901,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.01,
+      "value": 7.05,
       "prior": [
-       5.26,
-       8.77
+       5.28,
+       8.81
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 64.6,
-       "implied_value": 7.89,
+       "implied_value": 7.96,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 265.4,
-        "implied_value": 7.01
+        "implied_value": 7.05
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.83,
+        "lineshape.gauss_hz": 5.76,
         "water.adjusted_residual": 0.025674,
-        "acquisition.delay_s": 0.0002658,
+        "acquisition.delay_s": 0.0002624,
         "acquisition.eddy_transient_rad": -0.0272
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -56973,16 +56973,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.83,
+      "value": 5.76,
       "prior": [
-       4.37,
-       7.29
+       4.32,
+       7.2
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.5,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -57093,17 +57093,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002658,
+      "value": 0.0002624,
       "prior": [
-       0.0001994,
-       0.0003323
+       0.0001968,
+       0.000328
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 265.8,
+       "delay_us": 262.4,
        "creatine_phase_deg": 14.2,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.9,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -57594,12 +57594,12 @@
       "value": 7.31,
       "prior": [
        5.48,
-       9.14
+       9.13
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 60.1,
-       "implied_value": 8.67,
+       "implied_value": 8.72,
        "naa_found_at_ppm": 1.989,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -57607,12 +57607,12 @@
         "implied_value": 7.31
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.72,
+        "lineshape.gauss_hz": 5.65,
         "water.adjusted_residual": 0.023653,
-        "acquisition.delay_s": 0.0002353,
+        "acquisition.delay_s": 0.0002454,
         "acquisition.eddy_transient_rad": -0.1288
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -57663,16 +57663,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.72,
+      "value": 5.65,
       "prior": [
-       4.29,
-       7.15
+       4.24,
+       7.06
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.39,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -57783,17 +57783,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002353,
+      "value": 0.0002454,
       "prior": [
-       0.0001765,
-       0.0002942
+       0.0001841,
+       0.0003068
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 235.3,
+       "delay_us": 245.4,
        "creatine_phase_deg": 12.6,
-       "intrinsic_phase_deg": 1.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.1,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -58281,28 +58281,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.55,
+      "value": 6.63,
       "prior": [
-       4.91,
-       8.19
+       4.97,
+       8.28
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 56.1,
-       "implied_value": 7.78,
+       "implied_value": 7.9,
        "naa_found_at_ppm": 1.997,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 258.9,
-        "implied_value": 6.55
+        "implied_value": 6.63
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.04,
+        "lineshape.gauss_hz": 6.92,
         "water.adjusted_residual": 0.024925,
-        "acquisition.delay_s": 0.0004027,
+        "acquisition.delay_s": 0.0003877,
         "acquisition.eddy_transient_rad": -0.025
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -58353,16 +58353,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.04,
+      "value": 6.92,
       "prior": [
-       5.28,
-       8.8
+       5.19,
+       8.65
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.77,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -58473,17 +58473,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004027,
+      "value": 0.0003877,
       "prior": [
-       0.000302,
-       0.0005034
+       0.0002908,
+       0.0004847
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 402.7,
+       "delay_us": 387.7,
        "creatine_phase_deg": 18.6,
-       "intrinsic_phase_deg": -0.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -58971,28 +58971,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.18,
+      "value": 6.2,
       "prior": [
-       4.63,
-       7.72
+       4.65,
+       7.75
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 74.5,
-       "implied_value": 7.62,
+       "implied_value": 7.72,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 299.2,
-        "implied_value": 6.18
+        "implied_value": 6.2
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.82,
+        "lineshape.gauss_hz": 4.74,
         "water.adjusted_residual": 0.02775,
-        "acquisition.delay_s": 0.0003543,
+        "acquisition.delay_s": 0.0003512,
         "acquisition.eddy_transient_rad": -0.0523
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -59043,16 +59043,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.82,
+      "value": 4.74,
       "prior": [
-       3.62,
-       6.03
+       3.56,
+       5.93
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.42,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -59163,17 +59163,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003543,
+      "value": 0.0003512,
       "prior": [
-       0.0002657,
-       0.0004429
+       0.0002634,
+       0.000439
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 354.3,
+       "delay_us": 351.2,
        "creatine_phase_deg": 16.0,
-       "intrinsic_phase_deg": -0.5,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.4,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -59669,7 +59669,7 @@
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 74.5,
-       "implied_value": 6.42,
+       "implied_value": 6.47,
        "naa_found_at_ppm": 1.974,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -59677,12 +59677,12 @@
         "implied_value": 5.22
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.98,
+        "lineshape.gauss_hz": 5.91,
         "water.adjusted_residual": 0.028411,
-        "acquisition.delay_s": 0.0004927,
+        "acquisition.delay_s": 0.0005007,
         "acquisition.eddy_transient_rad": -0.0407
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -59733,16 +59733,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.98,
+      "value": 5.91,
       "prior": [
-       4.49,
-       7.48
+       4.43,
+       7.39
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.68,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -59853,17 +59853,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004927,
+      "value": 0.0005007,
       "prior": [
-       0.0003695,
-       0.0006159
+       0.0003755,
+       0.0006259
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 492.7,
+       "delay_us": 500.7,
        "creatine_phase_deg": 21.1,
-       "intrinsic_phase_deg": -1.7,
-       "twin": 1,
+       "intrinsic_phase_deg": -2.1,
+       "twin": 3,
        "creatine_offset_hz": 128.7
       },
       "source": {
@@ -60351,28 +60351,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.68,
+      "value": 4.71,
       "prior": [
-       3.51,
-       5.85
+       3.53,
+       5.89
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 29.2,
-       "implied_value": 5.25,
+       "implied_value": 5.3,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 140.7,
-        "implied_value": 4.68
+        "implied_value": 4.71
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.82,
+        "lineshape.gauss_hz": 7.73,
         "water.adjusted_residual": 0.015067,
-        "acquisition.delay_s": 0.0001486,
+        "acquisition.delay_s": 0.000143,
         "acquisition.eddy_transient_rad": -0.06
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -60423,16 +60423,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.82,
+      "value": 7.73,
       "prior": [
-       5.87,
-       9.78
+       5.8,
+       9.66
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.62,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -60543,17 +60543,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001486,
+      "value": 0.000143,
       "prior": [
-       0.0001115,
-       0.0001858
+       0.0001072,
+       0.0001787
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 148.6,
+       "delay_us": 143.0,
        "creatine_phase_deg": 9.2,
-       "intrinsic_phase_deg": 2.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.5,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -61041,28 +61041,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.27,
+      "value": 4.31,
       "prior": [
-       3.2,
-       5.33
+       3.23,
+       5.39
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 37.4,
-       "implied_value": 4.67,
+       "implied_value": 4.74,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 168.9,
-        "implied_value": 4.27
+        "implied_value": 4.31
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.74,
+        "lineshape.gauss_hz": 6.62,
         "water.adjusted_residual": 0.0164,
-        "acquisition.delay_s": -2.42e-05,
+        "acquisition.delay_s": -4.04e-05,
         "acquisition.eddy_transient_rad": -0.0433
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -61113,16 +61113,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.74,
+      "value": 6.62,
       "prior": [
-       5.05,
-       8.43
+       4.96,
+       8.28
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.45,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -61233,17 +61233,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -2.42e-05,
+      "value": -4.04e-05,
       "prior": [
-       -3.03e-05,
-       -1.82e-05
+       -5.04e-05,
+       -3.03e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -24.2,
+       "delay_us": -40.4,
        "creatine_phase_deg": 2.9,
-       "intrinsic_phase_deg": 4.1,
-       "twin": 1,
+       "intrinsic_phase_deg": 4.8,
+       "twin": 3,
        "creatine_offset_hz": 130.4
       },
       "source": {
@@ -61731,28 +61731,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.6,
+      "value": 4.62,
       "prior": [
-       3.45,
-       5.75
+       3.47,
+       5.78
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.4,
-       "implied_value": 5.64,
+       "implied_value": 5.69,
        "naa_found_at_ppm": 1.967,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 153.4,
-        "implied_value": 4.6
+        "implied_value": 4.62
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.18,
+        "lineshape.gauss_hz": 5.12,
         "water.adjusted_residual": 0.018243,
-        "acquisition.delay_s": 0.0001323,
+        "acquisition.delay_s": 0.000128,
         "acquisition.eddy_transient_rad": -0.0624
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -61803,16 +61803,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.18,
+      "value": 5.12,
       "prior": [
-       3.88,
-       6.47
+       3.84,
+       6.4
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.82,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -61923,17 +61923,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001323,
+      "value": 0.000128,
       "prior": [
-       9.92e-05,
-       0.0001654
+       9.6e-05,
+       0.00016
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 132.3,
+       "delay_us": 128.0,
        "creatine_phase_deg": 7.8,
-       "intrinsic_phase_deg": 1.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.8,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -62421,28 +62421,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.79,
+      "value": 4.83,
       "prior": [
-       3.59,
-       5.98
+       3.62,
+       6.04
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.0,
-       "implied_value": 5.62,
+       "implied_value": 5.68,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 144.9,
-        "implied_value": 4.79
+        "implied_value": 4.83
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.12,
+        "lineshape.gauss_hz": 6.06,
         "water.adjusted_residual": 0.01448,
-        "acquisition.delay_s": 0.0001268,
+        "acquisition.delay_s": 0.0001097,
         "acquisition.eddy_transient_rad": -0.0797
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -62493,16 +62493,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.12,
+      "value": 6.06,
       "prior": [
-       4.59,
-       7.65
+       4.54,
+       7.57
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.83,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -62613,17 +62613,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001268,
+      "value": 0.0001097,
       "prior": [
-       9.51e-05,
-       0.0001585
+       8.23e-05,
+       0.0001371
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 126.8,
+       "delay_us": 109.7,
        "creatine_phase_deg": 7.9,
-       "intrinsic_phase_deg": 2.0,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.8,
+       "twin": 3,
        "creatine_offset_hz": 129.7
       },
       "source": {
@@ -63111,28 +63111,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.0,
+      "value": 5.02,
       "prior": [
-       3.75,
-       6.25
+       3.76,
+       6.27
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.2,
-       "implied_value": 5.45,
+       "implied_value": 5.5,
        "naa_found_at_ppm": 1.967,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 153.4,
-        "implied_value": 5.0
+        "implied_value": 5.02
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.15,
+        "lineshape.gauss_hz": 5.08,
         "water.adjusted_residual": 0.011857,
-        "acquisition.delay_s": -0.0001048,
+        "acquisition.delay_s": -0.0001073,
         "acquisition.eddy_transient_rad": -0.0817
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -63183,16 +63183,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.15,
+      "value": 5.08,
       "prior": [
-       3.86,
-       6.44
+       3.81,
+       6.35
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.77,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -63303,17 +63303,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001048,
+      "value": -0.0001073,
       "prior": [
-       -0.000131,
-       -7.86e-05
+       -0.0001341,
+       -8.05e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -104.8,
+       "delay_us": -107.3,
        "creatine_phase_deg": -0.4,
-       "intrinsic_phase_deg": 4.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 4.7,
+       "twin": 3,
        "creatine_offset_hz": 130.4
       },
       "source": {
@@ -63801,28 +63801,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.27,
+      "value": 5.29,
       "prior": [
-       3.95,
-       6.59
+       3.97,
+       6.62
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 31.0,
-       "implied_value": 5.95,
+       "implied_value": 6.01,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 118.3,
-        "implied_value": 5.27
+        "implied_value": 5.29
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.37,
+        "lineshape.gauss_hz": 5.3,
         "water.adjusted_residual": 0.011315,
-        "acquisition.delay_s": 0.0003954,
+        "acquisition.delay_s": 0.0003925,
         "acquisition.eddy_transient_rad": 0.0366
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -63873,16 +63873,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.37,
+      "value": 5.3,
       "prior": [
-       4.03,
-       6.71
+       3.97,
+       6.62
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.01,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -63993,17 +63993,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003954,
+      "value": 0.0003925,
       "prior": [
-       0.0002965,
-       0.0004942
+       0.0002944,
+       0.0004906
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 395.4,
+       "delay_us": 392.5,
        "creatine_phase_deg": 19.6,
-       "intrinsic_phase_deg": 1.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.4,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -64491,28 +64491,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 3.91,
+      "value": 3.95,
       "prior": [
-       2.94,
-       4.89
+       2.96,
+       4.94
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.9,
-       "implied_value": 4.66,
+       "implied_value": 4.71,
        "naa_found_at_ppm": 1.959,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 170.1,
-        "implied_value": 3.91
+        "implied_value": 3.95
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.05,
+        "lineshape.gauss_hz": 6.98,
         "water.adjusted_residual": 0.015461,
-        "acquisition.delay_s": 0.0001685,
+        "acquisition.delay_s": 0.0001531,
         "acquisition.eddy_transient_rad": -0.0698
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -64563,16 +64563,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.05,
+      "value": 6.98,
       "prior": [
-       5.29,
-       8.81
+       5.24,
+       8.73
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.78,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -64683,17 +64683,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001685,
+      "value": 0.0001531,
       "prior": [
-       0.0001264,
-       0.0002107
+       0.0001148,
+       0.0001914
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 168.5,
+       "delay_us": 153.1,
        "creatine_phase_deg": 8.8,
-       "intrinsic_phase_deg": 1.0,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.7,
+       "twin": 3,
        "creatine_offset_hz": 129.1
       },
       "source": {
@@ -65181,28 +65181,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.62,
+      "value": 4.64,
       "prior": [
-       3.46,
-       5.77
+       3.48,
+       5.81
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 27.9,
-       "implied_value": 5.25,
+       "implied_value": 5.3,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 136.1,
-        "implied_value": 4.62
+        "implied_value": 4.64
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.08,
+        "lineshape.gauss_hz": 7.99,
         "water.adjusted_residual": 0.013142,
-        "acquisition.delay_s": 0.0002446,
+        "acquisition.delay_s": 0.0002403,
         "acquisition.eddy_transient_rad": -0.0546
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -65253,16 +65253,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.08,
+      "value": 7.99,
       "prior": [
-       6.06,
-       10.1
+       5.99,
+       9.99
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.86,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -65373,17 +65373,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002446,
+      "value": 0.0002403,
       "prior": [
-       0.0001834,
-       0.0003057
+       0.0001803,
+       0.0003004
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 244.6,
+       "delay_us": 240.3,
        "creatine_phase_deg": 12.0,
-       "intrinsic_phase_deg": 0.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.8,
+       "twin": 3,
        "creatine_offset_hz": 129.3
       },
       "source": {
@@ -65871,28 +65871,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.46,
+      "value": 6.5,
       "prior": [
-       4.84,
-       8.07
+       4.87,
+       8.12
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 23.1,
-       "implied_value": 7.17,
+       "implied_value": 7.24,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 95.4,
-        "implied_value": 6.46
+        "implied_value": 6.5
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.37,
+        "lineshape.gauss_hz": 6.3,
         "water.adjusted_residual": 0.0131,
-        "acquisition.delay_s": 0.0003461,
+        "acquisition.delay_s": 0.0003395,
         "acquisition.eddy_transient_rad": 0.0672
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -65943,16 +65943,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.37,
+      "value": 6.3,
       "prior": [
-       4.78,
-       7.96
+       4.72,
+       7.88
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.09,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -66063,17 +66063,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003461,
+      "value": 0.0003395,
       "prior": [
-       0.0002595,
-       0.0004326
+       0.0002546,
+       0.0004243
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 346.1,
+       "delay_us": 339.5,
        "creatine_phase_deg": 18.9,
-       "intrinsic_phase_deg": 2.7,
-       "twin": 1,
+       "intrinsic_phase_deg": 3.0,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -66561,28 +66561,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.53,
+      "value": 5.56,
       "prior": [
-       4.15,
-       6.92
+       4.17,
+       6.95
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 26.6,
-       "implied_value": 6.28,
+       "implied_value": 6.34,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 113.1,
-        "implied_value": 5.53
+        "implied_value": 5.56
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.39,
+        "lineshape.gauss_hz": 6.32,
         "water.adjusted_residual": 0.013629,
-        "acquisition.delay_s": 0.0003116,
+        "acquisition.delay_s": 0.0003074,
         "acquisition.eddy_transient_rad": 0.0552
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -66633,16 +66633,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.39,
+      "value": 6.32,
       "prior": [
-       4.79,
-       7.99
+       4.74,
+       7.9
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.12,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -66753,17 +66753,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003116,
+      "value": 0.0003074,
       "prior": [
-       0.0002337,
-       0.0003895
+       0.0002305,
+       0.0003842
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 311.6,
+       "delay_us": 307.4,
        "creatine_phase_deg": 17.4,
-       "intrinsic_phase_deg": 2.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 3.0,
+       "twin": 3,
        "creatine_offset_hz": 129.7
       },
       "source": {
@@ -67251,28 +67251,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 21.5,
+      "value": 21.53,
       "prior": [
-       16.13,
-       26.88
+       16.15,
+       26.91
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.0,
-       "implied_value": 11.54,
+       "implied_value": 11.6,
        "naa_found_at_ppm": 2.005,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 34.8,
-        "implied_value": 21.5
+        "implied_value": 21.53
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 12.27,
+        "lineshape.gauss_hz": 12.15,
         "water.adjusted_residual": 0.016637,
-        "acquisition.delay_s": -0.001473,
+        "acquisition.delay_s": -0.0015376,
         "acquisition.eddy_transient_rad": -0.0427
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -67319,20 +67319,20 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.35): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.39): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 12.27,
+      "value": 12.15,
       "prior": [
-       9.2,
-       15.34
+       9.11,
+       15.19
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 15.21,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -67377,7 +67377,7 @@
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.35): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.39): a failed acquisition"
      },
      {
       "leaf": "water.adjusted_residual",
@@ -67443,17 +67443,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.001473,
+      "value": -0.0015376,
       "prior": [
-       -0.0018413,
-       -0.0011048
+       -0.001922,
+       -0.0011532
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1473.0,
+       "delay_us": -1537.6,
        "creatine_phase_deg": -60.6,
-       "intrinsic_phase_deg": 9.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 12.6,
+       "twin": 3,
        "creatine_offset_hz": 132.4
       },
       "source": {
@@ -67941,28 +67941,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.35,
+      "value": 5.39,
       "prior": [
-       4.02,
-       6.69
+       4.04,
+       6.74
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 26.2,
-       "implied_value": 6.08,
+       "implied_value": 6.16,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.5,
-        "implied_value": 5.35
+        "implied_value": 5.39
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.02,
+        "lineshape.gauss_hz": 6.91,
         "water.adjusted_residual": 0.01272,
-        "acquisition.delay_s": 0.0002722,
+        "acquisition.delay_s": 0.0002663,
         "acquisition.eddy_transient_rad": -0.0831
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -68013,16 +68013,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.02,
+      "value": 6.91,
       "prior": [
-       5.26,
-       8.77
+       5.18,
+       8.64
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.75,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -68133,17 +68133,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002722,
+      "value": 0.0002663,
       "prior": [
-       0.0002042,
-       0.0003403
+       0.0001997,
+       0.0003329
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 272.2,
+       "delay_us": 266.3,
        "creatine_phase_deg": 13.1,
-       "intrinsic_phase_deg": 0.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.7,
+       "twin": 3,
        "creatine_offset_hz": 129.2
       },
       "source": {
@@ -68631,28 +68631,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.82,
+      "value": 4.84,
       "prior": [
-       3.61,
-       6.02
+       3.63,
+       6.06
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 31.0,
-       "implied_value": 5.97,
+       "implied_value": 6.05,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 139.8,
-        "implied_value": 4.82
+        "implied_value": 4.84
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.67,
+        "lineshape.gauss_hz": 5.58,
         "water.adjusted_residual": 0.017989,
-        "acquisition.delay_s": 0.000214,
+        "acquisition.delay_s": 0.0002091,
         "acquisition.eddy_transient_rad": -0.0047
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -68703,16 +68703,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.67,
+      "value": 5.58,
       "prior": [
-       4.25,
-       7.09
+       4.19,
+       6.97
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.32,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -68823,17 +68823,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000214,
+      "value": 0.0002091,
       "prior": [
-       0.0001605,
-       0.0002675
+       0.0001569,
+       0.0002614
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 214.0,
+       "delay_us": 209.1,
        "creatine_phase_deg": 11.1,
-       "intrinsic_phase_deg": 1.1,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.3,
+       "twin": 3,
        "creatine_offset_hz": 129.5
       },
       "source": {
@@ -69321,28 +69321,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.86,
+      "value": 5.88,
       "prior": [
-       4.39,
-       7.32
+       4.41,
+       7.35
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 30.7,
-       "implied_value": 6.84,
+       "implied_value": 6.92,
        "naa_found_at_ppm": 1.959,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 125.9,
-        "implied_value": 5.86
+        "implied_value": 5.88
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.93,
+        "lineshape.gauss_hz": 4.84,
         "water.adjusted_residual": 0.013636,
-        "acquisition.delay_s": 2.43e-05,
+        "acquisition.delay_s": 2.08e-05,
         "acquisition.eddy_transient_rad": -0.0533
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -69393,16 +69393,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.93,
+      "value": 4.84,
       "prior": [
-       3.7,
-       6.16
+       3.63,
+       6.05
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.53,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -69513,17 +69513,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 2.43e-05,
+      "value": 2.08e-05,
       "prior": [
-       1.82e-05,
-       3.04e-05
+       1.56e-05,
+       2.6e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 24.3,
+       "delay_us": 20.8,
        "creatine_phase_deg": 4.2,
-       "intrinsic_phase_deg": 3.0,
-       "twin": 1,
+       "intrinsic_phase_deg": 3.2,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -70011,28 +70011,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.62,
+      "value": 5.65,
       "prior": [
-       4.21,
-       7.02
+       4.23,
+       7.06
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 29.8,
-       "implied_value": 7.28,
+       "implied_value": 7.35,
        "naa_found_at_ppm": 1.967,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 126.3,
-        "implied_value": 5.62
+        "implied_value": 5.65
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.5,
+        "lineshape.gauss_hz": 4.44,
         "water.adjusted_residual": 0.018323,
-        "acquisition.delay_s": 0.0001596,
+        "acquisition.delay_s": 0.0001541,
         "acquisition.eddy_transient_rad": -0.0487
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -70083,16 +70083,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.5,
+      "value": 4.44,
       "prior": [
-       3.38,
-       5.62
+       3.33,
+       5.55
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.09,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -70203,17 +70203,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001596,
+      "value": 0.0001541,
       "prior": [
-       0.0001197,
-       0.0001995
+       0.0001156,
+       0.0001927
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 159.6,
+       "delay_us": 154.1,
        "creatine_phase_deg": 8.6,
-       "intrinsic_phase_deg": 1.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.4,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -70701,28 +70701,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.88,
+      "value": 4.9,
       "prior": [
-       3.66,
-       6.1
+       3.68,
+       6.13
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 30.7,
-       "implied_value": 5.87,
+       "implied_value": 5.93,
        "naa_found_at_ppm": 1.959,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 141.5,
-        "implied_value": 4.88
+        "implied_value": 4.9
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.07,
+        "lineshape.gauss_hz": 6.0,
         "water.adjusted_residual": 0.015999,
-        "acquisition.delay_s": 0.0001325,
+        "acquisition.delay_s": 0.0001283,
         "acquisition.eddy_transient_rad": -0.0179
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -70773,16 +70773,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.07,
+      "value": 6.0,
       "prior": [
-       4.55,
-       7.59
+       4.5,
+       7.5
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.75,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -70893,17 +70893,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001325,
+      "value": 0.0001283,
       "prior": [
-       9.94e-05,
-       0.0001656
+       9.62e-05,
+       0.0001604
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 132.5,
+       "delay_us": 128.3,
        "creatine_phase_deg": 8.0,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.0,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -71391,28 +71391,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.15,
+      "value": 5.18,
       "prior": [
-       3.86,
-       6.44
+       3.88,
+       6.47
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 26.9,
-       "implied_value": 6.39,
+       "implied_value": 6.45,
        "naa_found_at_ppm": 1.959,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 127.9,
-        "implied_value": 5.15
+        "implied_value": 5.18
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.33,
+        "lineshape.gauss_hz": 6.26,
         "water.adjusted_residual": 0.017059,
-        "acquisition.delay_s": 0.0002261,
+        "acquisition.delay_s": 0.0002219,
         "acquisition.eddy_transient_rad": -0.0077
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -71463,16 +71463,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.33,
+      "value": 6.26,
       "prior": [
-       4.75,
-       7.91
+       4.7,
+       7.82
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.03,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -71583,17 +71583,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002261,
+      "value": 0.0002219,
       "prior": [
-       0.0001696,
-       0.0002826
+       0.0001664,
+       0.0002773
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 226.1,
+       "delay_us": 221.9,
        "creatine_phase_deg": 11.3,
-       "intrinsic_phase_deg": 0.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.0,
+       "twin": 3,
        "creatine_offset_hz": 129.3
       },
       "source": {
@@ -72081,28 +72081,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.9,
+      "value": 4.93,
       "prior": [
-       3.67,
-       6.12
+       3.7,
+       6.16
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 28.5,
-       "implied_value": 5.84,
+       "implied_value": 5.9,
        "naa_found_at_ppm": 1.967,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.7,
-        "implied_value": 4.9
+        "implied_value": 4.93
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.53,
+        "lineshape.gauss_hz": 6.45,
         "water.adjusted_residual": 0.014427,
-        "acquisition.delay_s": 0.0002859,
+        "acquisition.delay_s": 0.00028,
         "acquisition.eddy_transient_rad": -0.0238
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -72153,16 +72153,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.53,
+      "value": 6.45,
       "prior": [
-       4.9,
-       8.16
+       4.84,
+       8.06
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.26,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -72273,17 +72273,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002859,
+      "value": 0.00028,
       "prior": [
-       0.0002144,
-       0.0003574
+       0.00021,
+       0.00035
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 285.9,
+       "delay_us": 280.0,
        "creatine_phase_deg": 13.1,
-       "intrinsic_phase_deg": -0.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.0,
+       "twin": 3,
        "creatine_offset_hz": 129.5
       },
       "source": {
@@ -72771,28 +72771,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.64,
+      "value": 5.67,
       "prior": [
-       4.23,
-       7.05
+       4.25,
+       7.08
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 29.3,
-       "implied_value": 6.59,
+       "implied_value": 6.64,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 122.8,
-        "implied_value": 5.64
+        "implied_value": 5.67
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.39,
+        "lineshape.gauss_hz": 5.33,
         "water.adjusted_residual": 0.013367,
-        "acquisition.delay_s": 0.0001618,
+        "acquisition.delay_s": 0.0001587,
         "acquisition.eddy_transient_rad": -0.009
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -72843,16 +72843,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.39,
+      "value": 5.33,
       "prior": [
-       4.04,
-       6.74
+       4.0,
+       6.66
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.05,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -72963,17 +72963,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001618,
+      "value": 0.0001587,
       "prior": [
-       0.0001213,
-       0.0002022
+       0.000119,
+       0.0001984
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 161.8,
+       "delay_us": 158.7,
        "creatine_phase_deg": 8.8,
-       "intrinsic_phase_deg": 1.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.4,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -73461,28 +73461,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.46,
+      "value": 4.48,
       "prior": [
-       3.34,
-       5.57
+       3.36,
+       5.6
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.7,
-       "implied_value": 5.78,
+       "implied_value": 5.83,
        "naa_found_at_ppm": 1.967,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 154.9,
-        "implied_value": 4.46
+        "implied_value": 4.48
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.6,
+        "lineshape.gauss_hz": 5.53,
         "water.adjusted_residual": 0.017245,
-        "acquisition.delay_s": 0.0001579,
+        "acquisition.delay_s": 0.000155,
         "acquisition.eddy_transient_rad": -0.0167
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -73533,16 +73533,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.6,
+      "value": 5.53,
       "prior": [
-       4.2,
-       7.0
+       4.15,
+       6.91
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.26,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -73653,17 +73653,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001579,
+      "value": 0.000155,
       "prior": [
-       0.0001184,
-       0.0001973
+       0.0001163,
+       0.0001938
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 157.9,
+       "delay_us": 155.0,
        "creatine_phase_deg": 8.5,
-       "intrinsic_phase_deg": 1.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.3,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -74151,28 +74151,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 9.29,
+      "value": 9.31,
       "prior": [
-       6.97,
-       11.61
+       6.98,
+       11.64
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 21.2,
-       "implied_value": 9.17,
+       "implied_value": 9.24,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 80.6,
-        "implied_value": 9.29
+        "implied_value": 9.31
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.74,
+        "lineshape.gauss_hz": 5.68,
         "water.adjusted_residual": 0.003367,
-        "acquisition.delay_s": -7.15e-05,
+        "acquisition.delay_s": -6.97e-05,
         "acquisition.eddy_transient_rad": -0.0345
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -74223,16 +74223,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.74,
+      "value": 5.68,
       "prior": [
-       4.3,
-       7.18
+       4.26,
+       7.1
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.42,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -74343,17 +74343,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -7.15e-05,
+      "value": -6.97e-05,
       "prior": [
-       -8.93e-05,
-       -5.36e-05
+       -8.71e-05,
+       -5.23e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -71.5,
+       "delay_us": -69.7,
        "creatine_phase_deg": -0.1,
        "intrinsic_phase_deg": 3.2,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 129.5
       },
       "source": {
@@ -74841,28 +74841,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.88,
+      "value": 5.95,
       "prior": [
-       4.41,
-       7.35
+       4.46,
+       7.44
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 24.7,
-       "implied_value": 7.15,
+       "implied_value": 7.25,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 112.0,
-        "implied_value": 5.88
+        "implied_value": 5.95
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.04,
+        "lineshape.gauss_hz": 5.94,
         "water.adjusted_residual": 0.012992,
-        "acquisition.delay_s": 0.0002507,
+        "acquisition.delay_s": 0.0002337,
         "acquisition.eddy_transient_rad": -0.0284
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -74913,16 +74913,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.04,
+      "value": 5.94,
       "prior": [
-       4.53,
-       7.55
+       4.46,
+       7.43
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.72,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -75033,17 +75033,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002507,
+      "value": 0.0002337,
       "prior": [
-       0.0001881,
-       0.0003134
+       0.0001753,
+       0.0002921
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 250.7,
+       "delay_us": 233.7,
        "creatine_phase_deg": 12.3,
-       "intrinsic_phase_deg": 0.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.4,
+       "twin": 3,
        "creatine_offset_hz": 129.3
       },
       "source": {
@@ -75531,28 +75531,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.5,
+      "value": 7.49,
       "prior": [
-       5.63,
-       9.38
+       5.62,
+       9.37
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 20.1,
-       "implied_value": 8.26,
+       "implied_value": 8.33,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 88.0,
-        "implied_value": 7.5
+        "implied_value": 7.49
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.72,
+        "lineshape.gauss_hz": 6.61,
         "water.adjusted_residual": 0.008676,
-        "acquisition.delay_s": 0.0002147,
+        "acquisition.delay_s": 0.0002236,
         "acquisition.eddy_transient_rad": -0.0678
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -75603,16 +75603,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.72,
+      "value": 6.61,
       "prior": [
-       5.04,
-       8.4
+       4.96,
+       8.26
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.42,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -75723,17 +75723,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002147,
+      "value": 0.0002236,
       "prior": [
-       0.000161,
-       0.0002684
+       0.0001677,
+       0.0002795
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 214.7,
+       "delay_us": 223.6,
        "creatine_phase_deg": 11.8,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.4,
+       "twin": 3,
        "creatine_offset_hz": 129.3
       },
       "source": {
@@ -76221,28 +76221,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.94,
+      "value": 4.96,
       "prior": [
-       3.71,
-       6.18
+       3.72,
+       6.2
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.7,
-       "implied_value": 5.83,
+       "implied_value": 5.88,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 145.1,
-        "implied_value": 4.94
+        "implied_value": 4.96
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.4,
+        "lineshape.gauss_hz": 5.34,
         "water.adjusted_residual": 0.015132,
-        "acquisition.delay_s": 7.26e-05,
+        "acquisition.delay_s": 6.93e-05,
         "acquisition.eddy_transient_rad": -0.0176
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -76293,16 +76293,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.4,
+      "value": 5.34,
       "prior": [
-       4.05,
-       6.75
+       4.0,
+       6.67
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.06,
-       "twin_without_broadening_hz": 3.4,
-       "twin": 1
+       "twin_without_broadening_hz": 3.44,
+       "twin": 3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, GE sites G1, G4 to G8 (each run with its water reference)",
@@ -76413,17 +76413,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 7.26e-05,
+      "value": 6.93e-05,
       "prior": [
-       5.44e-05,
-       9.07e-05
+       5.2e-05,
+       8.66e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 72.6,
+       "delay_us": 69.3,
        "creatine_phase_deg": 6.1,
-       "intrinsic_phase_deg": 2.7,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.9,
+       "twin": 3,
        "creatine_offset_hz": 129.9
       },
       "source": {

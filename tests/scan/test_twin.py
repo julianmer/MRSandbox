@@ -18,9 +18,10 @@
 #*************#
 import pytest
 
-from mrsandbox import Brain, Params, Press, Scanner, VirtualScan
+from mrsandbox import Brain, Press, Scanner, VirtualScan
 from mrsandbox.phantom.water import Unsuppressed
-from mrsandbox.scan.calibrate import MacromoleculeReading, NoiseReading, SpectrumReading, _echo_top
+from mrsandbox.scan.calibrate import (STATED, MacromoleculeReading, NoiseReading, SpectrumReading,
+                                      _echo_top, _hold)
 from mrsandbox.scan.calibrations import TWIN_VERSION, stale
 
 # the twin's numbers per version: the NAA width without broadening and creatine over NAA, the
@@ -29,11 +30,13 @@ from mrsandbox.scan.calibrations import TWIN_VERSION, stale
 FINGERPRINTS = {
     1: {"naa_fwhm_hz": 3.6580, "creatine_over_naa": 0.60311, "sigma": (2.3573, 1.6056),
         "peak_over_naa": (0.12725, 0.16923), "tops": (0.68073, 0.36132)},
+    # the macromolecule peak anchor 3.34 (was 3.3)
+    2: {"naa_fwhm_hz": 3.6581, "creatine_over_naa": 0.60315, "sigma": (2.3594, 1.6085),
+        "peak_over_naa": (0.12845, 0.17098), "tops": (0.68073, 0.36132)},
+    # the readers' twin at the stated profile (calibrate STATED), the physics of 2
+    3: {"naa_fwhm_hz": 3.6581, "creatine_over_naa": 0.60315, "sigma": (2.3594, 1.6085),
+        "peak_over_naa": (0.12845, 0.17098), "tops": (0.68073, 0.36132)},
 }
-# the leaves the readers invert, held: the gate sees the physics, not the rows it serves (a
-# rebuild moves them, and a drawn delay or residual moves the width and the ratio)
-HELD = Params(noise=dict(sigma=0.0), acquisition=dict(delay_s=0.0, eddy_transient_rad=0.0),
-              oov=dict(fraction=0.0), water=dict(adjusted_residual=0.0))
 
 
 #**************************************************************************************************#
@@ -50,7 +53,7 @@ class TestTwin:
         expected = FINGERPRINTS[TWIN_VERSION]
         brain, scanner = Brain.load("icbm152"), Scanner.preset("generic_3t")
         place = dict(position_mm=(0.0, -20.0, 20.0), size_mm=20.0)
-        voxel = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0), params=HELD).voxel(**place)
+        voxel = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0)).voxel(**place)
         f0 = voxel._f0_mhz()
         width = SpectrumReading(naa_fwhm_hz=8.0, creatine_over_naa=0.6, transients=64, coils=1,
                                 npoints=2048, bandwidth_hz=4000.0, f0_mhz=f0,
@@ -65,14 +68,36 @@ class TestTwin:
                                     dwell_s=1.0 / 4000.0, f0_mhz=f0,
                                     header={}).twin(voxel, seeds=2)["peak_over_naa"]
         assert peak == pytest.approx(expected["peak_over_naa"], rel=1e-3)
-        truth, tops = voxel.sample(0), []
+        truth, tops = _hold(voxel.sample(0), STATED), []
         for te in (0.030, 0.068, 0.144):
             reference = VirtualScan(brain, scanner, Press(0.011, te - 0.011, tr_s=2.0),
-                                    water=Unsuppressed(), params=HELD).voxel(**place)
+                                    water=Unsuppressed()).voxel(**place)
             tops.append(_echo_top(reference._water_parts(
                 truth, reference.scan.engine, reference.design(truth), reference._f0_mhz(),
                 reference._diffusion_factor(truth)), 1.0 / 4000.0))
         assert [t / tops[0] for t in tops[1:]] == pytest.approx(expected["tops"], rel=1e-3)
+
+    #**************#
+    #   profile    #
+    #**************#
+    def test_the_readers_twin_stands_at_the_stated_profile(self):
+        from mrsandbox import Params
+
+        # a reading inverted through the twin does not follow the twin's drawn delay, residual
+        # or noise: the readers hold them (STATED), so the pooled readings before it never
+        # enter it
+        brain, scanner = Brain.load("icbm152"), Scanner.preset("generic_3t")
+        place = dict(position_mm=(0.0, -20.0, 20.0), size_mm=20.0)
+        moved = Params(noise=dict(sigma=30.0), acquisition=dict(delay_s=0.02),
+                       water=dict(adjusted_residual=0.5))
+        plain = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0)).voxel(**place)
+        other = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0),
+                            params=moved).voxel(**place)
+        reading = SpectrumReading(naa_fwhm_hz=8.0, creatine_over_naa=0.6, transients=64, coils=1,
+                                  npoints=2048, bandwidth_hz=4000.0, f0_mhz=plain._f0_mhz(),
+                                  header={})
+        assert reading.twin(other, seeds=2, gauss_hz=0.0) == reading.twin(plain, seeds=2,
+                                                                          gauss_hz=0.0)
 
     #***********#
     #   stale   #

@@ -151,7 +151,7 @@ class TestNoiseReading:
 
     def test_a_twin_held_at_the_runs_own_readings_reads_the_run_alone(self):
         # two twins whose residual water and delay differ read one run alike once held at the
-        # run's own readings, and apart when drawn
+        # run's own readings, and alike when not held (the readers' stated profile)
         calm = Params(spurious=dict(amplitude=0.0),
                       acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0,
                                        eddy_transient_rad=0.0), oov=dict(fraction=0.0))
@@ -172,7 +172,7 @@ class TestNoiseReading:
         held = {"water.adjusted_residual": 0.01, "acquisition.delay_s": -0.0002}
         assert (reading.sigma(twins[0], seeds=1, held=held)
                 == reading.sigma(twins[1], seeds=1, held=held))
-        assert reading.sigma(twins[0], seeds=1) != reading.sigma(twins[1], seeds=1)
+        assert reading.sigma(twins[0], seeds=1) == reading.sigma(twins[1], seeds=1)
         record = reading.record(twins[1], "a run", seeds=1, held=held)
         assert record.measured["twin_held_at"] == held
 
@@ -637,11 +637,14 @@ class TestMetaboliteSeriesReading:
             runs, {0.035: refs[0.035], 0.068: 0.3 * refs[0.035], 0.08: 0.1 * refs[0.035]},
             dwell_s, f0_mhz, header)
         assert "scale" in scaled.water.failed
-        # a line lost in the noise (its area negative at an echo) has no T2: the series fails
+        # a line lost in the noise (its area negative at an echo) has no T2: its records fail,
+        # the other line's stand
         import dataclasses
 
         lost = dataclasses.replace(reading, ratios={**reading.ratios, "Cr": (1.0, -0.2, 0.1)})
-        assert all("Cr" in r.failed for r in lost.records(voxels, "the twin", seeds=1))
+        refused = {r.leaf: r.failed for r in lost.records(voxels, "the twin", seeds=1)}
+        assert all("Cr" in refused[leaf] for leaf in ("t2.Cr.gm", "t2.Cr.wm", "t2.PCr"))
+        assert not refused["t2.NAA.gm"] and not refused["t2.NAA.wm"]
 
 
 #**************************************************************************************************#
@@ -704,6 +707,13 @@ class TestDiffusionSeriesReading:
         assert records[1].value == pytest.approx(adc["NAA"].wm, abs=1e-4)
         assert records[0].carried_by == "subject" and not records[0].failed
         assert records[0].measured["b_ms_um2"] == (0.0, 1.0, 2.0, 4.0)
+        # a line lost in the noise has no ADC: its records fail, the other line's stand
+        import dataclasses
+
+        lost = dataclasses.replace(reading, ratios={**reading.ratios, "Cr": (1.0, -0.2, 0.1, 0.1)})
+        refused = {r.leaf: r.failed for r in lost.records(voxels, "the twin", seeds=1)}
+        assert all("Cr" in failed for leaf, failed in refused.items() if ".NAA." not in leaf)
+        assert not any(failed for leaf, failed in refused.items() if ".NAA." in leaf)
 
 
 #**************************************************************************************************#

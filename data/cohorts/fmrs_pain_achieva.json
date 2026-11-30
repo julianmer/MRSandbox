@@ -36,28 +36,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.62,
+      "value": 14.66,
       "prior": [
-       10.96,
-       18.27
+       10.99,
+       18.32
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.2,
-       "implied_value": 13.76,
+       "implied_value": 13.47,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 41.2,
-        "implied_value": 14.62
+        "implied_value": 14.66
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.2,
+        "lineshape.gauss_hz": 4.41,
         "water.adjusted_residual": 0.004858,
-        "acquisition.delay_s": -0.0002337,
+        "acquisition.delay_s": -0.0002601,
         "acquisition.eddy_transient_rad": 0.0225
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -112,16 +112,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.2,
+      "value": 4.41,
       "prior": [
-       3.15,
-       5.25
+       3.31,
+       5.51
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.76,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -240,17 +240,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002337,
+      "value": -0.0002601,
       "prior": [
-       -0.0002921,
-       -0.0001752
+       -0.0003251,
+       -0.0001951
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -233.7,
+       "delay_us": -260.1,
        "creatine_phase_deg": -8.9,
-       "intrinsic_phase_deg": 2.0,
-       "twin": 1,
+       "intrinsic_phase_deg": 3.3,
+       "twin": 3,
        "creatine_offset_hz": 130.3
       },
       "source": {
@@ -1092,28 +1092,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 10.77,
+      "value": 10.76,
       "prior": [
-       8.08,
-       13.47
+       8.07,
+       13.45
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.7,
-       "implied_value": 10.46,
+       "implied_value": 10.25,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 52.0,
-        "implied_value": 10.77
+        "implied_value": 10.76
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.53,
+        "lineshape.gauss_hz": 4.72,
         "water.adjusted_residual": -0.001562,
-        "acquisition.delay_s": 6.81e-05,
+        "acquisition.delay_s": 6.72e-05,
         "acquisition.eddy_transient_rad": -0.1052
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -1168,16 +1168,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.53,
+      "value": 4.72,
       "prior": [
-       3.4,
-       5.66
+       3.54,
+       5.9
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.14,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -1296,17 +1296,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 6.81e-05,
+      "value": 6.72e-05,
       "prior": [
-       5.11e-05,
-       8.52e-05
+       5.04e-05,
+       8.4e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 68.1,
+       "delay_us": 67.2,
        "creatine_phase_deg": -20.3,
        "intrinsic_phase_deg": -23.5,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 130.5
       },
       "source": {
@@ -2148,28 +2148,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 12.33,
+      "value": 12.39,
       "prior": [
-       9.25,
-       15.41
+       9.29,
+       15.49
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.2,
-       "implied_value": 12.33,
+       "implied_value": 12.05,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 46.4,
-        "implied_value": 12.33
+        "implied_value": 12.39
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 4.2,
+        "lineshape.gauss_hz": 4.42,
         "water.adjusted_residual": 0.015296,
-        "acquisition.delay_s": 1.49e-05,
+        "acquisition.delay_s": -1.37e-05,
         "acquisition.eddy_transient_rad": 0.0464
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -2224,16 +2224,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 4.2,
+      "value": 4.42,
       "prior": [
-       3.15,
-       5.25
+       3.31,
+       5.53
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.77,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -2352,17 +2352,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 1.49e-05,
+      "value": -1.37e-05,
       "prior": [
-       1.12e-05,
-       1.86e-05
+       -1.71e-05,
+       -1.02e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 14.9,
+       "delay_us": -13.7,
        "creatine_phase_deg": -3.0,
-       "intrinsic_phase_deg": -3.7,
-       "twin": 1,
+       "intrinsic_phase_deg": -2.4,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -3204,28 +3204,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.57,
+      "value": 13.6,
       "prior": [
-       10.18,
-       16.97
+       10.2,
+       17.0
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 15.5,
-       "implied_value": 11.36,
+       "implied_value": 11.15,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 45.2,
-        "implied_value": 13.57
+        "implied_value": 13.6
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.31,
+        "lineshape.gauss_hz": 3.44,
         "water.adjusted_residual": -0.004338,
-        "acquisition.delay_s": -0.0003133,
+        "acquisition.delay_s": -0.0003227,
         "acquisition.eddy_transient_rad": 0.2067
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -3280,16 +3280,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.31,
+      "value": 3.44,
       "prior": [
-       2.48,
-       4.14
+       2.58,
+       4.3
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.6,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -3408,17 +3408,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003133,
+      "value": -0.0003227,
       "prior": [
-       -0.0003917,
-       -0.000235
+       -0.0004034,
+       -0.000242
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -313.3,
+       "delay_us": -322.7,
        "creatine_phase_deg": -10.6,
-       "intrinsic_phase_deg": 4.1,
-       "twin": 1,
+       "intrinsic_phase_deg": 4.5,
+       "twin": 3,
        "creatine_offset_hz": 130.0
       },
       "source": {
@@ -4260,28 +4260,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 12.59,
+      "value": 12.6,
       "prior": [
        9.45,
-       15.74
+       15.76
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.0,
-       "implied_value": 11.83,
+       "implied_value": 11.64,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 45.5,
-        "implied_value": 12.59
+        "implied_value": 12.6
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.65,
+        "lineshape.gauss_hz": 5.87,
         "water.adjusted_residual": -0.000875,
-        "acquisition.delay_s": -0.0001095,
+        "acquisition.delay_s": -0.0001215,
         "acquisition.eddy_transient_rad": 0.1246
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -4336,16 +4336,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.65,
+      "value": 5.87,
       "prior": [
-       4.24,
-       7.06
+       4.4,
+       7.34
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.61,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -4464,17 +4464,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001095,
+      "value": -0.0001215,
       "prior": [
-       -0.0001368,
-       -8.21e-05
+       -0.0001519,
+       -9.11e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -109.5,
+       "delay_us": -121.5,
        "creatine_phase_deg": -20.1,
-       "intrinsic_phase_deg": -15.0,
-       "twin": 1,
+       "intrinsic_phase_deg": -14.4,
+       "twin": 3,
        "creatine_offset_hz": 130.9
       },
       "source": {
@@ -5316,28 +5316,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.62,
+      "value": 14.58,
       "prior": [
-       10.97,
-       18.28
+       10.93,
+       18.22
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.5,
-       "implied_value": 13.29,
+       "implied_value": 13.02,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 39.1,
-        "implied_value": 14.62
+        "implied_value": 14.58
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.44,
+        "lineshape.gauss_hz": 3.57,
         "water.adjusted_residual": -0.001163,
-        "acquisition.delay_s": 4.93e-05,
+        "acquisition.delay_s": 5.88e-05,
         "acquisition.eddy_transient_rad": 0.0926
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -5392,16 +5392,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.44,
+      "value": 3.57,
       "prior": [
-       2.58,
-       4.3
+       2.68,
+       4.46
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.75,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -5520,17 +5520,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 4.93e-05,
+      "value": 5.88e-05,
       "prior": [
-       3.7e-05,
-       6.16e-05
+       4.41e-05,
+       7.35e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 49.3,
+       "delay_us": 58.8,
        "creatine_phase_deg": -18.6,
-       "intrinsic_phase_deg": -20.9,
-       "twin": 1,
+       "intrinsic_phase_deg": -21.4,
+       "twin": 3,
        "creatine_offset_hz": 130.4
       },
       "source": {
@@ -6372,28 +6372,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.64,
+      "value": 13.68,
       "prior": [
-       10.23,
-       17.05
+       10.26,
+       17.1
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.3,
-       "implied_value": 13.64,
+       "implied_value": 13.4,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 44.1,
-        "implied_value": 13.64
+        "implied_value": 13.68
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.59,
+        "lineshape.gauss_hz": 3.73,
         "water.adjusted_residual": 0.007243,
-        "acquisition.delay_s": -0.0003324,
+        "acquisition.delay_s": -0.0003709,
         "acquisition.eddy_transient_rad": -0.0963
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -6448,16 +6448,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.59,
+      "value": 3.73,
       "prior": [
-       2.69,
-       4.49
+       2.8,
+       4.66
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.94,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -6576,17 +6576,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003324,
+      "value": -0.0003709,
       "prior": [
-       -0.0004155,
-       -0.0002493
+       -0.0004636,
+       -0.0002782
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -332.4,
+       "delay_us": -370.9,
        "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": 7.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 9.2,
+       "twin": 3,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -7428,28 +7428,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.29,
+      "value": 14.28,
       "prior": [
-       10.72,
-       17.87
+       10.71,
+       17.85
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 12.9,
-       "implied_value": 14.0,
+       "implied_value": 13.67,
        "naa_found_at_ppm": 1.99,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 41.3,
-        "implied_value": 14.29
+        "implied_value": 14.28
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.02,
+        "lineshape.gauss_hz": 3.16,
         "water.adjusted_residual": -0.00207,
-        "acquisition.delay_s": -4.27e-05,
+        "acquisition.delay_s": -4.09e-05,
         "acquisition.eddy_transient_rad": 0.0302
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -7504,16 +7504,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.02,
+      "value": 3.16,
       "prior": [
-       2.27,
-       3.77
+       2.37,
+       3.95
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.25,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -7632,17 +7632,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -4.27e-05,
+      "value": -4.09e-05,
       "prior": [
-       -5.34e-05,
-       -3.2e-05
+       -5.11e-05,
+       -3.07e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -42.7,
+       "delay_us": -40.9,
        "creatine_phase_deg": -12.5,
-       "intrinsic_phase_deg": -10.5,
-       "twin": 1,
+       "intrinsic_phase_deg": -10.6,
+       "twin": 3,
        "creatine_offset_hz": 130.0
       },
       "source": {
@@ -8484,28 +8484,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.17,
+      "value": 14.09,
       "prior": [
-       10.63,
-       17.72
+       10.57,
+       17.61
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.8,
-       "implied_value": 13.84,
+       "implied_value": 13.48,
        "naa_found_at_ppm": 1.99,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 39.6,
-        "implied_value": 14.17
+        "implied_value": 14.09
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.54,
+        "lineshape.gauss_hz": 3.71,
         "water.adjusted_residual": 0.007059,
-        "acquisition.delay_s": 0.0001322,
+        "acquisition.delay_s": 0.0001503,
         "acquisition.eddy_transient_rad": -0.007
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -8560,16 +8560,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.54,
+      "value": 3.71,
       "prior": [
-       2.66,
-       4.42
+       2.78,
+       4.64
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.9,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -8688,17 +8688,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001322,
+      "value": 0.0001503,
       "prior": [
-       9.92e-05,
-       0.0001653
+       0.0001127,
+       0.0001878
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 132.2,
+       "delay_us": 150.3,
        "creatine_phase_deg": -4.8,
-       "intrinsic_phase_deg": -11.0,
-       "twin": 1,
+       "intrinsic_phase_deg": -11.8,
+       "twin": 3,
        "creatine_offset_hz": 129.8
       },
       "source": {
@@ -9540,28 +9540,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.1,
+      "value": 14.15,
       "prior": [
-       10.57,
-       17.62
+       10.61,
+       17.69
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.5,
-       "implied_value": 12.55,
+       "implied_value": 12.35,
        "naa_found_at_ppm": 2.005,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 43.2,
-        "implied_value": 14.1
+        "implied_value": 14.15
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.52,
+        "lineshape.gauss_hz": 3.65,
         "water.adjusted_residual": 0.008146,
-        "acquisition.delay_s": -0.0002363,
+        "acquisition.delay_s": -0.0002593,
         "acquisition.eddy_transient_rad": 0.0673
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -9616,16 +9616,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.52,
+      "value": 3.65,
       "prior": [
-       2.64,
-       4.4
+       2.74,
+       4.56
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.85,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -9744,17 +9744,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002363,
+      "value": -0.0002593,
       "prior": [
-       -0.0002954,
-       -0.0001772
+       -0.0003241,
+       -0.0001945
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -236.3,
+       "delay_us": -259.3,
        "creatine_phase_deg": -1.0,
-       "intrinsic_phase_deg": 10.0,
-       "twin": 1,
+       "intrinsic_phase_deg": 11.1,
+       "twin": 3,
        "creatine_offset_hz": 129.7
       },
       "source": {
@@ -10596,28 +10596,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 12.42,
+      "value": 12.5,
       "prior": [
-       9.32,
-       15.53
+       9.37,
+       15.62
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 15.4,
-       "implied_value": 10.6,
+       "implied_value": 10.41,
        "naa_found_at_ppm": 1.99,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 49.8,
-        "implied_value": 12.42
+        "implied_value": 12.5
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.9,
+        "lineshape.gauss_hz": 4.08,
         "water.adjusted_residual": 0.007136,
-        "acquisition.delay_s": -0.0003781,
+        "acquisition.delay_s": -0.0004207,
         "acquisition.eddy_transient_rad": 0.1605
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -10672,16 +10672,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.9,
+      "value": 4.08,
       "prior": [
-       2.92,
-       4.88
+       3.06,
+       5.1
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.38,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -10800,17 +10800,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003781,
+      "value": -0.0004207,
       "prior": [
-       -0.0004726,
-       -0.0002836
+       -0.0005259,
+       -0.0003155
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -378.1,
+       "delay_us": -420.7,
        "creatine_phase_deg": -9.1,
-       "intrinsic_phase_deg": 8.6,
-       "twin": 1,
+       "intrinsic_phase_deg": 10.6,
+       "twin": 3,
        "creatine_offset_hz": 130.2
       },
       "source": {
@@ -11652,28 +11652,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 11.65,
+      "value": 11.75,
       "prior": [
-       8.74,
-       14.56
+       8.81,
+       14.69
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 14.1,
-       "implied_value": 11.12,
+       "implied_value": 10.96,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 48.2,
-        "implied_value": 11.65
+        "implied_value": 11.75
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.82,
+        "lineshape.gauss_hz": 3.96,
         "water.adjusted_residual": 0.008386,
-        "acquisition.delay_s": 7.08e-05,
+        "acquisition.delay_s": 4.04e-05,
         "acquisition.eddy_transient_rad": 0.1335
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -11728,16 +11728,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.82,
+      "value": 3.96,
       "prior": [
-       2.86,
-       4.77
+       2.97,
+       4.95
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.22,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -11856,17 +11856,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 7.08e-05,
+      "value": 4.04e-05,
       "prior": [
-       5.31e-05,
-       8.86e-05
+       3.03e-05,
+       5.05e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 70.8,
+       "delay_us": 40.4,
        "creatine_phase_deg": 1.2,
-       "intrinsic_phase_deg": -2.1,
-       "twin": 1,
+       "intrinsic_phase_deg": -0.7,
+       "twin": 3,
        "creatine_offset_hz": 129.6
       },
       "source": {
@@ -12708,28 +12708,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.89,
+      "value": 13.95,
       "prior": [
-       10.42,
-       17.36
+       10.46,
+       17.44
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.0,
-       "implied_value": 12.8,
+       "implied_value": 12.61,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 44.6,
-        "implied_value": 13.89
+        "implied_value": 13.95
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.75,
+        "lineshape.gauss_hz": 3.89,
         "water.adjusted_residual": 0.004062,
-        "acquisition.delay_s": -0.0003669,
+        "acquisition.delay_s": -0.0003989,
         "acquisition.eddy_transient_rad": 0.0987
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -12784,16 +12784,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.75,
+      "value": 3.89,
       "prior": [
-       2.81,
-       4.69
+       2.92,
+       4.86
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.14,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -12912,17 +12912,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003669,
+      "value": -0.0003989,
       "prior": [
-       -0.0004587,
-       -0.0002752
+       -0.0004986,
+       -0.0002992
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -366.9,
+       "delay_us": -398.9,
        "creatine_phase_deg": -11.9,
-       "intrinsic_phase_deg": 5.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 6.8,
+       "twin": 3,
        "creatine_offset_hz": 130.1
       },
       "source": {
@@ -13764,28 +13764,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 14.99,
+      "value": 15.03,
       "prior": [
-       11.24,
-       18.74
+       11.27,
+       18.79
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 11.7,
-       "implied_value": 14.23,
+       "implied_value": 13.98,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 40.4,
-        "implied_value": 14.99
+        "implied_value": 15.03
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.66,
+        "lineshape.gauss_hz": 3.8,
         "water.adjusted_residual": -0.001971,
-        "acquisition.delay_s": -0.0002515,
+        "acquisition.delay_s": -0.0002706,
         "acquisition.eddy_transient_rad": -0.0165
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -13840,16 +13840,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.66,
+      "value": 3.8,
       "prior": [
-       2.75,
-       4.58
+       2.85,
+       4.75
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 7.02,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -13968,17 +13968,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002515,
+      "value": -0.0002706,
       "prior": [
-       -0.0003144,
-       -0.0001887
+       -0.0003382,
+       -0.0002029
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -251.5,
+       "delay_us": -270.6,
        "creatine_phase_deg": -24.0,
-       "intrinsic_phase_deg": -12.1,
-       "twin": 1,
+       "intrinsic_phase_deg": -11.2,
+       "twin": 3,
        "creatine_offset_hz": 130.7
       },
       "source": {
@@ -14820,28 +14820,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 13.22,
+      "value": 13.26,
       "prior": [
-       9.92,
-       16.53
+       9.95,
+       16.58
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.5,
-       "implied_value": 12.78,
+       "implied_value": 12.55,
        "naa_found_at_ppm": 1.998,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 44.4,
-        "implied_value": 13.22
+        "implied_value": 13.26
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 3.31,
+        "lineshape.gauss_hz": 3.44,
         "water.adjusted_residual": -0.006328,
-        "acquisition.delay_s": -5.66e-05,
+        "acquisition.delay_s": -7.55e-05,
         "acquisition.eddy_transient_rad": -0.0502
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -14896,16 +14896,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 3.31,
+      "value": 3.44,
       "prior": [
-       2.48,
-       4.14
+       2.58,
+       4.3
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 6.6,
-       "twin_without_broadening_hz": 3.8,
-       "twin": 1
+       "twin_without_broadening_hz": 3.74,
+       "twin": 3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -15024,17 +15024,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -5.66e-05,
+      "value": -7.55e-05,
       "prior": [
-       -7.08e-05,
-       -4.25e-05
+       -9.44e-05,
+       -5.66e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -56.6,
+       "delay_us": -75.5,
        "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": -5.5,
-       "twin": 1,
+       "intrinsic_phase_deg": -4.7,
+       "twin": 3,
        "creatine_offset_hz": 129.9
       },
       "source": {

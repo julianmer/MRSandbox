@@ -210,7 +210,7 @@ class MeasuredMM(MMSource):
     # level that fixes the whole area leaves the peaks short; the anchor puts the peaks where
     # raw in vivo data have them (scan.calibrations MM_MEASURED_LEVEL_3T), and where
     # ParameterizedMM's already are under the same level
-    PEAK_ANCHOR = 3.3
+    PEAK_ANCHOR = 3.34
     MEASURED_TE_S = 0.008  # the consensus 3 T human STEAM acquisition
     # the decomposition: at this order the residual inside the macromolecules' band is the noise;
     # a component broader than twice the file's broadest line is the fit's way to the first few

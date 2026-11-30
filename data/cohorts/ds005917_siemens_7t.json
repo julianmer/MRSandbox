@@ -34,28 +34,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.3,
+      "value": 2.29,
       "prior": [
        1.72,
-       2.87
+       2.86
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.2,
-       "implied_value": 2.34,
+       "implied_value": 2.33,
        "naa_found_at_ppm": 1.949,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 108.9,
-        "implied_value": 2.3
+        "implied_value": 2.29
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.25,
+        "lineshape.gauss_hz": 8.29,
         "water.adjusted_residual": 0.000723,
-        "acquisition.delay_s": -6.05e-05,
+        "acquisition.delay_s": -4.89e-05,
         "acquisition.eddy_transient_rad": -0.1057
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -106,16 +106,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.25,
+      "value": 8.29,
       "prior": [
-       6.19,
-       10.31
+       6.22,
+       10.36
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.33,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -328,17 +328,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -6.05e-05,
+      "value": -4.89e-05,
       "prior": [
-       -7.56e-05,
-       -4.54e-05
+       -6.11e-05,
+       -3.66e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -60.5,
+       "delay_us": -48.9,
        "creatine_phase_deg": -5.1,
-       "intrinsic_phase_deg": 1.5,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.3,
+       "twin": 3,
        "creatine_offset_hz": 303.3
       },
       "source": {
@@ -2353,12 +2353,12 @@
         "implied_value": 1.94
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 10.04,
+        "lineshape.gauss_hz": 10.09,
         "water.adjusted_residual": 0.00083,
-        "acquisition.delay_s": 1.61e-05,
+        "acquisition.delay_s": 1.56e-05,
         "acquisition.eddy_transient_rad": -0.177
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -2409,16 +2409,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 10.04,
+      "value": 10.09,
       "prior": [
-       7.53,
-       12.55
+       7.57,
+       12.61
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 12.27,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -2631,17 +2631,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 1.61e-05,
+      "value": 1.56e-05,
       "prior": [
-       1.2e-05,
-       2.01e-05
+       1.17e-05,
+       1.95e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 16.1,
+       "delay_us": 15.6,
        "creatine_phase_deg": 2.6,
        "intrinsic_phase_deg": 0.9,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 302.6
       },
       "source": {
@@ -4640,7 +4640,7 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.26,
+      "value": 2.25,
       "prior": [
        1.69,
        2.82
@@ -4648,20 +4648,20 @@
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.9,
-       "implied_value": 2.26,
+       "implied_value": 2.25,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 106.4,
-        "implied_value": 2.26
+        "implied_value": 2.25
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.55,
+        "lineshape.gauss_hz": 9.59,
         "water.adjusted_residual": 0.00126,
-        "acquisition.delay_s": -6.13e-05,
+        "acquisition.delay_s": -5.16e-05,
         "acquisition.eddy_transient_rad": 0.118
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -4712,16 +4712,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.55,
+      "value": 9.59,
       "prior": [
-       7.16,
-       11.94
+       7.19,
+       11.99
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.72,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -4934,17 +4934,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -6.13e-05,
+      "value": -5.16e-05,
       "prior": [
-       -7.67e-05,
-       -4.6e-05
+       -6.45e-05,
+       -3.87e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -61.3,
+       "delay_us": -51.6,
        "creatine_phase_deg": -4.3,
-       "intrinsic_phase_deg": 2.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.3,
+       "twin": 3,
        "creatine_offset_hz": 303.1
       },
       "source": {
@@ -6946,12 +6946,12 @@
       "value": 2.2,
       "prior": [
        1.65,
-       2.76
+       2.75
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.3,
-       "implied_value": 2.2,
+       "implied_value": 2.19,
        "naa_found_at_ppm": 2.008,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -6959,12 +6959,12 @@
         "implied_value": 2.2
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 11.33,
+        "lineshape.gauss_hz": 11.38,
         "water.adjusted_residual": 0.001191,
-        "acquisition.delay_s": -0.0001207,
+        "acquisition.delay_s": -0.0001206,
         "acquisition.eddy_transient_rad": 0.058
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -7015,16 +7015,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 11.33,
+      "value": 11.38,
       "prior": [
-       8.5,
-       14.16
+       8.54,
+       14.23
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.71,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -7237,17 +7237,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001207,
+      "value": -0.0001206,
       "prior": [
        -0.0001508,
        -9.05e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -120.7,
+       "delay_us": -120.6,
        "creatine_phase_deg": -10.0,
        "intrinsic_phase_deg": 3.2,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 302.7
       },
       "source": {
@@ -9246,28 +9246,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.02,
+      "value": 2.01,
       "prior": [
-       1.52,
-       2.53
+       1.51,
+       2.51
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 42.3,
-       "implied_value": 2.05,
+       "implied_value": 2.03,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.4,
-        "implied_value": 2.02
+        "implied_value": 2.01
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.0,
+        "lineshape.gauss_hz": 9.09,
         "water.adjusted_residual": 0.000972,
-        "acquisition.delay_s": -6.8e-06,
+        "acquisition.delay_s": 3.4e-06,
         "acquisition.eddy_transient_rad": -0.2819
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -9318,16 +9318,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.0,
+      "value": 9.09,
       "prior": [
-       6.75,
-       11.25
+       6.82,
+       11.36
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.16,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -9540,17 +9540,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -6.8e-06,
+      "value": 3.4e-06,
       "prior": [
-       -8.5e-06,
-       -5.1e-06
+       2.5e-06,
+       4.2e-06
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -6.8,
+       "delay_us": 3.4,
        "creatine_phase_deg": 0.5,
-       "intrinsic_phase_deg": 1.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.2,
+       "twin": 3,
        "creatine_offset_hz": 303.5
       },
       "source": {
@@ -11549,28 +11549,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.35,
+      "value": 2.34,
       "prior": [
        1.76,
-       2.94
+       2.93
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.4,
-       "implied_value": 2.35,
+       "implied_value": 2.34,
        "naa_found_at_ppm": 2.015,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 107.6,
-        "implied_value": 2.35
+        "implied_value": 2.34
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.19,
+        "lineshape.gauss_hz": 8.23,
         "water.adjusted_residual": 0.001238,
-        "acquisition.delay_s": -7.58e-05,
+        "acquisition.delay_s": -6.41e-05,
         "acquisition.eddy_transient_rad": -0.0402
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -11621,16 +11621,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.19,
+      "value": 8.23,
       "prior": [
-       6.14,
-       10.24
+       6.17,
+       10.29
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.25,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -11843,17 +11843,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -7.58e-05,
+      "value": -6.41e-05,
       "prior": [
-       -9.47e-05,
-       -5.68e-05
+       -8.02e-05,
+       -4.81e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -75.8,
+       "delay_us": -64.1,
        "creatine_phase_deg": -6.5,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 303.3
       },
       "source": {
@@ -13852,28 +13852,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.08,
+      "value": 2.07,
       "prior": [
-       1.56,
-       2.6
+       1.55,
+       2.58
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 44.4,
-       "implied_value": 2.05,
+       "implied_value": 2.03,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 113.6,
-        "implied_value": 2.08
+        "implied_value": 2.07
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.11,
+        "lineshape.gauss_hz": 8.19,
         "water.adjusted_residual": 0.001304,
-        "acquisition.delay_s": 4.07e-05,
+        "acquisition.delay_s": 5.25e-05,
         "acquisition.eddy_transient_rad": 0.4879
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -13924,16 +13924,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.11,
+      "value": 8.19,
       "prior": [
-       6.08,
-       10.14
+       6.14,
+       10.24
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.2,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -14146,17 +14146,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 4.07e-05,
+      "value": 5.25e-05,
       "prior": [
-       3.05e-05,
-       5.09e-05
+       3.94e-05,
+       6.56e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 40.7,
+       "delay_us": 52.5,
        "creatine_phase_deg": 6.2,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 302.0
       },
       "source": {
@@ -16155,28 +16155,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.4,
+      "value": 2.39,
       "prior": [
        1.8,
-       3.0
+       2.99
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 31.3,
-       "implied_value": 2.41,
+       "implied_value": 2.39,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 93.8,
-        "implied_value": 2.4
+        "implied_value": 2.39
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 10.43,
+        "lineshape.gauss_hz": 10.53,
         "water.adjusted_residual": 0.000983,
-        "acquisition.delay_s": 3.2e-06,
+        "acquisition.delay_s": 2.9e-06,
         "acquisition.eddy_transient_rad": 0.3165
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -16227,16 +16227,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 10.43,
+      "value": 10.53,
       "prior": [
-       7.82,
-       13.04
+       7.9,
+       13.16
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 12.75,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -16449,17 +16449,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 3.2e-06,
+      "value": 2.9e-06,
       "prior": [
-       2.4e-06,
-       4e-06
+       2.2e-06,
+       3.6e-06
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 3.2,
+       "delay_us": 2.9,
        "creatine_phase_deg": 2.5,
        "intrinsic_phase_deg": 2.2,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 301.1
       },
       "source": {
@@ -18458,28 +18458,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.12,
+      "value": 2.11,
       "prior": [
        1.59,
-       2.65
+       2.64
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.1,
-       "implied_value": 2.12,
+       "implied_value": 2.11,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 113.0,
-        "implied_value": 2.12
+        "implied_value": 2.11
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.28,
+        "lineshape.gauss_hz": 9.33,
         "water.adjusted_residual": 0.001267,
-        "acquisition.delay_s": 8.7e-06,
+        "acquisition.delay_s": 8.3e-06,
         "acquisition.eddy_transient_rad": 0.0962
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -18530,16 +18530,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.28,
+      "value": 9.33,
       "prior": [
-       6.96,
-       11.6
+       7.0,
+       11.66
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.45,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -18752,17 +18752,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 8.7e-06,
+      "value": 8.3e-06,
       "prior": [
-       6.5e-06,
-       1.09e-05
+       6.3e-06,
+       1.04e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 8.7,
+       "delay_us": 8.3,
        "creatine_phase_deg": 2.3,
        "intrinsic_phase_deg": 1.4,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 301.8
       },
       "source": {
@@ -20761,28 +20761,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.86,
+      "value": 2.84,
       "prior": [
-       2.14,
-       3.57
+       2.13,
+       3.55
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.3,
-       "implied_value": 2.81,
+       "implied_value": 2.78,
        "naa_found_at_ppm": 1.982,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 89.1,
-        "implied_value": 2.86
+        "implied_value": 2.84
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.07,
+        "lineshape.gauss_hz": 8.15,
         "water.adjusted_residual": 0.00104,
-        "acquisition.delay_s": -7.98e-05,
+        "acquisition.delay_s": -6.8e-05,
         "acquisition.eddy_transient_rad": 0.0537
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -20833,16 +20833,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.07,
+      "value": 8.15,
       "prior": [
-       6.05,
-       10.09
+       6.11,
+       10.19
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.15,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -21055,17 +21055,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -7.98e-05,
+      "value": -6.8e-05,
       "prior": [
-       -9.98e-05,
-       -5.99e-05
+       -8.5e-05,
+       -5.1e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -79.8,
+       "delay_us": -68.0,
        "creatine_phase_deg": -6.9,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 303.2
       },
       "source": {
@@ -23066,13 +23066,13 @@
       "leaf": "noise.sigma",
       "value": 2.5,
       "prior": [
-       1.88,
-       3.13
+       1.87,
+       3.12
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.1,
-       "implied_value": 2.51,
+       "implied_value": 2.49,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -23080,12 +23080,12 @@
         "implied_value": 2.5
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.42,
+        "lineshape.gauss_hz": 9.51,
         "water.adjusted_residual": 0.001262,
-        "acquisition.delay_s": 6.31e-05,
+        "acquisition.delay_s": 6.28e-05,
         "acquisition.eddy_transient_rad": 0.0953
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -23136,16 +23136,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.42,
+      "value": 9.51,
       "prior": [
-       7.06,
-       11.78
+       7.13,
+       11.89
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.62,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -23358,17 +23358,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 6.31e-05,
+      "value": 6.28e-05,
       "prior": [
-       4.73e-05,
-       7.88e-05
+       4.71e-05,
+       7.85e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 63.1,
+       "delay_us": 62.8,
        "creatine_phase_deg": 8.1,
-       "intrinsic_phase_deg": 1.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.3,
+       "twin": 3,
        "creatine_offset_hz": 302.4
       },
       "source": {
@@ -25370,12 +25370,12 @@
       "value": 2.61,
       "prior": [
        1.96,
-       3.27
+       3.26
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 27.9,
-       "implied_value": 2.58,
+       "implied_value": 2.57,
        "naa_found_at_ppm": 1.988,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -25383,12 +25383,12 @@
         "implied_value": 2.61
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 11.37,
+        "lineshape.gauss_hz": 11.43,
         "water.adjusted_residual": 0.001629,
-        "acquisition.delay_s": -3.75e-05,
+        "acquisition.delay_s": -3.81e-05,
         "acquisition.eddy_transient_rad": 0.1002
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -25439,16 +25439,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 11.37,
+      "value": 11.43,
       "prior": [
-       8.53,
-       14.21
+       8.57,
+       14.29
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.77,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -25661,17 +25661,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -3.75e-05,
+      "value": -3.81e-05,
       "prior": [
-       -4.69e-05,
-       -2.81e-05
+       -4.77e-05,
+       -2.86e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -37.5,
+       "delay_us": -38.1,
        "creatine_phase_deg": -0.7,
-       "intrinsic_phase_deg": 3.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 3.4,
+       "twin": 3,
        "creatine_offset_hz": 302.1
       },
       "source": {
@@ -27670,28 +27670,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.82,
+      "value": 4.81,
       "prior": [
        3.61,
-       6.02
+       6.01
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 15.3,
-       "implied_value": 4.5,
+       "implied_value": 4.48,
        "naa_found_at_ppm": 2.002,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 41.5,
-        "implied_value": 4.82
+        "implied_value": 4.81
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 10.89,
+        "lineshape.gauss_hz": 10.94,
         "water.adjusted_residual": -0.0,
-        "acquisition.delay_s": 0.0003928,
+        "acquisition.delay_s": 0.0004022,
         "acquisition.eddy_transient_rad": 0.2959
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -27742,16 +27742,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 10.89,
+      "value": 10.94,
       "prior": [
-       8.17,
-       13.61
+       8.21,
+       13.67
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.24,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -27964,17 +27964,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003928,
+      "value": 0.0004022,
       "prior": [
-       0.0002946,
-       0.000491
+       0.0003017,
+       0.0005028
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 392.8,
+       "delay_us": 402.2,
        "creatine_phase_deg": 45.0,
-       "intrinsic_phase_deg": 3.0,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.9,
+       "twin": 3,
        "creatine_offset_hz": 297.2
       },
       "source": {
@@ -29973,28 +29973,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 1.96,
+      "value": 1.95,
       "prior": [
-       1.47,
+       1.46,
        2.44
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 44.1,
-       "implied_value": 2.0,
+       "implied_value": 1.98,
        "naa_found_at_ppm": 2.008,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 126.3,
-        "implied_value": 1.96
+        "implied_value": 1.95
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.02,
+        "lineshape.gauss_hz": 9.11,
         "water.adjusted_residual": 0.001096,
-        "acquisition.delay_s": -9.56e-05,
+        "acquisition.delay_s": -9.59e-05,
         "acquisition.eddy_transient_rad": -0.0145
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -30045,16 +30045,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.02,
+      "value": 9.11,
       "prior": [
-       6.76,
-       11.27
+       6.83,
+       11.39
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.18,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -30267,17 +30267,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -9.56e-05,
+      "value": -9.59e-05,
       "prior": [
-       -0.0001195,
-       -7.17e-05
+       -0.0001199,
+       -7.2e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -95.6,
+       "delay_us": -95.9,
        "creatine_phase_deg": -9.0,
        "intrinsic_phase_deg": 1.5,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 303.8
       },
       "source": {
@@ -32292,12 +32292,12 @@
         "implied_value": 2.13
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.69,
+        "lineshape.gauss_hz": 9.73,
         "water.adjusted_residual": 0.001142,
-        "acquisition.delay_s": -0.0001083,
+        "acquisition.delay_s": -0.0001193,
         "acquisition.eddy_transient_rad": -0.0992
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -32348,16 +32348,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.69,
+      "value": 9.73,
       "prior": [
-       7.27,
-       12.11
+       7.3,
+       12.16
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.9,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -32570,17 +32570,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001083,
+      "value": -0.0001193,
       "prior": [
-       -0.0001354,
-       -8.12e-05
+       -0.0001492,
+       -8.95e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -108.3,
+       "delay_us": -119.3,
        "creatine_phase_deg": -10.4,
-       "intrinsic_phase_deg": 1.4,
-       "twin": 1,
+       "intrinsic_phase_deg": 2.6,
+       "twin": 3,
        "creatine_offset_hz": 303.1
       },
       "source": {
@@ -34579,28 +34579,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.31,
+      "value": 2.3,
       "prior": [
        1.73,
-       2.89
+       2.88
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 41.5,
-       "implied_value": 2.32,
+       "implied_value": 2.3,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 109.3,
-        "implied_value": 2.31
+        "implied_value": 2.3
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.04,
+        "lineshape.gauss_hz": 8.08,
         "water.adjusted_residual": 0.001259,
-        "acquisition.delay_s": -3.95e-05,
+        "acquisition.delay_s": -2.78e-05,
         "acquisition.eddy_transient_rad": -0.0542
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -34651,16 +34651,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.04,
+      "value": 8.08,
       "prior": [
-       6.03,
-       10.05
+       6.06,
+       10.1
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.12,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -34873,17 +34873,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -3.95e-05,
+      "value": -2.78e-05,
       "prior": [
-       -4.94e-05,
-       -2.96e-05
+       -3.48e-05,
+       -2.09e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -39.5,
+       "delay_us": -27.8,
        "creatine_phase_deg": -2.6,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 304.1
       },
       "source": {
@@ -36882,28 +36882,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.37,
+      "value": 2.36,
       "prior": [
-       1.78,
-       2.96
+       1.77,
+       2.95
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 44.4,
-       "implied_value": 2.4,
+       "implied_value": 2.38,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 109.9,
-        "implied_value": 2.37
+        "implied_value": 2.36
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.09,
+        "lineshape.gauss_hz": 7.17,
         "water.adjusted_residual": 0.001216,
-        "acquisition.delay_s": -2.73e-05,
+        "acquisition.delay_s": -2.74e-05,
         "acquisition.eddy_transient_rad": -0.0032
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -36954,16 +36954,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.09,
+      "value": 7.17,
       "prior": [
-       5.32,
-       8.86
+       5.38,
+       8.96
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.15,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -37176,17 +37176,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -2.73e-05,
+      "value": -2.74e-05,
       "prior": [
-       -3.41e-05,
+       -3.42e-05,
        -2.05e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -27.3,
+       "delay_us": -27.4,
        "creatine_phase_deg": -2.2,
        "intrinsic_phase_deg": 0.8,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 303.1
       },
       "source": {
@@ -39185,28 +39185,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 2.36,
+      "value": 2.35,
       "prior": [
-       1.77,
+       1.76,
        2.94
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 42.7,
-       "implied_value": 2.34,
+       "implied_value": 2.32,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 104.3,
-        "implied_value": 2.36
+        "implied_value": 2.35
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.45,
+        "lineshape.gauss_hz": 7.53,
         "water.adjusted_residual": 0.001011,
-        "acquisition.delay_s": -8.08e-05,
+        "acquisition.delay_s": -8.17e-05,
         "acquisition.eddy_transient_rad": 0.4014
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -39257,16 +39257,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.45,
+      "value": 7.53,
       "prior": [
-       5.59,
-       9.31
+       5.65,
+       9.41
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.52,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -39479,17 +39479,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.08e-05,
+      "value": -8.17e-05,
       "prior": [
-       -0.000101,
-       -6.06e-05
+       -0.0001022,
+       -6.13e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -80.8,
+       "delay_us": -81.7,
        "creatine_phase_deg": -8.1,
-       "intrinsic_phase_deg": 0.7,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.8,
+       "twin": 3,
        "creatine_offset_hz": 302.7
       },
       "source": {
@@ -41491,12 +41491,12 @@
       "value": 1.88,
       "prior": [
        1.41,
-       2.35
+       2.34
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 42.8,
-       "implied_value": 1.96,
+       "implied_value": 1.95,
        "naa_found_at_ppm": 1.988,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -41504,12 +41504,12 @@
         "implied_value": 1.88
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.34,
+        "lineshape.gauss_hz": 9.39,
         "water.adjusted_residual": 0.001179,
-        "acquisition.delay_s": 5.13e-05,
+        "acquisition.delay_s": 5.09e-05,
         "acquisition.eddy_transient_rad": 0.0959
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -41560,16 +41560,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.34,
+      "value": 9.39,
       "prior": [
-       7.0,
-       11.68
+       7.04,
+       11.74
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.53,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -41782,17 +41782,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.13e-05,
+      "value": 5.09e-05,
       "prior": [
-       3.85e-05,
-       6.42e-05
+       3.82e-05,
+       6.37e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 51.3,
+       "delay_us": 50.9,
        "creatine_phase_deg": 6.9,
-       "intrinsic_phase_deg": 1.3,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.4,
+       "twin": 3,
        "creatine_offset_hz": 300.9
       },
       "source": {
@@ -43794,7 +43794,7 @@
       "value": 2.11,
       "prior": [
        1.58,
-       2.64
+       2.63
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
@@ -43807,12 +43807,12 @@
         "implied_value": 2.11
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 12.24,
+        "lineshape.gauss_hz": 12.29,
         "water.adjusted_residual": 0.000883,
-        "acquisition.delay_s": 1e-07,
+        "acquisition.delay_s": 2e-07,
         "acquisition.eddy_transient_rad": -0.0049
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -43863,16 +43863,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 12.24,
+      "value": 12.29,
       "prior": [
-       9.18,
-       15.3
+       9.22,
+       15.36
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 14.74,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -44085,17 +44085,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 1e-07,
+      "value": 2e-07,
       "prior": [
-       1e-07,
-       2e-07
+       2e-07,
+       3e-07
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 0.1,
+       "delay_us": 0.2,
        "creatine_phase_deg": 2.5,
        "intrinsic_phase_deg": 2.5,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 301.3
       },
       "source": {
@@ -46094,7 +46094,7 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 1.86,
+      "value": 1.85,
       "prior": [
        1.39,
        2.32
@@ -46102,20 +46102,20 @@
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 55.4,
-       "implied_value": 1.89,
+       "implied_value": 1.88,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 139.8,
-        "implied_value": 1.86
+        "implied_value": 1.85
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.23,
+        "lineshape.gauss_hz": 7.3,
         "water.adjusted_residual": 0.001133,
-        "acquisition.delay_s": -5.79e-05,
+        "acquisition.delay_s": -5.36e-05,
         "acquisition.eddy_transient_rad": 0.1275
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -46166,16 +46166,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.23,
+      "value": 7.3,
       "prior": [
-       5.42,
-       9.04
+       5.47,
+       9.12
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.28,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -46388,17 +46388,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -5.79e-05,
+      "value": -5.36e-05,
       "prior": [
-       -7.24e-05,
-       -4.34e-05
+       -6.71e-05,
+       -4.02e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -57.9,
+       "delay_us": -53.6,
        "creatine_phase_deg": -5.1,
-       "intrinsic_phase_deg": 1.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.8,
+       "twin": 3,
        "creatine_offset_hz": 303.3
       },
       "source": {
@@ -48405,7 +48405,7 @@
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.5,
-       "implied_value": 2.1,
+       "implied_value": 2.09,
        "naa_found_at_ppm": 2.002,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -48413,12 +48413,12 @@
         "implied_value": 2.08
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.86,
+        "lineshape.gauss_hz": 9.95,
         "water.adjusted_residual": 0.001323,
-        "acquisition.delay_s": 5.6e-06,
+        "acquisition.delay_s": 4.7e-06,
         "acquisition.eddy_transient_rad": 0.0504
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -48469,16 +48469,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.86,
+      "value": 9.95,
       "prior": [
-       7.39,
-       12.32
+       7.46,
+       12.44
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 12.11,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -48691,17 +48691,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.6e-06,
+      "value": 4.7e-06,
       "prior": [
-       4.2e-06,
-       7e-06
+       3.5e-06,
+       5.8e-06
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 5.6,
+       "delay_us": 4.7,
        "creatine_phase_deg": 1.8,
-       "intrinsic_phase_deg": 1.2,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.3,
+       "twin": 3,
        "creatine_offset_hz": 302.0
       },
       "source": {
@@ -50700,28 +50700,28 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 3.12,
+      "value": 3.11,
       "prior": [
        2.34,
-       3.9
+       3.89
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 31.1,
-       "implied_value": 3.08,
+       "implied_value": 3.07,
        "naa_found_at_ppm": 1.988,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 81.5,
-        "implied_value": 3.12
+        "implied_value": 3.11
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.19,
+        "lineshape.gauss_hz": 8.23,
         "water.adjusted_residual": 0.001068,
-        "acquisition.delay_s": -0.0002016,
+        "acquisition.delay_s": -0.0001899,
         "acquisition.eddy_transient_rad": 0.2226
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -50772,16 +50772,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.19,
+      "value": 8.23,
       "prior": [
-       6.14,
-       10.24
+       6.17,
+       10.29
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.25,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -50994,17 +50994,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002016,
+      "value": -0.0001899,
       "prior": [
-       -0.000252,
-       -0.0001512
+       -0.0002374,
+       -0.0001425
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -201.6,
+       "delay_us": -189.9,
        "creatine_phase_deg": -20.3,
-       "intrinsic_phase_deg": 1.8,
-       "twin": 1,
+       "intrinsic_phase_deg": 0.5,
+       "twin": 3,
        "creatine_offset_hz": 304.7
       },
       "source": {
@@ -53004,12 +53004,12 @@
       "value": 2.27,
       "prior": [
        1.7,
-       2.84
+       2.83
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 48.0,
-       "implied_value": 2.34,
+       "implied_value": 2.32,
        "naa_found_at_ppm": 1.995,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -53017,12 +53017,12 @@
         "implied_value": 2.27
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.64,
+        "lineshape.gauss_hz": 6.71,
         "water.adjusted_residual": 0.001509,
-        "acquisition.delay_s": -7.3e-05,
+        "acquisition.delay_s": -7.33e-05,
         "acquisition.eddy_transient_rad": -0.0383
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -53073,16 +53073,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.64,
+      "value": 6.71,
       "prior": [
-       4.98,
-       8.3
+       5.03,
+       8.39
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.69,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -53295,17 +53295,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -7.3e-05,
+      "value": -7.33e-05,
       "prior": [
-       -9.13e-05,
-       -5.48e-05
+       -9.17e-05,
+       -5.5e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -73.0,
+       "delay_us": -73.3,
        "creatine_phase_deg": -7.1,
        "intrinsic_phase_deg": 0.8,
-       "twin": 1,
+       "twin": 3,
        "creatine_offset_hz": 302.9
       },
       "source": {
@@ -55306,13 +55306,13 @@
       "leaf": "noise.sigma",
       "value": 2.59,
       "prior": [
-       1.95,
+       1.94,
        3.24
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.7,
-       "implied_value": 2.65,
+       "implied_value": 2.64,
        "naa_found_at_ppm": 2.008,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
@@ -55320,12 +55320,12 @@
         "implied_value": 2.59
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.19,
+        "lineshape.gauss_hz": 9.24,
         "water.adjusted_residual": 0.000891,
-        "acquisition.delay_s": -0.0001106,
+        "acquisition.delay_s": -0.0001108,
         "acquisition.eddy_transient_rad": -0.0685
        },
-       "twin": 1
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -55376,16 +55376,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.19,
+      "value": 9.24,
       "prior": [
-       6.89,
-       11.49
+       6.93,
+       11.55
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 11.34,
-       "twin_without_broadening_hz": 3.68,
-       "twin": 1
+       "twin_without_broadening_hz": 3.67,
+       "twin": 3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -55598,17 +55598,17 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001106,
+      "value": -0.0001108,
       "prior": [
-       -0.0001382,
-       -8.29e-05
+       -0.0001385,
+       -8.31e-05
       ],
       "measured": {
        "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -110.6,
+       "delay_us": -110.8,
        "creatine_phase_deg": -10.5,
-       "intrinsic_phase_deg": 1.5,
-       "twin": 1,
+       "intrinsic_phase_deg": 1.6,
+       "twin": 3,
        "creatine_offset_hz": 303.2
       },
       "source": {

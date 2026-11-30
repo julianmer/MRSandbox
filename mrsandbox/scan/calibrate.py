@@ -62,6 +62,19 @@ def _hold(truth, held):
     return truth
 
 
+# the twin the readers invert through stands at one stated profile: the leaves the readers read
+# off data are held here, so a reading depends on the physics and the data alone, never on the
+# pooled readings before it
+STATED = {"noise.sigma": 0.0, "acquisition.delay_s": 0.0, "acquisition.eddy_transient_rad": 0.0,
+          "oov.fraction": 0.0, "water.adjusted_residual": 0.0}
+
+
+def _stated(voxel, seed, held=None):
+    """One drawn subject of `voxel` at the stated profile (STATED), `held` {path: value} the
+    acquisition's own readings on top of it."""
+    return _hold(voxel.sample(seed), {**STATED, **(held or {})})
+
+
 #*************#
 #   combine   #
 #*************#
@@ -431,7 +444,7 @@ class NoiseReading:
                                                   self.excitations)
         found = []
         for seed in range(seeds):
-            truth = _hold(voxel.sample(seed), held)
+            truth = _stated(voxel, seed, held)
             _, fid = voxel._clean_fid(truth, self.npoints, dwell_s)
             row = []
             near = np.abs(ppm - LINES[self.line][0]) < LINES[self.line][1]
@@ -555,7 +568,7 @@ class SpectrumReading:
         dwell_s, f0_mhz = 1.0 / self.bandwidth_hz, voxel._f0_mhz()
         rows = []
         for seed in range(seeds):
-            truth = voxel.sample(seed)
+            truth = _stated(voxel, seed)
             if gauss_hz is not None:
                 # a realized leaf, as drawn
                 dict.__setitem__(truth["lineshape"], "gauss_hz", float(gauss_hz))
@@ -574,7 +587,7 @@ class SpectrumReading:
         linear in it, NAA held)."""
         drawn = np.median([float(voxel.resolve(truth.conc.Cr))
                            + float(voxel.resolve(truth.conc.PCr))
-                           for truth in (voxel.sample(seed) for seed in range(seeds))])
+                           for truth in (_stated(voxel, seed) for seed in range(seeds))])
         return float(drawn * self.creatine_over_naa / self.twin(voxel, seeds)["creatine_over_naa"])
 
     #************#
@@ -803,7 +816,7 @@ class WaterSeriesReading:
         data = np.log(self.tops)
         found = []
         for seed in range(seeds):
-            truth = voxels[self.te_s[0]].sample(seed)
+            truth = _stated(voxels[self.te_s[0]], seed)
             drawn = truth.water.t2_s
             if not isinstance(drawn, Tissues):
                 raise ValueError("the twin's water T2 is not per tissue")
@@ -983,7 +996,7 @@ class MetaboliteSeriesReading:
         found = {name: [] for name in self.LINES}
         drawn = {leaf: [] for leaves, _ in self.LINES.values() for leaf in leaves}
         for seed in range(seeds):
-            truth = ordered[0].sample(seed)
+            truth = _stated(ordered[0], seed)
             # the twin's full water through each design, as a reference would show it
             tops = np.array([_echo_top(voxel._water_parts(
                 truth, voxel.scan.engine, voxel.design(truth), voxel._f0_mhz(),
@@ -1066,11 +1079,11 @@ class MetaboliteSeriesReading:
         voxel = voxels[self.te_s[0]]
         designs = [type(v.scan.sequence).__name__ for _, v in sorted(voxels.items())]
         low, high = self.BOUNDS
-        at_bound = [name for name, values in factors.items()
-                    if not low * 1.01 < float(np.median(values)) < high / 1.01]
-        failed = self.water.failed or ("" if not at_bound else (
-            f"no T2 between {low} and {high} of the drawn makes the twin's "
-            f"{' and '.join(at_bound)} fall as the data's: not relaxation"))
+        # each line refused on its own bound, the water's rule on every line
+        failed = {name: self.water.failed or (
+            "" if low * 1.01 < float(np.median(values)) < high / 1.01 else
+            f"no T2 between {low} and {high} of the drawn makes the twin's {name} fall as "
+            "the data's: not relaxation") for name, values in factors.items()}
         found, read = [], self._medians(factors, drawn)
         # a T2 drawn per tissue reads per tissue, as the water's
         parts = {leaf: ({f".{tissue}": getattr(value, tissue) for tissue in ("gm", "wm")}
@@ -1112,7 +1125,7 @@ class MetaboliteSeriesReading:
                            "read the same way through the same designs at the voxel's own "
                            "tissue fractions",
                 date=datetime.date.today().strftime("%d/%m/%y"), carried_by="subject",
-                presets=tuple(presets), failed=failed,
+                presets=tuple(presets), failed=failed[name],
                 note="one subject's series; made by scan.calibrate"))
         return tuple(found)
 
@@ -1227,7 +1240,7 @@ class DiffusionSeriesReading:
         found = {name: [] for name in self.LINES}
         drawn = {leaf: [] for leaves, _ in self.LINES.values() for leaf in leaves}
         for seed in range(seeds):
-            truth = ordered[0].sample(seed)
+            truth = _stated(ordered[0], seed)
             for name, (leaves, _) in self.LINES.items():
                 own = {leaf: truth.diffusion.adc[leaf] for leaf in leaves}
 
@@ -1269,11 +1282,10 @@ class DiffusionSeriesReading:
         voxel = voxels[self.b_ms_um2[0]]
         designs = sorted({type(v.scan.sequence).__name__ for v in voxels.values()})
         low, high = self.BOUNDS
-        at_bound = [name for name, values in factors.items()
-                    if not low * 1.01 < float(np.median(values)) < high / 1.01]
-        failed = "" if not at_bound else (
-            f"no ADC between {low} and {high} of the drawn makes the twin's "
-            f"{' and '.join(at_bound)} fall as the data's: not diffusion")
+        # each line refused on its own bound
+        failed = {name: "" if low * 1.01 < float(np.median(values)) < high / 1.01 else
+                  f"no ADC between {low} and {high} of the drawn makes the twin's {name} fall "
+                  "as the data's: not diffusion" for name, values in factors.items()}
         found = []
         for name, (leaves, _) in self.LINES.items():
             for leaf in leaves:
@@ -1316,7 +1328,7 @@ class DiffusionSeriesReading:
                                    "b's; the twin's clean spectrum read the same way through the "
                                    "same designs at the voxel's own tissue fractions",
                         date=datetime.date.today().strftime("%d/%m/%y"), carried_by="subject",
-                        presets=tuple(presets), failed=failed,
+                        presets=tuple(presets), failed=failed[name],
                         note="one subject's series; made by scan.calibrate"))
         return tuple(found)
 
@@ -1398,7 +1410,7 @@ class MacromoleculeReading:
         turn = np.exp(-2j * np.pi * WATER_PPM * voxel._f0_mhz() * t)
         found = {"peak_over_naa": [], "lipid_share": []}
         for seed in range(seeds):
-            parts = voxel._component_fids(_hold(voxel.sample(seed), held), self.npoints,
+            parts = voxel._component_fids(_stated(voxel, seed, held), self.npoints,
                                           self.dwell_s)
             total = sum(np.asarray(fid) for fid in parts.values()) * turn
             peak = self._peak_over_naa(total, self.dwell_s, voxel._f0_mhz())
@@ -1420,7 +1432,7 @@ class MacromoleculeReading:
         if leaf is None:
             raise ValueError(f"{type(voxel.scan.mm).__name__} scales with no mm leaf: nothing to record")
         twin = self.twin(voxel, seeds, held)
-        drawn = [float(voxel.sample(seed).mm[leaf]) for seed in range(seeds)]
+        drawn = [float(_stated(voxel, seed).mm[leaf]) for seed in range(seeds)]
         values = [d * self.peak_over_naa / peak for d, peak in zip(drawn, twin["peak_over_naa"])]
         value = float(np.median(values))
         lipid, te_s = float(np.median(twin["lipid_share"])), _echo_time_s(voxel.scan.sequence)
@@ -2200,8 +2212,7 @@ class WaterReading:
         turn = np.exp(-2j * np.pi * WATER_PPM * voxel._f0_mhz() * t)
         phases = []
         for seed in range(seeds):
-            truth = voxel.sample(seed)
-            dict.__setitem__(truth.acquisition, "delay_s", 0.0)
+            truth = _stated(voxel, seed)
             if gauss_hz is not None:
                 dict.__setitem__(truth.lineshape, "gauss_hz", float(gauss_hz))
             parts = voxel._component_fids(truth, self.npoints, self.dwell_s)
