@@ -125,19 +125,6 @@ One line per folder; the docstrings hold the rest.
 * `console/` is the virtual scanner console.
 * `backend/` contains the propagator mathematics; `tests/` mirrors the package and asserts the physics.
 
-## New in 0.2
-
-* Functional MRS: a `Paradigm` of task blocks moves the metabolite levels and narrows the lines with the BOLD effect over a run.
-* The heartbeat plays in the field and the signal of every transient, beside breathing and drift.
-* Each tissue has its own microscopic lineshape, and the brain regions hold their published metabolite levels with soft borders.
-* Spurious echoes come from the coherence pathways of the lipid layer the voxel touches (`PathwayEcho`).
-* Diffusion follows the sequence's own gradient moments, in fibres of a drawn radius.
-* Siemens sequence simulations (the DSV files of IDEA's simulator) play as the scanner's own sequence (`read_dsv`).
-* A warm exam is about three times faster: pulses propagate at half the cost, metabolites of one size share a compiled graph, and `Engine(split=...)` trades the exact pulse step for a fourth-order split.
-* The console opens at once as a window of its own and compiles its sequences in a worker.
-
-These additions are gated by tests against theory and the literature. They are not yet held against measured cohorts the way the results under Validation are.
-
 ## Validation
 
 Every physical claim is gated by a test, and the simulation is checked against independent references.
