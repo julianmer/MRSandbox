@@ -18,7 +18,7 @@
 #*************#
 import pytest
 
-from mrsandbox import Brain, Press, Scanner, VirtualScan
+from mrsandbox import Brain, Params, Press, Scanner, VirtualScan
 from mrsandbox.phantom.water import Unsuppressed
 from mrsandbox.scan.calibrate import (STATED, MacromoleculeReading, NoiseReading, SpectrumReading,
                                       _echo_top, _hold)
@@ -81,8 +81,6 @@ class TestTwin:
     #   profile    #
     #**************#
     def test_the_readers_twin_stands_at_the_stated_profile(self):
-        from mrsandbox import Params
-
         # a reading inverted through the twin does not follow the twin's drawn delay, residual
         # or noise: the readers hold them (STATED), so the pooled readings before it never
         # enter it

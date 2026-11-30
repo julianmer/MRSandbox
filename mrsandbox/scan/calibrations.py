@@ -288,7 +288,7 @@ MM_MEASURED_LEVEL_3T = Calibration(
                            "apodization: measured over the MeasuredMM twin at the prior's level",
               "fmrs_in_pain": (0.157, 0.0621), "cows_prefrontal": (0.177, 0.0531),
               "big_gaba_siemens": (0.195, 0.0445), "ratios": (2.53, 3.34, 4.38),
-              "twin": TWIN_VERSION},
+              "twin": 3},
     source=CREATINE_THREE_DATASETS_3T.source,
     scanner=CREATINE_THREE_DATASETS_3T.scanner,
     coil=CREATINE_THREE_DATASETS_3T.coil,
@@ -408,7 +408,7 @@ NOISE_DS007806_PRISMA_3T = Calibration(
               "apodized": {"statistic": "the same single-transient NAA SNR after a 10 Hz "
                                         "exponential apodization of data and simulation alike",
                            "median": 70.5, "implied_value": 5.57},
-              "twin": TWIN_VERSION},
+              "twin": 3},
     source={"dataset": "OpenNeuro ds007806, SPfMRS social processing, the first sessions of four "
                        "subjects, the sub-experiment with the editing pulse at 7.5 ppm (CC0)",
             "citation": "Ford et al. 2026, bioRxiv, doi 10.64898/2025.12.03.691778",
