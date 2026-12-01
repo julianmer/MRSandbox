@@ -131,7 +131,5 @@ Every physical claim is gated by a test, and the simulation is checked against i
 
 * An in-test complex128 oracle and Clarke's `fsl_denmatsim` (correlation above 0.9999) check the engine. The parity tests need the `externals/denmatsim` submodule (FMRIB's GitLab); without it they skip.
 * Shaped pulses reproduce the bandwidth products of de Graaf's Table 5.1, and analytic laws hold exactly where they should.
-* Raw in vivo data check the whole: played HERMES and HERCULES reproduce the edited spectra of two scanners
-  of two vendors (public OpenNeuro data) without a fit.
 * Numbers calibrated on in vivo data live as records with the exact conditions of their measurement. Only
   quantities read off raw data enter a record, never what a fitting program reported.
