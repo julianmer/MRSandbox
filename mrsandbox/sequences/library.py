@@ -8,7 +8,7 @@
 #                                                                                                  #
 # Purpose: Named, citable sequence designs built from the event primitives. Coherence-filter       #
 #          patterns follow the community convention (detection lives on order -1): PulseAcquire    #
-#          keeps -1; PRESS selects -1, +1, -1; STEAM selects -1, 0, -1.                            #
+#          keeps -1; PRESS selects -1, +1, -1; STEAM selects +1, 0, -1.                            #
 #                                                                                                  #
 ####################################################################################################
 
@@ -94,7 +94,7 @@ class Press(Sequence):
 #                                            Class Steam                                           #
 #**************************************************************************************************#
 #                                                                                                  #
-# Ideal STEAM: 90x - te/2 - 90x - tm - 90x - te/2 - acquire, stimulated-echo pathway only.         #
+# Ideal STEAM: 90x - te/2 - 90x - tm - 90(-x) - te/2 - acquire, stimulated-echo pathway only.      #
 #                                                                                                  #
 #**************************************************************************************************#
 class Steam(Sequence):
@@ -272,9 +272,11 @@ def editing_pulse(edit_ppm, f0_mhz, duration_s):
     if len(centres) > 2:
         raise ValueError(f"an editing pulse carries one or two bands, got {len(centres)}")
     middle = sum(centres) / len(centres)
+    # a dual band's lobes sit half their separation off the carrier, where the 64 steps of a
+    # single band turn them short above 3 T: 256 hold both to the converged pulse to 9.4 T
     pulse = ShapedPulse.gaussian(180.0, duration_s, offset_ppm=middle, truncation=0.0571,
                                  phase_deg=-180.0 * middle * f0_mhz * duration_s,
-                                 recover=False)
+                                 steps=64 if len(centres) == 1 else 256, recover=False)
     if len(centres) == 1:
         return pulse
     envelope = np.asarray(pulse.envelope, dtype=np.float64)
@@ -290,7 +292,7 @@ def editing_pulse(edit_ppm, f0_mhz, duration_s):
 #                                       Class LocalizedPress                                       #
 #**************************************************************************************************#
 #                                                                                                  #
-# PRESS with its localization played: three slice-selective sinc pulses on three axes.             #
+# PRESS with its localization played: three slice-selective SLR pulses on three axes.              #
 #                                                                                                  #
 #**************************************************************************************************#
 class LocalizedPress(Sequence):
@@ -1169,9 +1171,10 @@ class Hercules(HadamardEditing):
     """HERCULES (Oeltzschner et al. 2019): four sub-experiments at TE 80 ms with 20 ms
     editing pulses at 4.58 and 1.9 ppm, 4.18 and 1.9 ppm, 4.58 ppm, or 4.18 ppm,
     editing seven low-concentration metabolites at once. The gaba combination
-    a + b - c - d carries the 1.9 ppm targets (GABA, lactate among them); gsh, as
+    a + b - c - d carries the 1.9 ppm targets (GABA among them); gsh, as
     a - b + c - d, carries the targets that distinguish 4.58 from 4.18 ppm (GSH,
-    aspartate, NAA, NAAG); sum recovers the unedited spectrum.
+    aspartate, NAA, NAAG, and lactate, whose 4.10 ppm partner the 4.18 ppm pulse turns,
+    with the opposite sign); sum recovers the unedited spectrum.
     """
 
     bands = {"a": (4.58, 1.9), "b": (4.18, 1.9), "c": (4.58,), "d": (4.18,)}

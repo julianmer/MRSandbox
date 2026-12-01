@@ -174,6 +174,20 @@ class TestHadamard:
         assert amps[np.abs(ppm - 4.56) < 0.1].sum() > 0.5 * inside
         assert amps[np.abs(ppm - 3.0) < 0.1].sum() < 1e-5 * inside
 
+    def test_the_played_dual_band_pulse_inverts_both_bands_at_seven_tesla(self):
+        # the lobes sit 1.33 ppm off the pulse's carrier, 400 Hz at 7 T: the steps resolve it
+        from mrsandbox import Pulse
+        from mrsandbox.sequences.library import editing_pulse
+
+        engine, f0 = Engine(7.0), 7.0 * 42.5774785
+        pulse = editing_pulse((1.9, 4.56), f0, 0.020)
+        for ppm in (1.9, 4.56):
+            spin = SpinSystem(name="spin", nucleus="1H", shifts_ppm=(ppm,), j_hz=((0.0,),),
+                              scale=1.0, gamma_mhz_t=42.5774785)
+            read = lambda *events: complex(np.asarray(ops.convert_to_numpy(
+                engine.lines(Sequence(*events, Pulse(90.0)), spin)[1])).sum())
+            assert (read(pulse) / read()).real < -0.99
+
     #**********************#
     #   the typed tables   #
     #**********************#

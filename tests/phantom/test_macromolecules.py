@@ -62,6 +62,7 @@ class TestParameters:
     def test_table_matches_the_osprey_source(self):
         assert macromolecules.OSPREY["MM09"] == (("MM09", 0.91, 0.14, 3.0),)
         assert macromolecules.OSPREY["MM17"] == (("MM17", 1.67, 0.15, 2.0),)
+        assert macromolecules.OSPREY["Lip13"][1] == ("Lip13b", 1.28, 0.089, 2.0)  # LCModel's width
         assert len(macromolecules.OSPREY["MM20"]) == 4  # the four-part composite
         assert sum(p for _, _, _, p in macromolecules.OSPREY["MM20"]) == pytest.approx(2.39)
 

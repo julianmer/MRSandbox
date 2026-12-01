@@ -71,6 +71,8 @@ CUDALBU = {
 #         creatine CH3 singlet at 3.027 ppm).
 # Notes:  short echo time parameterization; MM20 and Lip20 are composites of several
 #         Gaussians; the in vivo level is a sampled parameter, never part of this data.
+#         Lip13b's width is LCModel's (0.089 ppm: the manual's default CHSIMU(2), Provencher,
+#         LCModel and LCMgui User's Manual, section 11.7); Osprey's code has 0.89 there.
 OSPREY = {
     "MM09": (("MM09", 0.91, 0.14, 3.0),),
     "MM12": (("MM12", 1.21, 0.15, 2.0),),
@@ -79,7 +81,7 @@ OSPREY = {
     "MM20": (("MM20a", 2.08, 0.15, 1.33), ("MM20b", 2.25, 0.20, 0.33),
              ("MM20c", 1.95, 0.15, 0.33), ("MM20d", 3.00, 0.20, 0.40)),
     "Lip09": (("Lip09", 0.89, 0.14, 3.0),),
-    "Lip13": (("Lip13a", 1.28, 0.15, 2.0), ("Lip13b", 1.28, 0.89, 2.0)),
+    "Lip13": (("Lip13a", 1.28, 0.15, 2.0), ("Lip13b", 1.28, 0.089, 2.0)),
     "Lip20": (("Lip20a", 2.04, 0.15, 1.33), ("Lip20b", 2.25, 0.15, 0.67),
               ("Lip20c", 2.80, 0.20, 0.87)),
 }
