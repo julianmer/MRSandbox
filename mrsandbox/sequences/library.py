@@ -265,13 +265,16 @@ def editing_pulse(edit_ppm, f0_mhz, duration_s):
     The Gaussian is truncated at 5.71 percent of its peak, where it inverts a band 1.24
     over its duration wide at half maximum: 82.7 Hz at 15 ms and 62.0 Hz at 20 ms, the
     scanners' own (82.5 and 61.9 Hz on Philips, 81.7 and 61.3 Hz on GE, Mikkelsen et al.
-    2017, NeuroImage 159:32), and 88.6 Hz at 14 ms (de Graaf Table 5.1: 88 Hz)."""
+    2017, NeuroImage 159:32), and 88.6 Hz at 14 ms (de Graaf Table 5.1: 88 Hz). It plays
+    between a crusher pair, so the populations' recovery inside it is left out (ShapedPulse
+    recover=False): its remainder would tip it and the second crusher dephases it."""
     centres = tuple(edit_ppm) if isinstance(edit_ppm, (tuple, list)) else (edit_ppm,)
     if len(centres) > 2:
         raise ValueError(f"an editing pulse carries one or two bands, got {len(centres)}")
     middle = sum(centres) / len(centres)
     pulse = ShapedPulse.gaussian(180.0, duration_s, offset_ppm=middle, truncation=0.0571,
-                                 phase_deg=-180.0 * middle * f0_mhz * duration_s)
+                                 phase_deg=-180.0 * middle * f0_mhz * duration_s,
+                                 recover=False)
     if len(centres) == 1:
         return pulse
     envelope = np.asarray(pulse.envelope, dtype=np.float64)
@@ -280,7 +283,7 @@ def editing_pulse(edit_ppm, f0_mhz, duration_s):
     single = 0.5 / (envelope.sum() * duration_s / envelope.size)  # a 180's peak in Hz
     return ShapedPulse(None, duration_s, (envelope / envelope.max() * split).astype(np.float32),
                        offset_ppm=middle, phase_deg=pulse.phase_deg,
-                       peak_hz=2.0 * single * envelope.max())
+                       peak_hz=2.0 * single * envelope.max(), recover=False)
 
 
 #**************************************************************************************************#
@@ -1028,8 +1031,10 @@ class MegaPress(Sequence):
         crushers: True (the scanner's case) plays the pathway the crusher gradients around
             the pulses select, which dephases the own signal of every spin inside the
             editing band (an in-band singlet leaves the ON spectrum, so NAA at 2.01 ppm
-            shows negative in the difference); False keeps every pathway, the convention of
-            FID-A's sim_megapress, where an in-band singlet is refocused and stays. Without
+            shows negative in the difference) and what recovered on the way to each editing
+            pulse, which only the second crusher of its pair meets; False keeps every pathway,
+            the convention of FID-A's sim_megapress, where an in-band singlet is refocused and
+            stays. Without
             crushers a coupled partner's ON multiplet depends on the editing pulses' phase
             convention (stated).
     """
@@ -1052,12 +1057,14 @@ class MegaPress(Sequence):
             Pulse(180.0, phase_deg=90.0),
             CoherenceFilter(+1),
             Delay(t2),
+            *((CoherenceFilter(+1),) if crushers else ()),
             SelectivePulse(180.0, offset_ppm=edit_ppm, bandwidth_hz=bandwidth_hz),
             Delay(t3),
             *((CoherenceFilter(+1),) if crushers else ()),
             Pulse(180.0, phase_deg=90.0),
             *((CoherenceFilter(-1),) if crushers else ()),
             Delay(t4),
+            *((CoherenceFilter(-1),) if crushers else ()),
             SelectivePulse(180.0, offset_ppm=edit_ppm, bandwidth_hz=bandwidth_hz),
             Delay(t5),
             tr_s=tr_s,

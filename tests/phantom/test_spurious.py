@@ -105,6 +105,16 @@ class TestSpurious:
         # the T2 decay pulls the envelope's peak a little early: by 1 / (2 W T2), about a ms
         assert gap_s - 0.003 <= t[late.argmax()] <= gap_s + 2.0 * DWELL_S
         assert late.max() > 1e-3 * dry
+        # the echo is of what passes the middle pulse unturned, cos^2 of half its flip (what the
+        # pulse turns over goes on dephasing): a 30 degree pulse leaves more of it than a 150
+        # degree one, by more than the voxel's own signal, the same sine at both, can hide
+        def at_gap(flip_deg):
+            events = list(design.events)
+            events[3] = Pulse(flip_deg)
+            echo, dry = echo_of(brain, Sequence(*events), Leaky())
+            return np.abs(echo)[np.abs(t - gap_s) < 0.004].max() / dry
+
+        assert at_gap(30.0) > 5.0 * at_gap(150.0)
 
     #****************#
     #   the volume   #

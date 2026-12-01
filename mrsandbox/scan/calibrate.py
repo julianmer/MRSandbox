@@ -1040,7 +1040,7 @@ class MetaboliteSeriesReading:
         for leaf, value in own.items():
             group = voxel.scan.systems(leaf, temperature_c)
             freqs, amps = engine.lines(
-                design, *(s.with_relaxation(t1_s=float(voxel.resolve(truth.t1[leaf])),
+                design, *(s.with_relaxation(t1_s=voxel.t1(truth, leaf),
                                             t2_s=voxel.t2(truth, leaf)) for s in group),
                 b1_scale=voxel.b1_input(truth), offset_hz=voxel.offset_hz(truth),
                 shift_mm=voxel.shift_mm)

@@ -337,6 +337,39 @@ class TestAcquisitionImperfections:
         expected = fid0 * np.exp(1j * (2.0 * np.pi * 5.0 * t + np.pi / 2.0))
         assert np.abs(fid1 - expected).max() < 1e-4 * np.abs(fid0).max()
 
+    def test_a_per_tissue_t1_is_not_diluted_by_the_csf(self, scan):
+        # the CSF holds no metabolites: a T1 typed per tissue resolves over grey and white alone
+        from mrsandbox import PerTissue
+
+        voxel = VirtualScan(scan.brain, Scanner.preset("generic_3t"), Press(0.011, 0.019),
+                            params=Params(t1=dict(NAA=PerTissue(gm=1.4, wm=1.4)))).voxel(
+            position_mm=(0, -20, 20), size_mm=30)
+        assert voxel.fractions.csf > 0.05
+        assert voxel.t1(voxel.sample(0), "NAA") == pytest.approx(1.4)
+
+    def test_a_frequency_error_moves_the_pulses_as_it_moves_the_lines(self, scan):
+        # an editing band whose edge lies 5 Hz under NAA's singlet: an error that shows the lines
+        # 10 Hz lower brings NAA into the band, where the crusher pair dephases it, and one that
+        # shows them 10 Hz higher leaves it out
+        from mrsandbox import MegaPress, NoLipids, NoMM, NoWater
+
+        scanner, place = Scanner.preset("generic_3t"), dict(position_mm=(10, -20, 5), size_mm=20)
+        f0 = scan.voxel(**place)._f0_mhz()
+
+        def naa(shift):
+            params = Params(noise=dict(sigma=0.0), b1_scale=1.0, spurious=dict(amplitude=0.0),
+                            oov=dict(fraction=0.0),
+                            acquisition=dict(shift_hz=shift, phase_deg=0.0, delay_s=0.0,
+                                             eddy_std_rad=0.0, eddy_transient_rad=0.0))
+            voxel = VirtualScan(scan.brain, scanner, MegaPress(edit_ppm=2.008 - 35.0 / f0),
+                                params=params, water=NoWater(), lipids=NoLipids(),
+                                mm=NoMM()).voxel(**place)
+            _, fid = voxel.fid(seed=7, npoints=2048)
+            hz = np.fft.fftfreq(2048, 1.0 / 4000.0)
+            return np.abs(np.fft.fft(fid))[np.abs(hz - (2.008 * f0 + shift)) < 4.0].max()
+
+        assert naa(10.0) > 10.0 * naa(-10.0)
+
     #************************#
     #   compiled ensembles   #
     #************************#

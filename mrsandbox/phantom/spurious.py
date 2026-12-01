@@ -240,7 +240,9 @@ class PathwayEcho(SpuriousSource):
         t2 = (voxel.resolve(truth.water.t2_s), float(truth.lipids.t2_s))
         args = [ops.convert_to_tensor(np.asarray(values, dtype=np.float32)) for values in (
             [t1] * rows.size, [t2] * rows.size, [voxel.b1_scale(truth)] * rows.size,
-            voxel.offset_hz(truth) + rows)]
+            # a row's spins play the design at the frequency their lines render at below (the
+            # engine takes its offset off every resonance)
+            voxel.offset_hz(truth) - rows)]
         # in units of the nominal voxel volume, as every source renders
         voxel_mm3 = 1000.0 * voxel.volume_ml
         water_mm = (tissue.MRSI_CHALLENGE["water_molarity_mm"] * self.SCALP_WATER

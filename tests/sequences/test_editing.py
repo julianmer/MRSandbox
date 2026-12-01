@@ -116,6 +116,28 @@ class TestEditing:
         assert abs(detected(open_["on"]) - detected(open_["off"])) < 1e-5 * detected(open_["off"])
         assert Hermes.scheme(crushers=False)["a"].crushers is False
 
+    def test_what_recovers_on_the_way_to_an_editing_pulse_is_crushed_with_the_rest(self, engine):
+        # water inside the 4.56 ppm band: the crusher pair dephases what recovered before and
+        # inside each editing pulse too, so a relaxing water leaves in ON what one that never
+        # recovers leaves (the pulse's own remainder), played or ideal (the ideal pulse off its
+        # flip, where it would tip what recovered)
+        from mrsandbox import LocalizedMegaPress
+
+        f0, taus = 3.0 * 42.5774785, (0.005, 0.015, 0.025, 0.015, 0.020)
+
+        def left(pair, t1_s, **kw):
+            water = SpinSystem(name="water", nucleus="1H", shifts_ppm=(4.65,), j_hz=((0.0,),),
+                               scale=2.0, gamma_mhz_t=42.5774785, t1_s=t1_s, t2_s=0.08)
+            on, off = (abs(complex(np.asarray(ops.convert_to_numpy(
+                engine.lines(sequence, water, **kw)[1])).sum())) for sequence in pair)
+            return on / off
+
+        played = [LocalizedMegaPress(ppm, f0, taus_s=taus, edit_s=0.020, size_mm=30.0)
+                  for ppm in (4.56, 7.5)]
+        assert left(played, 1.3) < 1.2 * left(played, 1e4)
+        ideal = [MegaPress(edit_ppm=ppm) for ppm in (4.56, 7.5)]
+        assert left(ideal, 1.3, b1_scale=0.9) < 1.2 * left(ideal, 1e4, b1_scale=0.9)
+
     #******************#
     #   the sequence   #
     #******************#
@@ -257,6 +279,16 @@ class TestMultiplex:
         manual = volume[:, 0] + volume[:, 1] - volume[:, 2] - volume[:, 3]
         np.testing.assert_allclose(multiplex.combine(data, "gaba")[:, 0], manual,
                                    atol=1e-5 * np.abs(volume).max())
+        # an acquisition in another order combines by its own names, and one that lacks a
+        # condition of the combination is refused
+        turned = multiplex.acquire(position_mm=(10.0, -20.0, 5.0), size_mm=20.0, seed=7,
+                                   npoints=512, conditions=("b", "a", "d", "c"))
+        np.testing.assert_allclose(multiplex.combine(turned, "gsh"), multiplex.combine(data, "gsh"),
+                                   atol=1e-5 * np.abs(volume).max())
+        part = multiplex.acquire(position_mm=(10.0, -20.0, 5.0), size_mm=20.0, seed=7,
+                                 npoints=512, conditions=("a", "b"))
+        with pytest.raises(ValueError, match="lacks"):
+            multiplex.combine(part, "gsh")
 
     #****************#
     #   components   #

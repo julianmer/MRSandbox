@@ -3203,9 +3203,9 @@ class Session:
                        if not isinstance(event, (Projection, Gradient))]
             probe = Sequence(*((Delay(gap),) if gap else ()), *readout, tr_s=tr_s)
             engine = voxel.scan.engine
-            # the offset as the voxel plays the water (scan.voxel offset_hz, water_shift_hz): the
-            # scanner's frequency error less the group's field, plus the temperature shift
-            rows = [(t1, t2, share * weight, shift - mean + warm) for share, t1, t2 in tissues
+            # the offset as the voxel plays the water (scan.voxel offset_hz, water_shift_hz): minus
+            # the scanner's frequency error and the group's field, plus the temperature shift
+            rows = [(t1, t2, share * weight, -shift - mean + warm) for share, t1, t2 in tissues
                     for mean, weight in groups]
             draws = [ops.convert_to_tensor(np.asarray(values, dtype=np.float32)) for values in (
                 [[t1] for t1, _, _, _ in rows], [[t2] for _, t2, _, _ in rows], [b1] * len(rows),

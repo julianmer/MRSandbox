@@ -481,14 +481,15 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
                                   seed=(0.0, 2.0 ** 31 - 1.0)))
     relaxation = Params(t2=t2, t1=Priors.literature_t1(names, database=db, tesla=tesla))
     # magnetization transfer (phantom.transfer): every tissue's bound pool (Stanisz et al. 2005 at
-    # 3 T, the one field typed, stated elsewhere; CSF holds none) and the rate at which each
+    # 3 T, the one field typed, stated elsewhere; CSF holds none, so its share dilutes the pool's
+    # fraction and not the pool's own exchange rate and T2) and the rate at which each
     # metabolite's protons exchange magnetization with it, creatine's literature the muscle rates,
     # the others' none; the measured source the package's readings of Bacon et al.'s spectra
     # (scan.calibrations TRANSFER_BACON_2026)
     pool = STANISZ_2005_3T
     transfer = Params(mt=dict(
-        **{key: PerTissue(gm=pool["gm"][key], wm=pool["wm"][key], csf=0.0 if key != "t2_s"
-                          else pool["wm"][key])
+        **{key: PerTissue(gm=pool["gm"][key], wm=pool["wm"][key],
+                          csf=0.0 if key == "pool_fraction" else None)
            for key in ("pool_fraction", "exchange_hz", "t2_s")},
         rate={name: _sourced(f"mt.rate.{name}", served, Uniform,
                              literature=(Uniform(*CREATINE_METHYL_RATE_HZ)

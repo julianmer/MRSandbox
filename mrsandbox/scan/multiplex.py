@@ -197,7 +197,12 @@ class Multiplex:
         the voxel's remaining dimensions (the FID by the channels, or by the channels and
         the components of an `acquire_components` file)."""
         weights = self.combinations[name]
-        w = np.asarray([weights[c] for c in self.conditions], dtype=np.float32)
+        # the file's own conditions, in its order (an acquisition of some, or in another order)
+        names = acquisition.hdr_ext["SimulationConditions"]["names"]
+        if set(weights) - set(names):
+            raise ValueError(f"the acquisition lacks {sorted(set(weights) - set(names))} of the "
+                             f"{name} combination")
+        w = np.asarray([weights[c] for c in names], dtype=np.float32)
         axis = 4 + acquisition.dim_tags.index("DIM_EDIT")
         return np.tensordot(np.asarray(acquisition[:])[0, 0, 0], w, axes=([axis - 3], [0]))
 

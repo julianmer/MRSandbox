@@ -80,6 +80,8 @@ class MRSI:
     contribute neither signal nor noise), and the header records the realized map and
     the total transient count, the scan time currency. Without `averages` the
     weighting stays the ideal continuous multiplication with white per-voxel noise.
+    Either way a voxel's noise is the drawn sigma at the cell's volume, one excitation's,
+    over the root of the number of excitations the reconstruction averages.
 
     A three-long `matrix` makes the acquisition a 3D slab: nz phase-encoded partitions
     of thickness_mm each, spanning nz times thickness_mm around the centre, output
@@ -518,12 +520,22 @@ class MRSI:
         nz = self.partitions
         tail = (npoints,) + ((len(coils),) if coils is not None else ())
         # the drawn sigma scaled to the acquired cell (its in-plane size times the
-        # slab thickness), the field, and the spectral bandwidth; the averages enter
-        # per encode below
+        # slab thickness), the field, and the spectral bandwidth: one excitation's; the
+        # averages enter per encode below
         sigma = truth.noise.sigma * noise_scale(
             self.voxel_mm ** 2 * self.thickness_mm / 1000.0, self.scan.engine.b0_t, dwell_s)
         if sigma <= 0.0:
             return None
+        # the reconstruction averages the excitations' noise, so a voxel holds sigma over the
+        # root of their number: every encode of a CSI, the ky and kz lines of an EPSI (its ADC
+        # nx times as wide), the shots of a trajectory (its density compensation's penalty
+        # left out)
+        if self.trajectory is None:
+            excitations = int(np.prod(self.dims))
+        elif self.shots is None:
+            excitations = int(np.prod(self.dims[1:]))
+        else:
+            excitations = int(self.shots.shape[0]) * nz
         noise = np.zeros((nx, ny, nz) + tail, dtype=np.complex64)
         # a receiver's filter leaves its band about the receiver's centre, not about 0 ppm
         centred = 1.0 if self.scan.receiver is None else np.exp(
@@ -531,15 +543,16 @@ class MRSI:
             * np.arange(npoints)).astype(np.complex64).reshape((npoints,) + (1,) * (len(tail) - 1))
         if self.averages is None:
             for index in np.ndindex(nx, ny, nz):
-                drawn = receiver_noise(rng, sigma, npoints, self.scan.receiver, coils)
+                drawn = receiver_noise(rng, sigma / np.sqrt(excitations), npoints,
+                                       self.scan.receiver, coils)
                 noise[index] = drawn if coils is None else np.transpose(drawn)
             return noise * centred
         # per-encode noise, summed over the NA(k) transients and normalized by
-        # the centre count like the signal: std sigma sqrt(prod(dims)) sqrt(NA)
-        # over NA(0) in the centred k frame, nothing where never measured
+        # the centre count like the signal: std sigma sqrt(NA) over NA(0) in the centred k
+        # frame (the inverse transform averages the encodes), nothing where never measured
         counts = self._averages_map()
         centre = tuple(n // 2 for n in self.dims)
-        scale = sigma * np.sqrt(float(np.prod(self.dims))) * np.sqrt(counts) / counts[centre]
+        scale = sigma * np.sqrt(counts) / counts[centre]
         receiver = self.scan.receiver
         if coils is None:
             # the draw of `receiver_noise`, every encode at once

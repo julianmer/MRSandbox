@@ -94,6 +94,15 @@ class TestValues:
         assert isinstance(concrete, Tissues)
         assert 6.0 <= concrete.gm < 12.0 and 4.0 <= concrete.wm < 9.0 and concrete.csf == 0.0
 
+    def test_a_property_the_csf_does_not_have_is_averaged_over_the_tissue(self):
+        # an amount the CSF holds none of (csf 0) is diluted by the CSF's share; a property of
+        # the tissue alone (csf None: a rate, a relaxation time) is not
+        fractions = Tissues(gm=0.4, wm=0.4, csf=0.2)
+        assert Tissues(gm=2.0, wm=4.0).weighted(fractions) == pytest.approx(2.4)
+        assert Tissues(gm=2.0, wm=4.0, csf=None).weighted(fractions) == pytest.approx(3.0)
+        rate = PerTissue(gm=2.0, wm=4.0, csf=None).sample(np.random.default_rng(1))
+        assert rate.csf is None and rate.weighted(fractions) == pytest.approx(3.0)
+
     def test_every_value_reads_in_a_few_words(self):
         from mrsandbox.params import Empirical, Sourced, reading
 

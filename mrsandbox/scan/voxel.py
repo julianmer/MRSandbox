@@ -241,10 +241,12 @@ class Voxel:
         return self.b1_scale(truth) if profile is None else profile
 
     def offset_hz(self, truth):
-        """The frequency offset the sequence runs at in this voxel: the drawn scanner
-        frequency error, which the selective, shaped, and suppression pulses see; the
-        readout shifts by the same value afterwards (the acquisition modulation)."""
-        return self.resolve(truth.acquisition.shift_hz) - self._field_offset_hz
+        """The frequency offset the sequence runs at in this voxel, which the engine takes
+        off every resonance: minus the drawn scanner frequency error and minus the field
+        group's mean, so the selective, shaped, and suppression pulses see the spins where
+        the readout shows them (the acquisition modulation moves the lines up by the error,
+        the field's kernel by the field)."""
+        return -self.resolve(truth.acquisition.shift_hz) - self._field_offset_hz
 
     def water_shift_hz(self, truth):
         """How far the water line sits below its typed place at the drawn tissue temperature,
@@ -271,7 +273,7 @@ class Voxel:
         profile = self.b1_profile(truth)
         transmit = (self.b1_scale(truth) if profile is None
                     else (self.b1_scale(truth), profile.tobytes()))
-        return (names, tuple(float(self.resolve(truth.t1[name])) for name in names),
+        return (names, tuple(self.t1(truth, name) for name in names),
                 tuple(self.t2(truth, name) for name in names),
                 transmit, self.offset_hz(truth))
 
@@ -526,6 +528,14 @@ class Voxel:
             return widths
         return {None: next(iter(widths.values()), self.gauss_hz(truth))}
 
+    def t1(self, truth, name):
+        """A metabolite's T1 here in seconds: a per-tissue draw weighted by the grey and the
+        white fractions alone (the CSF holds no metabolites, so its share does not dilute it)."""
+        value = truth.t1[name]
+        if isinstance(value, Tissues):
+            value = value._replace(csf=None)
+        return float(self.resolve(value))
+
     def t2(self, truth, name, tissue=None):
         """A metabolite's T2 here in seconds: a per-tissue draw's in `tissue`, or without one
         the T2 its lines replay under, the mean of the grey and the white matter's (one for
@@ -622,7 +632,7 @@ class Voxel:
             self.scan.engine, self.design(truth),
             WaterSource.system(self._f0_mhz() / self.scan.engine.b0_t),
             float(self.resolve(truth.water.t1_s)), rates,
-            {name: float(self.resolve(truth.t1[name])) for name in rates},
+            {name: self.t1(truth, name) for name in rates},
             b1_scale=round(float(np.mean(self.b1_scale(truth))) / 0.02) * 0.02,
             kept=self.scan._transfer, compiled=self.compiled)
 
@@ -924,7 +934,7 @@ class Voxel:
         echo = self.scan.spurious.fid(self, truth, fids, npoints, dwell_s, start_s)
         if echo is not None:
             fids["spurious"] = echo
-        modulation = np.exp(1j * (2.0 * np.pi * self.offset_hz(truth) * grid
+        modulation = np.exp(1j * (2.0 * np.pi * self.resolve(acquisition.shift_hz) * grid
                                   + np.radians(acquisition.phase_deg)))
         if acquisition.eddy_transient_rad:
             # the phase transient at the FID's start, exp(-t / tau) grown back from 5 ms, scaled
@@ -1444,7 +1454,7 @@ class Voxel:
                     t1, t2, b1, offset = (
                         ops.convert_to_tensor(np.asarray(values, dtype=np.float32))
                         for values in (
-                            [[self.resolve(truth.t1[name]) for name in names]
+                            [[self.t1(truth, name) for name in names]
                              for truth in plain.values()],
                             [[self.t2(truth, name) for name in names]
                              for truth in plain.values()],

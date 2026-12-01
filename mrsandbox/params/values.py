@@ -427,7 +427,9 @@ class Sourced(Value):
 #                                                                                                  #
 #**************************************************************************************************#
 class Tissues(typing.NamedTuple):
-    """A realized grey matter, white matter, CSF triple."""
+    """A realized grey matter, white matter, CSF triple; a CSF of None is a property the CSF
+    does not have (a rate or a relaxation time of the tissue), where 0.0 is an amount it
+    holds none of."""
 
     gm: float
     wm: float
@@ -438,12 +440,13 @@ class Tissues(typing.NamedTuple):
     #**************#
     def weighted(self, fractions):
         """This per-tissue value averaged by a voxel's composition (another Tissues of
-        gm, wm, csf fractions, normalized); an empty voxel falls back to the gm value."""
-        total = fractions.gm + fractions.wm + fractions.csf
+        gm, wm, csf fractions, normalized), over grey and white alone where the CSF has no
+        value (None); an empty voxel falls back to the gm value."""
+        csf = 0.0 if self.csf is None else fractions.csf
+        total = fractions.gm + fractions.wm + csf
         if total <= 0.0:
             return self.gm
-        return (fractions.gm * self.gm + fractions.wm * self.wm
-                + fractions.csf * self.csf) / total
+        return (fractions.gm * self.gm + fractions.wm * self.wm + csf * (self.csf or 0.0)) / total
 
 
 #**************************************************************************************************#
@@ -456,8 +459,8 @@ class Tissues(typing.NamedTuple):
 @dataclasses.dataclass(frozen=True)
 class PerTissue(Value):
     """Grey matter, white matter, and CSF components, each with the usual shorthand
-    (number, 2-tuple range, or Value). Sampling returns a concrete Tissues record,
-    ready to be weighted by the tissue fractions of a voxel."""
+    (number, 2-tuple range, or Value; the CSF's may be None, see Tissues). Sampling returns
+    a concrete Tissues record, ready to be weighted by the tissue fractions of a voxel."""
 
     gm: object
     wm: object
@@ -468,13 +471,15 @@ class PerTissue(Value):
     #**************#
     def __post_init__(self):
         for field in ("gm", "wm", "csf"):
-            object.__setattr__(self, field, Value.of(getattr(self, field)))
+            if getattr(self, field) is not None:
+                object.__setattr__(self, field, Value.of(getattr(self, field)))
 
     #************#
     #   sample   #
     #************#
     def sample(self, rng):
-        return Tissues(gm=self.gm.sample(rng), wm=self.wm.sample(rng), csf=self.csf.sample(rng))
+        return Tissues(gm=self.gm.sample(rng), wm=self.wm.sample(rng),
+                       csf=None if self.csf is None else self.csf.sample(rng))
 
 
 #*************#
@@ -492,7 +497,7 @@ def reading(value):
         return reading(value.value)
     if isinstance(value, (PerTissue, Tissues)):
         parts = [("gm", value.gm), ("wm", value.wm)]
-        if value.csf not in (0.0, Fixed(0.0)):
+        if value.csf not in (None, 0.0, Fixed(0.0)):
             parts.append(("csf", value.csf))
         return ", ".join(f"{name} {reading(part)}" for name, part in parts)
     if isinstance(value, Fixed):
