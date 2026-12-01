@@ -124,12 +124,3 @@ One line per folder; the docstrings hold the rest.
 * `io/` reads and writes Pulseq, reads FSL-MRS sequence descriptions and Siemens sequence simulations (the DSV files of IDEA's simulator) into playable sequences, and reads Philips (data/list, sdat/spar, lab/raw), Siemens (TWIX) and Varian files.
 * `console/` is the virtual scanner console.
 * `backend/` contains the propagator mathematics; `tests/` mirrors the package and asserts the physics.
-
-## Validation
-
-Every physical claim is gated by a test, and the simulation is checked against independent references.
-
-* An in-test complex128 oracle and Clarke's `fsl_denmatsim` (correlation above 0.9999) check the engine. The parity tests need the `externals/denmatsim` submodule (FMRIB's GitLab); without it they skip.
-* Shaped pulses reproduce the bandwidth products of de Graaf's Table 5.1, and analytic laws hold exactly where they should.
-* Numbers calibrated on in vivo data live as records with the exact conditions of their measurement. Only
-  quantities read off raw data enter a record, never what a fitting program reported.
