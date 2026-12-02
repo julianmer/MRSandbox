@@ -8,8 +8,8 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
       - name: Ruff
@@ -36,19 +36,19 @@ jobs:
     env:
       KERAS_BACKEND: ${{ matrix.backend }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # the mrs-database is needed; denmatsim lives on FMRIB's GitLab, which the runners cannot
       # always reach, and its parity tests skip without it
       - name: Submodules
         run: |
           git submodule update --init --depth 1 externals/mrs-database
           git submodule update --init --depth 1 externals/denmatsim || echo "denmatsim unreachable"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       # per-leg keys avoid parallel jobs racing to save one shared cache entry
       - name: Cache simulation resources
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.cache/mrsandbox
           key: mrsandbox-resources-${{ matrix.backend }}-${{ matrix.python }}-v1
