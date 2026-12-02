@@ -558,9 +558,9 @@ class LocalizedSemiLaser(Sequence):
     2.67 ppm for all metabolite acquisitions"); the excitation is a Shinnar-Le Roux 90 of
     their 2.6 ms and 2.6 kHz (linear phase here, asymmetric in theirs, stated) under its
     slice gradient on x, rephased by 0.52 of its moment, the pairs play on y and z. Another
-    field's protocol is a subclass of its own constants (`semi_laser` picks it). Each axis is averaged over its
-    isochromats as soon as its pulses have played (`Projection`, the one-dimensional
-    projection of Zhang et al. 2017), coherence filters on both sides of every
+    field's protocol is a subclass of its own constants (`semi_laser` picks it). Each axis is
+    averaged over its isochromats as soon as its pulses have played (`Projection`, the
+    one-dimensional projection of Zhang et al. 2017), coherence filters on both sides of every
     refocusing pulse select the echo pathway as its crusher pair does (what recovered
     during a delay does not pass), and the ensemble spans `span` voxel edges per axis
     so the profiles' feet and the displaced slabs stay inside it. The echo time runs

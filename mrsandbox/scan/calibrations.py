@@ -310,13 +310,6 @@ MM_MEASURED_LEVEL_3T = Calibration(
     note="the median of the three ratios; Big GABA's 27 mL PRESS voxel may hold lipid at 0.9 ppm",
 )
 
-#***************#
-#   catalogue   #
-#***************#
-# the typed records in use: what no cohort row of the package covers (scan.cohort pooled serves
-# every leaf the cohorts hold readings of). A record serves the scanner presets it names; the
-# first record of a leaf is the fallback for every other scanner, and a scan's header says where
-# it departs from the record it got (`Calibration.departures`)
 #****************************#
 #   magnetization transfer   #
 #****************************#
@@ -368,41 +361,6 @@ TRANSFER_BACON_2026 = tuple(
              "or timing, open")
     for names, (peak, values) in TRANSFER_RATES.items() for name in names)
 
-CALIBRATIONS = (CREATINE_THREE_DATASETS_3T, *TRANSFER_BACON_2026)
-
-
-
-def calibrations(scanner=None, records=(), channels=None, subject=None, within=()):
-    """{leaf: Calibration} for a hardware.Scanner (or a preset name): for every leaf the
-    package's cohorts hold readings of, the rows pooled under the scanner's conditions
-    (scan.cohort.pooled; `channels` the receive array's count, `subject` the person's
-    traits, a healthy adult unless named, `within` the population's cohorts and subjects,
-    every row unless named); for the others the typed record that names its
-    preset, else the leaf's fallback, one inverted under an earlier twin withheld (stale).
-    `records` are the scanner's own (scan.profile) and outrank all."""
-    from mrsandbox.hardware.scanners import Scanner
-    from mrsandbox.scan import cohort
-
-    name = getattr(scanner, "name", scanner)
-    typed = [record for record in CALIBRATIONS if not stale(record)]
-    chosen = {}
-    for record in typed:
-        if record.fallback:
-            chosen.setdefault(record.leaf, record)
-    for record in typed:
-        if name in record.presets:
-            chosen[record.leaf] = record
-    if scanner is not None:
-        hardware = scanner if isinstance(scanner, Scanner) else Scanner.preset(scanner)
-        for leaf in cohort.leaves():
-            record = cohort.pooled(leaf, hardware, channels, within=within, subject=subject)
-            if record is not None:
-                chosen[leaf] = record
-    chosen.update({record.leaf: record for record in records if serves(record)})
-    return chosen
-
-
-
 
 # the Prisma under conditions far from the COWS rows' (the unedited sub-experiment of HERMES at
 # TE 80 in a lateral temporal voxel): the reading leans on the NAA T2 prior there and the twin is
@@ -439,6 +397,54 @@ NOISE_DS007806_PRISMA_3T = Calibration(
     note="a check of what the Prisma's record carries: not to TE 80 in a lateral voxel",
 )
 
+
+#***************#
+#   catalogue   #
+#***************#
+# the typed records in use: what no cohort row of the package covers (scan.cohort pooled serves
+# every leaf the cohorts hold readings of). A record serves the scanner presets it names; the
+# first record of a leaf is the fallback for every other scanner, and a scan's header says where
+# it departs from the record it got (`Calibration.departures`)
+CALIBRATIONS = (CREATINE_THREE_DATASETS_3T, *TRANSFER_BACON_2026)
+
+
+#******************#
+#   calibrations   #
+#******************#
+def calibrations(scanner=None, records=(), channels=None, subject=None, within=()):
+    """{leaf: Calibration} for a hardware.Scanner (or a preset name): for every leaf the
+    package's cohorts hold readings of, the rows pooled under the scanner's conditions
+    (scan.cohort.pooled; `channels` the receive array's count, `subject` the person's
+    traits, a healthy adult unless named, `within` the population's cohorts and subjects,
+    every row unless named); for the others the typed record that names its
+    preset, else the leaf's fallback, one inverted under an earlier twin withheld (stale).
+    `records` are the scanner's own (scan.profile) and outrank all, a failed or stale one
+    aside (`serves`)."""
+    from mrsandbox.hardware.scanners import Scanner
+    from mrsandbox.scan import cohort
+
+    name = getattr(scanner, "name", scanner)
+    typed = [record for record in CALIBRATIONS if not stale(record)]
+    chosen = {}
+    for record in typed:
+        if record.fallback:
+            chosen.setdefault(record.leaf, record)
+    for record in typed:
+        if name in record.presets:
+            chosen[record.leaf] = record
+    if scanner is not None:
+        hardware = scanner if isinstance(scanner, Scanner) else Scanner.preset(scanner)
+        for leaf in cohort.leaves():
+            record = cohort.pooled(leaf, hardware, channels, within=within, subject=subject)
+            if record is not None:
+                chosen[leaf] = record
+    chosen.update({record.leaf: record for record in records if serves(record)})
+    return chosen
+
+
+#******************************#
+#   checks, hardware, models   #
+#******************************#
 # records read the same way under other conditions, kept to test what carries a number there
 CHECKS = (COIL_OWN_NOISE_PHILIPS_3T, COIL_OWN_NOISE_SIEMENS_PHANTOM_3T,
           NOISE_DS007806_PRISMA_3T)

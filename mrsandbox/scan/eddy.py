@@ -24,6 +24,7 @@ import copy
 import numpy as np
 import scipy.signal
 
+from mrsandbox.database.nuclei import GAMMA_MHZ_PER_T
 from mrsandbox.sequences.events import InducedKick, ShapedPulse
 from mrsandbox.sequences.timeline import event_spans, gradient_waveforms
 
@@ -81,7 +82,7 @@ def exponential_response(taus_s, b0_hz_per_mt_m, linear_fractions, tr_s=None):
 #*******************#
 #   induced phase   #
 #*******************#
-def induced_phase(sequence, scanner, response, until_s, gamma_mhz_t=42.5774785,
+def induced_phase(sequence, scanner, response, until_s, gamma_mhz_t=GAMMA_MHZ_PER_T["1H"],
                   bandwidth_hz=INDUCED_BANDWIDTH_HZ):
     """The phase the fields a design's gradients induce build up on the timeline
     (TIME_STEP_S) out to `until_s`: (t, cycles, moments) with `cycles` the B0 term's
@@ -106,7 +107,7 @@ def induced_phase(sequence, scanner, response, until_s, gamma_mhz_t=42.5774785,
     return t, cycles, moments
 
 
-def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=42.5774785):
+def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA_MHZ_PER_T["1H"]):
     """The design with the phase its own gradients induce before the readout, at a
     voxel `position_mm` from the isocentre: the fields' integrals, the B0 term plus
     the first-order terms at the voxel as uniform cycles and the first-order terms as
@@ -145,7 +146,7 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=42.57
 #   readout kernel   #
 #********************#
 def readout_kernel(sequence, scanner, position_mm, size_mm, npoints, dwell_s, response,
-                   gamma_mhz_t=42.5774785, start_s=0.0):
+                   gamma_mhz_t=GAMMA_MHZ_PER_T["1H"], start_s=0.0):
     """The complex kernel the induced fields put on a voxel's FID, sampled at the
     readout's points: exp(i 2 pi phi(t)) with phi the integral from the readout's
     start of the B0 term plus the first-order terms times the voxel position (mm from

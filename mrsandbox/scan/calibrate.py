@@ -6,12 +6,13 @@
 #                                                                                                  #
 # Created: 19/09/26                                                                                #
 #                                                                                                  #
-# Purpose: A scanner's own data in, a calibration record out: the single-transient NAA signal to   #
-#          noise ratio off raw data and the noise level of the virtual scan that reproduces it,    #
-#          the noise covariance of a receive array's channels, the tissue water's T2 off a series  #
-#          of water references over the echo time, a metabolite's diffusivity off a series over    #
-#          the b-value, and the macromolecules' level off the 0.9 ppm peak of a short-echo run     #
-#          (scan.calibrations).                                                                    #
+# Purpose: A scanner's own data in, a calibration record out (scan.calibrations): the              #
+#          single-transient signal to noise ratio and the noise level that reproduces it, the      #
+#          averaged spectrum's NAA width and creatine, the residual water, the receiver delay,     #
+#          the leaked water and the eddy transient, the receiver's filter, the channels' noise     #
+#          covariance, the macromolecules' level off the 0.9 ppm peak, a phantom's T2, the tissue  #
+#          water's and a metabolite's T2 off echo time series, a metabolite's diffusivity off a    #
+#          b-value series, a task's effects over a functional run, and a gradient's response.      #
 #                                                                                                  #
 ####################################################################################################
 
@@ -26,6 +27,7 @@ import numpy as np
 import scipy.optimize
 from keras import ops
 
+from mrsandbox.database.nuclei import GAMMA_MHZ_PER_T
 from mrsandbox.hardware.receiver import Receiver
 from mrsandbox.params.values import Tissues
 from mrsandbox.phantom.macromolecules import _echo_time_s
@@ -154,8 +156,6 @@ def _registered(fids, dwell_s, f0_mhz, span_s=0.2):
     squares (spectral registration, Near et al. 2015, Magn Reson Med 73:44). The readings of
     the line and the noise then hold the scanner's own, and the run's drift and jitter are
     left to the run's settings, which play them."""
-    import scipy.optimize
-
     n = min(fids.shape[0], int(round(span_s / dwell_s)))
     t = np.arange(fids.shape[0]) * dwell_s
     sign, _, _ = _axis(fids.mean(axis=1), dwell_s, f0_mhz, WATER_PPM)
@@ -197,8 +197,8 @@ def _lines(fid, dwell_s, f0_mhz, carrier_ppm):
 def _exponentials(fid, dwell_s, order=20):
     """The complex exponentials in a FID's start, the state space way of HLSVD (Kung's
     Hankel SVD): (frequencies in Hz, dampings in 1/s, complex amplitudes at t = 0) of
-    `order` components fitted to the first half of `fid` in a Hankel matrix; the residual
-    water records are read with it."""
+    `order` components fitted to the whole of `fid` in a Hankel matrix of half its length's
+    rows; the residual water records are read with it."""
     x = np.asarray(fid, dtype=np.complex128)
     n = x.size
     m = n // 2
@@ -264,6 +264,18 @@ def _raw(source, water=False, numbered=False):
     read = (x[:, :, kept], float(image.header["pixdim"][4]),
             float(extension["SpectrometerFrequency"][0]), header)
     return read + (np.flatnonzero(kept),) if numbered else read
+
+
+#*************#
+#   scanner   #
+#*************#
+def _scanner(header, f0_mhz):
+    """The scanner a reading's record names: what the file's header says, the field its
+    frequency gives."""
+    return {"vendor": str(header.get("Manufacturer", "")).lower() or None,
+            "model": header.get("ManufacturersModelName"),
+            "software": header.get("SoftwareVersions"),
+            "field_t": round(f0_mhz / GAMMA_MHZ_PER_T["1H"], 2)}
 
 
 #**********#
@@ -489,10 +501,7 @@ class NoiseReading:
                                    "implied_value": round(apodized, 2)},
                       "twin_held_at": dict(held or {}), "twin": TWIN_VERSION},
             source={"dataset": dataset, "citation": citation, "url": url},
-            scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                     "model": self.header.get("ManufacturersModelName"),
-                     "software": self.header.get("SoftwareVersions"),
-                     "field_t": round(self.f0_mhz / 42.5774785, 2)},
+            scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
                       "family": type(sequence).__name__, "te_s": self.header.get("EchoTime"),
@@ -634,10 +643,7 @@ class SpectrumReading:
                     f"the twin without broadening ({bare:.1f} Hz) is already as wide as the "
                     f"measured line ({self.naa_fwhm_hz:.1f} Hz)"),
             source={"dataset": dataset, "citation": citation, "url": url},
-            scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                     "model": self.header.get("ManufacturersModelName"),
-                     "software": self.header.get("SoftwareVersions"),
-                     "field_t": round(self.f0_mhz / 42.5774785, 2)},
+            scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
                       "family": type(sequence).__name__, "te_s": self.header.get("EchoTime")},
@@ -875,10 +881,7 @@ class WaterSeriesReading:
                       "tissue_t2_ms": {"gm": round(1e3 * t2.gm, 1), "wm": round(1e3 * t2.wm, 1)},
                       "twin": TWIN_VERSION},
             source={"dataset": dataset, "citation": citation, "url": url},
-            scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                     "model": self.header.get("ManufacturersModelName"),
-                     "software": self.header.get("SoftwareVersions"),
-                     "field_t": round(self.f0_mhz / 42.5774785, 2)},
+            scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or "/".join(designs),
                       "family": "/".join(designs), "te_s": self.te_s,
@@ -1124,10 +1127,7 @@ class MetaboliteSeriesReading:
                           "water_apparent_t2_ms": round(1e3 * self.water.apparent_t2_s, 1),
                           "twin": TWIN_VERSION},
                 source={"dataset": dataset, "citation": citation, "url": url},
-                scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                         "model": self.header.get("ManufacturersModelName"),
-                         "software": self.header.get("SoftwareVersions"),
-                         "field_t": round(self.f0_mhz / 42.5774785, 2)},
+                scanner=_scanner(self.header, self.f0_mhz),
                 coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
                 sequence={"name": self.header.get("SequenceName") or "/".join(designs),
                           "family": "/".join(designs), "te_s": self.te_s,
@@ -1324,11 +1324,7 @@ class DiffusionSeriesReading:
                                   "model": str(voxel.scan.params.diffusion.model),
                                   "twin": TWIN_VERSION},
                         source={"dataset": dataset, "citation": citation, "url": url},
-                        scanner={"vendor": str(self.header.get("Manufacturer", "")).lower()
-                                 or None,
-                                 "model": self.header.get("ManufacturersModelName"),
-                                 "software": self.header.get("SoftwareVersions"),
-                                 "field_t": round(self.f0_mhz / 42.5774785, 2)},
+                        scanner=_scanner(self.header, self.f0_mhz),
                         coil={"channels": (self.coils,),
                               "name": self.header.get("ReceiveCoilName")},
                         sequence={"name": self.header.get("SequenceName") or "/".join(designs),
@@ -1470,10 +1466,7 @@ class MacromoleculeReading:
                       "twin_lipid_share": round(lipid, 3), "twin_held_at": dict(held or {}),
                       "twin": TWIN_VERSION},
             source={"dataset": dataset, "citation": citation, "url": url},
-            scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                     "model": self.header.get("ManufacturersModelName"),
-                     "software": self.header.get("SoftwareVersions"),
-                     "field_t": round(self.f0_mhz / 42.5774785, 2)},
+            scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
                       "family": type(sequence).__name__, "te_s": self.header.get("EchoTime", te_s),
@@ -1559,7 +1552,7 @@ class CovarianceReading:
         header = {key: extension[key] for key in HEADER if extension.get(key) not in (None, "")}
         # the field the scanner's frequency gives, under the ISMRMRD header's name
         header["systemFieldStrength_T"] = round(extension["SpectrometerFrequency"][0]
-                                                / 42.5774785, 2)
+                                                / GAMMA_MHZ_PER_T["1H"], 2)
         reading = cls.from_arrays(data[start:], header=header)
         # a signal that still rings there is one mode shared by every channel (an unsuppressed
         # phantom's water), far above what a loaded array's noise shares
@@ -1981,7 +1974,7 @@ class TaskReading:
         blocks = {"rest": response < 0.05, "task": response > 0.5}
         sign, _, hz = _axis(fids.mean(axis=1), dwell_s, f0_mhz, WATER_PPM)
         window = np.exp(-np.pi * apodization_hz * np.arange(n) * dwell_s)
-        ppm = WATER_PPM + sign * np.fft.fftshift(np.fft.fftfreq(16 * n, dwell_s)) / f0_mhz
+        ppm = WATER_PPM + sign * hz / f0_mhz
         areas = {}
         for block, inside in blocks.items():
             spectrum = np.fft.fftshift(np.fft.fft(fids[:, inside].mean(axis=1) * window, 16 * n))
@@ -2022,10 +2015,7 @@ class TaskReading:
                       "task_transients": self.task_transients,
                       "rest_transients": self.rest_transients},
             source={"dataset": dataset, "citation": citation, "url": url},
-            scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                     "model": self.header.get("ManufacturersModelName"),
-                     "software": self.header.get("SoftwareVersions"),
-                     "field_t": round(self.f0_mhz / 42.5774785, 2)},
+            scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
                       "family": type(sequence).__name__, "te_s": self.header.get("EchoTime"),
@@ -2201,10 +2191,7 @@ class WaterReading:
         sequence = voxel.scan.sequence
         return dict(
             source={"dataset": dataset, "citation": citation, "url": url},
-            scanner={"vendor": str(self.header.get("Manufacturer", "")).lower() or None,
-                     "model": self.header.get("ManufacturersModelName"),
-                     "software": self.header.get("SoftwareVersions"),
-                     "field_t": round(self.f0_mhz / 42.5774785, 2)},
+            scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
                       "family": type(sequence).__name__,

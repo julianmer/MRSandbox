@@ -402,7 +402,7 @@ class Voxel:
         shift = np.float32(self.water_shift_hz(truth))
         of = lambda leaf, part: getattr(leaf, part) if part and isinstance(leaf, Tissues) else leaf
         return [((w_freqs - shift,
-                  w_amps * np.complex64(faded(of(truth.diffusion.water, part), kurtosis=of(
+                  w_amps * float(faded(of(truth.diffusion.water, part), kurtosis=of(
                       truth.diffusion.water_kurtosis, part)) * transferred),
                   1.0 / (np.pi * t2_s), 0.0), part) for w_freqs, w_amps, t2_s, part in water]
 
@@ -480,7 +480,7 @@ class Voxel:
         if lipid is not None:
             l_freqs, l_amps = lipid
             groups[("lipids", gauss_hz)] = [
-                (l_freqs, l_amps * np.complex64(faded(truth.diffusion.lipids)),
+                (l_freqs, l_amps * float(faded(truth.diffusion.lipids)),
                  1.0 / (np.pi * truth.lipids.t2_s), 0.0)]
         mm = self.scan.mm.lines(engine, sequence, self, truth, f0_mhz)
         if mm is not None:
@@ -854,9 +854,9 @@ class Voxel:
                 fids["metabolites"] = ready
             if ready is not None and held.get(("every source", npoints, float(dwell_s), start_s)):
                 for name in ("water", "oov", "lipids", "mm", "downfield"):
-                    if (name, npoints, float(dwell_s), start_s) in [
-                            key[1:] for key in held if key[0] == "fid"]:
-                        fids[name] = held[("fid", name, npoints, float(dwell_s), start_s)]
+                    key = ("fid", name, npoints, float(dwell_s), start_s)
+                    if key in held:
+                        fids[name] = held[key]
                 grouped = {}
             else:
                 grouped = self._grouped(truth, metabolites=basis is None and ready is None)
@@ -1577,8 +1577,6 @@ class Voxel:
                                                                                  start_s + grid)
                         at = (id(truth), ("fid", name, n, float(dwell), start_s))
                         made[at] = (truth, made[at][1] + fid if at in made else fid)
-            for truth, key in made.values():
-                pass
             for (_, key), (truth, fid) in made.items():
                 self._lines_cache(truth)[key] = fid
             for truth, _, _ in members:

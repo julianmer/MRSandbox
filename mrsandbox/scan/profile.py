@@ -20,6 +20,7 @@ import json
 
 import numpy as np
 
+from mrsandbox.database.nuclei import GAMMA_MHZ_PER_T
 from mrsandbox.hardware import CoilArray, Loop, Receiver, Scanner
 from mrsandbox.resources.girf import GIRF
 from mrsandbox.scan.calibrate import (CovarianceReading, MacromoleculeReading, NoiseReading,
@@ -121,8 +122,9 @@ class ScannerProfile:
         interleaved = reference is None and _raw(source, water=True)[0].shape[2] > 0
         transients, _, f0_mhz, header = _raw(source)
         # the receiver's own noise samples under the file's scanner
+        field_t = round(f0_mhz / GAMMA_MHZ_PER_T["1H"], 2)
         covariance = (CovarianceReading.from_arrays(noise, header={
-                          **header, "systemFieldStrength_T": round(f0_mhz / 42.5774785, 2)})
+                          **header, "systemFieldStrength_T": field_t})
                       if noise is not None
                       else None if array is None else CovarianceReading.from_nifti(source))
         return cls.from_readings(

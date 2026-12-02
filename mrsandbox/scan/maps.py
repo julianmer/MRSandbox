@@ -136,14 +136,18 @@ def _fsl(*names):
     import shutil
 
     tools = {name: shutil.which(name) or shutil.which(
-                 name, path=os.path.expandvars("$FSLDIR/bin") + os.pathsep
-                 + os.path.expanduser("~/fsl/share/fsl/bin"))
+                 name, path=os.pathsep.join(os.path.expanduser(folder) for folder in (
+                     os.path.expandvars("$FSLDIR/bin"), "~/fsl/bin", "~/fsl/share/fsl/bin")))
              for name in names}
     if None in tools.values():
-        raise RuntimeError("FSL's " + ", ".join(names) + " are needed to segment an image "
-                           "(fsl.fmrib.ox.ac.uk); or give the three tissue maps")
-    environment = {**os.environ, "FSLOUTPUTTYPE": "NIFTI_GZ", "FSLDIR": os.environ.get(
-        "FSLDIR", str(pathlib.Path(next(iter(tools.values()))).parents[3]))}
+        raise RuntimeError("FSL's " + ", ".join(names) + " are needed here "
+                           "(fsl.fmrib.ox.ac.uk); FSL is no dependency of the package")
+    # the folder above the tools' bin, above share/fsl where a newer install keeps them there
+    home = pathlib.Path(next(iter(tools.values()))).parents[1]
+    if home.name == "fsl" and home.parent.name == "share":
+        home = home.parents[1]
+    environment = {**os.environ, "FSLOUTPUTTYPE": "NIFTI_GZ",
+                   "FSLDIR": os.environ.get("FSLDIR", str(home))}
     return tools, environment
 
 

@@ -6,10 +6,12 @@
 #                                                                                                  #
 # Created: 27/09/26                                                                                #
 #                                                                                                  #
-# Purpose: What a run's recordings say of the subject over the transients, read off any scan that  #
-#          has them: the breathing and the heart from a physiological trace (a belt and a pulse    #
-#          oximeter, as BIDS ships them), the head's motion from a 4D image series registered      #
-#          volume by volume (the same subject under an image and a spectrum).                      #
+# Purpose: What a run's recordings say of the scanner and the subject over the transients, read    #
+#          off any scan that has them: the drift, wander, jitters, breathing and motion events     #
+#          from the transients' own tracks, the breathing and the heart from a physiological       #
+#          trace (a belt and a pulse oximeter, as BIDS ships them), the head's motion from a 4D    #
+#          image series registered volume by volume (the same subject under an image and a         #
+#          spectrum).                                                                              #
 #                                                                                                  #
 ####################################################################################################
 
@@ -20,14 +22,13 @@ import dataclasses
 import datetime
 import gzip
 import json
-import os
 import pathlib
-import shutil
 import subprocess
 import tempfile
 
 import numpy as np
 
+from mrsandbox.database.nuclei import GAMMA_MHZ_PER_T
 from mrsandbox.scan.calibrations import Calibration
 
 #***************#
@@ -40,22 +41,10 @@ BANDS = {"respiratory": (0.1, 0.6), "cardiac": (0.6, 2.5)}
 EVENT_MM, HEAD_MM = 0.5, 50.0
 
 
-def _rate(trace, sampling_hz, band):
-    """The dominant frequency of a trace inside `band`, the trace detrended by a cubic."""
-    x = np.asarray(trace, dtype=float)
-    x = x - np.polyval(np.polyfit(np.arange(x.size), x, 3), np.arange(x.size))
-    frequencies = np.fft.rfftfreq(x.size, 1.0 / sampling_hz)
-    power = np.abs(np.fft.rfft(x)) ** 2
-    inside = (frequencies > band[0]) & (frequencies < band[1])
-    if not inside.any():
-        raise ValueError(f"the trace is too short for a rate between {band[0]} and {band[1]} Hz")
-    return float(frequencies[inside][power[inside].argmax()])
-
-
 def _conditions(header, dataset, citation, url, what):
     field = header.get("MagneticFieldStrength")
     if field is None and header.get("SpectrometerFrequency"):
-        field = round(float(header["SpectrometerFrequency"]) / 42.5774785, 2)
+        field = round(float(header["SpectrometerFrequency"]) / GAMMA_MHZ_PER_T["1H"], 2)
     return dict(source={"dataset": dataset, "citation": citation, "url": url},
                 scanner={"vendor": str(header.get("Manufacturer", "")).lower() or None,
                          "model": header.get("ManufacturersModelName"),
@@ -100,9 +89,20 @@ class PhysioReading:
     @classmethod
     def from_arrays(cls, traces, sampling_hz, header=None):
         """`traces` {"respiratory": ..., "cardiac": ...} (either may be missing) sampled at
-        `sampling_hz`."""
-        rates = {name: _rate(traces[name], sampling_hz, BANDS[name])
-                 for name in BANDS if name in traces}
+        `sampling_hz`. A rate is the trace's dominant frequency inside its band, the trace
+        detrended by a cubic."""
+        rates = {}
+        for name, (low, high) in BANDS.items():
+            if name not in traces:
+                continue
+            x = np.asarray(traces[name], dtype=float)
+            x = x - np.polyval(np.polyfit(np.arange(x.size), x, 3), np.arange(x.size))
+            frequencies = np.fft.rfftfreq(x.size, 1.0 / sampling_hz)
+            power = np.abs(np.fft.rfft(x)) ** 2
+            inside = (frequencies > low) & (frequencies < high)
+            if not inside.any():
+                raise ValueError(f"the trace is too short for a rate between {low} and {high} Hz")
+            rates[name] = float(frequencies[inside][power[inside].argmax()])
         length = max(len(trace) for trace in traces.values())
         return cls(resp_hz=rates.get("respiratory"), cardiac_hz=rates.get("cardiac"),
                    duration_s=length / float(sampling_hz), header=dict(header or {}))
@@ -217,18 +217,13 @@ class MotionReading:
             import nibabel as nib
 
             tr_s = float(nib.load(str(path)).header.get_zooms()[3])
-        tool = shutil.which("mcflirt") or shutil.which(
-            "mcflirt", path=os.path.expandvars("$FSLDIR/bin") + os.pathsep
-            + os.path.expanduser("~/fsl/bin") + os.pathsep
-            + os.path.expanduser("~/fsl/share/fsl/bin"))
-        if tool is None:
-            raise RuntimeError("FSL's mcflirt is needed to register a series volume by volume "
-                               "(fsl.fmrib.ox.ac.uk)")
+        from mrsandbox.scan.maps import _fsl
+
+        tools, environment = _fsl("mcflirt")
         with tempfile.TemporaryDirectory() as work:
-            environment = {**os.environ, "FSLOUTPUTTYPE": "NIFTI_GZ",
-                           "FSLDIR": os.environ.get("FSLDIR", str(pathlib.Path(tool).parents[1]))}
             done = subprocess.run(
-                [tool, "-in", str(path), "-out", f"{work}/mc", "-plots", "-refvol", "0"],
+                [tools["mcflirt"], "-in", str(path), "-out", f"{work}/mc", "-plots",
+                 "-refvol", "0"],
                 capture_output=True, text=True, env=environment)
             if done.returncode != 0:
                 raise RuntimeError(f"mcflirt failed: {(done.stderr or done.stdout).strip()[-200:]}")
@@ -336,7 +331,7 @@ class RunReading:
 
         field_t = dict(header or {}).get("MagneticFieldStrength")
         x = _combined(np.asarray(data), dwell_s=dwell_s,                  # (npoints, transients)
-                      f0_mhz=None if field_t is None else 42.5774785 * float(field_t))
+                      f0_mhz=None if field_t is None else GAMMA_MHZ_PER_T["1H"] * float(field_t))
         if x.shape[1] < 8:
             raise ValueError("a run reading needs at least eight transients apart")
         n = min(x.shape[0], int(round(window_s / dwell_s)))
@@ -371,9 +366,9 @@ class RunReading:
         tr_s = tr_s if tr_s is not None else header.get("RepetitionTime")
         if not tr_s:
             raise ValueError("the file states no RepetitionTime: pass tr_s")
+        field_t = round(f0_mhz / GAMMA_MHZ_PER_T["1H"], 2)
         return cls.from_arrays(x, dwell_s, float(tr_s),
-                               {**header, "MagneticFieldStrength": round(f0_mhz / 42.5774785, 2)},
-                               places=places)
+                               {**header, "MagneticFieldStrength": field_t}, places=places)
 
     #****************#
     #   the tracks   #

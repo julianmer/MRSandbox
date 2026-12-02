@@ -34,7 +34,7 @@ from mrsandbox.scan.profile import ScannerProfile
 # fetches them from there on first use (resources.cohorts names them)
 COHORTS = pathlib.Path(__file__).resolve().parents[2] / "data" / "cohorts"
 # the operator's own cohorts, joined to the pool beside the package's (Cohort.save a cohort
-# here and it is pooled and listed; forget() in a running process)
+# here and it is pooled and listed; package.cache_clear() and forget() in a running process)
 OWN = pathlib.Path.home() / "MRSandbox" / "cohorts"
 # how far a row's field may sit from the scanner's and still be its field (the Siemens 3 T run
 # at 2.89)
@@ -433,14 +433,15 @@ def _clusters(groups):
 #************#
 def forget():
     """Drop what was pooled and matched so far: for a test that stands in another database, or
-    a package whose cohorts were rebuilt in this process."""
+    a package whose cohorts were rebuilt in this process (package.cache_clear() first, so
+    the cohorts themselves load again)."""
     _pooled.cache_clear()
     _holding.cache_clear()
     _withheld.cache_clear()
 
 
 def pooled(leaf, scanner, channels=None, within=(), subject=None, method=None):
-    """See _pool: the same, computed once per leaf, conditions and database (the package's
+    """See _pooled: the same, computed once per leaf, conditions and database (the package's
     rows do not change; a database stood in for it, as a test does, is another key).
     `subject` names the person's traits asked, over the healthy adult (ADULT) it leaves
     unnamed; a trait asked as None asks nothing of it, a number of a trait in NEAR asks for
@@ -458,15 +459,10 @@ def pooled(leaf, scanner, channels=None, within=(), subject=None, method=None):
 
 @functools.lru_cache(maxsize=4096)
 def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, database):
-    scanner = type("Asked", (), {"b0_t": b0_t, "vendor": vendor, "model": model})
-    return _pool(leaf, scanner, channels, within, dict(subject), methods)
-
-
-def _pool(leaf, scanner, channels=None, within=(), subject=None, methods=None):
-    """The Calibration of `leaf` for `scanner` (a hardware.Scanner) pooled over the package's
-    cohort rows read under its conditions: the median over subjects is the value, their
-    5th to 95th percentile the prior (the range over fewer than five, one row's own prior
-    alone). The conditions are as specific as the scanner is: its field, its vendor and
+    """The Calibration of `leaf` for the scanner of `b0_t`, `vendor` and `model` pooled over
+    the package's cohort rows read under its conditions: the median over subjects is the
+    value, their 5th to 95th percentile the prior (the range over fewer than five, one row's
+    own prior alone). The conditions are as specific as the scanner is: its field, its vendor and
     model where it states them, `methods` the measurement methods asked of the rows (None
     any), and `channels`, the receive array's count, where given and the leaf is the
     receive chain's (RECEIVE); a row the subject carries is also asked of the person's
@@ -479,7 +475,8 @@ def _pool(leaf, scanner, channels=None, within=(), subject=None, methods=None):
     names the cohorts whose rows alone are pooled (one dataset as the scanner's
     calibration) and the (cohort, subject) pairs a population keeps; empty pools them all.
     None when no row of the leaf is there."""
-    subject = subject or {}
+    scanner = type("Asked", (), {"b0_t": b0_t, "vendor": vendor, "model": model})
+    subject = dict(subject)
     found = [(cohort.name, member, record)
              for cohort in package() for member in cohort.members
              if not within or cohort.name in within or (cohort.name, member.subject) in within

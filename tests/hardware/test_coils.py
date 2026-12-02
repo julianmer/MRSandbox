@@ -180,6 +180,14 @@ class TestNoiseByPlace:
         bare = CoilArray.helmet().loaded(own_noise=0.0).noise_resistance
         assert abs((np.abs(bare) - np.eye(32)).max(axis=1).mean() - 0.61) < 0.03
 
+    def test_the_loaded_arrays_own_noise_is_its_record(self):
+        import inspect
+
+        from mrsandbox.scan.calibrations import HARDWARE
+
+        default = inspect.signature(CoilArray.loaded).parameters["own_noise"].default
+        assert default == HARDWARE["coils.loaded.own_noise"].value
+
     def test_calibration_sets_the_reference_and_the_depth_is_noisier(self):
         helmet = CoilArray.helmet().loaded().calibrated(self.REFERENCE)
         assert abs(helmet.noise_gain(self.REFERENCE) - 1.0) < 1e-6

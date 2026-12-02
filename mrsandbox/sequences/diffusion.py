@@ -6,10 +6,10 @@
 #                                                                                                  #
 # Created: 09/09/26                                                                                #
 #                                                                                                  #
-# Purpose: The diffusion weighting a sequence's own gradient events build up, following the dMRS  #
-#          consensus (Ligneul et al. 2024, MRM 91:860): the b-matrix from the squared accumulated #
-#          gradient moments, crushers and their cross terms included by construction, and the     #
-#          powder-averaged decay of randomly oriented cylinders (the sticks at zero radius) under #
+# Purpose: The diffusion weighting a sequence's own gradient events build up, following the dMRS   #
+#          consensus (Ligneul et al. 2024, MRM 91:860): the b-matrix from the squared accumulated  #
+#          gradient moments, crushers and their cross terms included by construction, and the      #
+#          powder-averaged decay of randomly oriented cylinders (the sticks at zero radius) under  #
 #          those kicks, so standard sequences come out slightly diffusion weighted, as on a        #
 #          scanner, and a dMRS design decays as the consensus's minimal model says.                #
 #                                                                                                  #

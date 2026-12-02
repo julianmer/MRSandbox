@@ -50,33 +50,37 @@ class TestParadigm:
         assert np.all(np.diff(course[30:50]) >= 0.0) and np.all(np.diff(course[50:80]) <= 0.0)
 
 
+#**************#
+#   task run   #
+#**************#
+@pytest.fixture(scope="module")
+def run():
+    # a still scanner and subject, the metabolites alone (no macromolecules, lipids or
+    # downfield peaks under the bands), the levels alone moving: lactate a fifth up and
+    # glutamate a twentieth at the plateau, reached within a transient; eight transients of
+    # rest, then sixteen of task
+    courses = ("Lac", "Glu", "GABA", "Asp", "Glc", "GSH", "Gln", "Gly", "NAA", "Ins")
+    params = QUIET | Params(fmrs=dict(effect=dict({name: 0.0 for name in courses},
+                                                  Lac=0.2, Glu=0.05),
+                                      rise_s={name: 0.1 for name in courses},
+                                      decay_s={name: 0.1 for name in courses},
+                                      bold_hz_per_t=0.0, bold_s=0.1, bold_amplitude=0.0))
+    room = Multiplex(Brain.load("icbm152"), Scanner.preset("generic_3t"),
+                     {"scan": Press(te1_s=0.011, te2_s=0.019, tr_s=1.0)}, params=params,
+                     mm=NoMM(), lipids=NoLipids(), downfield=NoDownfield())
+    paradigm = Paradigm.blocks(rest_s=8.0, task_s=16.0)
+    data = room.transients((10.0, -20.0, 5.0), 20.0, 24, tr_s=1.0, seed=3, npoints=1024,
+                           dwell_s=1.0 / 2000.0, synthesis=STILL, paradigm=paradigm)
+    plain = room.transients((10.0, -20.0, 5.0), 20.0, 24, tr_s=1.0, seed=3, npoints=1024,
+                            dwell_s=1.0 / 2000.0, synthesis=STILL)
+    return data, plain, paradigm
+
+
 #**************************************************************************************************#
 #                                       Class TestTaskRun                                          #
 #**************************************************************************************************#
 @pytest.mark.render
 class TestTaskRun:
-
-    @pytest.fixture(scope="class")
-    def run(self):
-        # a still scanner and subject, the metabolites alone (no macromolecules, lipids or
-        # downfield peaks under the bands), the levels alone moving: lactate a fifth up and
-        # glutamate a twentieth at the plateau, reached within a transient; eight transients of
-        # rest, then sixteen of task
-        courses = ("Lac", "Glu", "GABA", "Asp", "Glc", "GSH", "Gln", "Gly", "NAA", "Ins")
-        params = QUIET | Params(fmrs=dict(effect=dict({name: 0.0 for name in courses},
-                                                      Lac=0.2, Glu=0.05),
-                                          rise_s={name: 0.1 for name in courses},
-                                          decay_s={name: 0.1 for name in courses},
-                                          bold_hz_per_t=0.0, bold_s=0.1, bold_amplitude=0.0))
-        room = Multiplex(Brain.load("icbm152"), Scanner.preset("generic_3t"),
-                         {"scan": Press(te1_s=0.011, te2_s=0.019, tr_s=1.0)}, params=params,
-                         mm=NoMM(), lipids=NoLipids(), downfield=NoDownfield())
-        paradigm = Paradigm.blocks(rest_s=8.0, task_s=16.0)
-        data = room.transients((10.0, -20.0, 5.0), 20.0, 24, tr_s=1.0, seed=3, npoints=1024,
-                               dwell_s=1.0 / 2000.0, synthesis=STILL, paradigm=paradigm)
-        plain = room.transients((10.0, -20.0, 5.0), 20.0, 24, tr_s=1.0, seed=3, npoints=1024,
-                                dwell_s=1.0 / 2000.0, synthesis=STILL)
-        return data, plain, paradigm
 
     def test_the_header_holds_the_task_and_the_courses(self, run):
         data, plain, paradigm = run

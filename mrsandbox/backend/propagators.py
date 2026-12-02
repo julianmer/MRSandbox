@@ -66,9 +66,9 @@ class Backend:
 
         return mapped
 
-    #**************#
+    #***************#
     #   is tracer   #
-    #**************#
+    #***************#
     @staticmethod
     def is_tracer(x):
         """True while `x` is being traced by a jax transformation (a jit, a vmap), False
