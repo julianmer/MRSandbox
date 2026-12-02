@@ -19,6 +19,7 @@
 import concurrent.futures
 import io
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -79,7 +80,7 @@ def _zipped(url, members):
                 if path.exists():
                     continue
                 path.parent.mkdir(parents=True, exist_ok=True)
-                partial = path.with_suffix(path.suffix + ".partial")
+                partial = path.with_suffix(f"{path.suffix}.{os.getpid()}.partial")
                 with archive.open(member) as source, open(partial, "wb") as target:
                     shutil.copyfileobj(source, target, 1 << 22)
                 partial.replace(path)

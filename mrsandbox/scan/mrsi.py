@@ -355,27 +355,29 @@ class MRSI:
     #*****************#
     #   acquisition   #
     #*****************#
-    def acquire(self, seed=None, npoints=512, dwell_s=1.0 / 4000.0):
+    def acquire(self, seed=None, npoints=512, dwell_s=1.0 / 4000.0, step=0):
         """Acquire the slice and return NIfTI-MRS carrying the full provenance.
 
-        One parameter draw serves every voxel (a subject has one set of concentrations).
+        One parameter draw serves every voxel (a subject has one set of concentrations);
+        `step` selects the noise stream of the seed (scan.voxel draw), so two acquisitions
+        of one subject take their own noise.
         The clean source grid is phase encoded (spatial FFT), truncated to the central
         acquisition matrix of k with the optional weighting, and decoded back; receiver
         noise is drawn per acquired voxel and per coil, or, with `averages`, per encode
         in k-space with the acquisition-weighted scheme's per-count scaling. The channels
         lie on DIM_COIL, a CoilArray's or the one ideal channel.
         """
-        seed, truth, rng = draw(self.scan.params, seed)
+        seed, truth, rng = draw(self.scan.params, seed, step)
         data, _, n_dead = self._decoded(truth, npoints, dwell_s)
         noise = self._noise(truth, rng, npoints, dwell_s)
         if noise is not None:
             data = data + noise
         if self.scan.coils is None:
             data = data[..., None]
-        hdr = self._header(seed, truth, dwell_s, n_dead)
+        hdr = self._header(seed, step, truth, dwell_s, n_dead)
         return nifti_mrs(data, dwell_s, hdr, affine=self.affine)
 
-    def acquire_components(self, seed=None, npoints=512, dwell_s=1.0 / 4000.0):
+    def acquire_components(self, seed=None, npoints=512, dwell_s=1.0 / 4000.0, step=0):
         """Acquire the slice component by component and return NIfTI-MRS on DIM_COIL
         then DIM_USER_0: the same subject, noise, header, and
         provenance as `acquire` with the same arguments, every cell split into the
@@ -383,7 +385,7 @@ class MRSI:
         the cells in order of appearance, noise last), each encoded and decoded on
         its own, so the components sum to the acquisition exactly (the encoding is
         linear). The second file of a training pair (Voxel.acquire_components)."""
-        seed, truth, rng = draw(self.scan.params, seed)
+        seed, truth, rng = draw(self.scan.params, seed, step)
         data, names, n_dead = self._decoded(truth, npoints, dwell_s, components=True)
         noise = self._noise(truth, rng, npoints, dwell_s)
         if noise is None:
@@ -392,7 +394,7 @@ class MRSI:
         if self.scan.coils is None:
             data = data[..., None, :]
         names = names + ["noise"]
-        hdr = self._header(seed, truth, dwell_s, n_dead)
+        hdr = self._header(seed, step, truth, dwell_s, n_dead)
         hdr.set_dim_info(1, "DIM_USER_0",
                          info="MRSandbox: the signal components named in SimulationComponents.")
         hdr.set_user_def("SimulationComponents", {"names": names},
@@ -572,7 +574,7 @@ class MRSI:
         image = np.fft.ifftn(np.fft.ifftshift(noise_k, axes=axes), axes=axes)
         return image.reshape((nx, ny, nz) + tail).astype(np.complex64) * centred
 
-    def _header(self, seed, truth, dwell_s, n_dead):
+    def _header(self, seed, step, truth, dwell_s, n_dead):
         """The header extension every acquisition of the lattice carries."""
         from nifti_mrs.hdr_ext import Hdr_Ext
 
@@ -581,7 +583,7 @@ class MRSI:
         hdr.set_dim_info(0, "DIM_COIL")
         hdr.set_user_def(
             "SimulationGroundTruth",
-            {"seed": seed, "params": truth.to_dict()},
+            {"seed": seed, "step": int(step), "params": truth.to_dict()},
             "MRSandbox: the realized parameter tree of this acquisition.",
         )
         hdr.set_user_def(

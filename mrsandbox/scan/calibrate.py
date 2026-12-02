@@ -638,8 +638,9 @@ class SpectrumReading:
                          "transients": self.transients, "measured_on": "the average"},
             voxel={"size_mm": voxel.size_mm, "simulated_brain": voxel.scan.brain.name,
                    "simulated_position_mm": tuple(voxel.position_mm)},
-            processing="NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged "
-                       "as they are (a drifting scanner widens the line)",
+            processing="NIfTI-MRS, noise-whitened SVD coil combination, the transients "
+                       "registered to their mean and averaged (a drifting scanner does not "
+                       "widen the line)",
             date=datetime.date.today().strftime("%d/%m/%y"), presets=tuple(presets),
             note="one acquisition; made by scan.calibrate",
         )
@@ -2322,7 +2323,8 @@ class WaterReading:
                       "intrinsic_phase_deg": round(intrinsic, 1), "twin": TWIN_VERSION,
                       "creatine_offset_hz": round(self.creatine_offset_hz, 1)},
             processing="NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum "
-                       "fourfold zero filled, phases at the peaks' maxima",
+                       "sixteenfold zero filled, each peak's value the mean within 1.5 Hz of "
+                       "its maximum",
             # the rule: past a quarter turn from the twin's, creatine's phase cannot tell a delay
             # from an inverted or misplaced line (at 3 T about 2 ms, where the phase nears its wrap)
             failed=("" if abs(self.creatine_phase_deg - intrinsic) <= 90.0 else

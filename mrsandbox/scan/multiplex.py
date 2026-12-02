@@ -343,8 +343,8 @@ class Multiplex:
             steps = np.random.default_rng([synth_seed, 1])
             for event in synth.last_events_:
                 direction = steps.standard_normal(3)
-                step = steps.uniform(*motion_mm) * direction / np.linalg.norm(direction)
-                moved[event["start"]:n if event["persistent"] else event["stop"]] += step
+                jump = steps.uniform(*motion_mm) * direction / np.linalg.norm(direction)
+                moved[event["start"]:n if event["persistent"] else event["stop"]] += jump
         # where the voxel, fixed in the scanner, sits in the frame of the moved head:
         # the head went p -> R (p - pivot) + pivot + d, so the voxel reads the head at
         # R^T (p - pivot - d) + pivot
@@ -428,7 +428,7 @@ class Multiplex:
         hdr.set_dim_info(1, "DIM_DYN")
         hdr.set_user_def(
             "SimulationGroundTruth",
-            {"seed": seed, "params": truth.to_dict(),
+            {"seed": seed, "step": int(step), "params": truth.to_dict(),
              "tissue_fractions": dict(voxel.fractions._asdict())},
             "MRSandbox: the one realized parameter tree shared by every transient.",
         )

@@ -111,7 +111,8 @@ def write_fsl_basis(folder, sequence, names, b0_t=None, npoints=None, dwell_s=No
     the metabolite's FID through `sequence` on this engine, its spin systems from the
     database (the design's own response, a Lorentzian `linewidth_hz` on it), in FSL-MRS's
     frame and sign, the spectrometer frequency as the basis_centre. An FslSequence brings
-    its field, readout, width, centre, nucleus and resolution; a design of the package's own
+    its field, readout, width, centre, nucleus, resolution and receiver phase; a design of the
+    package's own plays at the engine's receiver phase, as its scans do, and
     takes them here (`b0_t`, `npoints` and `dwell_s` it must; the width 1 Hz, the centre 4.65
     ppm, protons and the engine's ensemble unless given). The systems carry no relaxation
     unless `relaxation` gives {metabolite: (t1_s, t2_s)}, and play at `b1_scale` and
@@ -158,8 +159,9 @@ def _fsl_basis(sequence, names, b0_t, npoints, dwell_s, linewidth_hz, center_ppm
     center_ppm = given(center_ppm, own and sequence.center_ppm, 4.65)
     nucleus = given(nucleus, own and sequence.nucleus, "1H")
     f0_mhz = GAMMA_MHZ_PER_T[nucleus] * b0_t
-    engine = Engine(b0_t, sequence.receiver_phase_deg if own else 0.0,
-                    given(isochromats, own and sequence.resolution[0], 32))
+    # a design of the package's own at the engine's receiver phase, as its scans are
+    engine = Engine(b0_t, isochromats=given(isochromats, own and sequence.resolution[0], 32),
+                    **({"receiver_phase_deg": sequence.receiver_phase_deg} if own else {}))
     fids = {}
     for name in names:
         systems = SpinSystem.from_database(name, **({} if database is None

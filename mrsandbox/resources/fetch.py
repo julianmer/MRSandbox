@@ -50,7 +50,8 @@ class _Ranged(io.RawIOBase):
     an archive without the archive being downloaded."""
 
     def __init__(self, url):
-        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD")) as response:
+        with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"),
+                                    timeout=120) as response:
             self.url, self.size = response.geturl(), int(response.headers["Content-Length"])
         self.at = 0
 
@@ -151,7 +152,8 @@ class Resources:
         publisher states none), move into place; with `member`, that file out of the zip archive
         at `url`, read by range requests (the archive itself is never downloaded)."""
         destination.parent.mkdir(parents=True, exist_ok=True)
-        partial = destination.with_suffix(destination.suffix + ".partial")
+        # one partial per process: two fetching the same file never write into each other's
+        partial = destination.with_suffix(f"{destination.suffix}.{os.getpid()}.partial")
         print(f"fetching {url}{'' if member is None else '/' + member} -> {destination}")
         try:
             # a stalled connection raises after the timeout instead of hanging a job

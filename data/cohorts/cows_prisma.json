@@ -153,7 +153,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -380,7 +380,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -2455,7 +2455,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -2682,7 +2682,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -4757,7 +4757,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -4984,7 +4984,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -7060,7 +7060,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -7287,7 +7287,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -9363,7 +9363,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -9590,7 +9590,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -11666,7 +11666,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -11893,7 +11893,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -13969,7 +13969,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -14196,7 +14196,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -16272,7 +16272,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -16499,7 +16499,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -18575,7 +18575,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -18802,7 +18802,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -20878,7 +20878,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -21105,7 +21105,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -23181,7 +23181,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -23408,7 +23408,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -25484,7 +25484,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -25711,7 +25711,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -27787,7 +27787,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -28014,7 +28014,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -30090,7 +30090,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -30317,7 +30317,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -32393,7 +32393,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -32620,7 +32620,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -34696,7 +34696,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -34923,7 +34923,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -36997,7 +36997,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -37224,7 +37224,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -39299,7 +39299,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -39526,7 +39526,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -41601,7 +41601,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -41828,7 +41828,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -43903,7 +43903,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -44130,7 +44130,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -46206,7 +46206,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -46433,7 +46433,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -48509,7 +48509,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -48736,7 +48736,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -50812,7 +50812,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -51039,7 +51039,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -53115,7 +53115,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -53342,7 +53342,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -55418,7 +55418,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -55645,7 +55645,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -57721,7 +57721,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -57948,7 +57948,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -60024,7 +60024,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -60251,7 +60251,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -62325,7 +62325,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -62552,7 +62552,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -64626,7 +64626,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -64853,7 +64853,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -66927,7 +66927,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -67154,7 +67154,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -69230,7 +69230,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -69457,7 +69457,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -71533,7 +71533,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -71760,7 +71760,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -73836,7 +73836,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -74063,7 +74063,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -76137,7 +76137,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -76364,7 +76364,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -78439,7 +78439,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -78666,7 +78666,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -80740,7 +80740,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -80967,7 +80967,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -83043,7 +83043,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -83270,7 +83270,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -85346,7 +85346,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -85573,7 +85573,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -87649,7 +87649,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -87876,7 +87876,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -89952,7 +89952,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -90179,7 +90179,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -92255,7 +92255,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -92482,7 +92482,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -94558,7 +94558,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -94785,7 +94785,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -96861,7 +96861,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -97088,7 +97088,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -99164,7 +99164,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -99391,7 +99391,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -101467,7 +101467,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -101694,7 +101694,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -103768,7 +103768,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -103995,7 +103995,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -106070,7 +106070,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -106297,7 +106297,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -108373,7 +108373,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -108600,7 +108600,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -110676,7 +110676,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -110903,7 +110903,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -112979,7 +112979,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -113206,7 +113206,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -115282,7 +115282,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -115509,7 +115509,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -117585,7 +117585,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -117812,7 +117812,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -119888,7 +119888,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -120115,7 +120115,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -122191,7 +122191,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -122418,7 +122418,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -124494,7 +124494,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -124721,7 +124721,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -126797,7 +126797,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -127024,7 +127024,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -129100,7 +129100,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -129327,7 +129327,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -131403,7 +131403,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -131630,7 +131630,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -133706,7 +133706,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -133933,7 +133933,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -136009,7 +136009,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -136236,7 +136236,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -138311,7 +138311,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -138538,7 +138538,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -140612,7 +140612,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -140839,7 +140839,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -142913,7 +142913,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -143140,7 +143140,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -145216,7 +145216,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -145443,7 +145443,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -147519,7 +147519,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -147746,7 +147746,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -149821,7 +149821,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -150048,7 +150048,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -152124,7 +152124,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -152351,7 +152351,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -154427,7 +154427,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -154654,7 +154654,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -156730,7 +156730,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -156957,7 +156957,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -159033,7 +159033,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -159260,7 +159260,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -161336,7 +161336,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -161563,7 +161563,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -163639,7 +163639,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -163866,7 +163866,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -165942,7 +165942,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -166169,7 +166169,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -168245,7 +168245,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -168472,7 +168472,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -170548,7 +170548,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -170775,7 +170775,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -172851,7 +172851,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -173078,7 +173078,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -175154,7 +175154,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -175381,7 +175381,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -177457,7 +177457,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -177684,7 +177684,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -179760,7 +179760,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -179987,7 +179987,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -182063,7 +182063,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -182290,7 +182290,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -184366,7 +184366,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -184593,7 +184593,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -186669,7 +186669,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -186896,7 +186896,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -188972,7 +188972,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -189199,7 +189199,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -191275,7 +191275,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -191502,7 +191502,7 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -193578,7 +193578,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -193805,7 +193805,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -195881,7 +195881,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -196108,7 +196108,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -198184,7 +198184,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -198411,7 +198411,7 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -200487,7 +200487,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -200714,7 +200714,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -202790,7 +202790,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -203017,7 +203017,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -205093,7 +205093,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -205320,7 +205320,7 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum fourfold zero filled, phases at the peaks' maxima",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],

@@ -151,7 +151,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -2204,7 +2204,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -4257,7 +4257,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -6310,7 +6310,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -8363,7 +8363,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -10416,7 +10416,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -12469,7 +12469,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -14522,7 +14522,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -16575,7 +16575,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -18628,7 +18628,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -20681,7 +20681,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -22734,7 +22734,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -24787,7 +24787,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -26840,7 +26840,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -28893,7 +28893,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -30946,7 +30946,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -32999,7 +32999,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -35052,7 +35052,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -37105,7 +37105,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -39158,7 +39158,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -41211,7 +41211,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -43264,7 +43264,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -45317,7 +45317,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -47370,7 +47370,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -49423,7 +49423,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],
@@ -51476,7 +51476,7 @@
         35.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients averaged as they are (a drifting scanner widens the line)",
+      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
       "date": "26/11/26",
       "carried_by": "scanner",
       "presets": [],

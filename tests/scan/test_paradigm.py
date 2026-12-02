@@ -90,6 +90,9 @@ class TestTaskRun:
         assert not any(task["bold_narrowing_hz"]) and not any(task["bold_amplitude"])
         schedule = json.loads(plain.header.extensions[0].get_content())["SimulationSchedule"]
         assert schedule["task"] is None
+        # the noise stream the run took, so its header regenerates it
+        truth = json.loads(plain.header.extensions[0].get_content())["SimulationGroundTruth"]
+        assert truth["step"] == 0
 
     def test_the_task_transients_carry_the_courses_and_rest_is_the_plain_run(self, run):
         data, plain, _ = run

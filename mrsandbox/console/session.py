@@ -2997,7 +2997,8 @@ class Session:
                 profile=None if card.mrsi_profile == "box" else card.mrsi_profile,
                 trajectory=None if card.mrsi_readout == "phase encoded" else card.mrsi_readout)
             exam.data = grid.acquire(seed=seed, npoints=card.npoints,
-                                     dwell_s=1.0 / card.bandwidth_hz)
+                                     dwell_s=1.0 / card.bandwidth_hz,
+                                     step=self.queue.index(exam) + 1 if exam in self.queue else 0)
             # (nx, ny, nz, points), of the one channel
             fids = np.asarray(exam.data[:]).reshape(exam.data.shape[:4])
             window = np.exp(-np.pi * 3.0 * np.arange(card.npoints) / card.bandwidth_hz)

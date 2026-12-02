@@ -152,6 +152,17 @@ class TestSeeds:
         b = np.asarray(mrsi.acquire(seed=3, npoints=64)[:])
         np.testing.assert_array_equal(a, b)
 
+    def test_a_step_is_fresh_noise_on_the_same_subject(self, scan):
+        # two acquisitions of one subject in a session take their own noise, and say which
+        noisy = VirtualScan(scan.brain, scan.scanner, scan.sequence,
+                            params=QUIET | Params(noise=dict(sigma=1.0)))
+        mrsi = noisy.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
+        first, second = (mrsi.acquire(seed=3, npoints=64, step=step) for step in (0, 1))
+        assert (first.hdr_ext["SimulationGroundTruth"]["params"]
+                == second.hdr_ext["SimulationGroundTruth"]["params"])
+        assert second.hdr_ext["SimulationGroundTruth"]["step"] == 1
+        assert np.abs(np.asarray(first[:]) - np.asarray(second[:])).max() > 0.0
+
     #***********#
     #   coils   #
     #***********#

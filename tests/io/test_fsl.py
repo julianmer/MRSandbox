@@ -181,6 +181,18 @@ class TestFsl:
                                    atol=1e-6)
         assert at("difference", "GABA", 3.01) > 0.1 * at("off", "GABA", 3.01)
 
+    def test_a_package_designs_basis_is_phased_as_its_scans(self, tmp_path):
+        # a pulse-acquire basis at the engine's receiver phase: every line starts in absorption,
+        # so the FID's first point is real and positive, as a scan of the design renders it
+        from mrsandbox import PulseAcquire
+        from mrsandbox.io import write_fsl_basis
+
+        write_fsl_basis(tmp_path, PulseAcquire(), ("NAA",), b0_t=3.0, npoints=256,
+                        dwell_s=1.0 / 2000.0)
+        basis = json.loads((tmp_path / "NAA.json").read_text())["basis"]
+        first = complex(basis["basis_re"][0], basis["basis_im"][0])
+        assert first.real > 0.0 and abs(first.imag) < 1e-4 * first.real
+
     #********************#
     #   a win sequence   #
     #********************#

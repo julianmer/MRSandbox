@@ -123,6 +123,8 @@ class TestFetch:
         with pytest.raises(IOError, match="checksum mismatch"):
             Resources.path("test/payload")
         assert not Resources.cached("test/payload")
+        # the process's own partial file goes with the failure
+        assert not list(Resources.cache_dir().rglob("*.partial"))
 
     #********************#
     #   cache override   #
