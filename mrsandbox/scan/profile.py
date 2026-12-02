@@ -192,7 +192,9 @@ class ScannerProfile:
         if array is not None and covariance is not None:
             share = stamped(covariance.record(array, dataset, load=load))
             records += (share,)
-            coils = array.loaded(own_noise=share.value).calibrated(voxel.position_mm, voxel.size_mm)
+            # a failed share leaves the array at its default
+            coils = array.loaded(**({} if share.failed else {"own_noise": share.value})).calibrated(
+                voxel.position_mm, voxel.size_mm)
         records += tuple(stamped(record) for record in read + tracks)
         return cls(voxel.scan.scanner, records, coils=coils, receiver=receiver)
 

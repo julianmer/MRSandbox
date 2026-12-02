@@ -70,8 +70,9 @@ class TestMotion:
                 and events.value == pytest.approx(2.0 / reading.minutes, rel=1e-3))
         assert size.leaf == "run.motion_mm" and size.value == 0.9 and size.prior == (0.8, 1.0)
         still = MotionReading.from_parameters(np.zeros((10, 3)), np.zeros((10, 3)), 2.0)
-        assert (still.record_size("a series").value == 0.0
-                and still.record_events("a series").value == 0.0)
+        # a still head: no events a minute, and no event's size to read
+        assert still.record_events("a series").value == 0.0
+        assert "no motion event" in still.record_size("a series").failed
 
     @pytest.mark.slow
     @pytest.mark.skipif(not (SUBJECT / "func").exists(),

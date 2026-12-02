@@ -1451,7 +1451,9 @@ class MacromoleculeReading:
         drawn = [float(_stated(voxel, seed).mm[leaf]) for seed in range(seeds)]
         values = [d * self.peak_over_naa / peak for d, peak in zip(drawn, twin["peak_over_naa"])]
         value = float(np.median(values))
-        lipid, te_s = float(np.median(twin["lipid_share"])), _echo_time_s(voxel.scan.sequence)
+        lipid, played = float(np.median(twin["lipid_share"])), _echo_time_s(voxel.scan.sequence)
+        # the echo time the file states rules; a twin played at another reads another scan
+        te_s = float(self.header.get("EchoTime") or played)
         sequence = voxel.scan.sequence
         return Calibration(
             leaf=f"mm.{leaf}", value=float(round(value, 4)),
@@ -1469,7 +1471,7 @@ class MacromoleculeReading:
             scanner=_scanner(self.header, self.f0_mhz),
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
-                      "family": type(sequence).__name__, "te_s": self.header.get("EchoTime", te_s),
+                      "family": type(sequence).__name__, "te_s": te_s,
                       "tr_s": self.header.get("RepetitionTime"),
                       "simulated_as": type(sequence).__name__},
             acquisition={"npoints": self.npoints, "bandwidth_hz": 1.0 / self.dwell_s,
@@ -1483,6 +1485,9 @@ class MacromoleculeReading:
             presets=tuple(presets),
             failed=(f"the twin's lipids make {lipid:.2f} of the 0.9 ppm peak at this placement, "
                     f"past {self.LIPID_SHARE}: the voxel's edge in fat" if lipid > self.LIPID_SHARE
+                    else f"the twin plays an echo time of {1e3 * played:.0f} ms, the file states "
+                         f"{1e3 * te_s:.0f} ms: the twin is not this scan"
+                    if abs(te_s - played) > 0.002
                     else f"the echo time {1e3 * te_s:.0f} ms has taken the peak down: read a short "
                          f"echo, up to {1e3 * self.LATEST_TE_S:.0f} ms" if te_s > self.LATEST_TE_S
                     else ""),
@@ -1680,7 +1685,8 @@ class CovarianceReading:
         the sample's share of the resistance comes from the geometry (`CoilArray.loaded`),
         the rest is the identity. The share is the geometry's as much as the data's (another
         stand-in geometry reads it otherwise), so it is taken against the array that plays
-        it."""
+        it. NaN where no share between 0 and 0.999 gives `target` (the data correlate more
+        than the geometry alone, or less than it ever does)."""
         sample = array.loaded(own_noise=0.0).noise_resistance
 
         def strongest(share):
@@ -1690,8 +1696,8 @@ class CovarianceReading:
                           - np.eye(len(array))).max(axis=1).mean())
 
         low, high = 0.0, 0.999
-        if strongest(low) <= target:
-            return 0.0
+        if not strongest(high) <= target <= strongest(low):
+            return float("nan")
         for _ in range(40):
             middle = 0.5 * (low + high)
             low, high = (middle, high) if strongest(middle) > target else (low, middle)
@@ -1704,7 +1710,10 @@ class CovarianceReading:
         """The Calibration of coils.loaded.own_noise this reading makes with `array`;
         `load` says what was in the coil."""
         share = round(self.own_noise(array), 2)
-        return self._calibration("coils.loaded.own_noise", share, dataset, load, citation, url)
+        made = self._calibration("coils.loaded.own_noise", share, dataset, load, citation, url)
+        return made if np.isfinite(share) else dataclasses.replace(
+            made, failed="the channels correlate as no share of this array's geometry makes "
+                         "them: another stand-in geometry reads them")
 
     def record_correlation(self, dataset, load, citation=None, url=None):
         """The Calibration of coils.partner_correlation: the channels' mean strongest partner,

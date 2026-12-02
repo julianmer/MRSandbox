@@ -55,6 +55,10 @@ class MapReading:
         header: What the map's sidecar says of the scanner.
     """
 
+    # the values a leaf's map can hold in its unit: a tissue water's T1 at any field, in
+    # seconds; a map past them is in another unit (milliseconds) and is refused
+    PLAUSIBLE = {"water.t1_s": (0.1, 10.0)}
+
     leaf: str
     values: dict
     header: dict
@@ -100,7 +104,8 @@ class MapReading:
     def records(self, dataset, citation=None, url=None, processing=None, method=""):
         """One Calibration per tissue with FEW own cells or more, `leaf`.gm, .wm, .csf: the
         median the value, a quarter either side the prior, the subject's (carried_by); the
-        cells' 5th and 95th percentiles kept with the reading. `processing` says how the
+        cells' 5th and 95th percentiles kept with the reading; a median outside the leaf's
+        PLAUSIBLE range fails. `processing` says how the
         map and the tissues were made where the default does not; `method` how the map was
         measured, the rows' sequence family (scan.cohort pools a leaf's faithful methods,
         FAITHFUL)."""
@@ -111,6 +116,7 @@ class MapReading:
             if values.size < FEW:
                 continue
             low, median, high = (float(v) for v in np.percentile(values, (5.0, 50.0, 95.0)))
+            least, most = self.PLAUSIBLE.get(self.leaf, (-np.inf, np.inf))
             made.append(Calibration(
                 leaf=f"{self.leaf}.{tissue}", value=round(median, 4),
                 prior=(round(0.75 * median, 4), round(1.25 * median, 4)),
@@ -122,6 +128,9 @@ class MapReading:
                 processing=processing or (
                     "the map onto the tissues' grid by the affines, linear; "
                     "the tissues FSL fast of the session's T1-weighted image"),
+                failed="" if least <= median <= most else (
+                    f"the {tissue} median {median:g} lies outside {least:g} to {most:g}, what "
+                    f"{self.leaf} holds in its unit: a map in another unit"),
                 **{**conditions, "note": "one subject's quantitative map; made by scan.maps"}))
         return tuple(made)
 

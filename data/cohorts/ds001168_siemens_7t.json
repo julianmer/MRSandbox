@@ -885,7 +885,7 @@
       "presets": [],
       "fallback": true,
       "note": "one image series; made by scan.run",
-      "failed": ""
+      "failed": "the series holds no motion event: no event's size to read"
      }
     ],
     "coils": null,

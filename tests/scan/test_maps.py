@@ -93,6 +93,10 @@ class TestMapReading:
         assert leaf.own.wm == Uniform(*wm.prior) and leaf.own.csf == leaf.literature.csf
         # a draw lies within its reading's quarter either side
         assert leaf.sample(np.random.default_rng(0)).wm == pytest.approx(T1["wm"], rel=0.25)
+        # the same map in milliseconds is no T1 in seconds: refused, and the leaf keeps its source
+        in_ms = MapReading.from_arrays("water.t1_s", 1000.0 * t1, tissues).records("my map")
+        assert all("another unit" in r.failed for r in in_ms)
+        assert default_params(records=in_ms)["water"]["t1_s"].chosen != "own"
 
     def test_the_package_rows_pool_per_tissue(self, monkeypatch):
         t1, tissues = subject()

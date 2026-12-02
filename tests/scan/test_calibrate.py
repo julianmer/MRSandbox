@@ -267,6 +267,10 @@ class TestCovarianceReading:
                                                        abs=1e-3))
         assert CovarianceReading.share(CoilArray.helmet(), correlation.value) == pytest.approx(
             reading.own_noise(CoilArray.helmet()), abs=0.01)
+        # channels more correlated than the geometry alone makes them, or less than any share
+        # does, give no share of this array: no reading, not the search's end
+        assert np.isnan(CovarianceReading.share(CoilArray.helmet(), 0.95))
+        assert np.isnan(CovarianceReading.share(CoilArray.helmet(), 0.0))
 
     def test_multi_coil_kspace_gives_its_noise_beyond_the_head(self, tmp_path):
         # fastMRI's layout: slices, coils, a readout oversampled twofold, phase encodes, half of
@@ -575,6 +579,10 @@ class TestMacromoleculeReading:
                            params=calm).voxel(**kw)
         assert "echo" in MacromoleculeReading.from_arrays(
             raw(late), dwell_s, late._f0_mhz()).record(late, "the twin", seeds=1).failed
+        # a file that states another echo time than its twin plays is read against no twin of it
+        stated = MacromoleculeReading.from_arrays(raw(voxel), dwell_s, voxel._f0_mhz(),
+                                                  header={"EchoTime": 0.08})
+        assert "not this scan" in stated.record(voxel, "the twin", seeds=1).failed
 
 
 

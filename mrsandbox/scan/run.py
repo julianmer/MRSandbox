@@ -39,6 +39,8 @@ BANDS = {"respiratory": (0.1, 0.6), "cardiac": (0.6, 2.5)}
 # a framewise displacement past which a volume is a motion event (Power et al. 2012's threshold),
 # and the head's radius that turns a rotation into millimetres at the cortex
 EVENT_MM, HEAD_MM = 0.5, 50.0
+# why a series without a motion event gives no event size
+NO_EVENT = "the series holds no motion event: no event's size to read"
 
 
 def _conditions(header, dataset, citation, url, what):
@@ -263,7 +265,8 @@ class MotionReading:
 
     def record_size(self, dataset, citation=None, url=None):
         """The Calibration of run.motion_mm: how far the head moves in an event, the median
-        over the events with the prior their range (zero with none)."""
+        over the events with the prior their range; a series with no event has no size to
+        read and is refused."""
         events = self.events
         value = float(round(np.median(events), 4)) if events.size else 0.0
         prior = ((float(round(events.min(), 4)), float(round(events.max(), 4))) if events.size
@@ -278,6 +281,7 @@ class MotionReading:
                                         "tr_s": self.tr_s}, voxel={},
                            processing="framewise displacement (Power et al. 2012) from the six "
                                       "rigid parameters per volume",
+                           failed="" if events.size else NO_EVENT,
                            **_conditions(self.header, dataset, citation, url, "image series"))
 
 

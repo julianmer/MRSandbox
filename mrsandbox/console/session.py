@@ -1290,8 +1290,11 @@ class Session:
                                     channels=len(array)))
         correlation = served.get("coils.partner_correlation")
         # a mapped array has no geometry to take it against
-        if array is not None and array.loops and correlation is not None:
-            return (round(CovarianceReading.share(array, correlation.value), 2), "pooled",
+        share = (CovarianceReading.share(array, correlation.value)
+                 if array is not None and array.loops and correlation is not None else np.nan)
+        # a correlation this array's geometry cannot make falls to the records below
+        if np.isfinite(share):
+            return (round(share, 2), "pooled",
                     f"the channels' correlation {correlation.value:.2f}, "
                     f"{correlation.source['dataset']}, {correlation.date}, "
                     f"against this array")
