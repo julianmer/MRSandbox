@@ -179,6 +179,17 @@ class TestScannerProfile:
         assert {r.leaf for r in vitro.records} == {
             "coils.partner_correlation", "run.drift_hz_per_min", "run.ar_sigma_hz",
             "run.phase_jitter_deg", "run.amp_jitter_frac"}
+        # four transients, too few for the tracks: the channels' record keeps the file's scanner,
+        # and a scan of the profile states its departures from it
+        short = tmp_path / "short.nii.gz"
+        gen_nifti_mrs_hdr_ext(data[None, None, None][..., :4], dwell_s, hdr).save(short)
+        few = ScannerProfile.read(short, twin, "a phantom scan", load="a phantom", in_vitro=True,
+                                  noise=samples)
+        assert [r.leaf for r in few.records] == ["coils.partner_correlation"]
+        assert few.records[0].scanner["field_t"] == pytest.approx(3.0, abs=0.01)
+        assert "coils.partner_correlation" in few.scan(
+            Brain.load("icbm152"), Press(te1_s=0.011, te2_s=0.024)).voxel(PLACE, SIZE).acquire(
+            seed=0, npoints=256).hdr_ext["SimulationPhantom"]["calibrations"]
         assert len(profile.coils) == 32 and abs(profile.coils.noise_gain(PLACE, SIZE) - 1.0) < 1e-6
         assert "conc.Cr" not in records       # the typed creatine record, stale, withheld
 

@@ -222,6 +222,18 @@ class TestNoiseReading:
         with pytest.raises(ValueError, match="transients"):
             NoiseReading.from_nifti(path)
 
+    def test_a_band_short_of_the_upfield_floor_is_refused(self):
+        # 1200 Hz at 3 T reaches about -0.05 ppm upfield: no signal-free stretch between -4 and
+        # -1 ppm to read the floor on, so the reading asks for the receiver's noise samples
+        rng = np.random.default_rng(1)
+        f0_mhz, dwell_s, n = 127.7, 1.0 / 1200.0, 512
+        t = np.arange(n) * dwell_s
+        fid = np.exp(2j * np.pi * (2.008 - 4.65) * f0_mhz * t - t / 0.1)
+        data = fid[:, None, None] + 0.05 * (rng.standard_normal((n, 1, 8))
+                                            + 1j * rng.standard_normal((n, 1, 8)))
+        with pytest.raises(ValueError, match="noise samples"):
+            NoiseReading.from_arrays(data, dwell_s, f0_mhz)
+
 
 #**************************************************************************************************#
 #                                    Class TestCovarianceReading                                   #
@@ -465,7 +477,7 @@ class TestRelaxationReading:
 #**************************************************************************************************#
 class TestWaterSeriesReading:
 
-    def test_the_twins_own_water_series_gives_back_its_tissue_t2(self):
+    def test_the_twins_own_water_series_gives_back_its_tissue_t2(self, monkeypatch):
         from mrsandbox import Multiplex, NoLipids, NoMM, Unsuppressed
 
         n, dwell_s = 2048, 1.0 / 2000.0
@@ -500,6 +512,11 @@ class TestWaterSeriesReading:
         assert records[0].value == pytest.approx(t2.gm, abs=1e-4)
         assert records[0].carried_by == "subject"
         assert records[0].sequence["te_s"] == (0.035, 0.068, 0.08) and not records[0].failed
+        # a series no factor inside the search bounds fits is refused, not read at the bound
+        monkeypatch.setattr(WaterSeriesReading, "BOUNDS", (0.3, 0.95))
+        bound = reading.records(voxels, "the twin", seeds=1)
+        assert all(np.isnan(r.value) and "not relaxation" in r.failed for r in bound)
+        monkeypatch.undo()
         # two scans a scale apart (water 0.766 over 9.4 ms, as a session of Julian's own read):
         # not relaxation, refused
         scaled = {0.034: data[0.035], 0.0434: 0.766 * data[0.035]}

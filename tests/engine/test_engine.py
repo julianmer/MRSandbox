@@ -16,6 +16,8 @@
 #*************#
 #   imports   #
 #*************#
+import pathlib
+
 import numpy as np
 import pytest
 from keras import ops
@@ -570,14 +572,14 @@ class TestGraph:
 
         def no_exports():
             # the graph export would otherwise serve the next engine before the index store
-            for file in (tmp_path / "exports").glob("*.npz"):
+            for file in (tmp_path / "exports").rglob("*.npz"):
                 file.unlink()
 
         try:
             groups = (tuple(SpinSystem.from_database("Lac")),)
             design = Press(te1_s=0.012, te2_s=0.02, tr_s=1.5)
             _, kept = Engine(3.0).graph(design, groups, pruned=True)
-            (path,) = (tmp_path / "signal_index").glob("*.npz")
+            (path,) = (tmp_path / "signal_index").rglob("*.npz")
             stored = dict(np.load(path))
             np.savez(path, index=stored["index"][:-1], kept=stored["kept"] - 1)
             no_exports()
@@ -589,6 +591,62 @@ class TestGraph:
             assert np.array_equal(recomputed, kept) and path.exists()
         finally:
             jax.config.update("jax_compilation_cache_dir", before)
+
+    def test_the_export_salt_follows_the_code_not_its_comments(self, backend, tmp_path,
+                                                               monkeypatch):
+        # the physics folders copied aside: a comment, a docstring or a wrapped line leaves the
+        # salt as it is, a change of code moves it
+        if backend != "jax":
+            pytest.skip("graphs persist as jax exports")
+        import shutil
+
+        from mrsandbox.engine import core
+
+        source = pathlib.Path(core.__file__).parents[1]
+        for name in ("engine", "sequences", "spins", "backend"):
+            shutil.copytree(source / name, tmp_path / name)
+        monkeypatch.setattr(core, "__file__", str(tmp_path / "engine" / "core.py"))
+
+        def salt():
+            monkeypatch.setattr(Engine, "_code_salt", None)
+            return Engine._export_salt()
+
+        first = salt()
+        target = tmp_path / "sequences" / "events.py"
+        text = target.read_text()
+        target.write_text(text.replace('"""', '"""Reworded. ', 1) + "\n# a comment\n")
+        assert salt() == first
+        target.write_text(text + "\nANSWER = 42\n")
+        assert salt() != first
+
+    def test_old_exports_are_swept_once_a_process(self, backend, tmp_path, monkeypatch):
+        # the flat files of the old layout go at once, another code's folder after 30 days
+        # untouched, a recent one and this code's own stay
+        if backend != "jax":
+            pytest.skip("graphs persist as jax exports")
+        import os
+        import time
+
+        import jax
+
+        exports = tmp_path / "exports"
+        old, recent = exports / "old", exports / "recent"
+        for folder in (old, recent):
+            folder.mkdir(parents=True)
+            (folder / "graph.npz").write_bytes(b"")
+        (exports / "flat.npz").write_bytes(b"")
+        month = time.time() - 31 * 86400
+        os.utime(old, (month, month))
+        monkeypatch.setattr(Engine, "_swept", False)
+        before = jax.config.jax_compilation_cache_dir
+        jax.config.update("jax_compilation_cache_dir", str(tmp_path))
+        try:
+            path = Engine(3.0)._export_path("graph", Press(te1_s=0.012, te2_s=0.02),
+                                            (tuple(SpinSystem.from_database("Lac")),), 8, False)
+        finally:
+            jax.config.update("jax_compilation_cache_dir", before)
+        assert path.parent == exports / Engine._export_salt()[:16]
+        assert sorted(entry.name for entry in exports.iterdir()) == ["recent"]
 
     def test_a_graph_reloads_across_engines_untraced(self, backend, tmp_path, monkeypatch):
         # a second engine takes the serialized export: no context is built, no python traced,

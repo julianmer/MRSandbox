@@ -217,7 +217,7 @@ class TestSession:
             said = []
             built = warm(session, families=(("PRESS", False),), said=said.append)
             assert [b[:2] for b in built] == [("PRESS", False)] and len(said) == 1
-            assert list((tmp_path / "exports").glob("*.npz"))
+            assert list((tmp_path / "exports").rglob("*.npz"))
             assert list((tmp_path / "warm").iterdir())[0].name.startswith("PRESS, ideal, ")
             assert warm(session, families=(("PRESS", False),)) == []
             assert session.protocol == card

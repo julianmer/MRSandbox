@@ -311,6 +311,8 @@ class RunReading:
         frequency_hz, phase_deg, amplitude: The tracks, one value per transient.
         tr_s: The time between transients.
         header: What the file says of the scanner and the sequence.
+        places: Each transient's place in the run, where the run holds others it does not
+            read (an interleaved water reference's); None for one after the other.
     """
 
     frequency_hz: np.ndarray
@@ -318,6 +320,7 @@ class RunReading:
     amplitude: np.ndarray
     tr_s: float
     header: dict
+    places: np.ndarray = None
 
     # the breathing's band, hertz
     BREATHING_HZ = (0.15, 0.5)
@@ -326,9 +329,9 @@ class RunReading:
     #   from arrays   #
     #*****************#
     @classmethod
-    def from_arrays(cls, data, dwell_s, tr_s, header=None, window_s=0.1):
+    def from_arrays(cls, data, dwell_s, tr_s, header=None, window_s=0.1, places=None):
         """`data` (npoints, coils, transients) raw FIDs, the coils combined as the readings
-        are."""
+        are; `places` the transients' places in the run where it holds others."""
         from mrsandbox.scan.calibrate import _combined
 
         field_t = dict(header or {}).get("MagneticFieldStrength")
@@ -354,31 +357,41 @@ class RunReading:
                 * np.exp(-2j * np.pi * np.outer(np.arange(n) * dwell_s, frequency))).sum(axis=0)
         return cls(frequency_hz=frequency, phase_deg=np.degrees(np.angle(peak)),
                    amplitude=np.abs(peak) / (np.abs(mean) ** 2).sum(),
-                   tr_s=float(tr_s), header=dict(header or {}))
+                   tr_s=float(tr_s), header=dict(header or {}),
+                   places=None if places is None else np.asarray(places))
 
     @classmethod
     def from_nifti(cls, source, tr_s=None):
         """A NIfTI-MRS file with the coils and transients apart; `tr_s` from its header where
-        not given, and a file that states none is refused (the tracks' clock is its TR)."""
+        not given, and a file that states none is refused (the tracks' clock is its TR). The
+        water transients a run interleaves are left out and keep their places in its clock."""
         from mrsandbox.scan.calibrate import _raw
 
-        x, dwell_s, f0_mhz, header = _raw(source)
+        x, dwell_s, f0_mhz, header, places = _raw(source, numbered=True)
         tr_s = tr_s if tr_s is not None else header.get("RepetitionTime")
         if not tr_s:
             raise ValueError("the file states no RepetitionTime: pass tr_s")
         return cls.from_arrays(x, dwell_s, float(tr_s),
-                               {**header, "MagneticFieldStrength": round(f0_mhz / 42.5774785, 2)})
+                               {**header, "MagneticFieldStrength": round(f0_mhz / 42.5774785, 2)},
+                               places=places)
 
     #****************#
     #   the tracks   #
     #****************#
     @property
     def minutes(self):
-        return self.frequency_hz.size * self.tr_s / 60.0
+        return (self.times_s[-1] + self.tr_s) / 60.0
 
     @property
     def times_s(self):
-        return np.arange(self.frequency_hz.size) * self.tr_s
+        places = np.arange(self.frequency_hz.size) if self.places is None else self.places
+        return places * self.tr_s
+
+    def _uniform(self, track):
+        """The track on every TR of the run, the transients it does not read filled in
+        linearly, and where its own sit on it."""
+        places = np.round(self.times_s / self.tr_s).astype(int)
+        return np.interp(np.arange(places[-1] + 1), places, track), places
 
     def _line(self, track):
         return np.polyfit(self.times_s, track, 1)
@@ -400,12 +413,12 @@ class RunReading:
         the events."""
         steady = self._steady(self.frequency_hz)
         residual = steady - np.polyval(self._line(steady), self.times_s)
-        spectrum = np.fft.rfft(residual)
-        f = np.fft.rfftfreq(residual.size, self.tr_s)
+        uniform, places = self._uniform(residual)
+        f = np.fft.rfftfreq(uniform.size, self.tr_s)
         low, high = self.BREATHING_HZ
         inside = (f >= low) & (f <= high)
-        breathing = np.fft.irfft(np.where(inside, spectrum, 0.0), residual.size)
-        return breathing, residual - breathing
+        breathing = np.fft.irfft(np.where(inside, np.fft.rfft(uniform), 0.0), uniform.size)
+        return breathing[places], residual - breathing[places]
 
     @property
     def resp_amp_hz(self):
@@ -435,11 +448,11 @@ class RunReading:
         alias = abs(rate_hz - round(rate_hz * self.tr_s) / self.tr_s)
         steady = self._steady(self.frequency_hz)
         residual = steady - np.polyval(self._line(steady), self.times_s)
-        spectrum = np.fft.rfft(residual)
-        f = np.fft.rfftfreq(residual.size, self.tr_s)
-        pulse = np.fft.irfft(np.where(np.abs(f - alias) <= width_hz, spectrum, 0.0),
-                             residual.size)
-        return float(np.sqrt(2.0) * pulse.std())
+        uniform, places = self._uniform(residual)
+        f = np.fft.rfftfreq(uniform.size, self.tr_s)
+        pulse = np.fft.irfft(np.where(np.abs(f - alias) <= width_hz, np.fft.rfft(uniform), 0.0),
+                             uniform.size)
+        return float(np.sqrt(2.0) * pulse[places].std())
 
     @property
     def events(self):

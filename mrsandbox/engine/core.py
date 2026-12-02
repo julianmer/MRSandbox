@@ -16,12 +16,15 @@
 #*************#
 #   imports   #
 #*************#
+import ast
 import dataclasses
 import hashlib
 import math
 import numbers
 import os
 import pathlib
+import shutil
+import time
 
 import numpy as np
 
@@ -537,7 +540,8 @@ class Engine:
                     ops.convert_to_tensor(np.asarray(offset, precision.REAL)), timings, shift)
 
         path = self._export_path("index", sequence, groups, isochromats, False)
-        path = None if path is None else path.parent.with_name("signal_index") / path.name
+        path = (None if path is None
+                else path.parents[1].with_name("signal_index") / path.parent.name / path.name)
         if path is not None and path.exists():
             stored = np.load(path)
             return ops.convert_to_tensor(stored["index"]), stored["kept"]
@@ -562,11 +566,13 @@ class Engine:
     #   exports   #
     #*************#
     _code_salt = None
+    _swept = False
 
     @classmethod
     def _export_salt(cls):
-        """One hash over the physics sources and the library versions: any change
-        invalidates every stored export, since a serialized graph cannot see code."""
+        """One hash over the physics sources' code and the library versions: any change of
+        code invalidates every stored export, since a serialized graph cannot see code; a
+        change of comments, docstrings or layout does not."""
         if cls._code_salt is None:
             import jax
             import keras
@@ -579,7 +585,17 @@ class Engine:
             digest = hashlib.sha256((jax.__version__ + keras.__version__).encode())
             for folder in folders:
                 for file in sorted(folder.glob("*.py")):
-                    digest.update(file.name.encode() + file.read_bytes())
+                    # the syntax tree without its docstrings: comments and layout are not in it
+                    tree = ast.parse(file.read_bytes())
+                    for node in ast.walk(tree):
+                        body = getattr(node, "body", None)
+                        if (isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef,
+                                              ast.AsyncFunctionDef))
+                                and isinstance(body[0], ast.Expr)
+                                and isinstance(body[0].value, ast.Constant)
+                                and isinstance(body[0].value.value, str)):
+                            node.body = body[1:] or [ast.Pass()]
+                    digest.update(file.name.encode() + ast.dump(tree).encode())
             cls._code_salt = digest.hexdigest()
         return cls._code_salt
 
@@ -609,7 +625,18 @@ class Engine:
                      sequence.structure(), shapes, systems, isochromats, pruned,
                      precision.REAL))
         digest = hashlib.sha256(text.encode()).hexdigest()
-        return pathlib.Path(directory) / "exports" / (digest + ".npz")
+        exports, own = pathlib.Path(directory) / "exports", self._export_salt()[:16]
+        # once a process: the exports of other code untouched for 30 days go, and the files of
+        # the flat layout before the code's folders at once (no code reads them)
+        if not Engine._swept and exports.is_dir():
+            Engine._swept = True
+            stale = time.time() - 30 * 86400
+            for entry in exports.iterdir():
+                if entry.is_file():
+                    entry.unlink(missing_ok=True)
+                elif entry.name != own and entry.stat().st_mtime < stale:
+                    shutil.rmtree(entry, ignore_errors=True)
+        return exports / own / (digest + ".npz")
 
     def _specs(self, sequence, groups, draws=None):
         """ShapeDtypeStructs of a graph's inputs (t1_s, t2_s, b1_scale, offset_hz,

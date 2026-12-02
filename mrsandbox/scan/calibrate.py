@@ -228,13 +228,13 @@ def _eddy_transient(phase, dwell_s):
     return float(phase[int(round(EDDY_AT_S / dwell_s))] - (slope * EDDY_AT_S + intercept))
 
 
-def _raw(source, water=False):
+def _raw(source, water=False, numbered=False):
     """A NIfTI-MRS file (a path or a loaded image) as ((npoints, coils, transients),
     dwell_s, f0_mhz, header); the transients are needed apart. A run that interleaves
     unsuppressed water transients with its own (ds005917 stores one every 16th), found as
     the transients whose start stands far above the median, gives its suppressed
     transients, or with `water` the interleaved water, the run's own reference (none: no
-    transient)."""
+    transient). With `numbered`, the transients' places in the run come fifth."""
     import json
 
     import nibabel as nib
@@ -259,9 +259,11 @@ def _raw(source, water=False):
                                                  data.shape[order[2]])
     start = np.abs(x[:8]).mean(axis=(0, 1))
     loud = start > 20.0 * np.median(start)
-    x = x[:, :, loud] if water else x[:, :, ~loud]
+    kept = loud if water else ~loud
     header = {key: extension[key] for key in HEADER if extension.get(key) not in (None, "")}
-    return x, float(image.header["pixdim"][4]), float(extension["SpectrometerFrequency"][0]), header
+    read = (x[:, :, kept], float(image.header["pixdim"][4]),
+            float(extension["SpectrometerFrequency"][0]), header)
+    return read + (np.flatnonzero(kept),) if numbered else read
 
 
 #**********#
@@ -399,6 +401,11 @@ class NoiseReading:
         peak = np.argmax(np.abs(mean) * (np.abs(ppm - center) < 0.15))
         phase = np.exp(-1j * np.angle(mean[peak]))
         quiet, near = (ppm > -4.0) & (ppm < -1.0), np.abs(ppm - ppm[peak]) < 0.05
+        # the floor is read on the signal-free stretch upfield, which a narrow band does not reach
+        if noise is None and quiet.sum() < 16:
+            raise ValueError(f"a band of {1.0 / dwell_s:.0f} Hz at {f0_mhz:.1f} MHz reaches "
+                             f"{ppm.min():.2f} ppm upfield, short of the -4 to -1 ppm the noise "
+                             "floor is read on: give the receiver's own noise samples (`noise`)")
         spectra = (np.fft.fftshift(np.fft.fft(fids, axis=0), axes=0) * phase).real
         broad = (np.fft.fftshift(np.fft.fft(fids * window[:, None], axis=0), axes=0) * phase).real
         # whitened by the scanner's own noise the floor is known: unit variance per complex FID
@@ -739,6 +746,8 @@ class WaterSeriesReading:
     # carries a scale between its scans
     PLAUSIBLE_S = (0.04, 0.2)
     MISFIT = 0.05
+    # the factors on the drawn T2 the twin is searched over
+    BOUNDS = (0.3, 3.0)
 
     te_s: tuple
     tops: tuple
@@ -810,7 +819,8 @@ class WaterSeriesReading:
         """The tissue water's T2 as a Tissues record: {echo time: scan.Voxel} of the twin
         at the data's voxel with the water unsuppressed, one design per echo time; per
         draw, the factor on the drawn grey and white T2 at which the twin's echo tops
-        fall as the data's (least squares of the logarithms), the median over `seeds`."""
+        fall as the data's (least squares of the logarithms), the median over `seeds`; NaN
+        where that factor sits at a bound of BOUNDS (no T2 there makes the twin fall so)."""
         if tuple(sorted(voxels)) != self.te_s:
             raise ValueError(f"the twin's echo times {sorted(voxels)} are not the series' "
                              f"{self.te_s}")
@@ -834,9 +844,14 @@ class WaterSeriesReading:
                 twin = np.log(tops(factor))
                 return float(np.sum((twin[1:] - twin[0] - data[1:] + data[0]) ** 2))
 
-            factor = scipy.optimize.minimize_scalar(misfit, bounds=(0.3, 3.0), method="bounded").x
-            found.append((factor * drawn.gm, factor * drawn.wm, drawn.csf))
-        return Tissues(*(float(v) for v in np.median(found, axis=0)))
+            factor = scipy.optimize.minimize_scalar(misfit, bounds=self.BOUNDS,
+                                                    method="bounded").x
+            found.append((factor, factor * drawn.gm, factor * drawn.wm, drawn.csf))
+        factor, *t2 = np.median(found, axis=0)
+        low, high = self.BOUNDS
+        if not low * 1.01 < factor < high / 1.01:
+            t2[:2] = np.nan, np.nan
+        return Tissues(*(float(v) for v in t2))
 
     #*************#
     #   records   #
@@ -877,7 +892,10 @@ class WaterSeriesReading:
                        "FID's points 2 to 8) over the first, the twin's water played through the "
                        "same designs at the voxel's own tissue fractions",
             date=datetime.date.today().strftime("%d/%m/%y"), carried_by="subject",
-            presets=tuple(presets), failed=self.failed,
+            presets=tuple(presets), failed=self.failed or (
+                "" if np.isfinite(value) else
+                f"no T2 between {self.BOUNDS[0]} and {self.BOUNDS[1]} of the drawn makes the "
+                "twin's water fall as the data's: not relaxation"),
             note="one subject's series; made by scan.calibrate")
             for tissue, value in (("gm", t2.gm), ("wm", t2.wm)))
 
@@ -1539,6 +1557,9 @@ class CovarianceReading:
         data = np.moveaxis(np.asarray(image.dataobj)[0, 0, 0], 1 + tags.index("DIM_COIL"), -1)
         start = int(round(data.shape[0] * (1.0 - tail)))
         header = {key: extension[key] for key in HEADER if extension.get(key) not in (None, "")}
+        # the field the scanner's frequency gives, under the ISMRMRD header's name
+        header["systemFieldStrength_T"] = round(extension["SpectrometerFrequency"][0]
+                                                / 42.5774785, 2)
         reading = cls.from_arrays(data[start:], header=header)
         # a signal that still rings there is one mode shared by every channel (an unsuppressed
         # phantom's water), far above what a loaded array's noise shares
@@ -1713,7 +1734,8 @@ class CovarianceReading:
                      "model": self.header.get("ManufacturersModelName",
                                               self.header.get("systemModel")),
                      "software": self.header.get("SoftwareVersions"),
-                     "field_t": self.header.get("systemFieldStrength_T")},
+                     "field_t": (None if self.header.get("systemFieldStrength_T") is None
+                                 else float(self.header["systemFieldStrength_T"]))},
             coil={"channels": (self.coils,), "name": self.header.get("ReceiveCoilName")},
             sequence={"name": "noise", "family": ""},
             acquisition={"channels": self.coils, "rf": "no signal"},

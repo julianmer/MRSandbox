@@ -119,8 +119,11 @@ class ScannerProfile:
         heads the profile's noise level serves (NoiseReading line="water" reads it where
         wanted)."""
         interleaved = reference is None and _raw(source, water=True)[0].shape[2] > 0
-        transients, _, _, header = _raw(source)
-        covariance = (CovarianceReading.from_arrays(noise) if noise is not None
+        transients, _, f0_mhz, header = _raw(source)
+        # the receiver's own noise samples under the file's scanner
+        covariance = (CovarianceReading.from_arrays(noise, header={
+                          **header, "systemFieldStrength_T": round(f0_mhz / 42.5774785, 2)})
+                      if noise is not None
                       else None if array is None else CovarianceReading.from_nifti(source))
         return cls.from_readings(
             None if in_vitro else SpectrumReading.from_nifti(source),
@@ -175,19 +178,20 @@ class ScannerProfile:
                 level = dataclasses.replace(level, failed="read against a failed width: "
                                                           + shim.failed)
             read += (level,)
-        # every record under the scanner the file names
+        # every record under the scanner the file names; a run read for its channels alone keeps
+        # the scanner its channels' reading names
         stamp = sigma.scanner if sigma is not None else tracks[0].scanner if tracks else None
+        stamped = lambda record: record if stamp is None else dataclasses.replace(record,
+                                                                                  scanner=stamp)
         records, coils = tuple(r for r in (sigma, shim) if r is not None), None
         # the channels' own number, whatever the geometry
         if covariance is not None and covariance.coils > 1:
-            records += (dataclasses.replace(covariance.record_correlation(dataset, load=load),
-                                            scanner=stamp),)
+            records += (stamped(covariance.record_correlation(dataset, load=load)),)
         if array is not None and covariance is not None:
-            share = dataclasses.replace(covariance.record(array, dataset, load=load),
-                                        scanner=stamp)
+            share = stamped(covariance.record(array, dataset, load=load))
             records += (share,)
             coils = array.loaded(own_noise=share.value).calibrated(voxel.position_mm, voxel.size_mm)
-        records += tuple(dataclasses.replace(record, scanner=stamp) for record in read + tracks)
+        records += tuple(stamped(record) for record in read + tracks)
         return cls(voxel.scan.scanner, records, coils=coils, receiver=receiver)
 
     #**********#

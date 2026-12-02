@@ -137,6 +137,24 @@ class TestRunReading:
                 and reading.ar_sigma_hz < 0.3)
         assert not any(r.failed for r in reading.records("a synthetic 7 T run"))
 
+    def test_interleaved_water_keeps_its_places_in_the_runs_clock(self):
+        # 64 transients 2 s apart drifting 3 Hz a minute, every 16th a water reference the
+        # reading leaves out: read at their own places the drift is the run's, where counted one
+        # after the other it would read 16 / 15 too fast
+        rng = np.random.default_rng(1)
+        n, dwell, tr = 1024, 1.0 / 2000.0, 2.0
+        t = np.arange(n) * dwell
+        fid = np.exp(2j * np.pi * 150.0 * t - t / 0.08)
+        places = [k for k in range(64) if k % 16 != 15]
+        data = np.stack([fid * np.exp(2j * np.pi * 3.0 * k * tr / 60.0 * t) for k in places],
+                        axis=1)[:, None, :]
+        data = data + 0.002 * (rng.standard_normal(data.shape)
+                               + 1j * rng.standard_normal(data.shape))
+        reading = RunReading.from_arrays(data, dwell, tr, places=places)
+        assert abs(reading.drift_hz_per_min - 3.0) < 0.05
+        assert reading.minutes == pytest.approx((places[-1] + 1) * tr / 60.0)
+        assert abs(RunReading.from_arrays(data, dwell, tr).drift_hz_per_min - 3.2) < 0.05
+
     def test_a_tr_too_long_for_the_breathing_band_reads_neither_breathing_nor_wander(self):
         # 32 transients 4 s apart sample up to 0.125 Hz, below the 0.15 to 0.5 Hz band: breathing
         # at 0.3 Hz aliases to 0.05 Hz, into the wander, so both refuse; the rest is read
