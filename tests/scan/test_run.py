@@ -136,3 +136,37 @@ class TestRunReading:
         assert (abs(reading.drift_hz_per_min - 1.0) < 0.15 and abs(reading.resp_amp_hz - 0.5) < 0.1
                 and reading.ar_sigma_hz < 0.3)
         assert not any(r.failed for r in reading.records("a synthetic 7 T run"))
+
+    def test_a_tr_too_long_for_the_breathing_band_reads_neither_breathing_nor_wander(self):
+        # 32 transients 4 s apart sample up to 0.125 Hz, below the 0.15 to 0.5 Hz band: breathing
+        # at 0.3 Hz aliases to 0.05 Hz, into the wander, so both refuse; the rest is read
+        rng = np.random.default_rng(1)
+        n, dwell, tr = 1024, 1.0 / 2000.0, 4.0
+        t = np.arange(n) * dwell
+        fid = np.exp(2j * np.pi * 150.0 * t - t / 0.08)
+        frequency = 0.5 * np.sin(2.0 * np.pi * 0.3 * np.arange(32) * tr)
+        data = np.stack([fid * np.exp(2j * np.pi * f * t) for f in frequency], axis=1)[:, None, :]
+        data = data + 0.002 * (rng.standard_normal(data.shape)
+                               + 1j * rng.standard_normal(data.shape))
+        records = {r.leaf: r for r in RunReading.from_arrays(data, dwell, tr).records("a run")}
+        assert "breathing band" in records["run.resp_amp_hz"].failed
+        assert "breathing band" in records["run.ar_sigma_hz"].failed
+        assert not records["run.drift_hz_per_min"].failed
+        assert not records["run.phase_jitter_deg"].failed
+
+    def test_a_file_without_its_tr_is_refused(self, tmp_path):
+        # the tracks' clock is the TR: a file that states none is not read at a guessed one
+        from nifti_mrs.create_nmrs import gen_nifti_mrs_hdr_ext
+        from nifti_mrs.hdr_ext import Hdr_Ext
+
+        rng = np.random.default_rng(1)
+        data = 1.0 + 0.01 * (rng.standard_normal((256, 1, 8))
+                             + 1j * rng.standard_normal((256, 1, 8)))
+        hdr = Hdr_Ext(123.2, "1H")
+        hdr.set_dim_info(0, "DIM_COIL")
+        hdr.set_dim_info(1, "DIM_DYN")
+        path = tmp_path / "run.nii.gz"
+        gen_nifti_mrs_hdr_ext(data[None, None, None], 1.0 / 2000.0, hdr).save(path)
+        with pytest.raises(ValueError, match="RepetitionTime"):
+            RunReading.from_nifti(path)
+        assert RunReading.from_nifti(path, tr_s=2.0).tr_s == 2.0

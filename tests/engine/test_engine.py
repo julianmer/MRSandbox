@@ -441,7 +441,8 @@ class TestGraph:
         from mrsandbox.sequences.library import LocalizedPress
 
         engine = Engine(3.0, isochromats=8)
-        systems = [system for name in ("NAA", "Lac", "Cr") for system in SpinSystem.from_database(name)]
+        systems = [system for name in ("NAA", "Lac", "Cr")
+                   for system in SpinSystem.from_database(name)]
         groups = tuple((system,) for system in systems)
         assert [system.dim for system in systems] == [2, 16, 16, 2, 2, 2]
         design = LocalizedPress(te1_s=0.011, te2_s=0.019, f0_mhz=F0_MHZ, tr_s=1.5)
@@ -452,7 +453,8 @@ class TestGraph:
         b1, offset = ops.convert_to_tensor(np.float32(0.9)), ops.convert_to_tensor(np.float32(5.0))
         fn, bounds = engine.compiled_batch(design, groups)
         f_all, a_all = (np.asarray(ops.convert_to_numpy(v))
-                        for v in fn(ops.convert_to_tensor(t1), ops.convert_to_tensor(t2), b1, offset))
+                        for v in fn(ops.convert_to_tensor(t1), ops.convert_to_tensor(t2), b1,
+                                    offset))
         for k, system in enumerate(systems):
             f, a = (np.asarray(ops.convert_to_numpy(v)) for v in engine.lines(
                 design, system.with_relaxation(t1_s=t1[k], t2_s=t2[k]), b1_scale=0.9,
@@ -464,7 +466,8 @@ class TestGraph:
         np.testing.assert_array_equal(kept, kept_framed)
         args = (ops.convert_to_tensor(t1), ops.convert_to_tensor(t2), b1, offset)
         f_full, a_full = (np.asarray(ops.convert_to_numpy(v)) for v in pruned(*args))
-        f_one, a_one = (np.asarray(ops.convert_to_numpy(v)) for v in lines(*args, frame(b1, offset)))
+        f_one, a_one = (np.asarray(ops.convert_to_numpy(v))
+                        for v in lines(*args, frame(b1, offset)))
         np.testing.assert_array_equal(f_one, f_full)
         assert np.abs(a_one - a_full).max() < 1e-5 * np.abs(a_full).max()
 

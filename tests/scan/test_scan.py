@@ -306,7 +306,7 @@ class TestVirtualScan:
 
 
 #**************************************************************************************************#
-#                                       Class TestAcquisition                                      #
+#                                Class TestAcquisitionImperfections                                #
 #**************************************************************************************************#
 #                                                                                                  #
 # The drawn acquisition imperfections modulate the FID by exactly the analytic factor.             #
@@ -829,9 +829,10 @@ class TestLineshape:
     #   eddy transient   #
     #********************#
     def test_the_eddy_transient_is_an_exact_phase_on_the_fid(self, scan):
-        # the phase transient at the FID's start (scan.calibrations EDDY_PHASE records): exp(-t / tau)
-        # grown back from 5 ms, on every component, scaled so that the reader's measure of it (the
-        # phase 5 ms after the first sample beyond the line through 20 to 60 ms) is the leaf
+        # the phase transient at the FID's start (scan.calibrations EDDY_PHASE records):
+        # exp(-t / tau) grown back from 5 ms, on every component, scaled so that the reader's
+        # measure of it (the phase 5 ms after the first sample beyond the line through 20 to
+        # 60 ms) is the leaf
         from mrsandbox import NoDownfield, NoMM
         from mrsandbox.scan.calibrate import _eddy_transient
 

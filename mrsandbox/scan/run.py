@@ -319,6 +319,9 @@ class RunReading:
     tr_s: float
     header: dict
 
+    # the breathing's band, hertz
+    BREATHING_HZ = (0.15, 0.5)
+
     #*****************#
     #   from arrays   #
     #*****************#
@@ -356,13 +359,14 @@ class RunReading:
     @classmethod
     def from_nifti(cls, source, tr_s=None):
         """A NIfTI-MRS file with the coils and transients apart; `tr_s` from its header where
-        not given."""
+        not given, and a file that states none is refused (the tracks' clock is its TR)."""
         from mrsandbox.scan.calibrate import _raw
 
         x, dwell_s, f0_mhz, header = _raw(source)
-        return cls.from_arrays(x, dwell_s,
-                               tr_s if tr_s is not None
-                               else float(header.get("RepetitionTime") or 2.0),
+        tr_s = tr_s if tr_s is not None else header.get("RepetitionTime")
+        if not tr_s:
+            raise ValueError("the file states no RepetitionTime: pass tr_s")
+        return cls.from_arrays(x, dwell_s, float(tr_s),
                                {**header, "MagneticFieldStrength": round(f0_mhz / 42.5774785, 2)})
 
     #****************#
@@ -391,13 +395,14 @@ class RunReading:
     def drift_hz_per_min(self):
         return float(60.0 * self._line(self._steady(self.frequency_hz))[0])
 
-    def _band(self, low=0.15, high=0.5):
+    def _band(self):
         """The frequency track's part in the breathing band, and the rest without the line and
         the events."""
         steady = self._steady(self.frequency_hz)
         residual = steady - np.polyval(self._line(steady), self.times_s)
         spectrum = np.fft.rfft(residual)
         f = np.fft.rfftfreq(residual.size, self.tr_s)
+        low, high = self.BREATHING_HZ
         inside = (f >= low) & (f <= high)
         breathing = np.fft.irfft(np.where(inside, spectrum, 0.0), residual.size)
         return breathing, residual - breathing
@@ -491,13 +496,20 @@ class RunReading:
         failed = ("" if self.ar_sigma_hz <= 10.0 and self.phase_jitter_deg <= 60.0 else
                   f"the transients did not register: wander {self.ar_sigma_hz:.1f} Hz, "
                   f"phase jitter {self.phase_jitter_deg:.0f} degrees")
+        # the rule: a TR whose Nyquist frequency lies below the breathing band samples none of
+        # it; the breathing aliases into the wander, so neither is read
+        nyquist, (low, high) = 0.5 / self.tr_s, self.BREATHING_HZ
+        unsampled = (f"a TR of {self.tr_s:g} s samples up to {nyquist:.3g} Hz, none of the "
+                     f"{low:g} to {high:g} Hz breathing band: it aliases into the wander"
+                     if nyquist < low else "")
         made = []
         for leaf, (value, statistic) in values.items():
             value = float(round(value, 6))
             made.append(Calibration(
                 leaf=leaf, value=value,
                 prior=tuple(sorted((round(0.75 * value, 6), round(1.25 * value, 6)))),
-                failed=failed,
+                failed=failed or (unsampled if leaf in ("run.resp_amp_hz", "run.ar_sigma_hz")
+                                  else ""),
                 measured={"statistic": f"{statistic} (scan.run.RunReading)",
                           "transients": int(self.frequency_hz.size),
                           "minutes": round(self.minutes, 2)},

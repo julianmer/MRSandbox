@@ -277,7 +277,8 @@ class FieldMap:
         # the spread as Gauss-Hermite nodes: every cell sits at each node with the node's share
         nodes, shares = (np.polynomial.hermite_e.hermegauss(32) if spread_hz > 0.0
                          else (np.zeros(1), np.ones(1)))
-        shifts, shares = spread_hz / (2.0 * np.sqrt(2.0 * np.log(2.0))) * nodes, shares / shares.sum()
+        shifts = spread_hz / (2.0 * np.sqrt(2.0 * np.log(2.0))) * nodes
+        shares = shares / shares.sum()
         # one fine weighted histogram along the offset axis (`bins` per group, the kernel's
         # resolution), each bin's weight and first moment, in place of the sorted points: a
         # fine map's cells at 32 nodes each are millions of points

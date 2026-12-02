@@ -146,6 +146,7 @@ class TestScannerProfile:
         hdr = Hdr_Ext(voxel._f0_mhz(), "1H")
         hdr.set_dim_info(0, "DIM_COIL")
         hdr.set_dim_info(1, "DIM_DYN")
+        hdr.set_standard_def("RepetitionTime", 2.0)
         raw = tmp_path / "raw.nii.gz"
         gen_nifti_mrs_hdr_ext(data[None, None, None], dwell_s, hdr).save(raw)
 

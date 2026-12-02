@@ -77,9 +77,9 @@ class TestTwin:
                 reference._diffusion_factor(truth)), 1.0 / 4000.0))
         assert [t / tops[0] for t in tops[1:]] == pytest.approx(expected["tops"], rel=1e-3)
 
-    #**************#
-    #   profile    #
-    #**************#
+    #*************#
+    #   profile   #
+    #*************#
     def test_the_readers_twin_stands_at_the_stated_profile(self):
         # a reading inverted through the twin does not follow the twin's drawn delay, residual
         # or noise: the readers hold them (STATED), so the pooled readings before it never

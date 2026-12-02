@@ -113,9 +113,9 @@ class TestFsl:
                                   verbose=False)
             assert error(played(description, LAC), np.asarray(theirs)) < 0.01
 
-    #***************#
-    #   a basis     #
-    #***************#
+    #*************#
+    #   a basis   #
+    #*************#
     def test_a_basis_is_written_as_fsl_mrs_reads_it(self, tmp_path):
         # a PRESS basis at TE 144 for three metabolites, read back by FSL-MRS's own reader: the
         # names, the readout and the field in the headers; the FIDs in FSL-MRS's frame, NAA at

@@ -75,7 +75,8 @@ class TestTransfer:
         shaped = [e for e in design.events if isinstance(e, ShapedPulse)]
         slab = next(e for e in shaped if e.gradient_hz_per_mm)
         train = next(e for e in shaped if not e.gradient_hz_per_mm)
-        alone = np.asarray(ops.convert_to_numpy(engine.lines(Sequence(read), water, b1_scale=0.9)[1]))
+        alone = np.asarray(ops.convert_to_numpy(
+            engine.lines(Sequence(read), water, b1_scale=0.9)[1]))
         line = np.argmax(np.abs(alone))
         for event in (slab, train):
             played = Sequence(event, CoherenceFilter(0), read)

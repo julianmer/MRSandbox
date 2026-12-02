@@ -7,8 +7,8 @@
 # Created: 26/10/26                                                                                #
 #                                                                                                  #
 # Purpose: The tables of the MRS meta-analysis database (Gudmundson et al. 2023, Anal Biochem      #
-#          676:115227; github.com/agudmundson/mrs-database, MIT) as registered resources: a source  #
-#          checkout reads them from the externals/mrs-database submodule, an installed package      #
+#          676:115227; github.com/agudmundson/mrs-database, MIT) as registered resources: a source #
+#          checkout reads them from the externals/mrs-database submodule, an installed package     #
 #          fetches them from GitHub on first use (database.gudmundson).                            #
 #                                                                                                  #
 ####################################################################################################

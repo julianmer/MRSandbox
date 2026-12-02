@@ -6,9 +6,9 @@
 #                                                                                                  #
 # Created: 11/11/26                                                                                #
 #                                                                                                  #
-# Purpose: Spurious echo sources: the out-of-voxel echo that reaches the readout, either drawn   #
-#          in the measured form or played from the scalp's coherence pathways, what the design's #
-#          crushers leave beyond what its coherence filters idealize away.                        #
+# Purpose: Spurious echo sources: the out-of-voxel echo that reaches the readout, either drawn     #
+#          in the measured form or played from the scalp's coherence pathways, what the design's   #
+#          crushers leave beyond what its coherence filters idealize away.                         #
 #                                                                                                  #
 ####################################################################################################
 

@@ -151,9 +151,9 @@ class TestCylinders:
         return Sequence(Pulse(90.0), CoherenceFilter(-1), Gradient(q_per_mm, axis=axis),
                         Delay(delta_s), Gradient(-q_per_mm, axis=axis), Delay(0.005))
 
-    #*************#
+    #************#
     #   sticks   #
-    #*************#
+    #************#
     def test_one_direction_gives_the_sticks_closed_form(self):
         design = self.pair(K, DELTA)
         b = b_value_ms_um2(design)
@@ -171,9 +171,9 @@ class TestCylinders:
         assert abs(b - 3.0 * EXPECTED) < 1e-9 * EXPECTED
         assert abs(attenuation(design, self.D) - math.exp(-b * self.D / 3.0)) < 1e-6
 
-    #*******************#
+    #******************#
     #   the cylinder   #
-    #*******************#
+    #******************#
     def test_the_mode_sum_is_the_cylinders_eighth(self):
         assert abs(np.sum(1.0 / (ROOTS ** 2 * (ROOTS ** 2 - 1.0))) - 0.125) < 1e-6
 

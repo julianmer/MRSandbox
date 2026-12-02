@@ -59,9 +59,9 @@ class TestGudmundson:
         rows = Gudmundson().t2("NAA")
         assert len(rows) > 5
 
-    #**********************#
-    #   missing tables     #
-    #**********************#
+    #********************#
+    #   missing tables   #
+    #********************#
     def test_without_the_submodule_or_a_fetch_the_tables_are_unavailable(self, monkeypatch):
         from mrsandbox.resources import Resources
 

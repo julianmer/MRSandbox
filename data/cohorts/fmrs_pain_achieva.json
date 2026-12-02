@@ -525,7 +525,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -571,7 +571,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -1581,7 +1581,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -1627,7 +1627,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -2637,7 +2637,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -2683,7 +2683,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -3693,7 +3693,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -3739,7 +3739,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -4749,7 +4749,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -4795,7 +4795,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -5805,7 +5805,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -5851,7 +5851,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -6861,7 +6861,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -6907,7 +6907,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -7917,7 +7917,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -7963,7 +7963,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -8973,7 +8973,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -9019,7 +9019,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -10029,7 +10029,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -10075,7 +10075,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -11085,7 +11085,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -11131,7 +11131,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -12141,7 +12141,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -12187,7 +12187,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -13197,7 +13197,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -13243,7 +13243,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -14253,7 +14253,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -14299,7 +14299,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",
@@ -15309,7 +15309,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.resp_amp_hz",
@@ -15355,7 +15355,7 @@
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
-      "failed": ""
+      "failed": "a TR of 4 s samples up to 0.125 Hz, none of the 0.15 to 0.5 Hz breathing band: it aliases into the wander"
      },
      {
       "leaf": "run.phase_jitter_deg",

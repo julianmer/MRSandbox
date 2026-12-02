@@ -6,9 +6,9 @@
 #                                                                                                  #
 # Created: 03/11/26                                                                                #
 #                                                                                                  #
-# Purpose: When the task is on over a functional run, and how the levels follow it: events of     #
-#          onsets and durations (a block design is a few long events), the task as a function of  #
-#          time, and the response the metabolites' courses ride, a first-order rise and decay.    #
+# Purpose: When the task is on over a functional run, and how the levels follow it: events of      #
+#          onsets and durations (a block design is a few long events), the task as a function of   #
+#          time, and the response the metabolites' courses ride, a first-order rise and decay.     #
 #                                                                                                  #
 ####################################################################################################
 

@@ -141,7 +141,8 @@ class TestFetch:
             bundle.writestr("other.bin", b"not this one")
             bundle.writestr("maps/wanted.bin", b"the member's bytes")
         # the archive opened locally in place of the ranged reader over HTTP
-        monkeypatch.setattr(Resources, "_archive", staticmethod(lambda url: zipfile.ZipFile(archive)))
+        monkeypatch.setattr(Resources, "_archive",
+                            staticmethod(lambda url: zipfile.ZipFile(archive)))
         monkeypatch.setitem(Resources.REGISTRY, "test/member", {
             "url": "https://example.org/bundle.zip", "member": "maps/wanted.bin",
             "md5": hashlib.md5(b"the member's bytes").hexdigest(), "filename": "test/wanted.bin"})
@@ -168,9 +169,9 @@ class TestRepositoryData:
     """The data kept in the repository (the cohorts, the Gudmundson tables through its submodule)
     reaches an installed package through the registry, so the wheel ships none of it."""
 
-    #***************#
-    #   registered  #
-    #***************#
+    #****************#
+    #   registered   #
+    #****************#
     def test_every_cohort_is_registered_with_its_file(self):
         from mrsandbox.resources import cohorts
         from mrsandbox.scan import cohort
@@ -211,5 +212,6 @@ class TestRepositoryData:
         monkeypatch.setenv(Resources.CACHE_ENV, str(tmp_path / "cache"))
         monkeypatch.setattr(Gudmundson, "ROOT", tmp_path / "absent")
         assert Gudmundson.available()
-        assert Gudmundson._file("Values_T2.csv") == tmp_path / "cache" / "gudmundson" / "Values_T2.csv"
+        assert Gudmundson._file("Values_T2.csv") == (tmp_path / "cache" / "gudmundson"
+                                                     / "Values_T2.csv")
         assert Gudmundson().t2("NAA", tesla=3)

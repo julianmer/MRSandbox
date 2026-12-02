@@ -24,8 +24,8 @@ import pytest
 
 if os.environ["KERAS_BACKEND"] == "jax":
     # the engine's graphs compile once per machine, not once per run, as the console has it
-    # (console.worker.working): the same cache directory, so a test and the console share what either
-    # compiled
+    # (console.worker.working): the same cache directory, so a test and the console share what
+    # either compiled
     import jax
 
     jax.config.update(

@@ -334,7 +334,8 @@ BLOCKS = {
                                                         b["duration_ms"] / 1000.0,
                                                         axis=b["axis"]),)),
     "coherence filter": (dict(order=-1, cycles_per_mm=0.0),
-                         lambda b: (CoherenceFilter(int(b["order"]), b.get("cycles_per_mm", 0.0)),)),
+                         lambda b: (CoherenceFilter(int(b["order"]),
+                                                    b.get("cycles_per_mm", 0.0)),)),
     "water suppression": (dict(scheme="COWS(7;236)", pulses="played"),
                           lambda b: SUPPRESSION[b["scheme"]](
                               real=b.get("pulses", "ideal") == "played").events),
@@ -1138,7 +1139,8 @@ class Session:
                      # the voxel's share of its tissue by region (the atlas's borders softened),
                      # the largest first, slivers under half a percent left out
                      **({"regions": {region.replace("_", " "): share for region, share in sorted(
-                         ((region, sum(part) / sum(voxel.fractions)) for region, part in parts.items()),
+                         ((region, sum(part) / sum(voxel.fractions))
+                          for region, part in parts.items()),
                          key=lambda item: -item[1]) if share >= 0.005}}
                         if parts and sum(voxel.fractions) > 0.0 else {}),
                      "concentrations (mM)": {label: pair(names, "conc", split=seen)
@@ -2310,7 +2312,8 @@ class Session:
         if card.ovs:
             scanner = self.profile().scanner
             # the slab pulse played longer where the transmitter is short of its peak
-            probe = ShapedPulse.slr(90.0, 0.003, OuterVolumeSuppression.TIME_BANDWIDTH, "excitation")
+            probe = ShapedPulse.slr(90.0, 0.003, OuterVolumeSuppression.TIME_BANDWIDTH,
+                                    "excitation")
             grow = max(1.0, probe.played_peak_hz / (42.5774785 * scanner.peak_b1_ut))
             found["OVS"] = OuterVolumeSuppression(self.slabs(card), 42.5774785 * scanner.b0_t,
                                                   duration_s=0.003 * grow,

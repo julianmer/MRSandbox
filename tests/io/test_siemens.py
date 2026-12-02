@@ -35,8 +35,8 @@ LAC = SpinSystem(name="Lac", nucleus="1H", shifts_ppm=(4.0974, 1.3142, 1.3142, 1
 SLASER = (pathlib.Path(__file__).resolve().parents[2] / "data" / "bacon_2026" / "repo"
           / "Data_for_correction" / "gradients_sLaser")
 
-SHORT = (pathlib.Path(__file__).resolve().parents[2] / "data" / "openneuro_ds006812" / "sub-01" / "mrs"
-         / "sourcedata" / "sub-01_acq-06_svs_slaser_vapor7_metab_Occipital.dat")
+SHORT = (pathlib.Path(__file__).resolve().parents[2] / "data" / "openneuro_ds006812" / "sub-01"
+         / "mrs" / "sourcedata" / "sub-01_acq-06_svs_slaser_vapor7_metab_Occipital.dat")
 
 
 #**************************************************************************************************#
@@ -211,9 +211,9 @@ class TestSimulation:
         engine = Engine(F0_MHZ / GAMMA, isochromats=64)
         assert error((*engine.lines(read, LAC), 0.0), (*engine.lines(design, LAC), 0.0)) < 1e-2
 
-    #*******************#
-    #   the semi-LASER  #
-    #*******************#
+    #********************#
+    #   the semi-laser   #
+    #********************#
     def test_the_public_semi_laser_reads_as_the_library_design(self):
         # Bacon, Jezzard and Clarke's simulation of the CMRR semi-LASER (github jbbacon/
         # NWS_Spectroscopy), written without the pulses' phase: five pulses centred 1.7 ppm

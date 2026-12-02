@@ -6,8 +6,8 @@
 #                                                                                                  #
 # Created: 03/11/26                                                                                #
 #                                                                                                  #
-# Purpose: A functional run: the paradigm's task and response, the courses the levels ride over   #
-#          the transients, the header's truth, and the task reader reading the courses back.      #
+# Purpose: A functional run: the paradigm's task and response, the courses the levels ride over    #
+#          the transients, the header's truth, and the task reader reading the courses back.       #
 #                                                                                                  #
 ####################################################################################################
 
@@ -88,7 +88,8 @@ class TestTaskRun:
         assert np.allclose(task["courses"]["Glu"], 0.05 * np.asarray(task["responses"]["Glu"]))
         assert np.asarray(task["bold"])[-1] > 0.99
         assert not any(task["bold_narrowing_hz"]) and not any(task["bold_amplitude"])
-        assert json.loads(plain.header.extensions[0].get_content())["SimulationSchedule"]["task"] is None
+        schedule = json.loads(plain.header.extensions[0].get_content())["SimulationSchedule"]
+        assert schedule["task"] is None
 
     def test_the_task_transients_carry_the_courses_and_rest_is_the_plain_run(self, run):
         data, plain, _ = run

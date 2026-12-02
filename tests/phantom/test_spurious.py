@@ -6,8 +6,8 @@
 #                                                                                                  #
 # Created: 11/11/26                                                                                #
 #                                                                                                  #
-# Purpose: The spurious echo sources: the drawn echo stays the default, the pathway echo is       #
-#          nothing under a perfect crush and lands at its pathway's own time otherwise.           #
+# Purpose: The spurious echo sources: the drawn echo stays the default, the pathway echo is        #
+#          nothing under a perfect crush and lands at its pathway's own time otherwise.            #
 #                                                                                                  #
 ####################################################################################################
 

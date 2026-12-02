@@ -29,7 +29,7 @@ from mrsandbox.database.gudmundson import PooledValue
 from mrsandbox.database.relaxation import (BOUDREAU, R2_PRIME_3T, WATER, WATER_FIELDS,
                                            WATER_T2_3T)
 from mrsandbox.hardware.scanners import Scanner
-from mrsandbox.scan.calibrations import CALIBRATIONS, calibrations, stale
+from mrsandbox.scan.calibrations import CALIBRATIONS, calibrations, serves, stale
 from mrsandbox.params import (Clipped, Empirical, Fixed, Mixture, Normal, Params, PerTissue, Priors,
                               Sourced, Uniform)
 
@@ -429,9 +429,9 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
     # it in pure tissue, closest to the scan's acquisition (database.concentrations
     # TISSUE_STUDIES, Priors.tissue_contrast: each in mmol per litre of tissue, the scan's kind
     # and the closest field, their ratios a population, each study one voice), the MRSI
-    # challenge's table where no study measures it, 1.0 without a row there. The render splits the drawn
-    # concentration as gm 2r/(1+r) + wm 2/(1+r), so an equal-mix voxel keeps exactly the drawn
-    # value and pure tissues realize the drawn contrast.
+    # challenge's table where no study measures it, 1.0 without a row there. The render splits
+    # the drawn concentration as gm 2r/(1+r) + wm 2/(1+r), so an equal-mix voxel keeps exactly
+    # the drawn value and pure tissues realize the drawn contrast.
     contrast = Params(contrast=Priors.tissue_contrast(names, tesla=tesla, edited=edited))
     # run: what happens over the transients of a run (Augmentrum's TransientSynthesizer plays
     #   them, scan.Multiplex): the scanner's frequency drift (Hui et al. 2021: about 0.3 Hz a
@@ -522,8 +522,8 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
     # a scanner's own record of any leaf of the tree is its own source (the operator's scan) or its
     # dataset source (a cohort subject's reading), chosen: a reading made on a given scan outranks
     # the pool; a record of the hardware outside the tree (the array's noise share) is the
-    # hardware's to read
-    for record in records:
+    # hardware's to read; a failed or stale record sets nothing (its leaf keeps the pool)
+    for record in filter(serves, records):
         *branch, leaf = record.leaf.split(".")
         nodes = [tree]
         for key in branch:

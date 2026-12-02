@@ -19,6 +19,7 @@ import dataclasses
 import multiprocessing
 import os
 import pathlib
+import threading
 import time
 
 #************#
@@ -53,10 +54,16 @@ def working(nice=0):
     """Ready a process to simulate for the console: jax's compilation cache in the user's cache
     folder, so the engine's kernels compile once per machine and not once per launch, and the
     process `nice` steps below the page in the scheduler, so the page and the computer stay
-    smooth while it works."""
+    smooth while it works. A process with a parent (the worker) leaves when its parent does."""
     import keras
 
     os.nice(nice)
+    # a page killed without its cleanup (a signal, the native window closed) never stops its
+    # pool, and the worker holds both ends of its own pipes, so it would wait forever: it watches
+    # the parent's sentinel instead
+    parent = multiprocessing.parent_process()
+    if parent is not None:
+        threading.Thread(target=lambda: (parent.join(), os._exit(0)), daemon=True).start()
     if keras.backend.backend() == "jax":
         import jax
 

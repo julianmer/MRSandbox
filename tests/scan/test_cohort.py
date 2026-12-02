@@ -19,10 +19,10 @@ import dataclasses
 import numpy as np
 import pytest
 
-from mrsandbox import Empirical, Fixed, Press, Scanner
+from mrsandbox import Brain, Empirical, Fixed, Press, Scanner
 from mrsandbox.scan import Cohort, Member, ScannerProfile
 from mrsandbox.scan import cohort as cohorts
-from mrsandbox.scan.calibrations import TWIN_VERSION, Calibration, calibrations
+from mrsandbox.scan.calibrations import TWIN_VERSION, Calibration, calibrations, stale
 
 PLACE, SIZE = (0.0, -35.0, 20.0), (30.0, 30.0, 30.0)
 
@@ -322,9 +322,27 @@ class TestPooled:
         assert served["noise.sigma"] == cohorts.pooled(
             "noise.sigma", Scanner.preset("siemens_trio_3t"), channels=32)
         # the typed creatine record was inverted under an earlier twin: withheld
-        assert served["water.adjusted_residual"].measured["subjects"] == 5 and "conc.Cr" not in served
+        assert served["water.adjusted_residual"].measured["subjects"] == 5
+        assert "conc.Cr" not in served
         own = record("noise.sigma", 8.0)
         assert calibrations("siemens_trio_3t", records=(own,), channels=32)["noise.sigma"] is own
+
+    def test_a_failed_or_stale_own_record_leaves_its_leaf_to_the_pool(self, monkeypatch):
+        # a scanner's own reading that failed by its reader's rule, or was inverted under an
+        # earlier twin, sets nothing: the pool serves the leaf, in the catalogue, in a scan's
+        # tree, and for a cohort's member
+        self.database(monkeypatch)
+        trio = Scanner.preset("siemens_trio_3t")
+        pool = calibrations(trio, channels=32)["noise.sigma"]
+        # the pool is of this twin's rows, so it is no stale record itself
+        assert pool.measured["twin"] == TWIN_VERSION and not stale(pool)
+        for own in (record("noise.sigma", 0.0, failed="the NAA width could not be read"),
+                    record("noise.sigma", 100.0, twin=0)):
+            assert calibrations(trio, records=(own,), channels=32)["noise.sigma"] == pool
+            scan = ScannerProfile(trio, (own,)).scan(Brain.load("icbm152"),
+                                                     Press(te1_s=0.011, te2_s=0.024))
+            assert scan.params.noise.sigma.chosen != "own"
+            assert Member("S10", ScannerProfile(trio, (own,)), PLACE, SIZE).fixed().records == ()
 
     #***********************#
     #   the package's own   #

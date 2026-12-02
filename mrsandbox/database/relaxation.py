@@ -490,9 +490,9 @@ R2_PRIME_3T = {
     "contrast": (0.75, 1.17),   # grey over white, the two studies' extremes
 }
 
-#**********************#
-#   de graaf, rat      #
-#**********************#
+#*******************#
+#   de graaf, rat   #
+#*******************#
 # Source: de Graaf, R. A., Brown, P. B., McIntyre, S., Nixon, T. W., Behar, K. L., Rothman,
 #         D. L. High magnetic field water and metabolite proton T1 and T2 relaxation in rat
 #         brain in vivo. Magnetic Resonance in Medicine 56 (2006) 386-394. Tables 1 and 2.

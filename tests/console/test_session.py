@@ -194,7 +194,8 @@ class TestSession:
         from mrsandbox import Brain, Press, Scanner, VirtualScan
 
         assert Session.THREADS == 4
-        pieces = (Brain.load("icbm152"), Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019))
+        pieces = (Brain.load("icbm152"), Scanner.preset("generic_3t"),
+                  Press(te1_s=0.011, te2_s=0.019))
         assert VirtualScan(*pieces).threads is None
         assert VirtualScan(*pieces, threads=2).threads == 2
 
@@ -239,7 +240,8 @@ class TestSession:
         assert task["paradigm"] == {"onsets_s": [4.0], "durations_s": [8.0]}
         bold = exam.tracks["bold"]
         assert len(bold) == 12 and bold[:5] == [0.0] * 5 and bold[-1] > 0.9
-        assert set(task["courses"]) <= set(exam.truth) and set(task["responses"]) == set(task["courses"])
+        assert set(task["courses"]) <= set(exam.truth)
+        assert set(task["responses"]) == set(task["courses"])
 
     def test_the_side_panel_names_the_voxels_regions_and_the_switch_drops_them(self):
         session = Session(ICBM)
@@ -604,7 +606,8 @@ class TestSession:
         expected = (2.0 * math.pi * 9.7e3) ** 2 * between * 1e-9
         assert abs(b_value_ms_um2(session.sequence()) - expected) < 1e-9 * expected
         blocks = Session._blocks(LocalizedMegaPress(7.5, 127.7, size_mm=30.0).events)
-        moments = [settings["cycles_per_mm"] for kind, settings in blocks if kind == "coherence filter"]
+        moments = [settings["cycles_per_mm"] for kind, settings in blocks
+                   if kind == "coherence filter"]
         assert sorted(moments)[0] == -9.7 and sorted(moments)[-1] == 9.7 and moments.count(0.0) == 5
 
     def test_the_steam_card_weights_by_diffusion_with_a_pair_of_a_duration(self):
@@ -931,7 +934,8 @@ class TestSession:
         # one slab off, one with a gap and thickness of its own: 25 clear of a 20 mm voxel's face
         session.set_slab("x", 1.0, on=False)
         session.set_slab("z", -1.0, gap_mm=25.0, mm=40.0)
-        slabs = dict(((axis, centre > 0), (centre, thick)) for axis, centre, thick in session.slabs())
+        slabs = dict(((axis, centre > 0), (centre, thick))
+                     for axis, centre, thick in session.slabs())
         assert len(slabs) == 5 and ("x", True) not in slabs
         assert slabs[("z", False)] == (-(10.0 + 40.0 / 2.0 + 25.0), 40.0)
         assert len(session.slabs(planned.card)) == 6
@@ -1111,7 +1115,8 @@ class TestSession:
         drawn = {path: (value, origin) for path, value, origin in session.drawn()}
         assert drawn["noise.sigma"][1] == "dataset" and drawn["noise.sigma"][0] == next(
             r.value for r in wanted.profile.records if r.leaf == "noise.sigma")
-        assert drawn["conc.NAA"][1] in ("literature", "pooled", "mixed", "stated") and drawn["conc.NAA"][0] > 0
+        assert drawn["conc.NAA"][1] in ("literature", "pooled", "mixed", "stated")
+        assert drawn["conc.NAA"][0] > 0
         session.seed += 1
         assert session.member_name is None
 
@@ -1130,11 +1135,13 @@ class TestSession:
         everyone = subjects("noise.sigma")
         session.population = {"datasets": ("cows_prisma",), "query": ""}
         cows = subjects("noise.sigma")
-        assert 0 < cows < everyone and "cows_prisma" in session.sources()["noise.sigma"]["provenance"]["pooled"]
+        assert 0 < cows < everyone
+        assert "cows_prisma" in session.sources()["noise.sigma"]["provenance"]["pooled"]
         session.population = {"datasets": ("cows_prisma",), "query": "age_low >= 40"}
         assert 0 < subjects("noise.sigma") < cows
         assert all(name == "cows_prisma" for name, _ in session.population_within())
-        assert session.population_says().startswith("pooled values come from cows_prisma where age_low >= 40")
+        assert session.population_says().startswith(
+            "pooled values come from cows_prisma where age_low >= 40")
         # a cohort of maps alone has no noise rows: the leaf keeps the literature
         session.population = {"datasets": ("ds004611_prisma_3t",), "query": ""}
         assert "noise.sigma" not in session.sources()

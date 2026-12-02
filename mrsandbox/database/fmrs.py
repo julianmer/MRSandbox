@@ -7,8 +7,8 @@
 # Created: 03/11/26                                                                                #
 #                                                                                                  #
 # Purpose: What a task does to the metabolite levels and to the lines over a functional MRS run,   #
-#          one dict per source with the citation beside it: the fractional changes at the plateau   #
-#          of a stimulus, how fast they come and go, and the BOLD effect on the line widths; the    #
+#          one dict per source with the citation beside it: the fractional changes at the plateau  #
+#          of a stimulus, how fast they come and go, and the BOLD effect on the line widths; the   #
 #          priors the tree draws from them at the end (scan.defaults fmrs, scan.paradigm).         #
 #                                                                                                  #
 ####################################################################################################
@@ -126,9 +126,9 @@ ZHU_CHEN_2001 = {"field_t": 4.0, "stimulus": "visual", "subjects": 6, "blocks_s"
                                    "water": (0.030, 0.004)},
                  "narrowing_hz": (0.2, 0.3)}
 
-#**************#
-#   priors     #
-#**************#
+#************#
+#   priors   #
+#************#
 # what the tree draws (scan.defaults fmrs): each metabolite's fractional change at the plateau of
 # a stimulus, the ranges Koush et al. review over the 7 T visual studies, Lin et al.'s
 # glutathione, glutamine and glycine beside them (stated for any stimulus and field); the rise

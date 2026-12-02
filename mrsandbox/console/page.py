@@ -411,8 +411,9 @@ def lanes(drawn, width=470.0, lane=62.0, mark=None, picks=None):
     out.append(f'<text x="6" y="{height - 7}" fill="{DIM}" font-size="9">ms</text>')
     for a, b, block, shift in sorted(picks or [], key=lambda p: p[0] - p[1]):
         x0, x1 = x(a) + shift, max(x(b) + shift, x(a) + shift + 5.0)
-        out.append(f'<rect class="pick" fill="transparent" x="{x0 - 2.5:.1f}" y="{top - 4}" width="{x1 - x0 + 5.0:.1f}" '
-                   f'height="{tall + 4 * lane + 8}" onclick="emitEvent(\'pick_block\', {block})" />')
+        out.append(f'<rect class="pick" fill="transparent" x="{x0 - 2.5:.1f}" y="{top - 4}" '
+                   f'width="{x1 - x0 + 5.0:.1f}" height="{tall + 4 * lane + 8}" '
+                   f'onclick="emitEvent(\'pick_block\', {block})" />')
     out.append("</svg>")
     return "".join(out)
 
@@ -616,8 +617,9 @@ async def console(client: Client, loading):
                         f'<rect x="{left + width * i / across:.1f}" '
                         f'y="{top + height * (down - 1 - j) / down:.1f}" '
                         f'width="{width / across:.1f}" height="{height / down:.1f}" fill="{GLOW}" '
-                        f'fill-opacity="'
-                        f'{0.75 * heights[i, j, layer] / max(float(heights[..., layer].max()), 1e-12):.2f}" '
+                        'fill-opacity="'
+                        + format(0.75 * heights[i, j, layer]
+                                 / max(float(heights[..., layer].max()), 1e-12), ".2f") + '" '
                         + (f'stroke="#fff" stroke-width="{0.6 * pen:.2f}" />'
                            if chosen["cell"] == (i, j, layer) else 'stroke="none" />')
                         for i in range(across) for j in range(down))
@@ -3273,7 +3275,8 @@ async def console(client: Client, loading):
                                   ).props("dense outlined dark options-dense").style(
                             "width: 300px").mark("cohort subject")
                         ui.button("draw another", icon="person_add_alt", on_click=lambda: (
-                            setattr(session, "seed", int(np.random.default_rng().integers(2 ** 31))),
+                            setattr(session, "seed",
+                                    int(np.random.default_rng().integers(2 ** 31))),
                             took())).props("outline dense no-caps").mark("cohort draw")
                         traits = ", ".join(f"{v:g} years" if k == "age_y" else str(v)
                                            for k, v in member.traits.items())

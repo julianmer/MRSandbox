@@ -23,9 +23,8 @@ import shutil
 import urllib.request
 import zipfile
 
-from mrsandbox.resources import (bigbrain, challenge, cohorts, colin27, girf, gudmundson, hmri, icbm,
-                                 mrshub, qsm,
-                                 uk7t)
+from mrsandbox.resources import (bigbrain, challenge, cohorts, colin27, girf, gudmundson, hmri,
+                                 icbm, mrshub, qsm, uk7t)
 
 
 #*************#

@@ -143,7 +143,7 @@ class TestNoiseReading:
         b = array.sensitivities(place, size)
         rng = np.random.default_rng(3)
         channels = np.stack([b[:, None] * fid[None, :] + array.noise(rng, per_point, n)
-                             for _ in range(48)], axis=-1)              # (coils, points, transients)
+                             for _ in range(48)], axis=-1)             # (coils, points, transients)
         reading = NoiseReading.from_arrays(np.moveaxis(channels, 0, 1), dwell_s, voxel._f0_mhz())
         assert reading.coils == 32 and reading.transients == 48
         plain, apodized = reading.sigma(voxel, seeds=1)
@@ -497,7 +497,8 @@ class TestWaterSeriesReading:
         assert t2.wm == pytest.approx(truth.water.t2_s.wm, rel=2e-3)
         records = reading.records(voxels, "the twin", seeds=1)
         assert [r.leaf for r in records] == ["water.t2_s.gm", "water.t2_s.wm"]
-        assert records[0].value == pytest.approx(t2.gm, abs=1e-4) and records[0].carried_by == "subject"
+        assert records[0].value == pytest.approx(t2.gm, abs=1e-4)
+        assert records[0].carried_by == "subject"
         assert records[0].sequence["te_s"] == (0.035, 0.068, 0.08) and not records[0].failed
         # two scans a scale apart (water 0.766 over 9.4 ms, as a session of Julian's own read):
         # not relaxation, refused
@@ -555,8 +556,8 @@ class TestMacromoleculeReading:
         # a long echo has taken the peak down: refused
         late = VirtualScan(pieces[0], pieces[1], Press(te1_s=0.011, te2_s=0.069, tr_s=2.0),
                            params=calm).voxel(**kw)
-        assert "echo" in MacromoleculeReading.from_arrays(raw(late), dwell_s, late._f0_mhz()).record(
-            late, "the twin", seeds=1).failed
+        assert "echo" in MacromoleculeReading.from_arrays(
+            raw(late), dwell_s, late._f0_mhz()).record(late, "the twin", seeds=1).failed
 
 
 
@@ -577,7 +578,8 @@ class TestMetaboliteSeriesReading:
         pieces = (Brain.load("icbm152"), Scanner.preset("generic_3t"), series)
         kw = dict(position_mm=(0.0, -20.0, 20.0), size_mm=20.0)
         twin = Multiplex(*pieces, params=calm)
-        water = Multiplex(*pieces, params=calm | Params(conc={name: 0.0 for name in twin.params.conc}),
+        water = Multiplex(*pieces,
+                          params=calm | Params(conc={name: 0.0 for name in twin.params.conc}),
                           water=Unsuppressed(), mm=NoMM(), lipids=NoLipids())
         voxels = {te: twin.scans[te].voxel(**kw) for te in series}
         truth = voxels[0.035].sample(0)
@@ -587,7 +589,8 @@ class TestMetaboliteSeriesReading:
             # a scanner's carrier sits on water; the package's FIDs are referenced to 0 ppm
             fid = np.asarray(fid) * np.exp(-2j * np.pi * 4.65 * voxels[0.035]._f0_mhz()
                                            * np.arange(n) * dwell_s)
-            return (fid + sigma * (rng.standard_normal(n) + 1j * rng.standard_normal(n)))[:, None, None]
+            return (fid + sigma * (rng.standard_normal(n)
+                                   + 1j * rng.standard_normal(n)))[:, None, None]
 
         def data(twin, truth):
             runs, refs = {}, {}
@@ -767,7 +770,8 @@ class TestGIRFReading:
                 fields = {}
                 for term, (_, response) in truth.terms[axis].items():
                     h = np.fft.ifftshift(response)[: n // 2 + 1] - (1.0 if term == axis else 0.0)
-                    fields[term] = np.fft.irfft(spectrum * h, n) * (gammabar if term == "b0" else 1.0)
+                    fields[term] = (np.fft.irfft(spectrum * h, n)
+                                    * (gammabar if term == "b0" else 1.0))
                 return fields
 
             signals = []
@@ -789,17 +793,20 @@ class TestGIRFReading:
             signals = np.array(signals)
             # a little noise: the reader's algebra is gated here, the measurement's SNR (the
             # deposit's 121 places and 18 amplitudes a slice) is its own
-            noise = 1e-5 * (rng.standard_normal(signals.shape) + 1j * rng.standard_normal(signals.shape))
+            noise = 1e-5 * (rng.standard_normal(signals.shape)
+                            + 1j * rng.standard_normal(signals.shape))
             references = np.ones((36, n), dtype=complex)
             readings[axis] = GIRFReading.from_arrays(axis, inputs, signals + noise, references,
                                                      positions, dt)
         reading = readings["x"]
-        assert reading.runs == 12 and reading.positions == 36 and set(reading.terms) == set(GIRFReading.TERMS)
+        assert reading.runs == 12 and reading.positions == 36
+        assert set(reading.terms) == set(GIRFReading.TERMS)
         # within the triangles' band the terms come back: the self term one minus the eddy
         # term, the B0 term with its resonance, the cross term flat, the other nothing
         band = np.abs(grid) < 2000.0
         np.testing.assert_allclose(reading.terms["x"][band] - 1.0, (-0.01 * decay)[band], atol=1e-4)
-        np.testing.assert_allclose(reading.terms["b0"][band], b0[band], atol=0.02 * np.abs(b0).max())
+        np.testing.assert_allclose(reading.terms["b0"][band], b0[band],
+                                   atol=0.02 * np.abs(b0).max())
         np.testing.assert_allclose(reading.terms["y"][band], 0.002, atol=2e-4)
         np.testing.assert_allclose(reading.terms["z"][band], 0.0, atol=2e-4)
         # the three readings make the response, which predicts the truth's fields, and a

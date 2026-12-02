@@ -820,12 +820,12 @@ class Voxel:
         float64 (exact), the rest through the engine's jitted graphs.
 
         The spurious echo is the scan's spurious source's (phantom.spurious: the drawn
-        AGNOSTIC-form echo, or the one played from the scalp's pathways). The eddy phase is Augmentrum's synthetic trajectory
-        (low-pass filtered Gaussian phase noise, its linear trend removed) with the
-        drawn standard deviation, cut-off, and seed, so it regenerates from the truth;
-        its phasor depends on the truth alone and is cached per truth; it regenerates on
-        the readout's grid, so the same truth carries another trajectory at another
-        npoints or dwell (stated).
+        AGNOSTIC-form echo, or the one played from the scalp's pathways). The eddy phase
+        is Augmentrum's synthetic trajectory (low-pass filtered Gaussian phase noise, its
+        linear trend removed) with the drawn standard deviation, cut-off, and seed, so it
+        regenerates from the truth; its phasor depends on the truth alone and is cached
+        per truth; it regenerates on the readout's grid, so the same truth carries another
+        trajectory at another npoints or dwell (stated).
         """
         try:
             from augmentrum.augmentation import EddyCurrent
@@ -1309,7 +1309,8 @@ class Voxel:
                         np.asarray(ops.convert_to_numpy(a)), kept)
 
             # the graphs side by side: a compilation and a replay run without holding python
-            with ThreadPoolExecutor(min(len(batches), self.scan.threads or os.cpu_count() or 1)) as pool:
+            with ThreadPoolExecutor(min(len(batches),
+                                        self.scan.threads or os.cpu_count() or 1)) as pool:
                 done = list(pool.map(played, batches))
             # each system's kept elements (the graph pruned to what carries signal), by name
             parts = {}
@@ -1394,7 +1395,8 @@ class Voxel:
                         np.concatenate([np.asarray(ops.convert_to_numpy(a)) for _, a in rows]),
                         kept)
 
-            with ThreadPoolExecutor(min(len(batches), self.scan.threads or os.cpu_count() or 1)) as pool:
+            with ThreadPoolExecutor(min(len(batches),
+                                        self.scan.threads or os.cpu_count() or 1)) as pool:
                 done = list(pool.map(played, range(len(batches))))
             parts = {}
             for batch, (f, a, kept) in zip(batches, done):
@@ -1518,7 +1520,8 @@ class Voxel:
                 fids = np.asarray(ops.convert_to_numpy(fids), dtype=np.complex64)
                 for row, (truth, _, _, width) in enumerate(chunk):
                     start_s = float(truth.acquisition.delay_s)
-                    held, at = self._lines_cache(truth), ("metabolite fid", n, float(dwell), start_s)
+                    held = self._lines_cache(truth)
+                    at = ("metabolite fid", n, float(dwell), start_s)
                     held[at] = held.get(at, 0.0) + fids[row] * self._envelope(width, start_s + grid)
             # the other sources the same way: their parts per draw (the engine parts cached
             # above), the draws with one line list rendered as rows, Lorentzian lines through

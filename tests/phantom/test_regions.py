@@ -7,7 +7,7 @@
 # Created: 28/10/26                                                                                #
 #                                                                                                  #
 # Purpose: Region gate: a voxel's tissue fractions split by region add up to the fractions, a      #
-#          brain without regions has none, the atlases number their labels into the package's     #
+#          brain without regions has none, the atlases number their labels into the package's      #
 #          regions, and CerebrA puts the thalamus and the cerebellum where they are.               #
 #                                                                                                  #
 ####################################################################################################
@@ -56,9 +56,9 @@ class TestRegions:
         total = np.sum([list(part) for part in parts.values()], axis=0)
         assert np.allclose(total, list(brain.fractions((-1.0, 0.0, 0.0), 4.0)))
 
-    #********************#
+    #******************#
     #   soft borders   #
-    #********************#
+    #******************#
     def test_a_border_ramps_over_the_stated_scale(self):
         brain = halves()
         # a 1 mm box stepped across the border: the frontal share falls from one to nothing over

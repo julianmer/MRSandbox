@@ -154,6 +154,15 @@ def stale(record):
     return inverted(record) and (record.measured or {}).get("twin") != TWIN_VERSION
 
 
+#************#
+#   serves   #
+#************#
+def serves(record):
+    """Whether a record may set its leaf: its reading held by the reader's own rule (not
+    failed) and was not inverted under another twin than this package's (not stale)."""
+    return not record.failed and not stale(record)
+
+
 #*****************************#
 #   array noise correlation   #
 #*****************************#
@@ -389,7 +398,7 @@ def calibrations(scanner=None, records=(), channels=None, subject=None, within=(
             record = cohort.pooled(leaf, hardware, channels, within=within, subject=subject)
             if record is not None:
                 chosen[leaf] = record
-    chosen.update({record.leaf: record for record in records})
+    chosen.update({record.leaf: record for record in records if serves(record)})
     return chosen
 
 

@@ -484,7 +484,8 @@ class TestFieldGroups:
             # the FID is referenced to 0 ppm, a line at f hertz is exp(+i 2 pi f t); one envelope
             # on every case, so a truncated FID rings alike under every ramp
             t = np.arange(1024) / 4000.0
-            fid = (data[:, 0] - data[:, 1]) * np.exp(-(np.pi * 6.0) ** 2 / (4.0 * np.log(2.0)) * t * t)
+            fid = ((data[:, 0] - data[:, 1])
+                   * np.exp(-(np.pi * 6.0) ** 2 / (4.0 * np.log(2.0)) * t * t))
             return np.real(np.fft.fftshift(np.fft.fft(fid)))[window].sum()
 
         uniform = edited(0.0, 1)

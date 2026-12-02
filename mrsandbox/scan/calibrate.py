@@ -1430,7 +1430,8 @@ class MacromoleculeReading:
         `held` as for `twin`, kept with the reading."""
         leaf = voxel.scan.mm.LEVEL_LEAF
         if leaf is None:
-            raise ValueError(f"{type(voxel.scan.mm).__name__} scales with no mm leaf: nothing to record")
+            raise ValueError(f"{type(voxel.scan.mm).__name__} scales with no mm leaf: "
+                             "nothing to record")
         twin = self.twin(voxel, seeds, held)
         drawn = [float(_stated(voxel, seed).mm[leaf]) for seed in range(seeds)]
         values = [d * self.peak_over_naa / peak for d, peak in zip(drawn, twin["peak_over_naa"])]
@@ -1441,7 +1442,8 @@ class MacromoleculeReading:
             leaf=f"mm.{leaf}", value=float(round(value, 4)),
             prior=(round(0.75 * value, 4), round(1.25 * value, 4)),
             measured={"statistic": "the 0.9 ppm peak over NAA, both over the 0.3 to 0.5 ppm level, "
-                                   "the data's over the twin's (scan.calibrate.MacromoleculeReading)",
+                                   "the data's over the twin's "
+                                   "(scan.calibrate.MacromoleculeReading)",
                       "peak_over_naa": round(self.peak_over_naa, 4),
                       "twin_peak_over_naa": round(float(np.median(twin["peak_over_naa"])), 4),
                       "factor": round(self.peak_over_naa
@@ -1467,8 +1469,8 @@ class MacromoleculeReading:
                        "zero filled; the twin's clean spectrum read the same way",
             date=datetime.date.today().strftime("%d/%m/%y"), carried_by="subject",
             presets=tuple(presets),
-            failed=(f"the twin's lipids make {lipid:.2f} of the 0.9 ppm peak at this placement, past "
-                    f"{self.LIPID_SHARE}: the voxel's edge in fat" if lipid > self.LIPID_SHARE
+            failed=(f"the twin's lipids make {lipid:.2f} of the 0.9 ppm peak at this placement, "
+                    f"past {self.LIPID_SHARE}: the voxel's edge in fat" if lipid > self.LIPID_SHARE
                     else f"the echo time {1e3 * te_s:.0f} ms has taken the peak down: read a short "
                          f"echo, up to {1e3 * self.LATEST_TE_S:.0f} ms" if te_s > self.LATEST_TE_S
                     else ""),
@@ -1878,7 +1880,8 @@ class GIRFReading:
         terms = {term: ((spectra_out[:, m] * np.conj(spectra_in)).sum(axis=0) / denominator)[order]
                  for m, term in enumerate(cls.TERMS)}
         terms[axis] = terms[axis] + 1.0
-        return cls(axis=str(axis), freq_hz=np.fft.fftshift(np.fft.fftfreq(inputs.shape[1], dwell_s)),
+        return cls(axis=str(axis),
+                   freq_hz=np.fft.fftshift(np.fft.fftfreq(inputs.shape[1], dwell_s)),
                    terms=terms, runs=int(inputs.shape[0]), positions=int(signals.shape[1]),
                    dwell_s=float(dwell_s))
 
@@ -1964,7 +1967,8 @@ class TaskReading:
             areas[block] = {}
             for name, (lo, hi) in cls.BANDS.items():
                 inside = (ppm > lo) & (ppm < hi)
-                flanks = ((ppm > lo - cls.FLANK_PPM) & (ppm <= lo)) | ((ppm >= hi) & (ppm < hi + cls.FLANK_PPM))
+                flanks = (((ppm > lo - cls.FLANK_PPM) & (ppm <= lo))
+                          | ((ppm >= hi) & (ppm < hi + cls.FLANK_PPM)))
                 line = np.polyval(np.polyfit(ppm[flanks], real[flanks], 1), ppm[inside])
                 areas[block][name] = float((real[inside] - line).sum())
         effects = {name: areas["task"][name] / areas["rest"][name] - 1.0 for name in cls.BANDS}

@@ -592,7 +592,8 @@ class TestAdiabatic:
         # the 3 T design's 15 uT loses there
         from mrsandbox import LocalizedSemiLaser, LocalizedSemiLaser7T, SemiLaser, semi_laser
 
-        assert semi_laser(2.895 * GAMMA) is LocalizedSemiLaser and semi_laser() is LocalizedSemiLaser
+        assert semi_laser(2.895 * GAMMA) is LocalizedSemiLaser
+        assert semi_laser() is LocalizedSemiLaser
         assert semi_laser(6.98 * GAMMA) is LocalizedSemiLaser7T
         naa, water = SpinSystem.from_database("NAA")[0], WaterSource.system(gamma_mhz_t=GAMMA)
         for field in (3.0, 7.0):

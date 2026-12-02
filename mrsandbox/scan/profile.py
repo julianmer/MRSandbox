@@ -107,7 +107,8 @@ class ScannerProfile:
         scanner's suppression leaves and its receiver delay become records too (WaterReading).
         The transients' tails give the receiver's filter (ReceiverReading), none where the
         band shows none, the transients' tracks the scanner's drift, wander and jitters
-        (scan.run RunReading; the person's breathing and moves are no scanner's), and the
+        (scan.run RunReading, where the file states its TR; the person's breathing and moves
+        are no scanner's), and the
         0.9 ppm peak over NAA the macromolecules' level (MacromoleculeReading, where the twin's
         source scales with a level leaf).
 
@@ -118,6 +119,7 @@ class ScannerProfile:
         heads the profile's noise level serves (NoiseReading line="water" reads it where
         wanted)."""
         interleaved = reference is None and _raw(source, water=True)[0].shape[2] > 0
+        transients, _, _, header = _raw(source)
         covariance = (CovarianceReading.from_arrays(noise) if noise is not None
                       else None if array is None else CovarianceReading.from_nifti(source))
         return cls.from_readings(
@@ -127,8 +129,9 @@ class ScannerProfile:
             water=(WaterReading.from_nifti(source, reference)
                    if not in_vitro and (reference is not None or interleaved) else None),
             seeds=seeds, receiver=ReceiverReading.from_nifti(source).receiver(),
-            # a run of fewer than eight transients has no tracks to read
-            run=RunReading.from_nifti(source) if _raw(source)[0].shape[2] >= 8 else None,
+            # a run of fewer than eight transients, or with no TR stated, has no tracks to read
+            run=(RunReading.from_nifti(source)
+                 if transients.shape[2] >= 8 and header.get("RepetitionTime") else None),
             mm=(MacromoleculeReading.from_nifti(source)
                 if not in_vitro and voxel.scan.mm.LEVEL_LEAF is not None else None))
 
@@ -167,7 +170,11 @@ class ScannerProfile:
         tracks = () if run is None else tuple(record for record in run.records(dataset)
                                               if record.carried_by == "scanner")
         if mm is not None:
-            read += (mm.record(voxel, dataset, held=held, **few),)
+            level = mm.record(voxel, dataset, held=held, **few)
+            if shim is not None and shim.failed:
+                level = dataclasses.replace(level, failed="read against a failed width: "
+                                                          + shim.failed)
+            read += (level,)
         # every record under the scanner the file names
         stamp = sigma.scanner if sigma is not None else tracks[0].scanner if tracks else None
         records, coils = tuple(r for r in (sigma, shim) if r is not None), None

@@ -27,7 +27,7 @@ import numpy as np
 
 from mrsandbox.params import Empirical
 from mrsandbox.phantom import Brain
-from mrsandbox.scan.calibrations import Calibration, stale
+from mrsandbox.scan.calibrations import TWIN_VERSION, Calibration, inverted, serves, stale
 from mrsandbox.scan.profile import ScannerProfile
 
 # the package's cohorts: the repository's data/cohorts in a source checkout; an installed package
@@ -101,13 +101,13 @@ class Member:
     #***********#
     def fixed(self):
         """The profile with every record's prior closed on its value: a member is one
-        subject, not a range about one. A failed reading is dropped: its leaf falls to
-        the pooled record."""
+        subject, not a range about one. A failed or stale reading is dropped
+        (scan.calibrations serves): its leaf falls to the pooled record."""
         records = tuple(dataclasses.replace(
             record, prior=(record.value, record.value),
             source={**record.source,
                     "dataset": f"subject {self.subject} of {record.source['dataset']}"})
-            for record in self.profile.records if not record.failed)
+            for record in self.profile.records if serves(record))
         return dataclasses.replace(self.profile, records=records)
 
     #**********#
@@ -264,7 +264,7 @@ def rows(leaf, within=()):
     return [(cohort.name, member.subject, record)
             for cohort in package() if not within or cohort.name in within
             for member in cohort.members for record in member.profile.records
-            if record.leaf == leaf and not record.failed and not stale(record)]
+            if record.leaf == leaf and serves(record)]
 
 
 def leaves():
@@ -484,7 +484,7 @@ def _pool(leaf, scanner, channels=None, within=(), subject=None, methods=None):
              for cohort in package() for member in cohort.members
              if not within or cohort.name in within or (cohort.name, member.subject) in within
              for record in member.profile.records
-             if record.leaf == leaf and not record.failed and not stale(record)]
+             if record.leaf == leaf and serves(record)]
     tissue = _under(leaf, RELAXATION) is not None
     asked = dict(field_t=float(scanner.b0_t), vendor=None if tissue else scanner.vendor,
                  model=None if tissue else scanner.model,
@@ -546,6 +546,8 @@ def _pool(leaf, scanner, channels=None, within=(), subject=None, methods=None):
                                "weighted 5th to 95th percentile (scan.cohort.pooled)",
                   "subjects": len(matched), "matched_on": stated, "percentiles": percentiles,
                   "per_cohort_median": per_cohort,
+                  # rows inverted through the twin are this twin's: the pool takes no stale one
+                  **({"twin": TWIN_VERSION} if any(inverted(r) for r in records) else {}),
                   "values": [float(v) for v in values],
                   "weights": [w for _, w, _ in pairs],
                   "datasets": [name for _, _, name in pairs],
@@ -580,7 +582,8 @@ def _pool(leaf, scanner, channels=None, within=(), subject=None, methods=None):
         voxel={"the subjects' own": True},
         processing="the rows as their readers made them (scan.calibrate), pooled by "
                    "scan.cohort.pooled",
-        date=max((r.date for r in records), key=lambda d: datetime.datetime.strptime(d, "%d/%m/%y")),
+        date=max((r.date for r in records),
+                 key=lambda d: datetime.datetime.strptime(d, "%d/%m/%y")),
         carried_by=records[0].carried_by,
         note="the package's measured database pooled for this scanner; a scan's departures name "
              "what it does not match",
