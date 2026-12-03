@@ -47,6 +47,18 @@ HAMILTON = {
 }
 
 #**************#
+#   triolein   #
+#**************#
+# Source: CRC Handbook of Chemistry and Physics, the density as quoted in Sigma-Aldrich's
+#         product information for triolein (T7140): 0.8988 g/mL at 40 C. The formula is
+#         C57H104O6, 885.43 g/mol.
+# Units:  the proton molarity of the pure triglyceride in mM: 104 protons a molecule at
+#         1.015 mol/L.
+# Notes:  a stand-in for the triglyceride mix of adipose tissue, whose main chain is oleic.
+TRIOLEIN = {"density_g_ml": 0.8988, "molar_mass_g_mol": 885.43, "protons": 104,
+            "proton_mm": 105570.0}
+
+#**************#
 #   de graaf   #
 #**************#
 # Source: de Graaf, R. A. In Vivo NMR Spectroscopy: Principles and Techniques, 3rd

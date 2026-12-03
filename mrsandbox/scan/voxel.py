@@ -16,7 +16,9 @@
 #   imports   #
 #*************#
 import dataclasses
+import json
 import os
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -50,17 +52,30 @@ def acquisition_seed(seed):
 #***********************#
 #   subject and noise   #
 #***********************#
-def draw(params, seed, step=0):
+def draw(params, seed, step=0, acquired=0):
     """One subject and its receiver noise from one seed: (seed, truth, rng). The seed
     (an int, or None for a fresh recorded one) is the root of every leaf's path-keyed
     draw, so sample(seed), spectrum(seed), fid(seed), and acquire(seed) all mean the
     same subject and a seed read from a header regenerates it anywhere; the noise
-    generator is the seed's own spawned stream number `step`, so drawing noise never
-    reaches the leaves and a loop acquiring one subject many times takes fresh noise
-    at every step."""
+    generator is the seed's own spawned stream of `step` and of `acquired`, the number
+    of what is acquired (`stream`), so drawing noise never reaches the leaves, a loop
+    acquiring one subject many times takes fresh noise at every step, and two
+    acquisitions of one subject (another voxel, another echo time, a water reference
+    and its metabolite scan) never share their noise."""
     seed = acquisition_seed(seed)
     return seed, params.sample(seed), np.random.default_rng(
-        np.random.SeedSequence(seed, spawn_key=(int(step),)))
+        np.random.SeedSequence(seed, spawn_key=(int(step), int(acquired))))
+
+
+def stream(sequences, *placement):
+    """The number of an acquisition's noise stream beside its seed and step: a checksum
+    of each sequence's name, timings in seconds and duration, and of where it is placed,
+    as the header states them."""
+    played = [[type(sequence).__name__, float(sequence.duration_s),
+               {k: float(v) for k, v in vars(sequence).items()
+                if k.endswith("_s") and isinstance(v, (int, float))}]
+              for sequence in sequences]
+    return zlib.crc32(json.dumps([played, placement], sort_keys=True).encode())
 
 
 #***************#
@@ -757,7 +772,7 @@ class Voxel:
         if isinstance(seed, np.random.Generator):
             rng, truth = seed, self.scan.params.sample(seed)
         else:
-            _, truth, rng = draw(self.scan.params, seed)
+            _, truth, rng = draw(self.scan.params, seed, acquired=self._stream())
         t, fid = self._render(truth, rng, npoints, dwell_s, averages)
         return np.asarray(ops.convert_to_numpy(t)), fid
 
@@ -1131,7 +1146,7 @@ class Voxel:
         receives the FID weighted by its complex sensitivity at this voxel plus correlated
         noise (covariance sigma^2 R); without one the dimension holds the one ideal channel.
         """
-        seed, truth, rng = draw(self.scan.params, seed, step)
+        seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         _, fid = self._clean_fid(truth, npoints, dwell_s)
         channels = (self.sensitivities()[:, None] * fid[None, :]
                     + self.noise(truth, rng, npoints, dwell_s, averages))
@@ -1150,7 +1165,7 @@ class Voxel:
         channels' own noise. The second file of a training pair: one
         acquisition, one decomposition, never squeezed into the acquisition's own
         dimensions."""
-        seed, truth, rng = draw(self.scan.params, seed, step)
+        seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         fids = self._component_fids(truth, npoints, dwell_s)
         names = list(fids) + ["noise"]
         sensitivities = self.sensitivities()
@@ -1209,6 +1224,9 @@ class Voxel:
     #*************#
     #   helpers   #
     #*************#
+    def _stream(self):
+        return stream((self.scan.sequence,), self.position_mm, self.size_mm)
+
     @staticmethod
     def _flat_lines(parts):
         """Parts of `components` as two pruned numpy line lists with per-line widths:

@@ -191,7 +191,7 @@ IDEALS = {
     "noise": {"noise.sigma": 0.0},
     # the measured shape's level, and the coupled systems'
     "macromolecules": {"mm.level_mm": 0.0, "mm.kappa": 0.0},
-    "lipids": {"lipids.amplitude_mm": 0.0},
+    "lipids": {"lipids.fat_fraction": 0.0},
     "residual water": {"water.residual_fraction": 0.0, "oov.fraction": 0.0},
     "frequency and phase errors": {"acquisition.shift_hz": 0.0, "acquisition.phase_deg": 0.0},
     "eddy currents": {"acquisition.eddy_std_rad": 0.0, "acquisition.eddy_transient_rad": 0.0},

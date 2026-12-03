@@ -1028,6 +1028,19 @@ class TestNoiseModel:
         np.testing.assert_array_equal(np.asarray(first[:]),
                                       np.asarray(voxel.acquire(seed=11, npoints=256)[:]))
 
+    def test_two_acquisitions_of_one_seed_never_share_their_noise(self, scan):
+        from mrsandbox.scan.voxel import draw
+
+        def noise(scan, position_mm):
+            voxel = scan.voxel(position_mm=position_mm, size_mm=20.0)
+            return draw(scan.params, 11, 0, voxel._stream())[2].normal(size=8)
+
+        longer = VirtualScan(scan.brain, scan.scanner, Press(te1_s=0.011, te2_s=0.029))
+        here = noise(scan, (10.0, -20.0, 5.0))
+        np.testing.assert_array_equal(here, noise(scan, (10.0, -20.0, 5.0)))
+        assert np.abs(here - noise(scan, (12.0, -20.0, 5.0))).min() > 0.0
+        assert np.abs(here - noise(longer, (10.0, -20.0, 5.0))).min() > 0.0
+
 
 #**************************************************************************************************#
 #                                       Class TestComponents                                       #

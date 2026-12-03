@@ -167,7 +167,7 @@ STATED = {"gradients": "the eddy terms of a design's gradients: ranges set so th
           "acquisition.eddy_transient_tau_s": "a stated time constant of the transient",
           "texture.sd": "a stated spread of the levels within a region",
           "texture.scale_mm": "a stated scale of that texture", "texture.seed": "a seed",
-          "lipids": "subcutaneous fat: water-like proton density and stated relaxation",
+          "lipids": "subcutaneous fat: a stated share of triolein's proton density, stated relaxation",
           "water.residual_fraction": "the shortcut's residual, stated",
           "oov.t2star_s": "typed from the Trio readings of the leaked water, not pooled",
           "oov.offset_hz": "typed from the Trio readings of the leaked water",

@@ -264,7 +264,7 @@ class TestProfiledLipids:
         for system in Skull.systems(GAMMA):
             system = system.with_relaxation(t1_s=truth.lipids.t1_s, t2_s=truth.lipids.t2_s)
             _, a = Engine(3.0, isochromats=128).lines(design, system)
-            expected.append(np.asarray(ops.convert_to_numpy(a)) * truth.lipids.amplitude_mm)
+            expected.append(np.asarray(ops.convert_to_numpy(a)) * Skull.level_mm(truth))
         expected = np.concatenate(expected)
         np.testing.assert_allclose(amps, expected, atol=0.02 * np.abs(expected).max())
 

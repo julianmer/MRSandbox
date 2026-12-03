@@ -23,7 +23,8 @@ import os
 
 import numpy as np
 
-from mrsandbox.scan.voxel import CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise
+from mrsandbox.scan.voxel import (CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise,
+                                  stream)
 from mrsandbox.sequences.events import Projection
 
 
@@ -66,10 +67,11 @@ class MRSI:
     The ideal box slab is the all-ones profile (the default, one sub-slab); a soft
     profile both tapers what the slab edges see and loses the total signal a real soft
     excitation loses. "gaussian" gives the truncated Gaussian of the pulse factories
-    (de Graaf 2019 Eq 5.15 at 1 percent truncation, the small-tip shape of a Gaussian
-    excitation, seven sub-slabs); an explicit array supplies any measured or computed
-    profile, e.g. one read off the engine's own slice-profile machinery. Rendering cost
-    scales with the number of sub-slabs.
+    (de Graaf 2019 Eq 5.15 at 1 percent truncation, seven sub-slabs) over the slab's whole
+    thickness: thickness_mm is the slab from edge to edge, where the Gaussian has fallen to
+    1 percent, and 0.39 of it is the width at half height; an explicit array supplies any
+    measured or computed profile, e.g. one read off the engine's own slice-profile
+    machinery. Rendering cost scales with the number of sub-slabs.
 
     With `averages`, the weighting becomes a real acquisition-weighted averaging scheme
     (Pohmann and von Kienlin 2001): every encode is acquired NA(k) = round(averages
@@ -367,7 +369,7 @@ class MRSI:
         in k-space with the acquisition-weighted scheme's per-count scaling. The channels
         lie on DIM_COIL, a CoilArray's or the one ideal channel.
         """
-        seed, truth, rng = draw(self.scan.params, seed, step)
+        seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         data, _, n_dead = self._decoded(truth, npoints, dwell_s)
         noise = self._noise(truth, rng, npoints, dwell_s)
         if noise is not None:
@@ -385,7 +387,7 @@ class MRSI:
         the cells in order of appearance, noise last), each encoded and decoded on
         its own, so the components sum to the acquisition exactly (the encoding is
         linear). The second file of a training pair (Voxel.acquire_components)."""
-        seed, truth, rng = draw(self.scan.params, seed, step)
+        seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         data, names, n_dead = self._decoded(truth, npoints, dwell_s, components=True)
         noise = self._noise(truth, rng, npoints, dwell_s)
         if noise is None:
@@ -514,6 +516,10 @@ class MRSI:
     #***********#
     #   noise   #
     #***********#
+    def _stream(self):
+        return stream((self.scan.sequence,), self.center_mm, self.matrix, self.voxel_mm,
+                      self.thickness_mm)
+
     def _noise(self, truth, rng, npoints, dwell_s):
         """The receiver noise of one acquisition, (nx, ny, nz, npoints[, coils]), or
         None when the drawn sigma is zero."""

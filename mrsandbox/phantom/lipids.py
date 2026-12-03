@@ -60,6 +60,15 @@ class LipidSource(abc.ABC):
             for name, peak in peaks.items()
         )
 
+    #***********#
+    #   level   #
+    #***********#
+    @staticmethod
+    def level_mm(truth):
+        """The fat layer's proton molarity in mM: the pure triglyceride's (triolein) times
+        the drawn share of the layer that is fat."""
+        return truth.lipids.fat_fraction * lipid_table.TRIOLEIN["proton_mm"]
+
 
 #**************************************************************************************************#
 #                                          Class NoLipids                                          #
@@ -89,9 +98,10 @@ class Skull(LipidSource):
     """Lipids weighted by the voxel's head-but-not-brain content, rendered where that
     content sits.
 
-    The sampled amplitude (truth.lipids.amplitude_mm, a concentration equivalent at full
-    lipid weight) scales with the geometric weight, so interior voxels stay clean and
-    voxels touching the skull bleed. The lipid systems run the design with the
+    The layer's level (`level_mm`: the pure triglyceride's proton molarity times the
+    sampled truth.lipids.fat_fraction) scales with the geometric weight, so interior
+    voxels stay clean and voxels touching the skull bleed. The lipid systems run the
+    design with the
     isochromat ensemble moved to the fat's centroid (Brain.lipid_offset, along the
     axes the design's gradients use), so a slice profile's transition band, the
     chemical shift displacement, and an outer-volume saturation band act on the fat
@@ -122,7 +132,7 @@ class Skull(LipidSource):
         weight = voxel.scan.brain.lipid_weight(voxel.position_mm, voxel.size_mm, voxel.turn)
         if weight == 0.0:
             return None
-        amplitude = truth.lipids.amplitude_mm * weight
+        amplitude = self.level_mm(truth) * weight
         offset = voxel.scan.brain.lipid_offset(voxel.position_mm, voxel.size_mm, voxel.turn)
         placed = voxel.shift_mm or {}
         shift = {axis: float(offset[k]) + placed.get(axis, 0.0) for k, axis in enumerate("xyz")}
@@ -178,7 +188,7 @@ class Skull(LipidSource):
                              + 1j * np.interp(offsets[:, k], grid, along.imag))
             seen = (response * volumes).sum() / float(np.prod(edges))
             freqs_all.append(freqs.astype(np.float32))
-            amps_all.append((centre * seen * truth.lipids.amplitude_mm).astype(np.complex64))
+            amps_all.append((centre * seen * self.level_mm(truth)).astype(np.complex64))
         return (ops.convert_to_tensor(np.concatenate(freqs_all)),
                 ops.convert_to_tensor(np.concatenate(amps_all)))
 

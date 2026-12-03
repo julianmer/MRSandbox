@@ -23,7 +23,7 @@ from mrsandbox.phantom.macromolecules import CoupledMM
 from mrsandbox.phantom.solution import Phantom
 from mrsandbox.phantom.volume import turning
 from mrsandbox.scan.virtual_scan import VirtualScan
-from mrsandbox.scan.voxel import draw, nifti_mrs
+from mrsandbox.scan.voxel import draw, nifti_mrs, stream
 
 
 #**************#
@@ -112,7 +112,8 @@ class Multiplex:
         the average of `averages` transients.
         """
         conditions = tuple(self.conditions if conditions is None else conditions)
-        seed, truth, rng = draw(self.params, seed, step)
+        seed, truth, rng = draw(self.params, seed, step,
+                                self._stream(position_mm, size_mm))
         stack = []
         for name in conditions:
             voxel = self.scans[name].voxel(position_mm, size_mm, compiled=self.compiled)
@@ -133,7 +134,8 @@ class Multiplex:
         zero there, and noise last), so the components sum to the acquisition
         exactly. The second file of a training pair (Voxel.acquire_components)."""
         conditions = tuple(self.conditions if conditions is None else conditions)
-        seed, truth, rng = draw(self.params, seed, step)
+        seed, truth, rng = draw(self.params, seed, step,
+                                self._stream(position_mm, size_mm))
         parts, names = [], []
         for name in conditions:
             voxel = self.scans[name].voxel(position_mm, size_mm, compiled=self.compiled)
@@ -156,6 +158,13 @@ class Multiplex:
                          "MRSandbox: the components on DIM_USER_0, in order; they sum to "
                          "the acquisition of the same seed and step.")
         return nifti_mrs(data, dwell_s, hdr)
+
+    def _stream(self, position_mm, size_mm):
+        """The number of the stack's noise stream at a voxel: every condition's sequence,
+        whichever of them are acquired."""
+        return stream([self.scans[name].sequence for name in self.conditions],
+                      list(self.conditions), tuple(float(x) for x in position_mm),
+                      tuple(float(x) for x in np.broadcast_to(size_mm, 3)))
 
     def _header(self, conditions, position_mm, size_mm, seed, step, averages, truth):
         """The header extension every acquisition of a condition stack carries."""
@@ -299,7 +308,8 @@ class Multiplex:
         if isinstance(schedule, int):
             schedule = [self.conditions[0]] * schedule
         schedule = list(schedule)
-        seed, truth, rng = draw(self.params, seed, step)
+        seed, truth, rng = draw(self.params, seed, step,
+                                self._stream(position_mm, size_mm))
 
         n = len(schedule)
         # the run's leaves of the drawn truth are the synthesizer's arguments unless

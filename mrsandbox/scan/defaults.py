@@ -187,10 +187,12 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
                    temperature_c=37.0,
                    adjusted_residual=_sourced("water.adjusted_residual", served, Uniform)),
         # lipids: subcutaneous fat at the skull boundary.
-        #   amplitude_mm: adipose protons are water-like (about 60 to 70 M), which
-        #     is why a voxel clipping the skull drowns in fat; the range is stated.
+        #   fat_fraction: the share of the layer that is fat; it scales the pure
+        #     triglyceride's proton molarity (database.lipids.TRIOLEIN, about that of
+        #     water), which is why a voxel clipping the skull drowns in fat. The range
+        #     is stated.
         #   t1_s, t2_s: stated assumptions.
-        lipids=dict(amplitude_mm=(30000.0, 70000.0), t2_s=0.05, t1_s=0.3),
+        lipids=dict(fat_fraction=(0.3, 0.65), t2_s=0.05, t1_s=0.3),
         # oov: the water outside the voxel that the localization leaks (the refocusing
         #   pulses' stopbands, the crushers' incomplete dephasing), one broad line at the
         #   water's frequency at the FID's start, read on the raw as the broad part of
