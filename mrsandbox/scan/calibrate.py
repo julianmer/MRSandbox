@@ -425,7 +425,12 @@ class NoiseReading:
         floors = np.full(transients, np.sqrt(n / 2.0)) if noise is not None else np.array(
             [(real[quiet] - np.polyval(np.polyfit(ppm[quiet], real[quiet], 1), ppm[quiet])).std()
              for real in spectra.T])
-        plain = float(np.median(spectra[near].max(axis=0) / floors))
+        # a transient's own highest point near the line reads high where the noise is near the
+        # line's height: registered transients are read where their mean has its top (a
+        # phantom's water line, not registered, towers over its noise)
+        top = np.flatnonzero(near)[np.argmax(spectra[near].mean(axis=1))]
+        plain = float(np.median((spectra[near].max(axis=0) if line == "water" else spectra[top])
+                                / floors))
         apodized = float(np.median(broad[near].max(axis=0)
                                    / (floors * np.sqrt((window ** 2).mean()))))
         return cls(snr=plain, snr_apodized=apodized, naa_ppm=float(ppm[peak]),

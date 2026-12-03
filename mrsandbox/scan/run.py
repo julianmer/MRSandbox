@@ -308,8 +308,18 @@ class RunReading:
     in ppm: a file stored as the mirror image (NAA on the other side of the carrier) is
     conjugated first, where the header gives the field to find NAA by.
 
+    The registration reads noisy transients, so every track carries the registration's own
+    error beside the scanner's wander and jitter. It is read off the data: the combined noise
+    has unit variance, and fresh noise of a quarter of that power moves every track by half
+    its own error (a registration in its linear range; one that failed stays failed). The
+    wander, the breathing's amplitude and the jitters are the tracks' spreads with the same
+    spreads of that error taken off in quadrature. Where the FIDs still ring in their last
+    eighth the noise is read too high there, and so is the error.
+
     Attributes:
         frequency_hz, phase_deg, amplitude: The tracks, one value per transient.
+        error: The registration's own error on the three tracks, (replicas, transients)
+            each, or None for tracks taken as they are.
         tr_s: The time between transients.
         header: What the file says of the scanner and the sequence.
         places: Each transient's place in the run, where the run holds others it does not
@@ -322,9 +332,12 @@ class RunReading:
     tr_s: float
     header: dict
     places: np.ndarray = None
+    error: tuple = None
 
     # the breathing's band, hertz
     BREATHING_HZ = (0.15, 0.5)
+    # the draws of fresh noise the registration's own error is read off
+    REPLICAS = 8
 
     #*****************#
     #   from arrays   #
@@ -343,25 +356,40 @@ class RunReading:
         if f0_mhz is not None and _axis(x.mean(axis=1), dwell_s, f0_mhz, WATER_PPM)[0] < 0:
             x = np.conj(x)
         n = min(x.shape[0], int(round(window_s / dwell_s)))
-        mean = x[:n].mean(axis=1)
-        cross = x[:n] * np.conj(mean)[:, None]
-        # the least-squares frequency of a transient against the mean is the peak of their cross
-        # spectrum, with no phase to unwrap (an unwrapped phase line wraps with the noise where
-        # the signal has decayed), found on a sixteenfold grid and refined by a parabola through
-        # the top; the phase and the amplitude are the peak's
-        grid = 16 * n
-        spectrum = np.abs(np.fft.fft(cross, grid, axis=0))
-        top = np.argmax(spectrum, axis=0)
-        below, at, above = (spectrum[(top + step) % grid, np.arange(x.shape[1])]
-                            for step in (-1, 0, 1))
-        frequency = (np.fft.fftfreq(grid, dwell_s)[top]
-                     + 0.5 * (below - above) / (below - 2.0 * at + above) / (grid * dwell_s))
-        peak = (cross
-                * np.exp(-2j * np.pi * np.outer(np.arange(n) * dwell_s, frequency))).sum(axis=0)
+        x = x[:n]
+
+        def registered(x):
+            """(the frequency, the cross spectrum's peak) of every transient against the mean."""
+            mean = x.mean(axis=1)
+            cross = x * np.conj(mean)[:, None]
+            # the least-squares frequency of a transient against the mean is the peak of their
+            # cross spectrum, with no phase to unwrap (an unwrapped phase line wraps with the
+            # noise where the signal has decayed), found on a sixteenfold grid and refined by a
+            # parabola through the top; the phase and the amplitude are the peak's
+            grid = 16 * n
+            spectrum = np.abs(np.fft.fft(cross, grid, axis=0))
+            top = np.argmax(spectrum, axis=0)
+            below, at, above = (spectrum[(top + step) % grid, np.arange(x.shape[1])]
+                                for step in (-1, 0, 1))
+            frequency = (np.fft.fftfreq(grid, dwell_s)[top]
+                         + 0.5 * (below - above) / (below - 2.0 * at + above) / (grid * dwell_s))
+            peak = (cross * np.exp(-2j * np.pi * np.outer(np.arange(n) * dwell_s,
+                                                          frequency))).sum(axis=0)
+            return frequency, peak / (np.abs(mean) ** 2).sum()
+
+        frequency, peak = registered(x)
+        # fresh noise of a quarter of the combined noise's power (unit variance a complex point)
+        # moves every track by half the registration's own error
+        rng = np.random.default_rng(0)
+        moved = [registered(x + np.sqrt(0.125) * (rng.standard_normal(x.shape)
+                                                  + 1j * rng.standard_normal(x.shape)))
+                 for _ in range(cls.REPLICAS)]
+        error = (2.0 * np.array([f - frequency for f, _ in moved]),
+                 2.0 * np.degrees(np.angle(np.array([p for _, p in moved]) * np.conj(peak))),
+                 2.0 * (np.abs(np.array([p for _, p in moved])) - np.abs(peak)))
         return cls(frequency_hz=frequency, phase_deg=np.degrees(np.angle(peak)),
-                   amplitude=np.abs(peak) / (np.abs(mean) ** 2).sum(),
-                   tr_s=float(tr_s), header=dict(header or {}),
-                   places=None if places is None else np.asarray(places))
+                   amplitude=np.abs(peak), tr_s=float(tr_s), header=dict(header or {}),
+                   places=None if places is None else np.asarray(places), error=error)
 
     @classmethod
     def from_nifti(cls, source, tr_s=None):
@@ -411,10 +439,10 @@ class RunReading:
     def drift_hz_per_min(self):
         return float(60.0 * self._line(self._steady(self.frequency_hz))[0])
 
-    def _band(self):
-        """The frequency track's part in the breathing band, and the rest without the line and
+    def _band(self, track):
+        """A frequency track's part in the breathing band, and the rest without the line and
         the events."""
-        steady = self._steady(self.frequency_hz)
+        steady = self._steady(track)
         residual = steady - np.polyval(self._line(steady), self.times_s)
         uniform, places = self._uniform(residual)
         f = np.fft.rfftfreq(uniform.size, self.tr_s)
@@ -423,24 +451,33 @@ class RunReading:
         breathing = np.fft.irfft(np.where(inside, np.fft.rfft(uniform), 0.0), uniform.size)
         return breathing[places], residual - breathing[places]
 
+    def _cleared(self, spread, track):
+        """The spread of a track (0 the frequency, 1 the phase, 2 the amplitude; `spread` reads
+        it off a track) with the same spread of the registration's own error taken off in
+        quadrature."""
+        read = spread((self.frequency_hz, self.phase_deg, self.amplitude)[track])
+        own = (0.0 if self.error is None
+               else np.mean([spread(replica) ** 2 for replica in self.error[track]]))
+        return float(np.sqrt(max(read ** 2 - own, 0.0)))
+
     @property
     def resp_amp_hz(self):
-        breathing, _ = self._band()
-        return float(np.sqrt(2.0) * breathing.std())
+        return self._cleared(lambda track: np.sqrt(2.0) * self._band(track)[0].std(), 0)
 
     @property
     def ar_sigma_hz(self):
-        _, rest = self._band()
-        return float(rest.std())
+        return self._cleared(lambda track: self._band(track)[1].std(), 0)
 
     @property
     def phase_jitter_deg(self):
-        steady = self._steady(self.phase_deg)
-        return float((steady - np.polyval(self._line(steady), self.times_s)).std())
+        def spread(track):
+            steady = self._steady(track)
+            return (steady - np.polyval(self._line(steady), self.times_s)).std()
+        return self._cleared(spread, 1)
 
     @property
     def amp_jitter_frac(self):
-        return float(self.amplitude.std() / self.amplitude.mean())
+        return self._cleared(lambda track: track.std() / self.amplitude.mean(), 2)
 
     def cardiac_amp_hz(self, rate_hz, width_hz=0.02):
         """The frequency track's amplitude at the heart's rate: sampled every TR the rate
@@ -493,28 +530,32 @@ class RunReading:
         """The Calibrations of the run's leaves this reading makes: drift, wander, breathing's
         amplitude, the phase and amplitude jitter, the events a minute; each the reading's
         value with a quarter either side."""
+        cleared = "the registration's own error taken off"
         values = {"run.drift_hz_per_min": (self.drift_hz_per_min,
                                            "the frequency track's slope, hertz a minute, "
                                            + ("rising where the lines move up in ppm"
                                               if "MagneticFieldStrength" in self.header
                                               else "the file's way round")),
                   "run.ar_sigma_hz": (self.ar_sigma_hz, "the frequency track's spread without "
-                                                        "its line and its breathing band"),
+                                                        "its line and its breathing band, "
+                                                        + cleared),
                   "run.resp_amp_hz": (self.resp_amp_hz, "the frequency track's amplitude in the "
-                                                        "0.15 to 0.5 Hz band"),
+                                                        "0.15 to 0.5 Hz band, " + cleared),
                   "run.phase_jitter_deg": (self.phase_jitter_deg,
-                                           "the phase track's spread about its line"),
+                                           "the phase track's spread about its line, " + cleared),
                   "run.amp_jitter_frac": (self.amp_jitter_frac,
-                                          "the amplitude track's spread over its mean"),
+                                          "the amplitude track's spread over its mean, "
+                                          + cleared),
                   "run.events_per_min": (self.events.size / self.minutes,
                                          "steps of the frequency or the phase past six times "
                                          "the median step, a minute")}
         # the rule: a registration whose wander passes 10 Hz or whose phase jitter passes 60
         # degrees did not register the transients (the stored transients carry a receiver cycle,
-        # or water the loader did not part): every row fails
-        failed = ("" if self.ar_sigma_hz <= 10.0 and self.phase_jitter_deg <= 60.0 else
-                  f"the transients did not register: wander {self.ar_sigma_hz:.1f} Hz, "
-                  f"phase jitter {self.phase_jitter_deg:.0f} degrees")
+        # or water the loader did not part), read on the tracks as they are: every row fails
+        tracks = dataclasses.replace(self, error=None)
+        failed = ("" if tracks.ar_sigma_hz <= 10.0 and tracks.phase_jitter_deg <= 60.0 else
+                  f"the transients did not register: wander {tracks.ar_sigma_hz:.1f} Hz, "
+                  f"phase jitter {tracks.phase_jitter_deg:.0f} degrees")
         # the rule: a TR whose Nyquist frequency lies below the breathing band samples none of
         # it; the breathing aliases into the wander, so neither is read
         nyquist, (low, high) = 0.5 / self.tr_s, self.BREATHING_HZ
@@ -539,7 +580,10 @@ class RunReading:
                                   else ""),
                 measured={"statistic": f"{statistic} (scan.run.RunReading)",
                           "transients": int(self.frequency_hz.size),
-                          "minutes": round(self.minutes, 2)},
+                          "minutes": round(self.minutes, 2),
+                          **({"with_registration_error":
+                              round(getattr(tracks, leaf.split(".")[1]), 6)}
+                             if cleared in statistic else {})},
                 acquisition={"tr_s": self.tr_s,
                              "registration": "each transient to the mean on the first 100 ms"},
                 voxel={},

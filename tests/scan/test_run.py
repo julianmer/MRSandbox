@@ -13,6 +13,7 @@
 #*************#
 #   imports   #
 #*************#
+import dataclasses
 import pathlib
 
 import numpy as np
@@ -119,6 +120,39 @@ class TestRunReading:
                 and records["run.events_per_min"].carried_by == "subject")
         assert records["run.events_per_min"].value == pytest.approx(
             reading.events.size / reading.minutes, rel=1e-4)
+
+    def test_the_registrations_own_error_is_taken_off_the_wander_and_the_jitters(self):
+        # 128 transients with a slow wander, breathing of 0.2 Hz at 0.2 Hz, a phase jitter of 3
+        # degrees and an amplitude jitter of 2 percent, read without noise and, eight times
+        # over, at a start five times the noise: the noisy tracks as they are read well above
+        # the quiet run, and the readings come back to it
+        rng = np.random.default_rng(3)
+        n, dwell, tr, count = 2048, 1.0 / 4000.0, 2.0, 128
+        t = np.arange(n) * dwell
+        fid = (np.exp(2j * np.pi * 150.0 * t - t / 0.05)
+               + 0.6 * np.exp(2j * np.pi * 400.0 * t - t / 0.05))
+        wander = (np.cumsum(0.05 * rng.standard_normal(count))
+                  + 0.2 * np.sin(2.0 * np.pi * 0.2 * np.arange(count) * tr))
+        phase = np.radians(3.0 * rng.standard_normal(count))
+        amplitude = 1.0 + 0.02 * rng.standard_normal(count)
+        clean = np.stack([amplitude[k] * fid * np.exp(2j * np.pi * wander[k] * t + 1j * phase[k])
+                          for k in range(count)], axis=1)[:, None, :]
+
+        def reading(scale):
+            return RunReading.from_arrays(clean + scale * (
+                rng.standard_normal(clean.shape) + 1j * rng.standard_normal(clean.shape)), dwell, tr)
+
+        # the quiet run keeps a trace of noise for the coils' whitening to stand on
+        quiet, noisy = reading(1e-4), [reading(0.32) for _ in range(8)]
+        tracks = [dataclasses.replace(r, error=None) for r in noisy]
+        for name in ("ar_sigma_hz", "resp_amp_hz", "phase_jitter_deg", "amp_jitter_frac"):
+            read, raw = (np.sqrt(np.mean([getattr(r, name) ** 2 for r in readings]))
+                         / getattr(quiet, name) for readings in (noisy, tracks))
+            assert raw > 1.25 and abs(read - 1.0) < 0.12, (name, raw, read)
+        record = {r.leaf: r for r in noisy[0].records("a synthetic run")}["run.phase_jitter_deg"]
+        assert record.measured["with_registration_error"] == pytest.approx(
+            tracks[0].phase_jitter_deg, abs=1e-5)
+        assert record.value == pytest.approx(noisy[0].phase_jitter_deg, abs=1e-5)
 
     def test_a_run_whose_lines_are_gone_within_the_window_registers_all_the_same(self):
         # 7 T: lines 13 Hz wide, one transient's start ten times its noise, 128 transients 2.5 s

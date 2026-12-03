@@ -84,6 +84,24 @@ class TestRawReadings:
 @pytest.mark.render
 class TestNoiseReading:
 
+    def test_the_plain_snr_reads_a_weak_line_as_it_reads_a_strong_one(self):
+        # three lines 6 Hz wide, 128 transients at a known NAA height over the noise: the plain
+        # reading is the same share of it at 5 as at 40 (each transient's own highest point
+        # reads a quarter high at 5)
+        n, dwell_s, f0_mhz = 2048, 1.0 / 4000.0, 123.2
+        t = np.arange(n) * dwell_s
+        fid = sum(height * np.exp(2j * np.pi * (ppm - 4.65) * f0_mhz * t - np.pi * 6.0 * t)
+                  for height, ppm in ((1.0, 2.01), (0.6, 3.03), (0.4, 3.21)))
+        top = np.fft.fft(np.exp(-np.pi * 6.0 * t)).real.max()
+        rng = np.random.default_rng(0)
+        shares = []
+        for snr in (5.0, 40.0):
+            noise = top / (snr * np.sqrt(n)) * (rng.standard_normal((n, 1, 128))
+                                                + 1j * rng.standard_normal((n, 1, 128)))
+            shares.append(NoiseReading.from_arrays(fid[:, None, None] + noise, dwell_s,
+                                                   f0_mhz).snr / snr)
+        assert abs(shares[0] - shares[1]) < 0.04 and 0.93 < shares[1] < 1.02, shares
+
     def test_the_reading_recovers_the_noise_the_data_were_made_with(self):
         # one subject of a virtual scan, four channels of known sensitivity, 48 transients of
         # white noise at a known reference sigma: read as raw data, the twin gives it back
