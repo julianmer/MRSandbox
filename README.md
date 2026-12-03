@@ -21,7 +21,7 @@ scan  = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_
 data  = scan.voxel(position_mm=(10, -20, 5), size_mm=20).acquire(seed=7)    # NIfTI-MRS
 ```
 
-> MRSandbox is under active development and grows with my research. It is a personal research toolbox and interfaces are adjusted as we see fit.
+> MRSandbox is a toolbox intended to support research in magnetic resonance spectroscopy. It is under active development.
 
 ## Install
 
@@ -29,11 +29,11 @@ data  = scan.voxel(position_mm=(10, -20, 5), size_mm=20).acquire(seed=7)    # NI
 pip install "mrsandbox[jax]"
 ```
 
-Python 3.11 or newer. The package runs on any one Keras backend and brings none of its own: `pip install mrsandbox` alone needs `jax`, `torch` or `tensorflow` present, and the extras `mrsandbox[jax]`, `mrsandbox[torch]` and `mrsandbox[tensorflow]` add one. JAX is the one the physics is measured on. Where several are installed, `KERAS_BACKEND` names the one used, else Keras's own default (`~/.keras/keras.json`, TensorFlow when that file is absent); where that default is not installed, the first installed of `jax`, `torch` and `tensorflow` is taken. On a Mac, torch's MPS device computes what it lacks (the eigendecomposition) on the CPU. Public data (the digital heads, the measured maps, the raw datasets the calibrations are read from) is fetched on first use into `~/.cache/mrsandbox`; `MRSANDBOX_CACHE` moves the cache.
+Python 3.11 or newer. The package runs on one Keras backend, and the extras `mrsandbox[jax]`, `mrsandbox[torch]` and `mrsandbox[tensorflow]` add one. Where several are installed, `KERAS_BACKEND` names the one used. Public data is fetched on first use into `~/.cache/mrsandbox`.
 
 ## What it does
 
-Every example runs as it stands after `from mrsandbox import *`.
+The examples follow on from the one above after `from mrsandbox import *`. The `my_` paths stand for your own files.
 
 ```python
 # a scanner as the data know it: the Prisma's noise record, read off raw in vivo scans, comes with it
@@ -51,24 +51,11 @@ scan = room.twin(SemiLaser(te_s=0.026, tr_s=2.0))
 ```
 
 ```python
-# every quantity is a parameter: fix it, draw it from a range, or read it from a map
-fever = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
-                    params=Params(water=dict(temperature_c=(36.0, 40.0)), conc=dict(GABA=2.5)))
-```
-
-```python
 # J-difference editing emerges from the density matrix; HERMES and HERCULES ship too
 gaba = Multiplex(brain, Scanner.preset("generic_3t"), MegaPress.pair(),
                  combinations={"difference": {"on": 1.0, "off": -1.0}})
 stack = gaba.acquire((0, -45, 35), 30.0, seed=1)          # NIfTI-MRS on DIM_COIL and DIM_EDIT, one truth
 edited = gaba.combine(stack, "difference")
-```
-
-```python
-# spectroscopic imaging, a phantom on the table, a stream of training data
-image = scan.mrsi(center_mm=(0, -10, 35), matrix=(8, 8), voxel_mm=12.0).acquire(seed=1)
-sphere = VirtualScan(Phantom.spectre(temperature_c=21.0), Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019))
-batches = scan.generator((0, -45, 35), 20.0, batch_size=16, seed=0)
 ```
 
 The data are NIfTI-MRS with the receiver's centre at 4.65 ppm. The header of every acquisition carries its ground truth: the drawn parameters, the tissue in the voxel, the calibration records in force and where the scan departs from the conditions they were measured under.
@@ -83,44 +70,22 @@ The data are NIfTI-MRS with the receiver's centre at 4.65 ppm. The header of eve
 uvx --from "mrsandbox[console]" mrsandbox-console
 ```
 
-A virtual scanner console. Choose the scanner (a preset, or your own saved profile), the receive array, and who lies on the table, or bring your own anatomy, B0, and B1+ maps. Leaf through three planes, place the voxel or the MRSI grid, switch water suppression and OVS, fill the exam cards, and run them: the spectrum builds up over the transients, which come with the drift and motion of a real run. Design your own sequence from blocks, your own pulse shapes among them, and see its pulse sequence diagram and its spectrum. Open any parameter of the simulation through the gears, as a number, a range, or a map. Review the spectra beside the truth, and export what a scanner exports: the raw transients as NIfTI-MRS and the sequence as Pulseq.
+A virtual scanner console. Choose the scanner, the receive array, and who lies on the table, place the voxel or the MRSI grid, fill the exam cards, and run them: the spectrum builds up over the transients. Design your own sequence from blocks and open any parameter of the simulation as a number, a range, or a map. Export what a scanner exports: the raw transients as NIfTI-MRS and the sequence as Pulseq.
 
 ## Overview
 
-```mermaid
-flowchart LR
-    subgraph values [Values]
-        DB[(Database)] --> PR[Params]
-    end
-    subgraph world [Virtual World]
-        BR[Brain<br/>Phantom]
-        HW[Scanner<br/>Hardware]
-        SQ[Sequences<br/>Events, Shapes, Timings]
-    end
-    subgraph physics [Physics]
-        SP[Spins] --> EN[Engine]
-        BK[Backend] --> EN
-    end
-    PR --> BR
-    PR --> HW
-    PR --> SQ
-    BR --> SC[Virtual Scan<br/>Voxel]
-    HW --> SC
-    SQ --> SC
-    SC --> EN
-    EN --> OUT[[NIfTI-MRS+]]
-```
+<img src="https://raw.githubusercontent.com/julianmer/MRSandbox/main/assets/overview.png" alt="Overview: values feed the virtual world of scanner, subject and sequences, the virtual scan runs it through the physics, and NIfTI-MRS data come out" width="100%"/>
 
 One line per folder; the docstrings hold the rest.
 
-* `params/` holds the parameter system: values that are fixed, drawn, per tissue, or mapped, in composable trees.
-* `database/` stores literature values as cited Python dicts: concentrations, relaxation, shifts, pulses, phantoms.
-* `phantom/` defines the subjects: brains with continuous tissue fractions, phantoms of solution, and the water, lipid, macromolecule, and downfield sources.
-* `resources/` fetches large public datasets on first use into a checksummed cache. The wheel ships no data.
-* `hardware/` describes scanners with their limits, the digital receiver, and receive arrays with their noise.
-* `sequences/` builds sequences as event lists: PRESS, STEAM, semi-LASER, MEGA-PRESS, HERMES, HERCULES, water suppression, ideal or with the localization and the pulses played.
-* `spins/` and `engine/` hold the spin systems and run the density matrix, plain or as one compiled graph per design.
-* `scan/` composes it all: `VirtualScan`, `Voxel`, `MRSI`, `Multiplex`, the training `Generator`, the `ScannerProfile`, the calibration records, and the readers that make a record from raw data.
-* `io/` reads and writes Pulseq, reads FSL-MRS sequence descriptions and Siemens sequence simulations (the DSV files of IDEA's simulator) into playable sequences, and reads Philips (data/list, sdat/spar, lab/raw), Siemens (TWIX) and Varian files.
+* `params/` holds the parameter system: values that are fixed, drawn, or mapped.
+* `database/` stores the literature values with their citations.
+* `phantom/` defines the subjects: brains, phantoms, and their signal sources.
+* `resources/` fetches public datasets on first use. The wheel ships no data.
+* `hardware/` describes scanners, receivers, and receive arrays.
+* `sequences/` builds the pulse sequences as event lists.
+* `spins/` and `engine/` hold the spin systems and run the density matrix.
+* `scan/` composes it all into virtual scans, scanner profiles, and calibrations.
+* `io/` reads and writes Pulseq and reads vendor sequence and data files.
 * `console/` is the virtual scanner console.
-* `backend/` contains the propagator mathematics; `tests/` mirrors the package and asserts the physics.
+* `backend/` contains the propagator mathematics; `tests/` mirrors the package.

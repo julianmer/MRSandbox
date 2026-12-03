@@ -156,6 +156,55 @@ class TestRunReading:
         assert reading.minutes == pytest.approx((places[-1] + 1) * tr / 60.0)
         assert abs(RunReading.from_arrays(data, dwell, tr).drift_hz_per_min - 3.2) < 0.05
 
+    def test_a_file_stored_as_the_mirror_image_drifts_the_same_way(self):
+        # NAA and creatine below a carrier on water at 3 T, 64 transients 2 s apart drifting
+        # up 0.6 Hz a minute; the same run stored conjugated reads the same drift where the
+        # header gives the field, and the file's own (the other way) where it does not
+        rng = np.random.default_rng(1)
+        n, dwell, tr, f0 = 1024, 1.0 / 2000.0, 2.0, 42.5774785 * 3.0
+        t = np.arange(n) * dwell
+        fid = (np.exp(2j * np.pi * (2.008 - 4.65) * f0 * t - t / 0.08)
+               + 0.6 * np.exp(2j * np.pi * (3.03 - 4.65) * f0 * t - t / 0.08))
+        data = np.stack([fid * np.exp(2j * np.pi * 0.6 * k * tr / 60.0 * t) for k in range(64)],
+                        axis=1)[:, None, :]
+        data = data + 0.002 * (rng.standard_normal(data.shape)
+                               + 1j * rng.standard_normal(data.shape))
+        header = {"MagneticFieldStrength": 3.0}
+        assert abs(RunReading.from_arrays(data, dwell, tr, header).drift_hz_per_min - 0.6) < 0.05
+        mirrored = RunReading.from_arrays(np.conj(data), dwell, tr, header)
+        assert abs(mirrored.drift_hz_per_min - 0.6) < 0.05
+        assert "up in ppm" in mirrored.records("a run")[0].measured["statistic"]
+        assert abs(RunReading.from_arrays(np.conj(data), dwell, tr).drift_hz_per_min + 0.6) < 0.05
+
+    def test_breathing_the_tr_folds_below_its_band_bounds_the_wander(self):
+        # 64 transients 2 s apart sample up to 0.25 Hz: breathing near 0.3 Hz folds to 0.2 Hz, in
+        # the band, and is read; near 0.42 Hz it folds to 0.08 Hz, into the wander, and the
+        # records say so (both rates whole cycles of the folded track); at a TR of 1.5 s the
+        # whole band is the breathing's and nothing is noted
+        rng = np.random.default_rng(1)
+        n, dwell = 1024, 1.0 / 2000.0
+        t = np.arange(n) * dwell
+        fid = np.exp(2j * np.pi * 150.0 * t - t / 0.08)
+
+        def reading(rate_hz, tr):
+            frequency = 0.5 * np.sin(2.0 * np.pi * rate_hz * np.arange(64) * tr)
+            data = np.stack([fid * np.exp(2j * np.pi * f * t) for f in frequency],
+                            axis=1)[:, None, :]
+            return RunReading.from_arrays(data + 0.002 * (rng.standard_normal(data.shape)
+                                                          + 1j * rng.standard_normal(data.shape)),
+                                          dwell, tr)
+
+        slow, fast = reading(0.5 - 26 / 128.0, 2.0), reading(0.5 - 10 / 128.0, 2.0)
+        assert abs(slow.resp_amp_hz - 0.5) < 0.05 and slow.ar_sigma_hz < 0.05
+        assert fast.resp_amp_hz < 0.1 and fast.ar_sigma_hz > 0.3
+        records = {r.leaf: r for r in fast.records("a run")}
+        assert "0.35 Hz" in records["run.ar_sigma_hz"].note
+        assert records["run.ar_sigma_hz"].note.endswith("an upper bound")
+        assert records["run.resp_amp_hz"].note.endswith("a lower bound")
+        assert not records["run.ar_sigma_hz"].failed
+        assert "folds" not in records["run.drift_hz_per_min"].note
+        assert not any("folds" in r.note for r in reading(0.3, 1.5).records("a run"))
+
     def test_a_tr_too_long_for_the_breathing_band_reads_neither_breathing_nor_wander(self):
         # 32 transients 4 s apart sample up to 0.125 Hz, below the 0.15 to 0.5 Hz band: breathing
         # at 0.3 Hz aliases to 0.05 Hz, into the wander, so both refuse; the rest is read

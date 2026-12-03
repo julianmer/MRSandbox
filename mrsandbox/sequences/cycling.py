@@ -44,13 +44,15 @@ class Cycled(Sequence):
     phase errors (drawn instability), is a timing of the design, so an instability
     replays through the compiled graph. The receiver phase rotates each step's
     density matrix about z by its coherence order, the same as phasing the detected
-    signal. With a TR the steady state is reached per step at that step's phases
-    (a stated approximation of the cycle's own steady state).
+    signal: it comes off the signal's phase, exp(-i phi), as on a scanner, so a receiver
+    that follows an excitation pulse's phase keeps its signal (CYCLOPS: pulse and
+    receiver both at 0, 90, 180, 270). With a TR the steady state is reached per step at
+    that step's phases (a stated approximation of the cycle's own steady state).
 
     Args:
         sequence: The design (its CoherenceFilters kept if any).
         table: (steps, pulses) pulse phase increments in degrees.
-        receiver_deg: (steps,) receiver phases in degrees.
+        receiver_deg: (steps,) receiver phases in degrees, taken off the detected signal.
         jitter_deg: (steps, pulses) per-step phase errors in degrees; None for none.
     """
 
@@ -91,7 +93,7 @@ class Cycled(Sequence):
                 events[k] = event.bound(tuple(phase if name == "phase_deg" else value
                                               for name, value in zip(names, event.timings())))
             stepped = Sequence(*events, tr_s=self.tr_s, cycles=self.cycles).run(rho, ctx)
-            angle = (-math.radians(float(self.receiver_deg[step]))
+            angle = (math.radians(float(self.receiver_deg[step]))
                      * ops.cast(ctx.q, precision.REAL))
             stepped = stepped * ops.exp(nops.complex_from(ops.zeros_like(angle), angle))
             total = stepped if total is None else total + stepped

@@ -350,7 +350,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -396,7 +396,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -2403,7 +2403,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -2449,7 +2449,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -4456,7 +4456,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -4502,7 +4502,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -6509,7 +6509,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -6555,7 +6555,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -8562,7 +8562,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -8608,7 +8608,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -10615,7 +10615,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -10661,7 +10661,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -12668,7 +12668,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -12714,7 +12714,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -14721,7 +14721,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -14767,7 +14767,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -16774,7 +16774,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -16820,7 +16820,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -18827,7 +18827,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -18873,7 +18873,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -20880,7 +20880,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -20926,7 +20926,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -22933,7 +22933,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -22979,7 +22979,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -24986,7 +24986,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -25032,7 +25032,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -27039,7 +27039,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -27085,7 +27085,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -29092,7 +29092,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -29138,7 +29138,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -31145,7 +31145,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -31191,7 +31191,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -33198,7 +33198,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -33244,7 +33244,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -35251,7 +35251,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -35297,7 +35297,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -37304,7 +37304,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -37350,7 +37350,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -39357,7 +39357,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -39403,7 +39403,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -41410,7 +41410,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -41456,7 +41456,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -43463,7 +43463,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -43509,7 +43509,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -45516,7 +45516,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -45562,7 +45562,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -47569,7 +47569,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -47615,7 +47615,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -49622,7 +49622,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -49668,7 +49668,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {
@@ -51675,7 +51675,7 @@
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band into this wander: an upper bound",
       "failed": ""
      },
      {
@@ -51721,7 +51721,7 @@
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
-      "note": "one run; made by scan.run",
+      "note": "one run; made by scan.run; at a TR of 2 s breathing faster than 0.35 Hz folds below the breathing band and is not in this amplitude: a lower bound",
       "failed": ""
      },
      {

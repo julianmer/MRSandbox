@@ -304,7 +304,9 @@ class RunReading:
     rms); the wander what is left of the frequency after the line and the band; the phase
     jitter the phase's spread about its own trend; the amplitude jitter the amplitude's
     spread over its mean; an event a step of the frequency or the phase past six times its
-    median step.
+    median step. The tracks run the engine's way round, a rising frequency a line moving up
+    in ppm: a file stored as the mirror image (NAA on the other side of the carrier) is
+    conjugated first, where the header gives the field to find NAA by.
 
     Attributes:
         frequency_hz, phase_deg, amplitude: The tracks, one value per transient.
@@ -331,13 +333,15 @@ class RunReading:
     def from_arrays(cls, data, dwell_s, tr_s, header=None, window_s=0.1, places=None):
         """`data` (npoints, coils, transients) raw FIDs, the coils combined as the readings
         are; `places` the transients' places in the run where it holds others."""
-        from mrsandbox.scan.calibrate import _combined
+        from mrsandbox.scan.calibrate import WATER_PPM, _axis, _combined
 
         field_t = dict(header or {}).get("MagneticFieldStrength")
-        x = _combined(np.asarray(data), dwell_s=dwell_s,                  # (npoints, transients)
-                      f0_mhz=None if field_t is None else GAMMA_MHZ_PER_T["1H"] * float(field_t))
+        f0_mhz = None if field_t is None else GAMMA_MHZ_PER_T["1H"] * float(field_t)
+        x = _combined(np.asarray(data), dwell_s=dwell_s, f0_mhz=f0_mhz)   # (npoints, transients)
         if x.shape[1] < 8:
             raise ValueError("a run reading needs at least eight transients apart")
+        if f0_mhz is not None and _axis(x.mean(axis=1), dwell_s, f0_mhz, WATER_PPM)[0] < 0:
+            x = np.conj(x)
         n = min(x.shape[0], int(round(window_s / dwell_s)))
         mean = x[:n].mean(axis=1)
         cross = x[:n] * np.conj(mean)[:, None]
@@ -490,7 +494,10 @@ class RunReading:
         amplitude, the phase and amplitude jitter, the events a minute; each the reading's
         value with a quarter either side."""
         values = {"run.drift_hz_per_min": (self.drift_hz_per_min,
-                                           "the frequency track's slope, hertz a minute"),
+                                           "the frequency track's slope, hertz a minute, "
+                                           + ("rising where the lines move up in ppm"
+                                              if "MagneticFieldStrength" in self.header
+                                              else "the file's way round")),
                   "run.ar_sigma_hz": (self.ar_sigma_hz, "the frequency track's spread without "
                                                         "its line and its breathing band"),
                   "run.resp_amp_hz": (self.resp_amp_hz, "the frequency track's amplitude in the "
@@ -514,6 +521,14 @@ class RunReading:
         unsampled = (f"a TR of {self.tr_s:g} s samples up to {nyquist:.3g} Hz, none of the "
                      f"{low:g} to {high:g} Hz breathing band: it aliases into the wander"
                      if nyquist < low else "")
+        # the rule: breathing faster than 1 / TR less the band's lower edge folds to below the
+        # band, into the wander: where the band reaches past that, the wander is an upper bound
+        # and the breathing a lower one
+        folds = 1.0 / self.tr_s - low
+        bound = ({"run.ar_sigma_hz": "into this wander: an upper bound",
+                  "run.resp_amp_hz": "and is not in this amplitude: a lower bound"}
+                 if low <= nyquist and folds < high else {})
+        conditions = _conditions(self.header, dataset, citation, url, "run")
         made = []
         for leaf, (value, statistic) in values.items():
             value = float(round(value, 6))
@@ -530,10 +545,13 @@ class RunReading:
                 voxel={},
                 processing="the coils combined as the readings are; the peak of each "
                            "transient's cross spectrum with the mean",
-                **{**_conditions(self.header, dataset, citation, url, "run"),
+                **{**conditions,
                    "carried_by": "scanner" if leaf in (
                        "run.drift_hz_per_min", "run.ar_sigma_hz", "run.phase_jitter_deg",
-                       "run.amp_jitter_frac") else "subject"}))
+                       "run.amp_jitter_frac") else "subject",
+                   "note": conditions["note"] + (
+                       f"; at a TR of {self.tr_s:g} s breathing faster than {folds:.3g} Hz "
+                       f"folds below the breathing band {bound[leaf]}" if leaf in bound else "")}))
         return tuple(made)
 
 

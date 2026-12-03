@@ -309,7 +309,7 @@ class TestCovarianceReading:
     def test_an_ismrmrd_file_is_read_off_its_flagged_noise_lines(self, tmp_path):
         h5py = pytest.importorskip("h5py")
         rng = np.random.default_rng(3)
-        mix = np.array([[1.0, 0.0], [0.6, 0.8]])   # a noise correlation of 0.6
+        mix = np.array([[1.0, 0.0], [0.6j, 0.8]])  # a noise correlation of 0.6, a quarter turn on
         head = np.dtype([("flags", "<u8"), ("active_channels", "<u2")])
         row = np.dtype([("head", head), ("data", h5py.vlen_dtype(np.dtype("<f4")))])
         table = np.zeros(6, dtype=row)
@@ -325,6 +325,8 @@ class TestCovarianceReading:
         reading = CovarianceReading.from_ismrmrd(tmp_path / "scan.h5")
         assert (reading.samples == 4 * 4096
                 and abs(reading.statistics()["strongest_pair"] - 0.6) < 0.02)
+        # the pair's phase the way round the samples hold it, as from_arrays reads it
+        assert abs(np.degrees(np.angle(reading.covariance[1, 0])) - 90.0) < 3.0
         assert CovarianceReading.from_ismrmrd(tmp_path / "scan.h5",
                                               lines=[4, 5]).statistics()["strongest_pair"] > 0.99
 

@@ -1597,7 +1597,7 @@ class CovarianceReading:
         found = {tag: re.search(rf"<{tag}>(.*?)</{tag}>", xml)
                  for tag in ("systemVendor", "systemModel", "systemFieldStrength_T")}
         header = {tag: match.group(1) for tag, match in found.items() if match}
-        return cls(covariance=total.conj() / count, samples=count, header=header)
+        return cls(covariance=total / count, samples=count, header=header)
 
     #*****************#
     #   from kspace   #

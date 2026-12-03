@@ -85,6 +85,17 @@ class TestCycling:
         bare = amplitudes(engine, bare_press(), two_spins(), 0.8)
         assert np.abs(bare - filtered).max() > 1e-2 * np.abs(filtered).max()
 
+    def test_a_receiver_that_follows_the_excitation_keeps_its_signal(self, engine):
+        # CYCLOPS as the textbooks print it: the pulse and the receiver at 0, 90, 180, 270
+        steps = np.arange(4) * 90.0
+        excitation = Sequence(Pulse(90.0))
+        plain = amplitudes(engine, excitation, two_spins())
+        cycled = amplitudes(engine, Cycled(excitation, steps[:, None], steps), two_spins())
+        np.testing.assert_allclose(cycled, plain, atol=1e-6 * np.abs(plain).max())
+        # a receiver run the other way round cancels it
+        backwards = amplitudes(engine, Cycled(excitation, steps[:, None], -steps), two_spins())
+        assert np.abs(backwards).max() < 1e-6 * np.abs(plain).max()
+
     def test_relaxing_cycle_matches_crushers_and_filters(self, engine):
         # with T1 and imperfect flips the magnetization recovered before the first 180 is
         # tipped to +1 there and refocused to -1 at the second: the cycle cancels it, the
