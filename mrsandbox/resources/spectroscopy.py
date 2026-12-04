@@ -56,8 +56,9 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
             seeds=None, run_rows=True):
     """One cohort. `twins` {key: (preset, sequence, place, size)}, each the package's preset
     playing the sequence, ideal, in the ICBM head at the dataset's voxel; `runs` [(subject,
-    twin key, load, load_reference)], each loader giving (x, dwell_s, f0_mhz, header), the
-    reference's None where there is none; `forced` header entries the dataset's own
+    twin key, load, load_reference)], each loader giving (x, dwell_s, f0_mhz, header) and,
+    where the run holds transients it does not give, their places in it, the reference's None
+    where there is none; `forced` header entries the dataset's own
     documentation states over its files'; `excitations` how many excitations one stored
     transient sums (a number, or a function of the data and header), by which the noise
     reading carries the stored SNR to one excitation; `seeds` draws the twin fewer times
@@ -73,7 +74,7 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
     citation, url = cited
     members = []
     for subject, key, load, load_reference in runs:
-        x, dwell, f0, header = load()
+        x, dwell, f0, header, *places = load()
         header = {**header, **(forced or {})}
         array = CoilArray.helmet() if x.shape[1] == 32 else None
         tail = np.moveaxis(x, 1, -1)[int(round(x.shape[0] * 0.875)):]
@@ -92,8 +93,8 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
             # the field off the carrier
             records += RunReading.from_arrays(
                 x, dwell, twins[key][1].tr_s,
-                {**header, "MagneticFieldStrength": round(f0 / 42.5774785, 2)}).records(
-                dataset, citation, url)
+                {**header, "MagneticFieldStrength": round(f0 / 42.5774785, 2)},
+                places=places[0] if places else None).records(dataset, citation, url)
         _, _, place, size = twins[key]
         members.append(Member(subject, dataclasses.replace(profile, records=records),
                               tuple(place), tuple(size) if isinstance(size, tuple) else (size,) * 3,
@@ -348,7 +349,7 @@ class Ketamine:
                                    "the baseline sessions (CC0)",
             cls.CITED, {"pgacc": ("generic_7t", Press(te1_s=0.0345, te2_s=0.0345, tr_s=2.5),
                                   (0.0, 40.0, 8.0), 20.0)},
-            [(f.split("/")[-1].split("_ses")[0], "pgacc", (lambda f=f: _raw(f)),
+            [(f.split("/")[-1].split("_ses")[0], "pgacc", (lambda f=f: _raw(f, numbered=True)),
               (lambda f=f: _raw(f, water=True)))
              for f in _found(root / "**" / "*_ses-b0_svs.nii.gz")],
             participants.bids(root), forced={"ReceiveCoilName": "32Ch_Head_7T"})

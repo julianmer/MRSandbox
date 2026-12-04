@@ -21,7 +21,7 @@ import abc
 
 import numpy as np
 
-from mrsandbox.database import downfield
+from mrsandbox.database import downfield, relaxation
 
 
 #**************************************************************************************************#
@@ -98,8 +98,19 @@ class ParameterizedDownfield(DownfieldSource):
     the rest (Borbath 2021), at every field. The apparent T2 shortens with the field,
     so at 3 T the loss with the echo time is an upper bound (stated).
 
+    The published levels are also what that scan's repetition leaves, over a water
+    reference of its own (Ozdemir 2023: TR 287 ms and 78 degrees against a pulse-acquire
+    reference at TR 264 ms and 30 degrees, no correction for relaxation). A peak recovers
+    at R1 + kex beside unsaturated water (the paper's apparent T1: 87 ms for the 8.24 ppm
+    amide, 415 ms for the NAA amide), so it was nearly relaxed where the water reference
+    was not: `relaxed` takes each level to the fully relaxed one against fully relaxed
+    water, and with a TR the scan's own saturation comes back as a recovery at the same
+    rate from the echo to the next excitation (an excitation that leaves no longitudinal
+    magnetization, stated).
+
     Stated limits: the peaks render as static Gaussians, the retention assumes
-    complete water saturation, and the exchange lineshape is not modelled.
+    complete water saturation, the exchange lineshape is not modelled, and the 1331
+    excitation's profile over the peaks is not taken out of the levels.
     """
 
     replaces_above_ppm = 6.5
@@ -109,8 +120,10 @@ class ParameterizedDownfield(DownfieldSource):
                 "df790": 7.86, "df818": 8.24, "df824": 8.24, "df837": 8.24,
                 "df849": 8.50}
 
-    # the echo time the published levels belong to, and each peak's apparent T2
-    LEVEL_TE_S = 0.022
+    # the scan the published levels belong to: its echo and repetition times and flip angle,
+    # its water reference's, and each peak's apparent T2
+    LEVEL_TE_S, LEVEL_TR_S, LEVEL_FLIP_DEG = 0.022, 0.287, 78.0
+    REFERENCE_TR_S, REFERENCE_FLIP_DEG = 0.264, 30.0
     T2_MS = {"df683": downfield.FICHTNER_2017["t2_ms"][6.81][0],
              "df709": downfield.FICHTNER_2017["t2_ms"][7.06][0],
              "df730": downfield.FICHTNER_2017["t2_ms"][7.29][0],
@@ -133,8 +146,11 @@ class ParameterizedDownfield(DownfieldSource):
         later_s = _echo_time_s(sequence) - self.LEVEL_TE_S
         freqs, amps, gauss = [], [], []
         for name, peak in downfield.OZDEMIR.items():
-            level = truth.downfield.level[name] * tissue
+            level = truth.downfield.level[name] * self.relaxed(name) * tissue
             level *= np.exp(-later_s * 1000.0 / self.T2_MS[name])
+            if sequence.tr_s is not None:
+                waited_s = max(float(sequence.tr_s) - _echo_time_s(sequence), 0.0)
+                level *= 1.0 - np.exp(-self.rate(name) * waited_s)
             if truth.downfield.presaturated:
                 level *= self.retention(name)
             freqs.append(peak["ppm"] * f0_mhz)
@@ -154,3 +170,32 @@ class ParameterizedDownfield(DownfieldSource):
         measured = cls.EXCHANGE[name]
         r1 = 1000.0 / downfield.MACMILLAN["t1_ms"][measured]
         return r1 / (r1 + downfield.MACMILLAN["kex_hz"][measured])
+
+    #****************#
+    #   repetition   #
+    #****************#
+    @classmethod
+    def rate(cls, name):
+        """A peak's apparent longitudinal rate beside unsaturated water, per second:
+        R1 + kex of its measured pool."""
+        measured = cls.EXCHANGE[name]
+        return (1000.0 / downfield.MACMILLAN["t1_ms"][measured]
+                + downfield.MACMILLAN["kex_hz"][measured])
+
+    @classmethod
+    def relaxed(cls, name):
+        """The factor from a peak's published level to its fully relaxed one against fully
+        relaxed water: the water reference's share of its full signal over the peak's. The
+        peak's is the steady state of the published spin echo (the flip, the selective
+        refocusing pulse inverting what the flip leaves at TE / 2, the recovery to the next
+        excitation) at the peak's rate; the reference's that of a spoiled pulse-acquire at
+        the mean of the database's grey and white matter water T1."""
+        flip, rate = np.radians(cls.LEVEL_FLIP_DEG), cls.rate(name)
+        before = np.exp(-rate * cls.LEVEL_TE_S / 2.0)
+        after = np.exp(-rate * (cls.LEVEL_TR_S - cls.LEVEL_TE_S / 2.0))
+        peak = (np.sin(flip) * (1.0 - 2.0 * after + before * after)
+                / (1.0 + np.cos(flip) * before * after))
+        flip = np.radians(cls.REFERENCE_FLIP_DEG)
+        water_t1_s = 0.5 * (relaxation.WATER["t1_s"]["gm"] + relaxation.WATER["t1_s"]["wm"])
+        left = np.exp(-cls.REFERENCE_TR_S / water_t1_s)
+        return float(np.sin(flip) * (1.0 - left) / (1.0 - np.cos(flip) * left) / peak)

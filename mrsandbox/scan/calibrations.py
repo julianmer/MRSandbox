@@ -125,7 +125,7 @@ class Calibration:
 # creatine's phase and height against NAA), raised with every change that moves one of them, so a
 # value inverted under an earlier twin is known as such (tests/scan/test_twin.py holds the
 # numbers of this version and fails when the physics moves them)
-TWIN_VERSION = 3
+TWIN_VERSION = 4
 
 # the leaves whose readings were inverted through the twin before readings carried the version
 INVERTED = ("noise.sigma", "lineshape.gauss_hz", "acquisition.delay_s", "mm.level_mm",
@@ -295,9 +295,9 @@ MM_MEASURED_LEVEL_3T = Calibration(
     measured={"statistic": "height of the 0.9 ppm peak (0.85 to 0.97 ppm) above the 0.3 to 0.5 "
                            "ppm baseline in the subjects' median spectrum, NAA height 1, 2 Hz "
                            "apodization: measured over the MeasuredMM twin at the prior's level",
-              "fmrs_in_pain": (0.157, 0.0621), "cows_prefrontal": (0.177, 0.0531),
-              "big_gaba_siemens": (0.195, 0.0445), "ratios": (2.53, 3.34, 4.38),
-              "twin": 3},
+              "fmrs_in_pain": (0.157, 0.0636), "cows_prefrontal": (0.177, 0.0530),
+              "big_gaba_siemens": (0.195, 0.0464), "ratios": (2.47, 3.34, 4.21),
+              "twin": 4},
     source=CREATINE_THREE_DATASETS_3T.source,
     scanner=CREATINE_THREE_DATASETS_3T.scanner,
     coil=CREATINE_THREE_DATASETS_3T.coil,
@@ -305,7 +305,7 @@ MM_MEASURED_LEVEL_3T = Calibration(
     acquisition=CREATINE_THREE_DATASETS_3T.acquisition,
     voxel=CREATINE_THREE_DATASETS_3T.voxel,
     processing=CREATINE_THREE_DATASETS_3T.processing,
-    date="26/11/26",
+    date="04/12/26",
     carried_by="subject",
     note="the median of the three ratios; Big GABA's 27 mL PRESS voxel may hold lipid at 0.9 ppm",
 )
@@ -368,14 +368,14 @@ TRANSFER_BACON_2026 = tuple(
 NOISE_DS007806_PRISMA_3T = Calibration(
     leaf="noise.sigma",
     value=6.1,
-    prior=(5.3, 7.7),
+    prior=(5.3, 7.8),
     measured={"statistic": "single-transient NAA SNR (Near et al. 2021: real NAA peak height over "
                            "the standard deviation of the real noise floor), median over subjects",
-              "median": 22.35, "implied_value": 6.59, "subjects": 4,
+              "median": 22.3, "implied_value": 6.61, "subjects": 4,
               "apodized": {"statistic": "the same single-transient NAA SNR after a 10 Hz "
                                         "exponential apodization of data and simulation alike",
                            "median": 70.5, "implied_value": 5.57},
-              "twin": 3},
+              "twin": 4},
     source={"dataset": "OpenNeuro ds007806, SPfMRS social processing, the first sessions of four "
                        "subjects, the sub-experiment with the editing pulse at 7.5 ppm (CC0)",
             "citation": "Ford et al. 2026, bioRxiv, doi 10.64898/2025.12.03.691778",
@@ -393,7 +393,7 @@ NOISE_DS007806_PRISMA_3T = Calibration(
            "place_note": "read off the scanner coordinates of one subject, a stand-in"},
     processing="NIfTI-MRS from TWIX (spec2nii), noise-whitened SVD coil combination, SNR per "
                "transient, median per subject",
-    date="26/11/26",
+    date="04/12/26",
     note="a check of what the Prisma's record carries: not to TE 80 in a lateral voxel",
 )
 

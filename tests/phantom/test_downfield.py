@@ -109,6 +109,28 @@ class TestDownfieldLines:
         r1 = 1000.0 / 525.0
         assert abs(source.retention("df790") - r1 / (r1 + 0.5)) < 1e-12
 
+    #****************#
+    #   repetition   #
+    #****************#
+    def test_the_levels_play_relaxed_and_saturate_at_the_scans_tr(self):
+        source, truth = ParameterizedDownfield(), realize(presaturated=False)
+        # the apparent T1 beside unsaturated water, as Ozdemir 2023 computes them
+        assert abs(1000.0 / source.rate("df824") - 87.0) < 1.0
+        assert abs(1000.0 / source.rate("df790") - 415.0) < 2.0
+        # the published scan left the amides nearly relaxed and its water reference a third:
+        # against relaxed water the amides play at about a third of their published level, the
+        # slow NAA amide, itself half saturated there, at four fifths
+        assert 0.3 < source.relaxed("df824") < 0.4 and 0.7 < source.relaxed("df790") < 0.9
+        _, amps, _ = source.lines(None, AT_LEVEL_TE, FakeVoxel(gm=0.6, wm=0.4), truth, F0_MHZ)
+        played = dict(zip(downfield.OZDEMIR, amps.real))
+        assert played["df824"] == pytest.approx(
+            truth.downfield.level["df824"] * source.relaxed("df824"), rel=1e-5)
+        # with a TR every peak recovers at its rate from the echo to the next excitation
+        short = Press(te1_s=0.011, te2_s=0.011, tr_s=0.3)
+        _, saturated, _ = source.lines(None, short, FakeVoxel(gm=0.6, wm=0.4), truth, F0_MHZ)
+        expected = [1.0 - np.exp(-source.rate(name) * (0.3 - 0.022)) for name in downfield.OZDEMIR]
+        np.testing.assert_allclose((saturated / amps).real, expected, rtol=1e-5)
+
     #********************#
     #   tissue scaling   #
     #********************#

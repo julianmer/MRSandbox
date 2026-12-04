@@ -36,6 +36,9 @@ FINGERPRINTS = {
     # the readers' twin at the stated profile (calibrate STATED), the physics of 2
     3: {"naa_fwhm_hz": 3.6581, "creatine_over_naa": 0.60315, "sigma": (2.3594, 1.6085),
         "peak_over_naa": (0.12845, 0.17098), "tops": (0.68073, 0.36132)},
+    # the downfield peaks at their relaxed levels, saturating at the scan's TR
+    4: {"naa_fwhm_hz": 3.6583, "creatine_over_naa": 0.60301, "sigma": (2.3582, 1.6068),
+        "peak_over_naa": (0.12816, 0.17094), "tops": (0.68073, 0.36132)},
 }
 
 
