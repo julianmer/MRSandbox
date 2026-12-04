@@ -21,7 +21,8 @@ from mrsandbox import (Brain, Params, PerTissue, Press, Scanner, Tissues, Unifor
                        VirtualScan)
 from mrsandbox.scan.calibrate import (CovarianceReading, DiffusionSeriesReading, GIRFReading,
                                       MacromoleculeReading, MetaboliteSeriesReading, NoiseReading,
-                                      RelaxationReading, SpectrumReading, WaterSeriesReading)
+                                      RelaxationReading, SpectrumReading, WaterSeriesReading,
+                                      _exponentials)
 from mrsandbox.scan.voxel import noise_scale
 
 
@@ -76,6 +77,22 @@ class TestRawReadings:
         assert reading.rest_transients > 100
         assert all(abs(reading.over_tcr[name]) < 0.25 for name in reading.BANDS)
         assert reading.over_tcr["tCr"] == 0.0
+
+
+#**************************************************************************************************#
+#                                      Class TestExponentials                                      #
+#**************************************************************************************************#
+class TestExponentials:
+
+    def test_a_component_growing_through_a_short_fid_leaves_the_line_its_amplitude(self):
+        # a water line, and at the band's edge a component that grows by seventeen decades
+        t = np.arange(512) * 1e-3
+        noise = np.random.default_rng(0).standard_normal((512, 2)) @ np.array([1.0, 1j])
+        fid = (100.0 * np.exp((2j * np.pi * 5.0 - 30.0) * t)
+               + 1e-16 * np.exp((2j * np.pi * 499.0 + 80.0) * t) + 0.01 * noise)
+        freqs, damping, amplitudes = _exponentials(fid, 1e-3)
+        line = (np.abs(freqs - 5.0) < 2.0) & (damping < 0.0)
+        assert abs(amplitudes[line].sum()) == pytest.approx(100.0, rel=0.01)
 
 
 #**************************************************************************************************#

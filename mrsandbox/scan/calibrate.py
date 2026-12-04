@@ -206,8 +206,11 @@ def _exponentials(fid, dwell_s, order=20):
     u = np.linalg.svd(hankel, full_matrices=False)[0][:, :order]
     poles = np.linalg.eigvals(np.linalg.pinv(u[:-1]) @ u[1:])
     poles = poles[np.abs(poles) > 0.0]
-    basis = np.exp(np.outer(np.arange(n), np.log(poles)))
-    amplitudes = np.linalg.lstsq(basis, x, rcond=None)[0]
+    # a growing pole's column is held at its end, where it is largest: taken from t = 0 it
+    # spans more decades than the least squares carry
+    grown = np.outer(np.arange(n), np.log(poles))
+    top = grown.real.max(axis=0)
+    amplitudes = np.linalg.lstsq(np.exp(grown - top), x, rcond=None)[0] * np.exp(-top)
     return (np.angle(poles) / (2.0 * np.pi * dwell_s), np.log(np.abs(poles)) / dwell_s, amplitudes)
 
 
