@@ -113,6 +113,24 @@ class TestFsl:
                                   verbose=False)
             assert error(played(description, LAC), np.asarray(theirs)) < 0.01
 
+    #****************#
+    #   lobe order   #
+    #****************#
+    def test_a_pulses_own_rephase_lobe_plays_before_the_next_axis(self):
+        # a first pulse under y whose dead time also prephases x for the second: the y lobe
+        # belongs to the ensemble that pulse dephased, so it comes before the projection that
+        # the lobe on x brings
+        from mrsandbox.sequences.events import Gradient, Projection
+
+        description = press({"time": 0.0052, "frequencyOffset": -150.0, "phaseOffset": 0.0,
+                             "g": 1.4, "amp": [1100.0] * 200, "phase": [0.0] * 200})
+        description["RF"][0]["grad"] = [0.0, 4.0, 0.0]
+        description["RF"][1]["grad"] = [1.4, 0.0, 0.0]
+        description["rephaseAreas"][0] = [-0.002, -4.0 * 0.0013, 0.0]
+        after = read_fsl_sequence(description).events[1:4]
+        assert [type(e) for e in after] == [Gradient, Projection, Gradient]
+        assert (after[0].axis, after[2].axis) == ("y", "x")
+
     #*************#
     #   a basis   #
     #*************#

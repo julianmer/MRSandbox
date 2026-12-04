@@ -285,7 +285,10 @@ def read_fsl_sequence(source):
             gradient_axis=axis, extent_mm=extent[axis],
             gradient_normal=gradient / np.linalg.norm(gradient) if multiple and np.any(gradient)
             else None))
-        for k, area in enumerate(rephase):          # the area in the file's units times s
+        # the areas in the file's units times s, the pulse's own axis first: its rephase lobe
+        # belongs before the projection that a lobe on the next axis brings
+        for k in sorted(range(3), key=lambda k: "xyz"[k] != axis):
+            area = rephase[k]
             if area:
                 addressed("xyz"[k])
                 events.append(Gradient(hz_per_mm * float(area), extent["xyz"[k]], axis="xyz"[k]))
