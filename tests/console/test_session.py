@@ -1148,6 +1148,23 @@ class TestSession:
         session.population = {"datasets": (), "query": ""}
         assert subjects("noise.sigma") == everyone
 
+    def test_the_voxels_region_narrows_the_pooled_shim(self):
+        # the pooled width comes from the rows of the planned voxel's place: a usual place reads
+        # the usual rows, a temporal voxel the temporal ones; a planned exam keeps the place it
+        # was planned at and a phantom has none
+        session = Session(ICBM)
+
+        def pooled():
+            return session.sources()["lineshape.gauss_hz"]["sources"]["pooled"][1]
+
+        assert session.twin().place == "posterior_cingulate"
+        usual, exam = pooled(), session.plan()
+        session.position_mm = [50.0, -20.0, -15.0]
+        assert session.twin().place == "temporal" and pooled() != usual
+        assert session.twin(exam=exam).place == "posterior_cingulate"
+        session.subject, session.position_mm = "Phantom, SPECTRE sphere", [0.0, 0.0, 0.0]
+        assert session.twin().place is None
+
     def test_the_overview_narrows_by_its_charts_and_shows_what_is_drawn(self):
         # every chart's choice is a condition the rows meet (an age range too, which as the person
         # alone would give way), nothing chosen is everyone again, and the draws of a pooled leaf

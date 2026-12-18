@@ -1930,7 +1930,7 @@ class Session:
         record = calibrations(profile.scanner, profile.records,
                               channels=None if array is None else len(array),
                               subject=(member.traits if member is not None else self.person)
-                              or None).get(leaf)
+                              or None, place=self.narrowing()["place"]).get(leaf)
         share = record.measured.get("dataset_share", {}) if record is not None else {}
         points = []
         for cohort in package():
@@ -2446,28 +2446,34 @@ class Session:
     #************#
     #   leaves   #
     #************#
-    def twin(self, sequence=None, params=None, card=None, profile=None):
+    def twin(self, sequence=None, params=None, card=None, profile=None, exam=None):
         """A VirtualScan of the room as it stands: the profile on the floor (or `profile`), the
         body, the card's sequence (or `sequence`), the operator's settings (or `params`) and
         the card's fields, with the operator's source choices applied to its tree (`choices`:
-        a leaf's literature or measured source in place of the default's)."""
+        a leaf's literature or measured source in place of the default's); the voxel's place
+        the planned one's, or `exam`'s."""
         profile = profile if profile is not None else self.profile()
         if self.run_records:
             profile = dataclasses.replace(profile, records=profile.records + self.run_records)
         scan = profile.scan(self.body(), sequence if sequence is not None else self.sequence(card),
                             params=params if params is not None else self.params(),
-                            **self.narrowing(), **self.fields(card))
+                            **self.narrowing(exam), **self.fields(card))
         if not self.regional:
             scan.params = Params({key: value for key, value in scan.params.items()
                                   if key != "regions"})
         return self.chosen(scan)
 
-    def narrowing(self):
-        """The person on the table and the population the pooled values come from, as
-        VirtualScan takes them."""
-        member = self.member()
+    def narrowing(self, exam=None):
+        """The person on the table, the population the pooled values come from and the region
+        the voxel lies in (the planned voxel's, or `exam`'s; none for a phantom or an anatomy
+        without regions), as VirtualScan takes them."""
+        member, body = self.member(), self.body()
+        box = ((tuple(self.position_mm), tuple(self.size_mm), self.turn) if exam is None
+               else (exam.position_mm, exam.size_mm,
+                     turning(exam.turn_deg) if any(exam.turn_deg) else None))
         return dict(subject=(member.traits if member is not None else self.person) or None,
-                    within=self.population_within())
+                    within=self.population_within(),
+                    place=None if hasattr(body, "contents") else body.region(*box))
 
     def chosen(self, scan):
         """A scan with the operator's source choices on its tree (`choices`: a leaf's literature
@@ -2989,7 +2995,7 @@ class Session:
         coils = self.array()
         if card.sequence == MRSI:
             grid = self.twin(sequence, params=self.params(exam.overrides), card=card,
-                             profile=profile).mrsi(
+                             profile=profile, exam=exam).mrsi(
                 center_mm=exam.position_mm,
                 matrix=(int(card.matrix), int(card.matrix_y))
                 + ((int(card.slices),) if card.slices > 1 else ()),
@@ -3040,7 +3046,7 @@ class Session:
                  if not record.failed and isinstance(record.value, (int, float))}
                 if self.hold_records else {})
         scan = self.twin(sequence, params=self.params({**held, **exam.overrides}), card=card,
-                         profile=profile)
+                         profile=profile, exam=exam)
         truth = scan.params.sample(anew)
         drawn = truth.to_dict()
         state = {}
@@ -3058,7 +3064,7 @@ class Session:
         # the scanner's state of this exam pinned over the operator's settings
         shared = dict(records=records, params=self.params({**held, **state, **exam.overrides}),
                       threads=self.THREADS, spurious=ECHOES[self.echoes](),
-                      girf=profile.girf, receiver=profile.receiver, **self.narrowing(),
+                      girf=profile.girf, receiver=profile.receiver, **self.narrowing(exam),
                       # one engine per field and ensemble for every exam: its graphs are built
                       # once, not once an exam
                       engine=self._bodies.setdefault(
