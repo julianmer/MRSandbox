@@ -206,7 +206,7 @@ def main():
         return
     # the simulations in a process of their own, so a compile never holds the page; a child process
     # (the worker, the native window) runs this module again and starts none
-    if multiprocessing.parent_process() is None:
+    if multiprocessing.current_process().name == "MainProcess":
         WORKER["pool"] = started()
     if "MRSANDBOX_CONSOLE_PORT" in os.environ:
         ui.run(title="MRSandbox Console", favicon=LOGO, dark=True, reload=False,

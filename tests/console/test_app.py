@@ -295,3 +295,26 @@ class TestShortcut:
             assert f"Exec={command}" in entry
             assert f"Icon={share / 'icons' / 'mrsandbox-console.png'}" in entry
             assert Image.open(share / "icons" / "mrsandbox-console.png").size == (256, 256)
+
+
+#**************************************************************************************************#
+#                                         Class TestLaunch                                         #
+#**************************************************************************************************#
+class TestLaunch:
+
+    @pytest.mark.parametrize("name, workers", [("MainProcess", 1), ("SpawnProcess-1", 0)])
+    def test_only_the_main_process_starts_a_worker(self, name, workers, monkeypatch):
+        import multiprocessing
+        import sys
+
+        from mrsandbox.console import app
+
+        # a spawned child runs the module again under its own name, its parent not yet known
+        started = []
+        monkeypatch.setattr(multiprocessing.current_process(), "name", name)
+        monkeypatch.setattr(sys, "argv", ["mrsandbox-console"])
+        monkeypatch.setattr(app, "started", lambda: started.append("pool"))
+        monkeypatch.setattr(app.ui, "run", lambda **settings: None)
+        monkeypatch.setitem(app.WORKER, "pool", None)
+        app.main()
+        assert len(started) == workers
