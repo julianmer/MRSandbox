@@ -742,7 +742,7 @@ class Voxel:
             if not sticks or x <= 0.0:
                 return float(np.exp(-x))
             return attenuation(self.scan.sequence, 3.0 * self.resolve(adc),
-                               self.resolve(truth.diffusion.radius_um))
+                               self.resolve(truth.diffusion.radius_um), self._f0_mhz())
 
         return faded
 

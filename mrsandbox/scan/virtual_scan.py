@@ -221,7 +221,8 @@ class VirtualScan:
         if self._b_value is None:
             from mrsandbox.sequences.diffusion import b_value_ms_um2
 
-            self._b_value = b_value_ms_um2(self.sequence)
+            self._b_value = b_value_ms_um2(self.sequence,
+                                           self.database.gamma("1H") * self.engine.b0_t)
         return self._b_value
 
     #************************#

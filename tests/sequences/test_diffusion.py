@@ -26,9 +26,10 @@ from keras import ops
 
 from mrsandbox import (Brain, Chess, CoherenceFilter, Delay, DiffusionGradient, Engine, Gradient,
                        LocalizedMegaPress, LocalizedSteam, NoLipids, NoMM, NoWater, Params,
-                       PerTissue, Press, Pulse, Scanner, Sequence, SpinSystem, Steam, Unsuppressed,
-                       VirtualScan)
-from mrsandbox.sequences.diffusion import ROOTS, attenuation, b_matrix_ms_um2, b_value_ms_um2
+                       PerTissue, Press, Pulse, Scanner, Sequence, ShapedPulse, SpinSystem, Steam,
+                       Unsuppressed, VirtualScan)
+from mrsandbox.sequences.diffusion import (ROOTS, attenuation, b_matrix_ms_um2, b_value_ms_um2,
+                                           kicks)
 
 K, DELTA = 40.0, 0.05  # cycles per mm, seconds
 EXPECTED = (2.0 * math.pi * K * 1e3) ** 2 * DELTA * 1e-9  # the analytic kick-pair b
@@ -56,6 +57,61 @@ class TestBValue:
                         Gradient(K), Delay(0.010))
         assert abs(b_value_ms_um2(echo) - EXPECTED) < 1e-9 * EXPECTED
         assert b_value_ms_um2(Press(0.011, 0.019)) == 0.0  # filters carry no moments
+
+    #*********************#
+    #   pulses in hertz   #
+    #*********************#
+    def test_a_pulse_given_in_hertz_turns_the_pathway_by_what_it_does(self):
+        # a file's pulses come with their amplitude in Hz and no flip, the SLR pulses with
+        # both, a slab off the centre with a constant frequency track: no filter names the
+        # pathway, so the excitation must raise the order and the refocusing pulse or the
+        # full passage turn it over
+        block, away = np.ones(16, dtype=np.float32), np.full(16, 300.0, dtype=np.float32)
+        excitation = ShapedPulse(None, 0.001, block, peak_hz=250.0)
+        pairs = (
+            (excitation, ShapedPulse(None, 0.001, block, peak_hz=500.0, phase_deg=90.0)),
+            (ShapedPulse(None, 0.001, block, peak_hz=250.0, frequency_hz=away),
+             ShapedPulse(None, 0.001, block, peak_hz=500.0, frequency_hz=away)),
+            (ShapedPulse.slr(90.0, 0.0026, 6.0, "excitation", steps=64),
+             ShapedPulse.slr(180.0, 0.0065, 6.24, "refocusing", steps=64)),
+            (excitation, ShapedPulse.goia_wurst(0.0045, 10000.0, 640.0, modulation=0.85,
+                                                steps=128)))
+        for first, second in pairs:
+            echo = Sequence(first, Gradient(K), Delay(DELTA / 2.0), second, Delay(DELTA / 2.0),
+                            Gradient(K), Delay(0.010))
+            expected = EXPECTED * (DELTA + second.duration_s) / DELTA
+            assert abs(b_value_ms_um2(echo) - expected) < 1e-9 * expected
+
+    def test_a_slice_gradient_and_its_rephasing_lobe_leave_no_helix(self):
+        # the half of the slice gradient after the excitation's middle is what the lobe takes
+        # back; a saturation slab, its filter on order zero, leaves nothing to take back
+        slab = ShapedPulse(None, 0.002, np.ones(16, dtype=np.float32), peak_hz=125.0,
+                           gradient_hz_per_mm=100.0, gradient_axis="z")
+        played = kicks(Sequence(slab, Gradient(-0.1, axis="z"), Delay(0.010)))[1]
+        assert [kick[2] for _, kick in played] == pytest.approx([0.0, 0.1, -0.1])
+        assert not np.any([kick for _, kick in kicks(Sequence(slab, CoherenceFilter(0)))[1]])
+
+    #**********************#
+    #   selective pulses   #
+    #**********************#
+    def test_a_pulse_whose_band_misses_the_detected_spin_leaves_its_pathway(self):
+        # a suppression pulse on the water with its spoiler before a spin echo and an editing
+        # pulse inside it, by their flips or in hertz, no filter anywhere: at the scan's field
+        # neither turns the spin at 3 ppm, so the echo keeps its own b; at a field where the
+        # suppression pulse's band reaches that spin, the pulse is its excitation
+        block = np.ones(16, dtype=np.float32)
+        stated = ShapedPulse.gaussian(90.0, 0.015, offset_ppm=4.65)
+        hertz = ShapedPulse(None, 0.015, stated.envelope, offset_ppm=4.65,
+                            peak_hz=stated.played_peak_hz)
+        echo = (ShapedPulse(None, 0.001, block, peak_hz=250.0), Gradient(K), Delay(DELTA / 2.0),
+                ShapedPulse.gaussian(180.0, 0.015, offset_ppm=1.9),
+                ShapedPulse(None, 0.001, block, peak_hz=500.0), Delay(DELTA / 2.0), Gradient(K),
+                Delay(0.010))
+        expected = EXPECTED * (DELTA + 0.016) / DELTA
+        for saturation in (stated, hertz):
+            whole = Sequence(saturation, Gradient(10.0 * K, axis="y"), Delay(0.050), *echo)
+            assert abs(b_value_ms_um2(whole, 123.2) - expected) < 1e-9 * expected
+            assert b_value_ms_um2(whole, 5.0) > 100.0 * expected
 
     #*************#
     #   storage   #
