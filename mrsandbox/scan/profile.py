@@ -170,7 +170,8 @@ class ScannerProfile:
         held = {record.leaf: record.value for record in ((shim,) if shim else ()) + read
                 if not record.failed and record.leaf != "oov.fraction"}
         sigma = None if noise is None else noise.record(voxel, dataset, held=held, **few)
-        if shim is not None and shim.failed:     # what is read against the width fails with it
+        # what is read against the width fails with it
+        if sigma is not None and shim is not None and shim.failed:
             sigma = dataclasses.replace(sigma, failed="read against a failed width: " + shim.failed)
         tracks = () if run is None else tuple(record for record in run.records(dataset)
                                               if record.carried_by == "scanner")

@@ -42,6 +42,16 @@ FIELD_T = 0.25
 # the leaves of the receive chain, which the receive array's channel count is a condition of;
 # the suppression's residual, the delay or the eddy transient do not change with the array
 RECEIVE = ("noise.sigma", "coils.loaded.own_noise", "coils.partner_correlation")
+# the leaves of the shim, which the voxel's place is a condition of: the line is as wide as the
+# field is uneven where the voxel lies
+PLACED = ("lineshape.gauss_hz",)
+# the place a query asks for when it names none, and every region of it as one: the cerebrum
+# over the convexity and along the midline, where single voxels usually lie and shim alike
+# (stated; "cortex" and "white" a brain's whose atlas has no lobes); a row read elsewhere (by
+# the temporal bone, in the deep nuclei, below the tentorium) enters the pool only when its own
+# region is asked
+USUAL = ("frontal", "parietal", "occipital", "anterior_cingulate", "posterior_cingulate",
+         "cortex", "white")
 # the person a query asks for when it names no one: a healthy adult, the usual volunteer; children
 # and patients enter the pool only when asked. A subject's traits are conditions of the rows it
 # carries (the water's relaxation, its breathing and motion), not of the scanner's
@@ -79,6 +89,8 @@ class Member:
         subject: The subject's name in the dataset.
         profile: The ScannerProfile read off the subject's own raw run.
         position_mm, size_mm: The voxel as the dataset placed it.
+        region: The region most of that voxel lies in (phantom.Brain.region), the place its
+            shim was read at; None where not stated, which meets every place asked.
         brain: The name of the package brain standing in (none of the read datasets ships
             an image the package can use).
         traits: What the dataset states of the person: "age_y" in years, "sex" ("F", "M"),
@@ -95,6 +107,7 @@ class Member:
     brain: str = "icbm152"
     traits: dict = dataclasses.field(default_factory=dict)
     taken: tuple = ()
+    region: str = None
 
     #***********#
     #   fixed   #
@@ -115,10 +128,11 @@ class Member:
     #**********#
     def scan(self, sequence, **kwargs):
         """A VirtualScan of this subject: its scanner's profile with its own values fixed,
-        its brain, the leaves it has no reading of pooled over people like it (its traits);
-        `kwargs` are VirtualScan's."""
+        its brain, the leaves it has no reading of pooled over people like it (its traits)
+        at its voxel's place; `kwargs` are VirtualScan's."""
         return self.fixed().scan(Brain.load(self.brain), sequence,
-                                 **{"subject": dict(self.traits) or None, **kwargs})
+                                 **{"subject": dict(self.traits) or None, "place": self.region,
+                                    **kwargs})
 
 
 #**************************************************************************************************#
@@ -208,6 +222,7 @@ class Cohort:
                        "members": [{"subject": m.subject, "position_mm": list(m.position_mm),
                                     "size_mm": list(m.size_mm), "brain": m.brain,
                                     "traits": m.traits, "taken": list(m.taken),
+                                    **({"region": m.region} if m.region else {}),
                                     "profile": m.profile.to_dict()} for m in self.members]},
                       file, indent=1)
 
@@ -223,7 +238,8 @@ class Cohort:
             Member(m["subject"], ScannerProfile.from_dict(m["profile"]), tuple(m["position_mm"]),
                    tuple(m["size_mm"]), m["brain"],
                    {k: tuple(v) if isinstance(v, list) else v
-                    for k, v in m.get("traits", {}).items()}, tuple(m.get("taken", ())))
+                    for k, v in m.get("traits", {}).items()}, tuple(m.get("taken", ())),
+                   m.get("region"))
             for m in stored["members"]))
 
     #***********#
@@ -440,25 +456,30 @@ def forget():
     _withheld.cache_clear()
 
 
-def pooled(leaf, scanner, channels=None, within=(), subject=None, method=None):
+def pooled(leaf, scanner, channels=None, within=(), subject=None, method=None, place=None):
     """See _pooled: the same, computed once per leaf, conditions and database (the package's
     rows do not change; a database stood in for it, as a test does, is another key).
     `subject` names the person's traits asked, over the healthy adult (ADULT) it leaves
     unnamed; a trait asked as None asks nothing of it, a number of a trait in NEAR asks for
     about that number. `method` names the measurement methods asked (one or several), over
-    the leaf's faithful ones (FAITHFUL) it leaves unnamed; empty asks any."""
+    the leaf's faithful ones (FAITHFUL) it leaves unnamed; empty asks any. `place` names the
+    region the voxel lies in (phantom.Brain.region), asked of the shim's leaves (PLACED):
+    none named, or one of the usual ones, asks for the usual place (USUAL)."""
     asked = {key: (value - NEAR[key], value + NEAR[key])
              if key in NEAR and isinstance(value, (int, float)) else value
              for key, value in {**ADULT, **(subject or {})}.items() if value is not None}
     if method is None:
         method = FAITHFUL.get(_under(leaf, FAITHFUL), ())
     methods = (method,) if isinstance(method, str) else tuple(method)
+    place = (None if leaf not in PLACED
+             else USUAL if place is None or place in USUAL else (place,))
     return _pooled(leaf, float(scanner.b0_t), scanner.vendor, scanner.model, channels,
-                   tuple(within), tuple(sorted(asked.items())), methods or None, id(package()))
+                   tuple(within), tuple(sorted(asked.items())), methods or None, place,
+                   id(package()))
 
 
 @functools.lru_cache(maxsize=4096)
-def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, database):
+def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, place, database):
     """The Calibration of `leaf` for the scanner of `b0_t`, `vendor` and `model` pooled over
     the package's cohort rows read under its conditions: the median over subjects is the
     value, their 5th to 95th percentile the prior (the range over fewer than five, one row's
@@ -466,10 +487,11 @@ def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, datab
     model where it states them, `methods` the measurement methods asked of the rows (None
     any), and `channels`, the receive array's count, where given and the leaf is the
     receive chain's (RECEIVE); a row the subject carries is also asked of the person's
-    traits (`subject`, see _suits), and a tissue's relaxation (RELAXATION) asks no vendor,
-    model or coil. When nothing matches, the fewest conditions give way, the model the
-    first to, then the method, the person's age, sex and other traits, then channels,
-    vendor and the field itself, keeping whatever can still hold once a dearer one has
+    traits (`subject`, see _suits), a tissue's relaxation (RELAXATION) asks no vendor,
+    model or coil, and `place` asks the regions the rows' voxels lie in (None any). When
+    nothing matches, the fewest conditions give way, the model the first to, then the
+    method, the person's age, sex and other traits, then channels, vendor, the place and
+    the field itself, keeping whatever can still hold once a dearer one has
     gone (the departure names it); the person's health never gives way, nor the field of a
     tissue's relaxation, so a condition no rows hold stays with the literature. `within`
     names the cohorts whose rows alone are pooled (one dataset as the scanner's
@@ -488,7 +510,7 @@ def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, datab
                  channels=channels if leaf in RECEIVE else None, method=methods)
     order = (["model", "method"] + [key for key in ("age_y", "sex") if key in subject]
              + sorted(set(subject) - {"age_y", "sex", "health"}) + ["channels", "vendor"]
-             + ([] if tissue else ["field_t"]))
+             + (["place"] if place else []) + ([] if tissue else ["field_t"]))
     # the fewest conditions given way, the later in `order` the dearer: a set is tried before
     # every set that drops a dearer condition, so what can hold once a dearer one has gone
     # holds (an adult at another field before a child at this one)
@@ -499,7 +521,8 @@ def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, datab
         conditions = {key: None if key in dropped else value for key, value in asked.items()}
         traits = {key: value for key, value in subject.items() if key not in dropped}
         matched = [row for row in found if _matches(row[2], **conditions)
-                   and (row[2].carried_by != "subject" or _suits(row[1].traits, traits))]
+                   and (row[2].carried_by != "subject" or _suits(row[1].traits, traits))
+                   and (not place or "place" in dropped or row[1].region in (None, *place))]
         if matched:
             break
     if not matched:
@@ -556,6 +579,9 @@ def _pooled(leaf, b0_t, vendor, model, channels, within, subject, methods, datab
                   # the person the rows were pooled for, and what of it no rows held
                   **({"subject": traits, "subject_dropped": [k for k in dropped if k in subject]}
                      if records[0].carried_by == "subject" else {}),
+                  # the place asked, and whether it gave way
+                  **({"place": list(place), "place_dropped": "place" in dropped}
+                     if place else {}),
                   # the methods the rows were read by, and whether the ones asked gave way
                   **({"methods": sorted({r.sequence.get("family") or "unstated"
                                          for r in records}),

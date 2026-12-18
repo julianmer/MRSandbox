@@ -55,6 +55,9 @@ class TestRegions:
         assert parts["thalamus"].wm == pytest.approx(0.3 * 0.25)
         total = np.sum([list(part) for part in parts.values()], axis=0)
         assert np.allclose(total, list(brain.fractions((-1.0, 0.0, 0.0), 4.0)))
+        # the voxel's place by name: the region most of its tissue lies in
+        assert brain.region((-1.0, 0.0, 0.0), 4.0) == "frontal"
+        assert brain.region((1.0, 0.0, 0.0), 4.0) == "thalamus"
 
     #******************#
     #   soft borders   #
@@ -80,6 +83,7 @@ class TestRegions:
         brain = halves(regions=False)
         assert brain.regions is None and brain.parts((0.0, 0.0, 0.0), 4.0) == {}
         assert halves().parts((500.0, 0.0, 0.0), 4.0) == {}
+        assert brain.region((0.0, 0.0, 0.0), 4.0) is None
 
     #*******************#
     #   the brainstem   #

@@ -20,6 +20,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -2077,6 +2078,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -4134,6 +4136,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -6191,6 +6194,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -8248,6 +8252,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -10305,6 +10310,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -12362,6 +12368,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -14419,6 +14426,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -16476,6 +16484,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -18533,6 +18542,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -20590,6 +20600,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -22647,6 +22658,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -24704,6 +24716,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -26761,6 +26774,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -28818,6 +28832,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -30875,6 +30890,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -32932,6 +32948,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -34989,6 +35006,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -37046,6 +37064,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -39103,6 +39122,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -41160,6 +41180,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -43217,6 +43238,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -45274,6 +45296,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -47331,6 +47354,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -49388,6 +49412,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",
@@ -51445,6 +51470,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "parietal",
    "profile": {
     "scanner": {
      "name": "ge_mr750_3t",

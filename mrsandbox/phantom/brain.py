@@ -285,6 +285,12 @@ class Brain:
                 parts[regions.REGIONS[index]] = Tissues(*sums)
         return parts
 
+    def region(self, position_mm, size_mm, turn=None):
+        """The region most of a voxel box's tissue lies in (phantom.regions REGIONS): the
+        voxel's place by name; None for a brain without regions or a box outside the maps."""
+        parts = self.parts(position_mm, size_mm, turn)
+        return max(parts, key=lambda region: sum(parts[region])) if parts else None
+
     #******************#
     #   lipid weight   #
     #******************#

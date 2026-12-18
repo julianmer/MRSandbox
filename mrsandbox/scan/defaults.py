@@ -96,7 +96,7 @@ def _adc_ratio(name):
 #   default catalogue   #
 #***********************#
 def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=None,
-                   subject=None, within=(), edited=False):
+                   subject=None, within=(), edited=False, place=None):
     """Concentration priors and pooled literature relaxation for every metabolite that
     has both a spin system and a de Graaf range. Total choline is covered by GPC and
     PCho, its two constituents, so there is no separate Cho entry.
@@ -123,6 +123,8 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
             subject) pairs (scan.cohort pooled); empty is every row.
         edited: Whether the scan's design edits: the leaves measured per acquisition take the
             editing studies where there are any (the tissue contrast).
+        place: The region the voxel lies in (phantom.Brain.region), which the shim's readings
+            are pooled by (scan.cohort pooled); None is the usual place.
     """
     db = database if database is not None else Database()
     tesla = min(FIELDS_T, key=lambda f: abs(f - float(b0_t)))
@@ -138,7 +140,7 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
     # phosphocreatine taken out, 3.0 to 5.5 in the ranges' own numbers (a total of 6 to 11 mM);
     # the measured source is scan.calibrations CREATINE_THREE_DATASETS_3T
     served = calibrations(scanner if scanner is not None else Scanner("unnamed", float(b0_t)),
-                          records, channels, subject, within)  # every leaf a record serves
+                          records, channels, subject, within, place)  # every leaf served
     if "Cr" in conc:
         conc = conc | Params(Cr=_sourced("conc.Cr", served, Uniform, literature=Uniform(3.0, 5.5),
                                          cited=CREATINE))

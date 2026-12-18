@@ -20,6 +20,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -2326,6 +2327,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -4632,6 +4634,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -6938,6 +6941,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -9245,6 +9249,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -11552,6 +11557,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -13859,6 +13865,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -16166,6 +16173,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -18473,6 +18481,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -20780,6 +20789,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -23087,6 +23097,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -25394,6 +25405,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -27701,6 +27713,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -30008,6 +30021,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -32315,6 +32329,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -34622,6 +34637,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -36929,6 +36945,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -39234,6 +39251,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -41540,6 +41558,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -43846,6 +43865,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -46152,6 +46172,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -48459,6 +48480,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -50766,6 +50788,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -53073,6 +53096,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -55380,6 +55404,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -57687,6 +57712,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -59994,6 +60020,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -62301,6 +62328,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -64606,6 +64634,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -66911,6 +66940,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -69216,6 +69246,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -71523,6 +71554,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -73830,6 +73862,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -76137,6 +76170,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -78442,6 +78476,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -80748,6 +80783,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -83053,6 +83089,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -85360,6 +85397,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -87667,6 +87705,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -89974,6 +90013,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -92281,6 +92321,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -94588,6 +94629,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -96895,6 +96937,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -99202,6 +99245,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -101509,6 +101553,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -103816,6 +103861,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -106121,6 +106167,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -108427,6 +108474,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -110734,6 +110782,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -113041,6 +113090,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -115348,6 +115398,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -117655,6 +117706,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -119962,6 +120014,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -122269,6 +122322,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -124576,6 +124630,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -126883,6 +126938,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -129190,6 +129246,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -131497,6 +131554,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -133804,6 +133862,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -136111,6 +136170,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -138418,6 +138478,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -140724,6 +140785,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -143029,6 +143091,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -145334,6 +145397,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -147641,6 +147705,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -149948,6 +150013,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -152254,6 +152320,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -154561,6 +154628,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -156868,6 +156936,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -159175,6 +159244,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -161482,6 +161552,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -163789,6 +163860,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -166096,6 +166168,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -168403,6 +168476,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -170710,6 +170784,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -173017,6 +173092,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -175324,6 +175400,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -177631,6 +177708,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -179938,6 +180016,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -182245,6 +182324,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -184552,6 +184632,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -186859,6 +186940,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -189166,6 +189248,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -191473,6 +191556,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -193780,6 +193864,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -196087,6 +196172,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -198394,6 +198480,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "occipital",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -200701,6 +200788,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -203008,6 +203096,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",
@@ -205315,6 +205404,7 @@
     "health": "healthy"
    },
    "taken": [],
+   "region": "frontal",
    "profile": {
     "scanner": {
      "name": "siemens_prisma_3t",

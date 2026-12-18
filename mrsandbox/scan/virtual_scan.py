@@ -118,6 +118,9 @@ class VirtualScan:
             them (scan.cohort.pooled). None is a healthy adult.
         within: The population the pooled readings come from: cohort names and (cohort,
             subject) pairs (scan.cohort pooled); empty is every row the conditions keep.
+        place: The region the voxel will lie in (phantom.Brain.region gives a box's), which
+            the measured line width is pooled by: a line by the temporal bone is read wider
+            than one over the convexity (scan.cohort pooled). None is the usual place.
         engine: An Engine to share (its compiled graphs and renderers) between scans
             of one scanner, as a Multiplex does; None builds one for this scan.
     """
@@ -130,7 +133,7 @@ class VirtualScan:
                  girf=None, receiver=None, isochromats=32, engine=None, temperature_c=None,
                  ph=None, field_groups=1, water_groups=1, noise_map=None,
                  noise_reference_mm=(0.0, -45.0, 35.0), records=(), subject=None, within=(),
-                 spins=None, temperature_spread=False, threads=None, spurious=None):
+                 spins=None, temperature_spread=False, threads=None, spurious=None, place=None):
         self.brain = brain
         self.threads = threads
         self.scanner = scanner
@@ -158,6 +161,7 @@ class VirtualScan:
         self.records = tuple(records)
         self.subject = subject
         self.within = tuple(within)
+        self.place = place
         self.temperature_c = float(temperature_c if temperature_c is not None
                                    else brain.temperature_c if in_vitro else 37.0)
         self.ph = float(ph if ph is not None else brain.ph if in_vitro else 7.0)
@@ -165,7 +169,7 @@ class VirtualScan:
                                   records=self.records,
                                   channels=None if coils is None else len(coils),
                                   subject=subject, within=self.within,
-                                  edited=hasattr(sequence, "edit_ppm"))
+                                  edited=hasattr(sequence, "edit_ppm"), place=place)
         self.params = (defaults
                        | (brain.params(defaults) if in_vitro else Params())
                        | Params(water=dict(temperature_c=Normal(

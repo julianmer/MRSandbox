@@ -61,7 +61,8 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
     where there is none; `forced` header entries the dataset's own
     documentation states over its files'; `excitations` how many excitations one stored
     transient sums (a number, or a function of the data and header), by which the noise
-    reading carries the stored SNR to one excitation; `seeds` draws the twin fewer times
+    reading carries the stored SNR to one excitation, None where the receiver's band holds no
+    signal-free stretch to read the floor on: no noise is read; `seeds` draws the twin fewer times
     per reading (a semi-LASER twin plays its adiabatic pulses slowly). Every run gives its
     profile (ScannerProfile.from_readings: the width, the noise, the channels' covariance
     against the helmet for 32 channels, the residual water, the delay, the leak, the eddy
@@ -82,8 +83,9 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
                  else WaterReading.from_arrays(x, load_reference()[0], dwell, f0, header))
         profile = ScannerProfile.from_readings(
             SpectrumReading.from_arrays(x, dwell, f0, header),
-            NoiseReading.from_arrays(x, dwell, f0, header, excitations=excitations(x, header)
-                                     if callable(excitations) else excitations),
+            None if excitations is None else NoiseReading.from_arrays(
+                x, dwell, f0, header,
+                excitations=excitations(x, header) if callable(excitations) else excitations),
             voxels[key], dataset,
             covariance=None if array is None else CovarianceReading.from_arrays(tail, header),
             array=array, load="a head", water=water, seeds=seeds)
@@ -98,7 +100,7 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
         _, _, place, size = twins[key]
         members.append(Member(subject, dataclasses.replace(profile, records=records),
                               tuple(place), tuple(size) if isinstance(size, tuple) else (size,) * 3,
-                              "icbm152"))
+                              "icbm152", region=voxels[key].scan.brain.region(place, size)))
     return participants.attach(Cohort(name, tuple(members)).checked(), people)
 
 
@@ -393,3 +395,56 @@ class NeuroMET:
                                 (0.0, -45.0, 35.0), 20.0)},
             [(f"p{k}", "pcc", (lambda k=k: load(pathlib.Path(root) / f"p{k}_T1_1_HS.dat")), None)
              for k in range(1, 10)], excitations=2, run_rows=False)
+
+
+#**************************************************************************************************#
+#                                            Class GRACE                                           #
+#**************************************************************************************************#
+#                                                                                                  #
+# GRACE: PRESS in the left hippocampus at 3 T, the scanner's own average.                          #
+#                                                                                                  #
+#**************************************************************************************************#
+class GRACE:
+    """GRACE: PRESS in the left hippocampus at 3 T, the scanner's own average.
+
+    Source: Iseli, G. C., et al. A multimodal observational case-control study exploring gut
+            microbiota-hippocampus alterations in individuals with high positive schizotypy
+            from the general population. Biol Psychiatry Glob Open Sci 5 (2025) 100567, doi
+            10.1016/j.bpsgos.2025.100567; the data on OpenNeuro, ds007694 (CC0), doi
+            10.18112/openneuro.ds007694.v1.0.2.
+    Data:   healthy adults from the general population of low and of high schizotypy (its group
+            column) on a Siemens Prisma 3 T with the 20-channel head and neck array (both in
+            its T1 sidecars), PRESS TE 69 ms, TR 1.5 s, a 25 x 40 x 20 mm voxel along the left
+            hippocampus, 192 excitations, as NIfTI-MRS of the scanner's own average with the
+            coils combined, each with its water reference of 16; the receiver's band of 1 kHz
+            ends at 0.6 ppm, short of the stretch the noise floor is read on.
+    """
+
+    CITED = ("Iseli et al. 2025, Biol Psychiatry Glob Open Sci 5:100567, doi "
+             "10.1016/j.bpsgos.2025.100567", "https://openneuro.org/datasets/ds007694")
+
+    #************#
+    #   cohort   #
+    #************#
+    @classmethod
+    def cohort(cls, root):
+        """The ds007694_prisma_3t cohort from the dataset's local copy at `root`: each subject's
+        scan with its water reference, the first of the runs a folder repeats (they hold the
+        same data); one stored average with no run of its own, and no noise reading."""
+        root = pathlib.Path(root)
+        runs = [(folder.split("/")[-2], "hippocampus",
+                 *((lambda d=folder, kind=kind: _raw(_found(f"{d}/*_{kind}.nii.gz")[0]))
+                   for kind in ("svs", "mrsref")))
+                for folder in _found(root / "sub-*" / "mrs")]
+        # everyone healthy by its README, the group column the schizotypy
+        people = {subject: {**traits, "health": "healthy",
+                            "schizotypy": {"ls": "low", "hs": "high"}[traits["health"]]}
+                  for subject, traits in participants.bids(root).items()}
+        return _cohort(
+            "ds007694_prisma_3t", "OpenNeuro ds007694, GRACE, the hippocampus scans (CC0)",
+            cls.CITED, {"hippocampus": ("siemens_prisma_3t",
+                                        Press(te1_s=0.011, te2_s=0.058, tr_s=1.5),
+                                        (-26.0, -24.0, -14.0), (25.0, 40.0, 20.0))},
+            runs, people, forced={"ManufacturersModelName": "Prisma",
+                                  "ReceiveCoilName": "HeadNeck_20"},
+            excitations=None, run_rows=False)

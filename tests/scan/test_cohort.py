@@ -19,7 +19,7 @@ import dataclasses
 import numpy as np
 import pytest
 
-from mrsandbox import Brain, Empirical, Fixed, Press, Scanner
+from mrsandbox import Brain, Empirical, Fixed, Press, Scanner, VirtualScan
 from mrsandbox.scan import Cohort, Member, ScannerProfile
 from mrsandbox.scan import cohort as cohorts
 from mrsandbox.scan.calibrations import TWIN_VERSION, Calibration, calibrations, stale
@@ -256,6 +256,44 @@ class TestPooled:
         # the scanner's rows ask nothing of the person
         noise = cohorts.pooled("noise.sigma", trio, subject={"health": "glioma"})
         assert noise.measured["subjects"] == 6 and "subject" not in noise.measured
+
+    def test_the_voxels_place_is_a_condition_of_the_shim(self, monkeypatch, tmp_path):
+        def placed(name, width, region):
+            return Member(name, ScannerProfile(Scanner.preset("siemens_trio_3t"), (
+                record("lineshape.gauss_hz", width), record("noise.sigma", 5.0))),
+                          PLACE, SIZE, region=region)
+        places = Cohort("places", (placed("A", 4.0, "frontal"), placed("B", 5.0, "occipital"),
+                                   placed("C", 10.0, "temporal")))
+        places.save(tmp_path / "places.json")
+        places = Cohort.load(tmp_path / "places.json")
+        assert [m.region for m in places.members] == ["frontal", "occipital", "temporal"]
+        monkeypatch.setattr(cohorts, "package", lambda: (places,))
+        cohorts.forget()
+        trio = Scanner.preset("siemens_trio_3t")
+
+        def widths(scanner=trio, **asked):
+            return cohorts.pooled("lineshape.gauss_hz", scanner, **asked).measured["values"]
+        # unasked, the usual place, its regions as one: the row by the temporal bone stays out
+        assert widths() == widths(place="posterior_cingulate") == [4.0, 5.0]
+        assert widths(place="temporal") == [10.0]
+        # the place outlasts the vendor: another vendor's temporal voxel takes the temporal row
+        assert widths(Scanner.preset("ge_mr750_3t"), place="temporal") == [10.0]
+        # a region no row holds gives way, named
+        deep = cohorts.pooled("lineshape.gauss_hz", trio, place="thalamus")
+        assert deep.measured["place_dropped"] and deep.measured["values"] == [4.0, 5.0, 10.0]
+        # the other leaves ask no place, and the scan hands its own to the pool
+        noise = cohorts.pooled("noise.sigma", trio, place="temporal")
+        assert noise.measured["subjects"] == 3 and "place" not in noise.measured
+        assert calibrations(trio, place="temporal")["lineshape.gauss_hz"].value == 10.0
+        scan = VirtualScan(Brain.load("icbm152"), trio, Press(te1_s=0.011, te2_s=0.024),
+                           place="temporal")
+        assert scan.params.lineshape.gauss_hz.pooled.values == (10.0,)
+        assert places.members[2].scan(scan.sequence).place == "temporal"
+        # a row that states no place meets any
+        monkeypatch.setattr(cohorts, "package", lambda: (
+            Cohort("places", places.members + (placed("D", 6.0, None),)),))
+        cohorts.forget()
+        assert widths(place="temporal") == [6.0, 10.0] and widths() == [4.0, 5.0, 6.0]
 
     def test_a_map_row_of_an_unfaithful_method_joins_only_when_asked_or_alone(self, monkeypatch):
         def mapped(name, t1, method, model="Prisma", age_y=30.0):

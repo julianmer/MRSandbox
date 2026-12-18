@@ -22,6 +22,7 @@ NAMES = (
     "ds004611_prisma_3t",
     "ds005917_siemens_7t",
     "ds006444_ge_mr750",
+    "ds007694_prisma_3t",
     "fmrs_pain_achieva",
     "hmri_demo_prisma_3t",
     "ixi_guys_1p5t",

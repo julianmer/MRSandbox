@@ -31,8 +31,8 @@ from mrsandbox.resources.fetch import Resources, _read
 from mrsandbox.resources.functional import RestingState7T
 from mrsandbox.resources.hmri import HMRI
 from mrsandbox.resources.relaxometry import IXI, Developmental, RadialMESE
-from mrsandbox.resources.spectroscopy import (COWS, BigGABA, FMRSPain, Ketamine, NeuroMET,
-                                              TissueSegmentation)
+from mrsandbox.resources.spectroscopy import (COWS, GRACE, BigGABA, FMRSPain, Ketamine,
+                                              NeuroMET, TissueSegmentation)
 from mrsandbox.resources.uk7t import UK7T
 from mrsandbox.scan import cohort as cohorts
 
@@ -170,6 +170,10 @@ DATASETS = {
                                 "ds005917", r"^sub-[^/]+/ses-b0/mrs/[^/]+_svs\.nii\.gz$"
                                             r"|^participants\.(tsv|json)$"),
                             lambda root, data: Ketamine.cohort(root)),
+    "ds007694_prisma_3t": ("openneuro_ds007694", GRACE.CITED[1], _openneuro(
+                               "ds007694", r"^sub-[^/]+/mrs/[^/]+_(svs|mrsref)\.nii\.gz$"
+                                           r"|^participants\.(tsv|json)$"),
+                           lambda root, data: GRACE.cohort(root)),
     "neuromet_siemens_7t": ("neuromet", NeuroMET.CITED[1], _zipped(
                                 "https://zenodo.org/records/5500320/files/"
                                 "RawData-mrm29034_20211012_Riemann-Fillmer.zip?download=1",
