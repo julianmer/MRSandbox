@@ -52,7 +52,7 @@ class FieldMap:
             a scanner whose shim box is not the voxel. None fits over the voxel itself.
     """
 
-    PRESETS = ("bigbrain_mr", "qsm_rc2", "qsm_rc2_measured")
+    PRESETS = ("bigbrain_mr", "bigbrain_mr_background", "qsm_rc2", "qsm_rc2_measured")
     SHIMS = ("none", "mean", "linear", "quadratic")
 
     #**********#
@@ -83,15 +83,18 @@ class FieldMap:
         Hz x 10 and measured at 7 T; susceptibility-induced offsets scale linearly with
         the field, so the map is scaled by b0_t / 7. The shipped file carries no world
         origin, so the origin moves to the volume centre, the same stated convention as
-        the BigBrain-MR brain.
+        the BigBrain-MR brain. "bigbrain_mr" adds the tissue's own field, which V-SHARP
+        took off: the dipole field (`from_susceptibility`) of BigBrain-MR's QSM map inside
+        its brain, on the map's 0.8 mm grid, the background averaged onto it over the
+        cells that hold it. "bigbrain_mr_background" is the background alone.
 
         Args:
             name: Preset name.
             b0_t: Field strength of the simulation in tesla.
             shim: The default voxel shim, as for the constructor.
-            space: The brain preset (phantom.Brain.PRESETS) the BigBrain-MR field is read
+            space: The brain preset (phantom.Brain.PRESETS) the BigBrain-MR fields are read
                 on: carried onto that brain by `registration`. None, or "bigbrain_mr",
-                keeps its own frame; the QSM head's fields always keep theirs.
+                keeps their own frame; the QSM head's fields always keep theirs.
         """
         if name not in cls.PRESETS:
             raise KeyError(f"unknown field map {name!r}; known: {', '.join(cls.PRESETS)}")
@@ -113,10 +116,20 @@ class FieldMap:
                                             [0.0, 0.0, 2.0, 0.5], [0.0, 0.0, 0.0, 1.0]])
             return cls.from_susceptibility(coarse, halved, b0_t, name=name, shim=shim)
         volume = Volume.load("bigbrain_mr/background_field_400um")
-        affine = (volume.affine if space in (None, "bigbrain_mr")
-                  else cls.registration(space) @ volume.affine)
-        return cls(offsets_hz=volume.data * np.float32(float(b0_t) / 7.0), affine=affine,
-                   name=name, shim=shim)
+        offsets, affine = volume.data, volume.affine
+        if name == "bigbrain_mr":
+            qsm = Volume.load("bigbrain_mr/qsm_800um")
+            n = qsm.shape
+            blocks = offsets.reshape(n[0], 2, n[1], 2, n[2], 2)
+            held = (blocks != 0.0).sum(axis=(1, 3, 5))
+            background = np.where(held > 0, blocks.sum(axis=(1, 3, 5)) / np.maximum(held, 1), 0.0)
+            local = cls.from_susceptibility(qsm.data, qsm.affine, 7.0).offsets_hz
+            offsets = np.where(background != 0.0, background + local * (qsm.data != 0.0), 0.0)
+            affine = qsm.affine
+        if space not in (None, "bigbrain_mr"):
+            affine = cls.registration(space) @ affine
+        return cls(offsets_hz=offsets.astype(np.float32) * np.float32(float(b0_t) / 7.0),
+                   affine=affine, name=name, shim=shim)
 
     @classmethod
     def registration(cls, space):

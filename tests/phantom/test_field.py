@@ -179,6 +179,14 @@ class TestBigBrainField:
         shimmed = at_3t.offsets((-30.0, 10.0, 10.0), 25.0)
         assert shimmed.std() < 0.5 * raw_3t.std()  # the shim removes most structure
 
+    def test_the_tissue_field_broadens_what_the_shim_leaves(self):
+        background = FieldMap.load("bigbrain_mr_background", shim="quadratic")
+        total = FieldMap.load("bigbrain_mr", shim="quadratic")
+        assert np.allclose(np.diag(total.affine)[:3], 0.8)  # on the QSM map's grid
+        # a shim of the second order takes the smooth background, not the tissue's texture
+        widths = [field.linewidth((-30.0, 10.0, 10.0), 20.0) for field in (background, total)]
+        assert widths[1] > widths[0] + 0.2
+
     def test_another_brain_reads_the_field_on_itself(self):
         from mrsandbox.phantom.registration import overlap
 
