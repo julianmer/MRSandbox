@@ -354,6 +354,9 @@ class TestSession:
             60.0 / np.diag(body.affine)[0])
         # a saddle has no slope: the same fit over a wider box
         assert session.linewidth() == pytest.approx(widths["linear"], rel=0.05)
+        # Reset shims as the console starts: the second-order shim over the voxel
+        session.reset()
+        assert (session.shim, session.shim_mm) == (Session(ICBM).shim, None) == ("quadratic", None)
 
     def test_one_subject_lies_on_the_table_and_a_water_reference_follows_its_card(self):
         session = Session(ICBM)

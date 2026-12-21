@@ -1072,10 +1072,10 @@ class Session:
 
     def reset(self):
         """Everything the operator set about the simulation back to how the console starts: the
-        parameters' own sources, the run drawn, the linear shim over the voxel, the prescan, the
-        measured field, real pulses."""
+        parameters' own sources, the run drawn, the second-order shim over the voxel, the prescan,
+        the measured field, real pulses."""
         self.overrides = {}
-        self.shim, self.shim_mm, self.prescan, self.processing = "linear", None, True, ALIGN
+        self.shim, self.shim_mm, self.prescan, self.processing = "quadratic", None, True, ALIGN
         self.field, self.protocol.real = FIELDS.get(self.subject, "uniform"), True
 
     def idealize(self, name, ideal):
