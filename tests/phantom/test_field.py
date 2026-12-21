@@ -179,6 +179,18 @@ class TestBigBrainField:
         shimmed = at_3t.offsets((-30.0, 10.0, 10.0), 25.0)
         assert shimmed.std() < 0.5 * raw_3t.std()  # the shim removes most structure
 
+    def test_another_brain_reads_the_field_on_itself(self):
+        from mrsandbox.phantom.registration import overlap
+
+        own, on_icbm = FieldMap.load("bigbrain_mr"), FieldMap.load("bigbrain_mr", space="icbm152")
+        matrix = FieldMap.registration("icbm152")
+        assert np.allclose(on_icbm.affine, matrix @ own.affine)
+        assert np.array_equal(FieldMap.load("bigbrain_mr", space="bigbrain_mr").affine, own.affine)
+        source, target = (Volume((b.maps.data.sum(axis=-1) > 0.5).astype(np.float32), b.affine)
+                          for b in (Brain.load("bigbrain_mr"), Brain.load("icbm152")))
+        # the centred frame misses the average brain by centimetres, the fit lands on it
+        assert overlap(source, target, np.eye(4)) < 0.85 < 0.95 < overlap(source, target, matrix)
+
 
 #**************************************************************************************************#
 #                                     Class TestSusceptibility                                     #

@@ -1028,14 +1028,17 @@ class Session:
         sequence: the measured shape carries no editing response, and no phase cycle or
         sub-acquisition weight acts on it."""
         b0_t = self.profile().scanner.b0_t
-        key = (self.field, self.transmit, b0_t)
+        # a preset brain reads BigBrain-MR's field on itself (FieldMap.registration)
+        space = getattr(self.body(), "name", None) if self.subject in SUBJECTS else None
+        space = space if space in Brain.PRESETS else None
+        key = (self.field, self.transmit, b0_t, space)
         if key not in self._bodies:
             name = self.field
             # placed by hand, like the head
             if name == "qsm_rc2_measured" and not Resources.cached("qsm_rc2/total_field"):
                 name = "qsm_rc2"
             field = None if name == "uniform" else (
-                FieldMap.load(name, b0_t=b0_t) if name in FieldMap.PRESETS
+                FieldMap.load(name, b0_t=b0_t, space=space) if name in FieldMap.PRESETS
                 else FieldMap.from_map(self.volume(name).data, self.volume(name).affine,
                                        name=pathlib.Path(name).name))
             self._bodies[key] = dict(field=field, transmit=None if self.transmit is None

@@ -76,7 +76,7 @@ class FieldMap:
     #   loading   #
     #*************#
     @classmethod
-    def load(cls, name="bigbrain_mr", b0_t=3.0, shim="linear"):
+    def load(cls, name="bigbrain_mr", b0_t=3.0, shim="linear", space=None):
         """Load a named field map preset, fetched on first use and cached.
 
         The BigBrain-MR background field (V-SHARP from 7 T ME-GRE, 400 um) is stored as
@@ -89,6 +89,9 @@ class FieldMap:
             name: Preset name.
             b0_t: Field strength of the simulation in tesla.
             shim: The default voxel shim, as for the constructor.
+            space: The brain preset (phantom.Brain.PRESETS) the BigBrain-MR field is read
+                on: carried onto that brain by `registration`. None, or "bigbrain_mr",
+                keeps its own frame; the QSM head's fields always keep theirs.
         """
         if name not in cls.PRESETS:
             raise KeyError(f"unknown field map {name!r}; known: {', '.join(cls.PRESETS)}")
@@ -110,8 +113,30 @@ class FieldMap:
                                             [0.0, 0.0, 2.0, 0.5], [0.0, 0.0, 0.0, 1.0]])
             return cls.from_susceptibility(coarse, halved, b0_t, name=name, shim=shim)
         volume = Volume.load("bigbrain_mr/background_field_400um")
-        return cls(offsets_hz=volume.data * np.float32(float(b0_t) / 7.0), affine=volume.affine,
+        affine = (volume.affine if space in (None, "bigbrain_mr")
+                  else cls.registration(space) @ volume.affine)
+        return cls(offsets_hz=volume.data * np.float32(float(b0_t) / 7.0), affine=affine,
                    name=name, shim=shim)
+
+    @classmethod
+    def registration(cls, space):
+        """The world-to-world affine carrying BigBrain-MR's world onto another brain preset's,
+        fitted once and cached: a shape fit (phantom.registration.register) of BigBrain-MR's
+        brain tissue against the preset's. An affine follows the size and the pose of the
+        other brain, not its folds (stated)."""
+        from mrsandbox.phantom.brain import Brain
+        from mrsandbox.phantom.registration import register
+        from mrsandbox.resources import Resources
+
+        if space not in Brain.PRESETS:
+            raise KeyError(f"unknown brain {space!r}; known: {', '.join(Brain.PRESETS)}")
+        cache = Resources.cache_dir() / f"bigbrain_mr/to_{space}.npy"
+        if not cache.exists():
+            source, target = Brain.load("bigbrain_mr"), Brain.load(space)
+            np.save(cache, register(
+                *(Volume((b.maps.data.sum(axis=-1) > 0.5).astype(np.float32), b.affine)
+                  for b in (source, target))))
+        return np.load(cache)
 
     @classmethod
     def from_susceptibility(cls, chi_ppm, affine, b0_t, axis=2, gamma_mhz_t=42.5774785,
