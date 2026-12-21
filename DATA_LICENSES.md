@@ -16,6 +16,7 @@ under that dataset's terms, as the package's resource modules state them.
 | ixi_guys_1p5t, ixi_hh_3t | IXI, Imperial College London | CC BY-SA 3.0 |
 | radial_mese_prisma_3t | 3D radial multi-echo spin echo, Zenodo 10908743 | CC BY 4.0 |
 | neuromet_siemens_7t | NeuroMET, Zenodo 5500320 | CC BY-NC-SA 4.0 |
+| tinnitus_prisma_3t | Tinnitus PRESS, Zenodo 8379543 (Wojcik et al. 2023, Sci Rep) | CC BY-NC-SA 4.0 |
 | big_gaba_ge, big_gaba_philips, big_gaba_trio | Big GABA, NITRC (Mikkelsen et al. 2017 and 2019, NeuroImage; NIH R01 EB016089) | CC BY-NC 4.0 (the download agreement; cite both papers and the grant) |
 | fmrs_pain_achieva | fMRS in pain, NITRC fmrs_2020 (Archibald et al. 2020, Sci Rep; doi 10.25790/bml0cm.159) | a Creative Commons licence, the variant not stated on NITRC (to confirm with the authors) |
 | hmri_demo_prisma_3t | the hMRI toolbox demo dataset (github.com/hMRI-group/hMRI-toolbox-demodata) | CC BY 4.0 |
@@ -26,5 +27,5 @@ example dataset's basis of the 2024 MRSI Data Processing and Quantification Chal
 Merkofer, van de Sande, Soher, Strasser, Ma; arXiv:2609.02637), copied unchanged from the challenge's
 distribution; the package's author is an author of that dataset.
 
-Share-alike terms (IXI, NeuroMET) apply to those cohort files; the non-commercial terms of NeuroMET
-and Big GABA apply to their cohort files.
+Share-alike terms (IXI, NeuroMET, the tinnitus set) apply to those cohort files; the non-commercial
+terms of NeuroMET, the tinnitus set and Big GABA apply to their cohort files.

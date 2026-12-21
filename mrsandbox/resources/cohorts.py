@@ -29,6 +29,7 @@ NAMES = (
     "ixi_hh_3t",
     "neuromet_siemens_7t",
     "radial_mese_prisma_3t",
+    "tinnitus_prisma_3t",
     "uk7t_oxford_7t",
 )
 # no checksum: the cohorts are re-read as the readers improve, and a JSON that did not arrive

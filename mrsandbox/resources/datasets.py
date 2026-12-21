@@ -32,7 +32,7 @@ from mrsandbox.resources.functional import RestingState7T
 from mrsandbox.resources.hmri import HMRI
 from mrsandbox.resources.relaxometry import IXI, Developmental, RadialMESE
 from mrsandbox.resources.spectroscopy import (COWS, GRACE, BigGABA, FMRSPain, Ketamine,
-                                              NeuroMET, TissueSegmentation)
+                                              NeuroMET, Tinnitus, TissueSegmentation)
 from mrsandbox.resources.uk7t import UK7T
 from mrsandbox.scan import cohort as cohorts
 
@@ -135,6 +135,18 @@ def _ixi(root):
         list(pool.map(one, rows["ResultSet"]["Result"]))
 
 
+def _tinnitus(root):
+    """The tinnitus set off Zenodo: its participants.tsv, and RDA_dataset.zip checked by its md5
+    and unpacked into rda/."""
+    record = "https://zenodo.org/records/8379543/files/"
+    Resources._fetch(record + "participants.tsv?download=1", root / "participants.tsv",
+                     "d824fbc938d5dce26d038ef0e6542fcd")
+    Resources._fetch(record + "RDA_dataset.zip?download=1", root / "RDA_dataset.zip",
+                     "43a66c7ee98302efde745571997d50f9")
+    with zipfile.ZipFile(root / "RDA_dataset.zip") as archive:
+        archive.extractall(root / "rda")
+
+
 #**************#
 #   datasets   #
 #**************#
@@ -208,6 +220,8 @@ DATASETS = {
                                    for name in ("Echoes4D.nii", "Anima_T2map.nii")]),
                               lambda root, data: RadialMESE.cohort(
                                   root, data / "maps" / "radial_mese_prisma_3t")),
+    "tinnitus_prisma_3t": ("tinnitus_prisma_3t", Tinnitus.CITED[1], _tinnitus,
+                           lambda root, data: Tinnitus.cohort(root)),
 }
 
 

@@ -448,3 +448,79 @@ class GRACE:
             runs, people, forced={"ManufacturersModelName": "Prisma",
                                   "ReceiveCoilName": "HeadNeck_20"},
             excitations=None, run_rows=False)
+
+
+#**************************************************************************************************#
+#                                          Class Tinnitus                                          #
+#**************************************************************************************************#
+#                                                                                                  #
+# The tinnitus set: PRESS in four frontal and temporal boxes at 3 T, the scanner's own average.   #
+#                                                                                                  #
+#**************************************************************************************************#
+class Tinnitus:
+    """The tinnitus set: PRESS in four frontal and temporal boxes at 3 T, the scanner's own average.
+
+    Source: Wojcik, J., et al. An MR spectroscopy study of temporal areas excluding primary
+            auditory cortex and frontal regions in subjective bilateral and unilateral
+            tinnitus. Sci Rep 13 (2023) 18417, doi 10.1038/s41598-023-45024-3; the data on
+            Zenodo, record 8379543 (CC BY-NC-SA 4.0), doi 10.5281/zenodo.8379543.
+    Data:   25 controls and 52 people with tinnitus (24 unilateral, 28 bilateral: its group
+            column) on a Siemens Prisma Fit 3 T with a 20-channel head coil (the paper), PRESS
+            TE 40 ms, TR 2 s, four 15 mm cubes (left and right, frontal and temporal), 128
+            excitations, as Siemens .rda of the scanner's own average with the coils combined,
+            no water reference; the receiver's band of 1200 Hz ends at -0.2 ppm, short of the
+            stretch the noise floor is read on.
+    """
+
+    CITED = ("Wojcik et al. 2023, Sci Rep 13:18417, doi 10.1038/s41598-023-45024-3",
+             "https://zenodo.org/records/8379543")
+    # the boxes in the ICBM head: the headers' median places (LPS turned to RAS) moved by the one
+    # shift that puts all four in the regions and the tissue of the paper's segmentation
+    PLACES = {"left frontal": (-18.7, 37.2, 17.6), "right frontal": (25.5, 36.3, 18.2),
+              "left temporal": (-45.5, -16.1, -10.2), "right temporal": (48.9, -17.5, -11.0)}
+    GROUPS = {"C": {"health": "healthy"},
+              "TU": {"health": "tinnitus", "tinnitus": "unilateral"},
+              "TB": {"health": "tinnitus", "tinnitus": "bilateral"}}
+    END = b">>> End of header <<<\r\n"
+
+    #************#
+    #   cohort   #
+    #************#
+    @classmethod
+    def cohort(cls, root):
+        """The tinnitus_prisma_3t cohort from the dataset's local copy at `root` (participants.tsv
+        and the .rda files under rda/): every box of every person, one stored average with no
+        run of its own, no water reference and no noise reading."""
+        root = pathlib.Path(root)
+        group = dict(line.split("\t")
+                     for line in (root / "participants.tsv").read_text().splitlines()[1:])
+        sides, lobes = {"L": "left", "R": "right"}, {"F": "frontal", "T": "temporal"}
+        runs = []
+        for f in _found(root / "rda" / "*.rda"):
+            person, side, lobe = pathlib.Path(f).stem.split("_")
+            place = f"{sides[side]} {lobes[lobe]}"
+            runs.append((f"{person} {place}", place, (lambda f=f: cls._rda(f)), None))
+        return _cohort(
+            "tinnitus_prisma_3t", "Zenodo 8379543, PRESS in tinnitus and controls, every box "
+                                  "(CC BY-NC-SA 4.0)",
+            cls.CITED, {place: ("siemens_prisma_3t", Press(te1_s=0.011, te2_s=0.029, tr_s=2.0),
+                                at, 15.0) for place, at in cls.PLACES.items()},
+            runs, {subject: cls.GROUPS[group[subject.split()[0]]] for subject, *_ in runs},
+            forced={"ReceiveCoilName": "HeadNeck_20"}, excitations=None, run_rows=False)
+
+    @classmethod
+    def _rda(cls, path):
+        """A Siemens .rda as one stored average, (points, 1, 1) as stored (the readers find
+        which way its axis runs), its dwell, carrier and header."""
+        raw = pathlib.Path(path).read_bytes()
+        end = raw.index(cls.END)
+        fields = dict(line.split(": ", 1) for line in raw[:end].decode("latin1").splitlines()
+                      if ": " in line)
+        values = np.frombuffer(raw[end + len(cls.END):], dtype="<f8")
+        header = {"Manufacturer": "Siemens", "ManufacturersModelName": fields["ModelName"],
+                  "SoftwareVersions": fields["SoftwareVersion[0]"],
+                  "SequenceName": fields["SequenceName"], "ProtocolName": fields["ProtocolName"],
+                  "EchoTime": float(fields["TE"]) * 1e-3,
+                  "RepetitionTime": float(fields["TR"]) * 1e-3}
+        return ((values[0::2] + 1j * values[1::2]).reshape(-1, 1, 1),
+                float(fields["DwellTime"]) * 1e-6, float(fields["MRFrequency"]), header)
