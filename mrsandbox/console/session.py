@@ -51,7 +51,7 @@ from mrsandbox.scan.paradigm import Paradigm
 from mrsandbox.scan.run import MotionReading, PhysioReading
 from mrsandbox.scan.calibrations import calibrations
 from mrsandbox.scan.cohort import holding, package
-from mrsandbox.scan import Multiplex, ScannerProfile, VirtualScan
+from mrsandbox.scan import Multiplex, ScannerProfile, VirtualScan, scanner_view
 from mrsandbox.sequences import (Chess, CoherenceFilter, Cows, SiemensChess, Delay,
                                  DiffusionGradient, Gradient,
                                  Hercules, Hermes, LocalizedMegaPress, LocalizedPress,
@@ -2752,9 +2752,15 @@ class Session:
     def outlook(self):
         """What the card promises before it runs: tissue in the voxel, the scan time, the
         scanner's limits and why the design would not play on them (empty when it does),
-        and the calibration records a scan would run under with where it departs."""
+        and the calibration records a scan would run under with where it departs. A card that
+        is no design (its pulses do not fit its timings) has the scan time and that reason as
+        its one violation alone."""
         card = self.protocol
-        sequence = self.sequence()
+        try:
+            sequence = self.sequence()
+        except ValueError as error:
+            # a card that is no design (a TE its pulses do not fit): that is its one violation
+            return {"scan_time_s": card.scan_time_s, "violations": (str(error),)}
         profile = self.profile()
         scan = self.twin(sequence, profile=profile)
         voxel = scan.voxel(tuple(self.position_mm), tuple(self.size_mm), turn=self.turn)
@@ -2818,7 +2824,7 @@ class Session:
                     turn_deg=(0.0, 0.0, 0.0) if card.sequence == MRSI else tuple(self.turn_deg),
                     overrides=dict(self.overrides), run={},
                     room={name: getattr(self, name) for name in self.ROOM},
-                    records=self.outlook()["records"], sequence=self.sequence(card))
+                    sequence=self.sequence(card), records=self.outlook()["records"])
         if card.sequence in EDITING:
             _, exam.combinations, exam.shown = EDITING[card.sequence]
             exam.conditions = self.editing(card)
@@ -3513,13 +3519,19 @@ class Session:
                         combinations=exam.combinations if len(bare) > 1 else None)
         return folder
 
-    def export(self, exam, folder):
+    def export(self, exam, folder, truth_apart=False):
         """Write an exam's raw data, the transients apart, as NIfTI-MRS into `folder`;
-        returns the path."""
+        returns the path. With `truth_apart` the file holds only what the scanner hands over
+        (scan.scanner_view) and the truth goes beside it as <name>.truth.json."""
         folder = pathlib.Path(folder).expanduser()
         folder.mkdir(parents=True, exist_ok=True)
-        path = folder / (exam.name.replace(" ", "_").replace(".", "p") + ".nii.gz")
-        exam.data.save(path)
+        name = exam.name.replace(" ", "_").replace(".", "p")
+        data = exam.data
+        if truth_apart:
+            data, truth = scanner_view(data)
+            (folder / f"{name}.truth.json").write_text(json.dumps(truth, indent=1))
+        path = folder / f"{name}.nii.gz"
+        data.save(path)
         return path
 
     def make_dataset(self, folder, subjects, seed=0, done=None):

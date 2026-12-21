@@ -101,6 +101,47 @@ def nifti_mrs(data, dwell_s, hdr, **kwargs):
         dwell_s, hdr, **kwargs)
 
 
+#********************#
+#   scanner fields   #
+#********************#
+# what a vendor's own files call it (spec2nii's writers and the package's readers)
+MANUFACTURERS = {"siemens": "Siemens", "ge": "GE", "philips": "Philips"}
+
+
+def scanner_fields(hdr, scanner, sequence, tr_s=None):
+    """Set on `hdr` the NIfTI-MRS standard fields a scanner's own file carries: the echo time
+    (the design's transverse time, phantom.macromolecules), the repetition time (`tr_s`, else
+    the design's; left out for a design played once from equilibrium), STEAM's mixing time, the
+    sequence's name, and the scanner's manufacturer and model (left out for a generic scanner)."""
+    from mrsandbox.phantom.macromolecules import _echo_time_s
+
+    tr_s = sequence.tr_s if tr_s is None else tr_s
+    fields = {"EchoTime": _echo_time_s(sequence),
+              "RepetitionTime": None if tr_s is None else float(tr_s),
+              "MixingTime": getattr(sequence, "tm_s", None), "SequenceName": type(sequence).__name__,
+              "Manufacturer": MANUFACTURERS.get(scanner.vendor, scanner.vendor),
+              "ManufacturersModelName": scanner.model}
+    for key, value in fields.items():
+        if value is not None:
+            hdr.set_standard_def(key, float(value) if key.endswith("Time") else value)
+
+
+#******************#
+#   scanner view   #
+#******************#
+def scanner_view(data):
+    """What a scanner itself hands over of a simulated acquisition, and the truth apart: a copy
+    of the NIfTI-MRS `data` without the header entries the simulation adds (the keys beginning
+    "Simulation": the realized parameters, the run's tracks, the phantom and the design), and
+    those entries as a dict, to score what saw only the copy."""
+    view = data.copy()
+    truth = {key: value for key, value in view.hdr_ext.to_dict().items()
+             if key.startswith("Simulation")}
+    for key in truth:
+        view.remove_hdr_field(key)
+    return view, truth
+
+
 #*****************#
 #   noise scale   #
 #*****************#
@@ -1187,6 +1228,7 @@ class Voxel:
 
         hdr = Hdr_Ext(self._f0_mhz(), "1H")
         hdr.set_dim_info(0, "DIM_COIL")
+        scanner_fields(hdr, self.scan.scanner, self.scan.sequence)
         timings = {k: float(v) for k, v in vars(self.scan.sequence).items()
                    if k.endswith("_s") and isinstance(v, (int, float))}
         timings["tr_s"] = (None if self.scan.sequence.tr_s is None

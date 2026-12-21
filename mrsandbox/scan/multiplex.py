@@ -23,7 +23,7 @@ from mrsandbox.phantom.macromolecules import CoupledMM
 from mrsandbox.phantom.solution import Phantom
 from mrsandbox.phantom.volume import turning
 from mrsandbox.scan.virtual_scan import VirtualScan
-from mrsandbox.scan.voxel import draw, nifti_mrs, stream
+from mrsandbox.scan.voxel import draw, nifti_mrs, scanner_fields, stream
 
 
 #**************#
@@ -174,6 +174,7 @@ class Multiplex:
         hdr = Hdr_Ext(voxel._f0_mhz(), "1H")
         hdr.set_dim_info(0, "DIM_COIL")
         hdr.set_dim_info(1, "DIM_EDIT")
+        scanner_fields(hdr, voxel.scan.scanner, voxel.scan.sequence)
         hdr.set_user_def(
             "SimulationGroundTruth",
             {"seed": seed, "step": int(step), "averages": int(averages), "params": truth.to_dict(),
@@ -436,6 +437,8 @@ class Multiplex:
         hdr = Hdr_Ext(voxel._f0_mhz(), "1H")
         hdr.set_dim_info(0, "DIM_COIL")
         hdr.set_dim_info(1, "DIM_DYN")
+        first = self.scans[schedule[0]]
+        scanner_fields(hdr, first.scanner, first.sequence, tr_s=tr_s)
         hdr.set_user_def(
             "SimulationGroundTruth",
             {"seed": seed, "step": int(step), "params": truth.to_dict(),

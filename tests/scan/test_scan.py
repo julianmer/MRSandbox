@@ -21,7 +21,7 @@ import pytest
 from keras import ops
 
 from mrsandbox import (Brain, Engine, Fixed, Normal, Params, PerTissue, Press, Scanner,
-                       Uniform, VirtualScan)
+                       Uniform, VirtualScan, scanner_view)
 from mrsandbox.scan.voxel import CARRIER_PPM
 
 # full-scan integration renders: the tensorflow CI leg skips these (-m 'not render')
@@ -162,6 +162,18 @@ class TestVirtualScan:
         assert data.hdr_ext["SimulationSequence"]["name"] == "Press"
         assert data.hdr_ext["SimulationSequence"]["te1_s"] == 0.011
         assert data.hdr_ext["SimulationPhantom"]["brain"] == "icbm152"
+        # the scanner's own fields: the echo time, the design's name; a generic scanner has no
+        # maker, and a design played once from equilibrium no repetition time
+        assert data.hdr_ext["EchoTime"] == pytest.approx(0.030)
+        assert data.hdr_ext["SequenceName"] == "Press"
+        assert not {"RepetitionTime", "Manufacturer"} & set(data.hdr_ext.to_dict())
+        # what a scanner hands over, and the truth apart
+        view, truth = scanner_view(data)
+        assert set(truth) == {"SimulationGroundTruth", "SimulationSequence", "SimulationPhantom"}
+        assert not [key for key in view.hdr_ext.to_dict() if key.startswith("Simulation")]
+        assert np.array_equal(view[:], data[:]) and view.hdr_ext["EchoTime"] == 0.030
+        assert truth["SimulationGroundTruth"]["seed"] == 7  # the original keeps it
+        assert data.hdr_ext["SimulationGroundTruth"]["seed"] == 7
 
     #********************#
     #   gm wm contrast   #

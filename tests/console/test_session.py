@@ -16,11 +16,13 @@
 #*************#
 import os
 import dataclasses
+import json
 import pathlib
 import shutil
 
 import numpy as np
 import pytest
+from nifti_mrs.nifti_mrs import NIFTI_MRS
 
 from mrsandbox.console.session import Session
 
@@ -1291,6 +1293,20 @@ class TestSession:
         assert abs(exam.ppm[upfield][exam.frames[-1][1][upfield].argmax()] - 2.01) < 0.03
         path = session.export(exam, tmp_path)
         assert path.exists() and path.name == "1_PRESS_TE_30.nii.gz"
+        # the scanner's view: its own fields in the file, the truth beside it
+        path = session.export(exam, tmp_path / "apart", truth_apart=True)
+        header = NIFTI_MRS(str(path)).hdr_ext.to_dict()
+        assert not [key for key in header if key.startswith("Simulation")]
+        assert (header["EchoTime"] == pytest.approx(0.030) and header["RepetitionTime"] == 2.0
+                and header["Manufacturer"] == "Siemens"
+                and header["ManufacturersModelName"] == "Prisma")
+        truth = json.loads((tmp_path / "apart" / "1_PRESS_TE_30.truth.json").read_text())
+        assert truth["SimulationGroundTruth"]["params"]["conc"]["NAA"] > 0.0
+        # a TE the pulses do not fit is a violation, and no exam
+        session.protocol.te_ms = 6.0
+        assert "too short for the pulses" in session.outlook()["violations"][0]
+        with pytest.raises(ValueError, match="too short for the pulses"):
+            session.plan()
 
     def test_a_phantom_and_an_array_are_in_the_room_as_a_brain_is(self):
         session = Session(ICBM)

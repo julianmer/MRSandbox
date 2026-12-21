@@ -24,7 +24,7 @@ import os
 import numpy as np
 
 from mrsandbox.scan.voxel import (CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise,
-                                  stream)
+                                  scanner_fields, stream)
 from mrsandbox.sequences.events import Projection
 
 
@@ -587,6 +587,7 @@ class MRSI:
         period = self.samples_per_period + n_dead
         hdr = Hdr_Ext(self.voxels[0][0][0]._f0_mhz(), "1H")
         hdr.set_dim_info(0, "DIM_COIL")
+        scanner_fields(hdr, self.scan.scanner, self.scan.sequence)
         hdr.set_user_def(
             "SimulationGroundTruth",
             {"seed": seed, "step": int(step), "params": truth.to_dict()},
