@@ -800,9 +800,9 @@ class Session:
         # the shaped pulses' steps: None each by its exact exponential, an integer the split step
         # in that many sub-steps (Engine's split), faster at the error Backend.split_step states
         self.split = None
-        # a gradient-free pulse's induced field: exact per isochromat, or the same over the
-        # ensemble where it barely varies across it (VirtualScan's uniform_pulses), faster
-        self.uniform_pulses = False
+        # a gradient-free pulse's induced field: the same over the ensemble where it barely
+        # varies across it (VirtualScan's uniform_pulses), faster, or exact per isochromat
+        self.uniform_pulses = True
         # the spurious echo: drawn in the measured form, or played from the scalp's coherence
         # pathways through the design's crushers (phantom.spurious, ECHOES)
         self.echoes = "drawn"
