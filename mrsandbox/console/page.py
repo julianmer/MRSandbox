@@ -2500,6 +2500,18 @@ async def console(client: Client, loading):
                          "falls sixteenfold per doubling of the sub-steps; a change compiles the "
                          "designs again").classes(
                     "label").style("text-transform: none; letter-spacing: 0")
+            uniform = {"exact": False, "one frame where flat": True}
+            with ui.row().classes("w-full items-center no-wrap"):
+                ui.select(list(uniform), label="gradient-free pulses",
+                          value=next(k for k, v in uniform.items() if v == session.uniform_pulses),
+                          on_change=lambda e: (setattr(session, "uniform_pulses",
+                                                       uniform[e.value]), draw())).props(
+                    "dense outlined dark").style("width: 230px")
+                ui.label("the field the gradients induce during a pulse without a gradient "
+                         "(water suppression), per isochromat, or the same over the ensemble "
+                         "where it varies across it by under a ten-thousandth of a cycle: "
+                         "cheaper, at a phase error under that bound").classes(
+                    "label").style("text-transform: none; letter-spacing: 0")
             with ui.row().classes("w-full items-center no-wrap"):
                 ui.select(list(ECHOES), label="spurious echoes", value=session.echoes,
                           on_change=lambda e: (setattr(session, "echoes", e.value),

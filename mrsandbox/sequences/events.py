@@ -289,7 +289,8 @@ class ShapedPulse(Event):
             from the pulse's start, as an InducedKick counts it: the uniform cycles
             and the moments along x, y, z in cycles per millimetre, at the step
             midpoints and, last, at the pulse's end. The spins then run off resonance
-            during the pulse by that field (scan.eddy fills it).
+            during the pulse by that field (scan.eddy fills it). A (1, steps + 1) track
+            is the uniform cycles alone: the field the same over the whole ensemble.
         recover: False leaves the populations' recovery toward equilibrium out of the
             pulse (as for Delay): a refocusing or storing pulse between crushers, whose
             own recovery the pulse's remainder tips and the crusher after it dephases.
@@ -706,7 +707,7 @@ class ShapedPulse(Event):
             induced = ops.cast(ops.convert_to_tensor(self.induced), precision.REAL)
             turns = turns + ops.expand_dims(induced[0, :-1], 1)
             total = total + induced[0, -1]
-            for k, axis in enumerate("xyz"):
+            for k, axis in enumerate("xyz"[:int(induced.shape[0]) - 1]):
                 x = ops.convert_to_tensor(getattr(ctx, "gradient_" + axis), dtype=precision.REAL)
                 if ops.ndim(x) > 0:
                     turns = turns + ops.expand_dims(induced[k + 1, :-1], 1) * ops.expand_dims(x, 0)

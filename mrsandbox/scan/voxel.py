@@ -1136,7 +1136,8 @@ class Voxel:
         key = ("design",) + response[0]
         if key not in self._kernels:
             self._kernels[key] = induced_sequence(self._played(), self._scanner(), response[1],
-                                                  self.position_mm)
+                                                  self.position_mm,
+                                                  uniform=self.scan.uniform_pulses)
         return self._kernels[key]
 
     def _design_key(self, truth):

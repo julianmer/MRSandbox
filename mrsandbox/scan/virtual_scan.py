@@ -123,6 +123,11 @@ class VirtualScan:
             than one over the convexity (scan.cohort pooled). None is the usual place.
         engine: An Engine to share (its compiled graphs and renderers) between scans
             of one scanner, as a Multiplex does; None builds one for this scan.
+        uniform_pulses: True plays the field a gradient response induces during a pulse
+            without a gradient as the same over the isochromat ensemble where it varies
+            across it by less than scan.eddy.UNIFORM_CYCLES (`induced_sequence`'s
+            `uniform`): such pulses, water suppression trains above all, then cost one
+            propagator and not one per isochromat. False (the default) plays it exactly.
     """
 
     #**********#
@@ -133,8 +138,10 @@ class VirtualScan:
                  girf=None, receiver=None, isochromats=32, engine=None, temperature_c=None,
                  ph=None, field_groups=1, water_groups=1, noise_map=None,
                  noise_reference_mm=(0.0, -45.0, 35.0), records=(), subject=None, within=(),
-                 spins=None, temperature_spread=False, threads=None, spurious=None, place=None):
+                 spins=None, temperature_spread=False, threads=None, spurious=None, place=None,
+                 uniform_pulses=False):
         self.brain = brain
+        self.uniform_pulses = bool(uniform_pulses)
         self.threads = threads
         self.scanner = scanner
         self.sequence = sequence

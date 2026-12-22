@@ -744,7 +744,7 @@ class Session:
     # what of the session is the room an exam is planned in and runs in
     ROOM = ("scanner", "field_t", "calibration", "coil", "subject", "person", "seed", "member_name",
             "field", "transmit", "shim", "shim_mm", "hold_records", "isochromats", "split",
-            "echoes")
+            "uniform_pulses", "echoes")
 
     #**********#
     #   init   #
@@ -800,6 +800,9 @@ class Session:
         # the shaped pulses' steps: None each by its exact exponential, an integer the split step
         # in that many sub-steps (Engine's split), faster at the error Backend.split_step states
         self.split = None
+        # a gradient-free pulse's induced field: exact per isochromat, or the same over the
+        # ensemble where it barely varies across it (VirtualScan's uniform_pulses), faster
+        self.uniform_pulses = False
         # the spurious echo: drawn in the measured form, or played from the scalp's coherence
         # pathways through the design's crushers (phantom.spurious, ECHOES)
         self.echoes = "drawn"
@@ -3080,6 +3083,7 @@ class Session:
         # the scanner's state of this exam pinned over the operator's settings
         shared = dict(records=records, params=self.params({**held, **state, **exam.overrides}),
                       threads=self.THREADS, spurious=ECHOES[self.echoes](),
+                      uniform_pulses=self.uniform_pulses,
                       girf=profile.girf, receiver=profile.receiver, **self.narrowing(exam),
                       # one engine per field and ensemble for every exam: its graphs are built
                       # once, not once an exam

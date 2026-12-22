@@ -312,6 +312,27 @@ class TestInducedDesign:
                                    rtol=1e-5)
         assert np.all(np.diff(track[0]) != 0.0) and np.all(track[1:3] == 0.0)
 
+    def test_a_flat_track_plays_one_frame_over_the_ensemble(self):
+        # with `uniform` a gradient-free pulse whose first-order terms barely spread the
+        # ensemble keeps the uniform cycles alone, a wider spread keeps every row, and the
+        # echo moves by no more than the spread it leaves out
+        scanner, engine = Scanner.preset("generic_3t"), Engine(3.0)
+        moment = GAMMA * 1e6 * 30e-3 * 2e-3 * 1e-3
+        crusher = Gradient(moment, 20.0, axis="z")
+        plain = Sequence(Pulse(90.0), Delay(0.010), crusher, ShapedPulse.gaussian(180.0, 0.004),
+                         crusher, Delay(0.010))
+        flat, steep = (exponential_response((0.050,), (0.5,), (linear,))
+                       for linear in (1e-5, 2e-3))
+        exact = induced_sequence(plain, scanner, flat, (0.0, 0.0, 10.0))
+        uniform = induced_sequence(plain, scanner, flat, (0.0, 0.0, 10.0), uniform=True)
+        assert exact.events[4].induced.shape == (4, 65)
+        assert uniform.events[4].induced.shape == (1, 65)
+        np.testing.assert_array_equal(uniform.events[4].induced, exact.events[4].induced[:1])
+        assert induced_sequence(plain, scanner, steep, (0.0, 0.0, 10.0),
+                                uniform=True).events[4].induced.shape == (4, 65)
+        np.testing.assert_allclose(self.water_line(engine, uniform),
+                                   self.water_line(engine, exact), atol=1e-4)
+
     def test_the_b0_term_phases_the_echo_by_the_difference_of_its_halves(self):
         # the detected coherence carries q Phi per interval with q flipping at the
         # 180, so the echo's phase is 2 pi (Phi2 - Phi1): a field after the 180

@@ -25,6 +25,7 @@ import numpy as np
 import scipy.signal
 
 from mrsandbox.database.nuclei import GAMMA_MHZ_PER_T
+from mrsandbox.engine.core import Engine
 from mrsandbox.sequences.events import InducedKick, ShapedPulse
 from mrsandbox.sequences.timeline import event_spans, gradient_waveforms
 
@@ -33,6 +34,9 @@ TIME_STEP_S = 1e-5
 # integrals over the design pick up the measurement's noise, and 20 kHz is about what
 # its authors' own filter passes (stated)
 INDUCED_BANDWIDTH_HZ = 20000.0
+# the phase spread across the isochromat ensemble, in cycles, below which `induced_sequence`
+# with `uniform` plays a gradient-free pulse's induced field as the same over the ensemble
+UNIFORM_CYCLES = 1e-4
 
 
 #**************************#
@@ -107,7 +111,8 @@ def induced_phase(sequence, scanner, response, until_s, gamma_mhz_t=GAMMA_MHZ_PE
     return t, cycles, moments
 
 
-def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA_MHZ_PER_T["1H"]):
+def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA_MHZ_PER_T["1H"],
+                     uniform=False):
     """The design with the phase its own gradients induce before the readout, at a
     voxel `position_mm` from the isocentre: the fields' integrals, the B0 term plus
     the first-order terms at the voxel as uniform cycles and the first-order terms as
@@ -115,7 +120,10 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA
     track of every shaped pulse, whose spins run off resonance by the field while it
     plays. With a TR an exponential response carries the fields of the earlier
     repetitions (`induced_fields`); a measured one remembers 200 ms and needs none.
-    The copy keeps the design's own attributes."""
+    With `uniform`, a pulse without a gradient whose first-order terms spread the
+    isochromat ensemble (Engine.extents) by less than UNIFORM_CYCLES keeps the uniform
+    cycles alone: one frame for the whole ensemble, so its steps collapse once and not
+    once per isochromat. The copy keeps the design's own attributes."""
     spans = event_spans(sequence)
     t, cycles, moments = induced_phase(sequence, scanner, response, spans[-1][1], gamma_mhz_t)
     if not any(np.any(m) for m in moments.values()) and not np.any(cycles):
@@ -127,13 +135,19 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA
         uniform = np.interp(at, t, cycles) - np.interp(start, t, cycles)
         return np.stack([uniform + sum(row * float(p) for row, p in zip(rows, position_mm))] + rows)
 
+    extents = Engine.extents(sequence)
     events = []
     for event, (start, end) in zip(sequence.events, spans):
         if isinstance(event, ShapedPulse):
             steps = len(event.envelope)
             at = start + (np.arange(steps) + 0.5) * (end - start) / steps
             event = copy.copy(event)
-            event.induced = since(start, np.append(at, end)).astype(np.float32)
+            track = since(start, np.append(at, end)).astype(np.float32)
+            if uniform and not event.gradient_hz_per_mm and sum(
+                    float(np.abs(row).max()) * extents.get(axis, 0.0)
+                    for axis, row in zip("xyz", track[1:])) < UNIFORM_CYCLES:
+                track = track[:1]
+            event.induced = track
         events.append(event)
         if end > start and not isinstance(event, ShapedPulse):
             events.append(InducedKick(*(float(v) for v in since(start, end))))
