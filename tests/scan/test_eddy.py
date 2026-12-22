@@ -27,8 +27,8 @@ from mrsandbox.phantom.water import WaterSource
 from mrsandbox.resources import GIRF
 from mrsandbox.scan.eddy import (TIME_STEP_S, exponential_response, induced_fields, induced_phase,
                                  induced_sequence, readout_kernel)
-from mrsandbox.sequences.events import (Delay, Gradient, InducedKick, Pulse, SelectivePulse,
-                                        Sequence, ShapedPulse)
+from mrsandbox.sequences.events import (CoherenceFilter, Delay, Gradient, InducedKick, Pulse,
+                                        SelectivePulse, Sequence, ShapedPulse)
 from mrsandbox.sequences.timeline import gradient_waveforms
 
 GAMMA = 42.5774785
@@ -332,6 +332,23 @@ class TestInducedDesign:
                                 uniform=True).events[4].induced.shape == (4, 65)
         np.testing.assert_allclose(self.water_line(engine, uniform),
                                    self.water_line(engine, exact), atol=1e-4)
+
+    def test_a_state_of_order_zero_takes_no_kick(self):
+        # after a filter to order zero a kick multiplies the state by one: none is played
+        # until the next pulse, and one put there changes nothing
+        scanner, engine = Scanner.preset("generic_3t"), Engine(3.0)
+        moment = GAMMA * 1e6 * 30e-3 * 2e-3 * 1e-3
+        response = exponential_response((0.050,), (0.5,), (0.01,))
+        plain = Sequence(Pulse(60.0), CoherenceFilter(0), Delay(0.005),
+                         *crushed_echo(moment).events)
+        design = induced_sequence(plain, scanner, response, (0.0, 0.0, 10.0))
+        assert [type(e).__name__ for e in design.events][:4] == [
+            "Pulse", "CoherenceFilter", "Delay", "Pulse"]
+        assert sum(isinstance(e, InducedKick) for e in design.events) == 2
+        kicked = Sequence(*design.events[:3], InducedKick(0.3, 0.0, 0.0, 0.05),
+                          *design.events[3:])
+        np.testing.assert_allclose(self.water_line(engine, kicked),
+                                   self.water_line(engine, design), rtol=1e-6)
 
     def test_the_b0_term_phases_the_echo_by_the_difference_of_its_halves(self):
         # the detected coherence carries q Phi per interval with q flipping at the

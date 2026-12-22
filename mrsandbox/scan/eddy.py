@@ -26,7 +26,8 @@ import scipy.signal
 
 from mrsandbox.database.nuclei import GAMMA_MHZ_PER_T
 from mrsandbox.engine.core import Engine
-from mrsandbox.sequences.events import InducedKick, ShapedPulse
+from mrsandbox.sequences.events import (CoherenceFilter, Delay, Gradient, InducedKick,
+                                        Projection, ShapedPulse)
 from mrsandbox.sequences.timeline import event_spans, gradient_waveforms
 
 TIME_STEP_S = 1e-5
@@ -123,7 +124,11 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA
     With `uniform`, a pulse without a gradient whose first-order terms spread the
     isochromat ensemble (Engine.extents) by less than UNIFORM_CYCLES keeps the uniform
     cycles alone: one frame for the whole ensemble, so its steps collapse once and not
-    once per isochromat. The copy keeps the design's own attributes."""
+    once per isochromat. A kick multiplies each coherence order q by its phase, so
+    where the state carries order zero alone (after a CoherenceFilter to it, through
+    delays, gradients, projections and filters) it is one and left out: the state
+    then stays the same on every isochromat. The copy keeps the design's own
+    attributes."""
     spans = event_spans(sequence)
     t, cycles, moments = induced_phase(sequence, scanner, response, spans[-1][1], gamma_mhz_t)
     if not any(np.any(m) for m in moments.values()) and not np.any(cycles):
@@ -136,7 +141,7 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA
         return np.stack([uniform + sum(row * float(p) for row, p in zip(rows, position_mm))] + rows)
 
     extents = Engine.extents(sequence)
-    events = []
+    events, zero = [], False
     for event, (start, end) in zip(sequence.events, spans):
         if isinstance(event, ShapedPulse):
             steps = len(event.envelope)
@@ -149,7 +154,11 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA
                 track = track[:1]
             event.induced = track
         events.append(event)
-        if end > start and not isinstance(event, ShapedPulse):
+        if isinstance(event, CoherenceFilter):
+            zero = zero or tuple(event.orders) == (0,)
+        elif not isinstance(event, (Delay, Gradient, Projection)):
+            zero = False
+        if end > start and not isinstance(event, ShapedPulse) and not zero:
             events.append(InducedKick(*(float(v) for v in since(start, end))))
     design = copy.copy(sequence)
     design.events = tuple(events)
