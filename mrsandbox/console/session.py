@@ -602,6 +602,12 @@ class Exam:
         echoes: The spurious echo's size in every transient, 0 where the transient came without it.
         adjustment: The factor the prescan put on the water suppression train's flips for this
             subject and voxel (Session.adjust), 1.0 where nothing was adjusted.
+        prescan: What the scanner's adjustments report, as a scanner shows them, None without a
+            prescan: the frequency they set in MHz (`frequency_mhz`: the nominal one, the drift so
+            far and the voxel's mean field), the water's width after the shim in Hz
+            (`water_linewidth_hz`), and `water_suppression_factor` (`adjustment`). The transmit
+            scale is not among them: its drawn scatter is the calibration's error, which a
+            scanner does not know.
         truth: The drawn concentrations in mM, {metabolite: value}.
         overrides, run: The operator's settings and the run's instabilities as they stood when the
             exam was planned; a water reference plays its card without water suppression.
@@ -629,6 +635,7 @@ class Exam:
     tracks: dict = dataclasses.field(default_factory=dict)
     echoes: list = dataclasses.field(default_factory=list)
     adjustment: float = 1.0
+    prescan: dict = None
     truth: dict = dataclasses.field(default_factory=dict)
     maps: dict = dataclasses.field(default_factory=dict)
     cells: object = None
@@ -3090,10 +3097,28 @@ class Session:
         # the prescan sees the person as the room draws them: the subject the seed's, the
         # scanner's state this exam's
         table = self.chosen(VirtualScan(self.body(), profile.scanner, sequence, **shared))
-        exam.adjustment = self.adjust(exam, table.voxel(exam.position_mm, exam.size_mm,
-                                                        turn=turning(exam.turn_deg)
-                                                        if any(exam.turn_deg) else None),
-                                      table.params.sample(seed), state)
+        turn = turning(exam.turn_deg) if any(exam.turn_deg) else None
+        voxel = table.voxel(exam.position_mm, exam.size_mm, turn=turn)
+        subject = table.params.sample(seed)
+        exam.adjustment = self.adjust(exam, voxel, subject, state)
+        if self.prescan:
+            # what the adjustments show: the frequency they set (the drift so far and the voxel's
+            # mean field taken out), and the water's width after the shim, its line as the field
+            # over the voxel, its T2 and the broadening the voxel plays make it
+            field, t = table.field, np.arange(8192) / 1000.0
+            offsets = (np.zeros(1) if field is None else
+                       field.offsets(exam.position_mm, exam.size_mm, shim="none", turn=turn))
+            line = np.fft.fft((1.0 if field is None else field.kernel(
+                exam.position_mm, exam.size_mm, t, turn=turn))
+                * np.exp(-t / voxel.resolve(subject.water.t2_s)
+                         - (np.pi * voxel.gauss_hz(subject) * t) ** 2 / (4.0 * np.log(2.0))),
+                8 * t.size).real
+            above = np.flatnonzero(np.fft.fftshift(line) > 0.5 * line.max())
+            exam.prescan = {
+                "frequency_mhz": voxel._f0_mhz() + (self.drift_hz_per_min * self.clock_s / 60.0
+                                                    + float(np.mean(offsets))) * 1e-6,
+                "water_linewidth_hz": float((above[-1] - above[0] + 1) * 1000.0 / (8 * t.size)),
+                "water_suppression_factor": float(exam.adjustment)}
         room = Multiplex(self.body(), profile.scanner, exam.conditions, compiled=self.compiled,
                          **shared)
         for scan in room.scans.values():

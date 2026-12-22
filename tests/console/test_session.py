@@ -1293,6 +1293,14 @@ class TestSession:
         assert abs(exam.ppm[upfield][exam.frames[-1][1][upfield].argmax()] - 2.01) < 0.03
         path = session.export(exam, tmp_path)
         assert path.exists() and path.name == "1_PRESS_TE_30.nii.gz"
+        # the prescan's report: the frequency it set by the drift so far and the voxel's mean
+        # field, the water's width after the shim, the train's factor
+        report = exam.prescan
+        assert set(report) == {"frequency_mhz", "water_linewidth_hz", "water_suppression_factor"}
+        assert abs(report["frequency_mhz"] - float(exam.data.hdr_ext["SpectrometerFrequency"][0])
+                   ) < 50e-6
+        assert 2.0 < report["water_linewidth_hz"] < 15.0
+        assert report["water_suppression_factor"] == exam.adjustment
         # the scanner's view: its own fields in the file, the truth beside it
         path = session.export(exam, tmp_path / "apart", truth_apart=True)
         header = NIFTI_MRS(str(path)).hdr_ext.to_dict()
