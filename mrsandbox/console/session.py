@@ -110,6 +110,14 @@ def weighting(card):
         b, card.delta_ms / 1000.0, (card.te_ms / 2.0 + card.tm_ms) / 1000.0) if b else None
 
 
+#**************#
+#   centring   #
+#**************#
+def centring(card):
+    """A played design's delta frequency as the card sets it: none given keeps the design's own."""
+    return {} if card.reference_ppm is None else {"reference_ppm": float(card.reference_ppm)}
+
+
 #***************#
 #   sequences   #
 #***************#
@@ -127,12 +135,13 @@ SEQUENCES = {
     "PRESS, played": lambda te_s, tr_s, f0_mhz, size_mm, fit, axes, card: LocalizedPress(
         min(0.014 * fit.grow[180], te_s / 2.0), te_s - min(0.014 * fit.grow[180], te_s / 2.0),
         f0_mhz, size_mm=size_mm, tr_s=tr_s, axes=axes,
-        excitation_s=0.0026 * fit.grow[90], refocusing_s=0.0065 * fit.grow[180]),
+        excitation_s=0.0026 * fit.grow[90], refocusing_s=0.0065 * fit.grow[180],
+        **centring(card)),
     "STEAM, played": lambda te_s, tr_s, f0_mhz, size_mm, fit, axes, card: fit(LocalizedSteam)(
         te_s, card.tm_ms / 1000.0, f0_mhz, size_mm=size_mm, tr_s=tr_s,
-        diffusion=weighting(card)),
+        diffusion=weighting(card), **centring(card)),
     "sLASER, played": lambda te_s, tr_s, f0_mhz, size_mm, fit, axes, card: fit(semi_laser(f0_mhz))(
-        te_s, f0_mhz, size_mm=size_mm, tr_s=tr_s),
+        te_s, f0_mhz, size_mm=size_mm, tr_s=tr_s, **centring(card)),
 }
 # a card's design with its pulses real (Protocol.real): shaped pulses under gradients, played in
 # time, in place of ideal ones that act at once and select exactly. HERCULES has no ideal design
@@ -257,13 +266,15 @@ EDITING = {
                         Hermes.combinations, "gaba"),
     "MEGA-PRESS, played": (lambda card, tr_s, f0_mhz, size_mm, fit: fit(LocalizedMegaPress).pair(
                                f0_mhz, on_ppm=card.edit_on_ppm, off_ppm=card.edit_off_ppm,
-                               size_mm=size_mm, tr_s=tr_s),
+                               size_mm=size_mm, tr_s=tr_s, **centring(card)),
                            DIFFERENCE, "difference"),
     "HERMES, played": (lambda card, tr_s, f0_mhz, size_mm, fit: fit(LocalizedMegaPress).scheme(
-                           Hermes, f0_mhz, edit_s=0.020, size_mm=size_mm, tr_s=tr_s),
+                           Hermes, f0_mhz, edit_s=0.020, size_mm=size_mm, tr_s=tr_s,
+                           **centring(card)),
                        Hermes.combinations, "gaba"),
     "HERCULES": (lambda card, tr_s, f0_mhz, size_mm, fit: fit(LocalizedMegaPress).scheme(
-                     Hercules, f0_mhz, edit_s=0.020, size_mm=size_mm, tr_s=tr_s),
+                     Hercules, f0_mhz, edit_s=0.020, size_mm=size_mm, tr_s=tr_s,
+                     **centring(card)),
                          Hercules.combinations, "gaba"),
 }
 
@@ -511,6 +522,12 @@ class Protocol:
         {"axis": axis, "side": side, "on": True, "gap_mm": None, "mm": None,
          "tilt_deg": (0.0, 0.0)} for axis in "xyz" for side in (-1.0, 1.0)))
     real: bool = True
+    # the shift the slice-selective pulses are centred on, the scanner's delta frequency, in ppm
+    # (None: the sequence's own); every other shift lies displaced by its distance from it
+    reference_ppm: float = None
+    # the phase cycle: the localization pulses' phases stepped over this many transients in turn,
+    # the receiver following, so the wanted signal adds and the rest cancels; 1 for none
+    phase_cycle: int = 1
     water_reference: int = 1
     water_reference_first: bool = True
     axes: str = "xyz"
@@ -705,6 +722,8 @@ class Session:
         transmit: The path of a NIfTI map of the relative B1+, or None for the nominal field.
         shim, shim_mm: The shim's order (phantom.FieldMap.SHIMS) and the edge of the shim box about
             the voxel's centre; None shims over the voxel itself.
+        frequency_mhz: The frequency the operator typed for the exams to play at, or None for the
+            one the prescan finds.
     """
 
     THREADS = 4
@@ -743,8 +762,8 @@ class Session:
 
     # what of the session is the room an exam is planned in and runs in
     ROOM = ("scanner", "field_t", "calibration", "coil", "subject", "person", "seed", "member_name",
-            "field", "transmit", "shim", "shim_mm", "hold_records", "isochromats", "split",
-            "uniform_pulses", "echoes")
+            "field", "transmit", "shim", "shim_mm", "frequency_mhz", "hold_records", "isochromats",
+            "split", "uniform_pulses", "echoes")
 
     #**********#
     #   init   #
@@ -817,6 +836,7 @@ class Session:
         self.field = FIELDS.get(self.subject, "uniform")
         self.transmit = None
         self.shim, self.shim_mm = "quadratic", None
+        self.frequency_mhz = None
         self.overlay = "anatomy"
         self.coil_settings = {name: dict(settings) for name, settings in self.COIL_SETTINGS.items()}
         self.coils, self.own_noise = dict(self.COILS), None
@@ -1085,10 +1105,11 @@ class Session:
 
     def reset(self):
         """Everything the operator set about the simulation back to how the console starts: the
-        parameters' own sources, the run drawn, the second-order shim over the voxel, the prescan,
-        the measured field, real pulses."""
+        parameters' own sources, the run drawn, the second-order shim over the voxel, the prescan
+        and the frequency it finds, the measured field, real pulses."""
         self.overrides = {}
         self.shim, self.shim_mm, self.prescan, self.processing = "quadratic", None, True, ALIGN
+        self.frequency_mhz = None
         self.field, self.protocol.real = FIELDS.get(self.subject, "uniform"), True
 
     def idealize(self, name, ideal):
@@ -3105,13 +3126,17 @@ class Session:
         voxel = table.voxel(exam.position_mm, exam.size_mm, turn=turn)
         subject = table.params.sample(seed)
         exam.adjustment = self.adjust(exam, voxel, subject, state)
+        # the frequency a prescan finds: the nominal one, the drift so far and the voxel's mean
+        # field
+        field, t = table.field, np.arange(8192) / 1000.0
+        offsets = (np.zeros(1) if field is None else
+                   field.offsets(exam.position_mm, exam.size_mm, shim="none", turn=turn))
+        found_mhz = voxel._f0_mhz() + (self.drift_hz_per_min * self.clock_s / 60.0
+                                       + float(np.mean(offsets))) * 1e-6
         if self.prescan:
-            # what the adjustments show: the frequency they set (the drift so far and the voxel's
-            # mean field taken out), and the water's width after the shim, its line as the field
-            # over the voxel, its T2 and the broadening the voxel plays make it
-            field, t = table.field, np.arange(8192) / 1000.0
-            offsets = (np.zeros(1) if field is None else
-                       field.offsets(exam.position_mm, exam.size_mm, shim="none", turn=turn))
+            # what the adjustments show: the frequency set (the one found, or the operator's), and
+            # the water's width after the shim, its line as the field over the voxel, its T2 and
+            # the broadening the voxel plays make it
             line = np.fft.fft((1.0 if field is None else field.kernel(
                 exam.position_mm, exam.size_mm, t, turn=turn))
                 * np.exp(-t / voxel.resolve(subject.water.t2_s)
@@ -3119,28 +3144,78 @@ class Session:
                 8 * t.size).real
             above = np.flatnonzero(np.fft.fftshift(line) > 0.5 * line.max())
             exam.prescan = {
-                "frequency_mhz": voxel._f0_mhz() + (self.drift_hz_per_min * self.clock_s / 60.0
-                                                    + float(np.mean(offsets))) * 1e-6,
+                "frequency_mhz": (found_mhz if self.frequency_mhz is None
+                                  else float(self.frequency_mhz)),
                 "water_linewidth_hz": float((above[-1] - above[0] + 1) * 1000.0 / (8 * t.size)),
                 "water_suppression_factor": float(exam.adjustment)}
-        room = Multiplex(self.body(), profile.scanner, exam.conditions, compiled=self.compiled,
-                         **shared)
+        # the phase cycle: every sub-experiment played once per step, the localization pulses'
+        # phases stepped (the excitation through four phases, then each refocusing pulse through
+        # EXORCYCLE's four, each other pulse through two), and the receiver following the wanted
+        # pathway, so its signal adds over a cycle and what other pathways leave cancels. The
+        # receiver's phase is played as every RF pulse turned back by it, which turns the whole run
+        # about z as the receiver turns the signal. A pulse object played twice (a pair of
+        # adiabatic pulses) steps as one, so every step keeps the design's graph
+        steps = int(card.phase_cycle) if card.sequence in (*SEQUENCES, *EDITING) else 1
+        played = exam.conditions
+        if steps > 1:
+            skip = sum(len(prelude.events) for prelude in self.preludes(card).values())
+            played = {}
+            for name, design in exam.conditions.items():
+                units = list({id(event): event for k, event in enumerate(design.events)
+                              if k >= skip and (type(event) is Pulse or isinstance(
+                                  event, ShapedPulse) and event.gradient_hz_per_mm)}.values())
+                uses = [sum(event is unit for event in design.events) for unit in units]
+                refocusing = [unit.flip_deg is None or unit.flip_deg > 135.0 for unit in units]
+                left, radices = steps, []
+                for j, refocuses in enumerate(refocusing):
+                    radices.append(min(left, 4 if refocuses or j == 0 else 2))
+                    left //= radices[-1]
+                # the excitation's order on the wanted pathway: the detected one, turned by
+                # every refocusing pulse and by a store and its readout
+                refocused = sum(n for n, refocuses in zip(uses, refocusing) if refocuses)
+                order = (-1.0) ** (refocused + (sum(uses) - refocused - 1) // 2)
+                for step in range(steps):
+                    stepped, receiver, size = {}, 0.0, 1
+                    for j, (unit, count, refocuses, n) in enumerate(zip(units, uses, refocusing,
+                                                                        radices)):
+                        digit, size = step // size % n, size * n
+                        phi = 90.0 * digit if refocuses else 360.0 * digit / n
+                        stepped[id(unit)] = phi
+                        receiver += (2.0 if refocuses else order if j == 0 else 1.0) * count * phi
+                    events, copies = list(design.events), {}
+                    for k, event in enumerate(design.events):
+                        turned = (stepped.get(id(event), 0.0) - receiver) % 360.0
+                        if isinstance(event, (Pulse, SelectivePulse, ShapedPulse)) and turned:
+                            if id(event) not in copies:
+                                copies[id(event)] = copy.copy(event)
+                                copies[id(event)].phase_deg = float(event.phase_deg) + turned
+                            events[k] = copies[id(event)]
+                    cycled = copy.copy(design)
+                    cycled.events = tuple(events)
+                    played[f"{name} {step}"] = cycled
+        room = Multiplex(self.body(), profile.scanner, played, compiled=self.compiled, **shared)
         for scan in room.scans.values():
             self.chosen(scan)
         room.params = room.scans[room.conditions[0]].params
         names = list(exam.conditions)
-        # interleaved, as an edited scan runs
+        # interleaved, as an edited scan runs; the cycle steps once every sub-experiment played
         exam.schedule = [names[k % len(names)] for k in range(card.averages)]
+        schedule = [f"{name} {k // len(names) % steps}" if steps > 1 else name
+                    for k, name in enumerate(exam.schedule)]
         run = {**exam.run, "synthesis": {"drift_hz_per_min": self.drift_hz_per_min,
                                          **exam.run.get("synthesis", {})}}
-        started = 0.0 if self.prescan else self.drift_hz_per_min * self.clock_s / 60.0
+        # from resonance the transients start on it after a prescan, where the drift has taken the
+        # scanner without one, or as far off as the operator's frequency lies from the one found
+        started = ((0.0 if self.prescan else self.drift_hz_per_min * self.clock_s / 60.0)
+                   if self.frequency_mhz is None
+                   else (found_mhz - float(self.frequency_mhz)) * 1e6)
         if exam in self.queue:      # a preview leaves the scanner's clock alone
             self.clock_s += card.scan_time_s
         # what the optimum combination makes of every channel alone: its weights at the voxel
         exam.channels = None if coils is None else shared["coils"].combine(
             np.eye(len(coils)), exam.position_mm, exam.size_mm,
             turning(exam.turn_deg) if any(exam.turn_deg) else None)
-        exam.data = room.transients(exam.position_mm, exam.size_mm, exam.schedule,
+        exam.data = room.transients(exam.position_mm, exam.size_mm, schedule,
                                     tr_s=card.tr_ms / 1000.0, seed=seed, turn_deg=exam.turn_deg,
                                     step=self.queue.index(exam) + 1 if exam in self.queue else 0,
                                     frequency_start_hz=started, **run,

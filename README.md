@@ -74,7 +74,10 @@ A virtual scanner console. Choose the scanner, the receive array, and who lies o
 
 ## Overview
 
-<img src="https://raw.githubusercontent.com/julianmer/MRSandbox/main/assets/overview.png" alt="Overview: values feed the virtual world of scanner, subject and sequences, the virtual scan runs it through the physics, and NIfTI-MRS data come out" width="100%"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/julianmer/MRSandbox/main/assets/overview_dark.png"/>
+  <img src="https://raw.githubusercontent.com/julianmer/MRSandbox/main/assets/overview.png" alt="Overview: values feed the virtual world of scanner, subject and sequences, the virtual scan runs it through the physics, and NIfTI-MRS data come out" width="100%"/>
+</picture>
 
 One line per folder; the docstrings hold the rest.
 

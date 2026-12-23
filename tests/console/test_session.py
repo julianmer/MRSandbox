@@ -539,6 +539,64 @@ class TestSession:
         # the 90, the broad one, selects along z now
         assert np.argmin(np.abs(session.displacement(4.65))) == 2
 
+    def test_a_typed_frequency_plays_as_far_off_as_it_lies_from_the_one_found(self):
+        session = Session(ICBM)
+        session.protocol.water_reference = 0
+        session.protocol.water_suppression = "assumed residual"
+        session.protocol.real, session.protocol.averages, session.protocol.npoints = False, 2, 256
+        # no drift, so the frequency found stays where it is from exam to exam, and nothing else
+        # moves the frequency of the first transient
+        session.overrides.update({"run.drift_hz_per_min": 0.0, "run.ar_sigma_hz": 0.0,
+                                  "run.resp_amp_hz": 0.0, "run.events_per_min": 0.0,
+                                  "run.cardiac_amp_hz": 0.0, "run.cardiac_csf_amp": 0.0})
+        found = session.run(session.plan()).prescan["frequency_mhz"]
+        session.frequency_mhz = found
+        assert session.run(session.plan()).tracks["frequency_hz"][0] == pytest.approx(
+            0.0, abs=1e-6)
+        # 10 Hz below the one found: the spins lie 10 Hz above the receiver
+        session.frequency_mhz = found - 10e-6
+        exam = session.run(session.plan())
+        assert exam.tracks["frequency_hz"][0] == pytest.approx(10.0, abs=1e-6)
+        assert exam.prescan["frequency_mhz"] == found - 10e-6
+        session.reset()
+        assert session.frequency_mhz is None
+
+    def test_the_delta_frequency_centres_the_slices_on_its_shift(self):
+        session = Session(ICBM)
+        # PRESS's own centre, 3.0 ppm
+        assert np.allclose(session.displacement(3.0), 0.0)
+        session.protocol.reference_ppm = 2.0
+        assert (np.allclose(session.displacement(2.0), 0.0)
+                and not np.allclose(session.displacement(3.0), 0.0))
+        session.protocol.sequence = "sLASER"
+        assert np.allclose(session.displacement(2.0), 0.0)
+
+    def test_a_phase_cycle_adds_the_wanted_signal_over_its_steps(self):
+        # the receiver follows the cycle, so with nothing but the design's own pathway every
+        # cycled transient is the plain one: PRESS with its excitation and first refocusing pulse
+        # cycled, STEAM with its excitation and its store, which turn the excitation's order
+        for sequence, steps in (("PRESS", 16), ("STEAM", 8)):
+            session = Session(ICBM)
+            session.protocol.water_reference = 0
+            session.protocol.water_suppression = "assumed residual"
+            (session.protocol.sequence, session.protocol.averages, session.protocol.npoints,
+             session.protocol.real, session.field) = sequence, steps, 512, False, "uniform"
+            session.overrides = {"noise.sigma": 0.0, "acquisition.shift_hz": 0.0,
+                                 "acquisition.phase_deg": 0.0, "acquisition.eddy_std_rad": 0.0,
+                                 "spurious.amplitude": 0.0, "b1_scale": 1.0,
+                                 "acquisition.delay_s": 0.0, "acquisition.eddy_transient_rad": 0.0,
+                                 "oov.fraction": 0.0}
+            session.overrides.update({f"run.{name}": 0.0 for name in (
+                "drift_hz_per_min", "ar_sigma_hz", "resp_amp_hz", "phase_jitter_deg",
+                "amp_jitter_frac", "broaden_hz", "events_per_min", "cardiac_amp_hz",
+                "cardiac_csf_amp")})
+            plain = np.asarray(session.run(session.plan(), seed=2).data[:])
+            session.protocol.phase_cycle = steps
+            exam = session.run(session.plan(), seed=2)
+            cycled = np.asarray(exam.data[:])
+            assert exam.schedule == ["scan"] * steps
+            assert np.allclose(cycled, plain, atol=1e-4 * np.abs(plain).max()), sequence
+
     def test_a_scan_of_the_console_calibrates_a_scanner_back_to_what_was_drawn(self, tmp_path):
         import json
 

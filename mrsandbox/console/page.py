@@ -3927,6 +3927,16 @@ async def console(client: Client, loading):
                                                     "the axes the first, second and third slice "
                                                     "pulse select along; the narrowest pulse "
                                                     "displaces a shift the most")
+                                                ui.number("delta frequency (ppm)", step=0.1,
+                                                          format="%.2f",
+                                                          on_change=lambda e: draw()
+                                                          ).bind_value(card, "reference_ppm").props(
+                                                    "dense outlined dark clearable").classes(
+                                                    "w-full").tooltip(
+                                                    "real pulses: the shift the slice pulses are "
+                                                    "centred on; every other shift lies displaced "
+                                                    "by its distance from it. Empty: the "
+                                                    "sequence's own")
                                                 ui.number("OVS gap to the voxel (mm)", step=1.0,
                                                           min=0.0,
                                                           on_change=changed("ovs_gap_mm", "card")
@@ -3966,6 +3976,18 @@ async def console(client: Client, loading):
                                                     "the yellow box about the voxel the shim is "
                                                     "fitted over; empty, the shim is fitted over "
                                                     "the voxel itself")
+                                                ui.number("frequency (MHz)",
+                                                          value=session.frequency_mhz,
+                                                          step=0.000001, format="%.6f",
+                                                          on_change=lambda e: setattr(
+                                                              session, "frequency_mhz",
+                                                              e.value)).props(
+                                                    "dense outlined dark clearable").classes(
+                                                    "w-full").tooltip(
+                                                    "the frequency every exam plays at, typed as "
+                                                    "on a scanner's frequency adjustment; empty, "
+                                                    "the prescan finds it (each exam's report "
+                                                    "shows it)")
                                                 ui.switch("centre the frequency before every exam",
                                                           value=session.prescan,
                                                           on_change=changed("prescan")).props(
@@ -4047,6 +4069,21 @@ async def console(client: Client, loading):
                                                             "the water reference is an exam of "
                                                             "its own: before its card, or after it "
                                                             "(off)")
+                                                        ui.select([1, 2, 4, 8, 16],
+                                                                  label="phase cycle (steps)",
+                                                                  on_change=changed(
+                                                                      "phase_cycle", "card")
+                                                                  ).bind_value(
+                                                            card, "phase_cycle").props(
+                                                            "dense outlined dark options-dense"
+                                                        ).classes("w-full").tooltip(
+                                                            "the localization pulses' phases "
+                                                            "stepped over this many transients "
+                                                            "in turn, the receiver following: "
+                                                            "the excitation through four "
+                                                            "phases, then each refocusing pulse "
+                                                            "through EXORCYCLE's four; what "
+                                                            "other pathways leave cancels")
                                                         # a functional run: the task in blocks
                                                         ui.select(["none", "blocks"],
                                                                   label="task paradigm",
