@@ -15,9 +15,11 @@
 #   imports   #
 #*************#
 import dataclasses
+import inspect
 
 import numpy as np
 import pytest
+from augmentrum.augmentation import TransientSynthesizer
 
 from mrsandbox.console.face import ScannerFace
 from mrsandbox.console.session import Session
@@ -83,6 +85,8 @@ class TestFaceSettings:
 #                                          Class TestRun                                           #
 #**************************************************************************************************#
 @pytest.mark.render
+@pytest.mark.skipif("times_s" not in inspect.signature(TransientSynthesizer.tracks).parameters,
+                    reason="a run in blocks needs an Augmentrum that draws tracks at given times")
 class TestRun:
 
     def test_a_run_goes_on_over_the_blocks_the_agent_acquires_as_it_acts(self):

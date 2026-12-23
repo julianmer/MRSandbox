@@ -16,6 +16,8 @@
 #*************#
 #   imports   #
 #*************#
+import inspect
+
 import numpy as np
 
 from mrsandbox.engine import Engine
@@ -376,9 +378,13 @@ class Multiplex:
                  for key in ("hz", "amp_hz", "csf_amp")}
         synth = TransientSynthesizer(n_transients=total, tr_s=clock, seed=synth_seed,
                                      **synthesis)
+        if block is not None and "times_s" not in inspect.signature(synth.tracks).parameters:
+            raise ImportError("a run in blocks needs an Augmentrum whose TransientSynthesizer "
+                              "draws its tracks at given times (tracks' times_s)")
         # the realized tracks, which Augmentrum applies through the same factor: this call's
-        freq_hz, phase_rad, amplitude, broaden_hz = (track[-n:] for track in synth.tracks(
-            synth.rng.numpy_rng(), None if block is None else times))
+        freq_hz, phase_rad, amplitude, broaden_hz = (track[-n:] for track in (
+            synth.tracks(synth.rng.numpy_rng()) if block is None
+            else synth.tracks(synth.rng.numpy_rng(), times)))
         freq_hz = freq_hz + float(frequency_start_hz)
         if heart["amp_hz"] > 0.0 or heart["csf_amp"] > 0.0:
             beats = 2.0 * np.pi * heart["hz"] * here
