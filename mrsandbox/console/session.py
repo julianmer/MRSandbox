@@ -726,14 +726,18 @@ class Session:
             one the prescan finds.
         live: The run going on, whose exams are its blocks, or None for exams that are runs of
             their own: {"length_s": the scanner time it may take}, and once a block played, its
-            step (its scanner's state and course), TR, length and transients played, whether the
-            next block adjusts, and what the last adjustment found (the box it shimmed, the
-            suppression's factor, the prescan report, the frequency the run started from).
+            step (its scanner's state and course), the TR of its first block (its course's
+            clock), the times of its transients and the scan time they took, whether the next
+            block adjusts, what the last adjustment found (the box it shimmed, the
+            suppression's factor, the prescan report, the frequency the run started from), and
+            the rooms its blocks played since, by card, voxel and settings, whose renders a
+            block that changes none of them plays again.
             Every block continues the run's course (scan.Multiplex.transients `block`) with its
             own card and voxel; the prescan runs on the first block and on the next after the
             operator adjusts again (`adjust`), and between adjustments a moved voxel keeps the
             shim and the frequency of the last one, as a scanner updating its sequence during a
-            run does. The run keeps its TR: its course runs on it.
+            run does. A block may change the TR: its transients follow the last one's repetition
+            at their own, and each design plays the steady state of its own TR.
     """
 
     THREADS = 4
@@ -3040,27 +3044,30 @@ class Session:
         return (sum(per * (system.dim / dim) ** 3 for system in systems) * engine.isochromats ** 3
                 + self._took.get((card.sequence, card.real, False), 0.0))
 
-    def acquire(self, exam, seed=None):
-        """`run` in the room as it stands."""
+    def acquire(self, exam, seed=None, prepare=False):
+        """`run` in the room as it stands; with `prepare`, the exam's card only rendered for the
+        run going on (scan.Multiplex.prepare), so its later blocks with that card, nothing else
+        changed, play the renders: no transient played, the clock left alone."""
         seed = self.seed if seed is None else seed
         exam.status = "running"
         card, sequence = exam.card, exam.sequence
         step = self.queue.index(exam) + 1 if exam in self.queue else 0
         live = self.live
+        if prepare and (live is None or "step" not in live):
+            raise ValueError("cards are prepared during a run, after its first block")
         if live is not None:
             if card.sequence == MRSI:
                 raise ValueError("a run's blocks are single voxels")
-            # the first block starts the run: its scanner's state, its TR, its length
+            # the first block starts the run: its scanner's state and its course's clock
             if "step" not in live:
-                live.update(step=step, tr_s=card.tr_ms / 1000.0, played=0, adjust=True,
-                            length=int(live["length_s"] * 1000.0 // card.tr_ms))
-            if card.tr_ms / 1000.0 != live["tr_s"]:
-                raise ValueError("a run keeps the TR it started with")
-            if live["played"] + card.averages > live["length"]:
-                raise ValueError(f"the run has {live['length'] - live['played']} transients left")
+                live.update(step=step, tr_s=card.tr_ms / 1000.0, times=[], elapsed_s=0.0,
+                            adjust=True)
+            if round(live["elapsed_s"] + card.scan_time_s, 9) > live["length_s"]:
+                raise ValueError(f"the run has {live['length_s'] - live['elapsed_s']:g} s left")
             if live["adjust"]:
                 live["shimmed"] = (tuple(exam.position_mm), tuple(exam.size_mm),
                                    turning(exam.turn_deg) if any(exam.turn_deg) else None)
+                live["rooms"] = {}
         profile = self.profile()
         coils = self.array()
         if card.sequence == MRSI:
@@ -3231,10 +3238,27 @@ class Session:
                     cycled = copy.copy(design)
                     cycled.events = tuple(events)
                     played[f"{name} {step}"] = cycled
-        room = Multiplex(self.body(), profile.scanner, played, compiled=self.compiled, **shared)
-        for scan in room.scans.values():
-            self.chosen(scan)
-        room.params = room.scans[room.conditions[0]].params
+        # a run's block keeps the room (and its renders) of an earlier block whose card, voxel and
+        # every setting of the session were the same, until the run adjusts again
+        held = repr((dataclasses.replace(card, averages=0), exam.overrides, exam.position_mm,
+                     exam.size_mm, exam.turn_deg,
+                     {name: value for name, value in vars(self).items()
+                      if not name.startswith("_") and name not in (
+                          "queue", "clock_s", "live", "protocol", "subjects", "pictures",
+                          "images", "coils")}))
+        room = None if live is None else live["rooms"].get(held)
+        if room is None:
+            room = Multiplex(self.body(), profile.scanner, played, compiled=self.compiled,
+                             **shared)
+            for scan in room.scans.values():
+                self.chosen(scan)
+            room.params = room.scans[room.conditions[0]].params
+            if live is not None:
+                live["rooms"][held] = room
+        if prepare:
+            room.prepare(exam.position_mm, exam.size_mm, seed, card.npoints,
+                         1.0 / card.bandwidth_hz, exam.turn_deg)
+            return exam
         names = list(exam.conditions)
         # interleaved, as an edited scan runs; the cycle steps once every sub-experiment played
         exam.schedule = [names[k % len(names)] for k in range(card.averages)]
@@ -3252,8 +3276,7 @@ class Session:
         if live is not None:
             if live["adjust"]:
                 live.update(adjust=False, adjustment=exam.adjustment, prescan=exam.prescan,
-                            started=started - self.drift_hz_per_min * live["played"]
-                            * live["tr_s"] / 60.0)
+                            started=started - self.drift_hz_per_min * live["elapsed_s"] / 60.0)
             exam.prescan, started = live["prescan"], live["started"]
         if exam in self.queue:      # a preview leaves the scanner's clock alone
             self.clock_s += card.scan_time_s
@@ -3261,17 +3284,20 @@ class Session:
         exam.channels = None if coils is None else shared["coils"].combine(
             np.eye(len(coils)), exam.position_mm, exam.size_mm,
             turning(exam.turn_deg) if any(exam.turn_deg) else None)
+        # a run's transients each where its repetition starts, this block's after the last
+        times = (None if live is None else live["times"] + list(
+            live["elapsed_s"] + np.arange(len(schedule)) * card.tr_ms / 1000.0))
         exam.data = room.transients(exam.position_mm, exam.size_mm, schedule,
                                     tr_s=card.tr_ms / 1000.0, seed=seed, turn_deg=exam.turn_deg,
                                     step=step, frequency_start_hz=started, **run,
                                     block=None if live is None else (
-                                        live["step"], live["played"], live["length"]),
+                                        live["step"], times, live["length_s"], live["tr_s"]),
                                     paradigm=(Paradigm.blocks(card.rest_s, card.task_s,
                                                               int(card.cycles))
                                               if card.paradigm == "blocks" else None),
                                     npoints=card.npoints, dwell_s=1.0 / card.bandwidth_hz)
         if live is not None:
-            live["played"] += len(schedule)
+            live.update(times=times, elapsed_s=live["elapsed_s"] + card.scan_time_s)
         self.display(exam)
         header = exam.data.hdr_ext.to_dict()
         exam.tracks = {key: header["SimulationSchedule"][key]

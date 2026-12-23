@@ -14,6 +14,8 @@
 #*************#
 #   imports   #
 #*************#
+import dataclasses
+
 import numpy as np
 import pytest
 
@@ -112,13 +114,71 @@ class TestRun:
         face.acquire()
         assert session.fields()["field"].shim_box[0] == moved.position_mm
         assert session.queue[-1].prescan != first.prescan
-        # a run keeps its TR and its length
-        face.card.tr_ms *= 2.0
-        with pytest.raises(ValueError):
-            face.acquire()
-        face.card.tr_ms, face.card.averages = face.card.tr_ms / 2.0, 100
-        session.queue.clear()
+        # a run keeps to its length
+        face.card.averages = 100
         with pytest.raises(ValueError):
             face.acquire()
         face.stop()
         assert session.live is None
+
+    def test_a_run_goes_on_through_a_change_of_tr(self):
+        tracks = []
+        for blocks in (((4, 2000.0), (4, 1500.0)), ((4, 2000.0), (2, 1500.0), (2, 1500.0))):
+            session = Session(ICBM)
+            session.seed, session.protocol.real = 3, False
+            face = ScannerFace(session)
+            face.card.water_suppression, face.card.water_reference = "assumed residual", 0
+            face.card.npoints = 1024
+            face.start(60.0)
+            for averages, tr_ms in blocks:
+                face.card.averages, face.card.tr_ms = averages, tr_ms
+                face.acquire()
+            tracks.append(np.concatenate([exam.tracks["frequency_hz"] for exam in session.queue]))
+            times = np.concatenate([exam.data.hdr_ext.to_dict()["SimulationSchedule"]["block"][
+                "times_s"] for exam in session.queue])
+            # each transient where its repetition starts, the clock what they took
+            assert np.allclose(times, [0.0, 2.0, 4.0, 6.0, 8.0, 9.5, 11.0, 12.5])
+            assert face.clock_s == pytest.approx(14.0)
+        assert np.allclose(tracks[0], tracks[1])
+
+    def test_a_block_that_changes_nothing_plays_the_renders_again_exactly(self):
+        data = []
+        for fresh in (False, True):
+            session = Session(ICBM)
+            session.seed, session.protocol.real = 3, False
+            face = ScannerFace(session)
+            face.card.water_suppression, face.card.water_reference = "assumed residual", 0
+            face.card.averages, face.card.npoints = 4, 1024
+            face.start(60.0)
+            face.acquire()
+            if fresh:
+                session.live["rooms"].clear()
+            face.acquire()
+            assert len(session.live["rooms"]) == 1
+            data.append(np.asarray(session.queue[-1].data[:]))
+        assert np.array_equal(data[0], data[1])
+
+    def test_a_card_prepared_ahead_plays_its_renders_without_moving_the_run(self):
+        data = []
+        for prepared in (False, True):
+            session = Session(ICBM)
+            session.seed, session.protocol.real = 3, False
+            face = ScannerFace(session)
+            face.card.water_suppression, face.card.water_reference = "assumed residual", 0
+            face.card.averages, face.card.npoints = 4, 1024
+            face.start(60.0)
+            face.acquire()
+            longer = dataclasses.replace(face.card, te_ms=40.0)
+            if prepared:
+                clock, times = face.clock_s, list(session.live["times"])
+                face.prepare(longer)
+                assert (face.clock_s, session.live["times"]) == (clock, times)
+                rooms = dict(session.live["rooms"])
+            face.card = longer
+            face.acquire()
+            if prepared:
+                # the block rendered nothing of its own
+                assert session.live["rooms"] == rooms
+                assert all(len(room._renders) == 1 for room in rooms.values())
+            data.append(np.asarray(session.queue[-1].data[:]))
+        assert np.array_equal(data[0], data[1])

@@ -104,8 +104,22 @@ class ScannerFace:
     #*********#
     def start(self, length_s):
         """Start a run of at most `length_s` seconds of scanner time: the acquisitions until `stop`
-        are its blocks, at the TR of the first."""
+        are its blocks, each at its card's TR."""
         self._session.live = {"length_s": float(length_s)}
+
+    def prepare(self, *cards):
+        """Render cards ahead during a run, after its first block, at the voxel and with the
+        adjustment as they stand: a later block playing one of them, nothing else changed, then
+        costs only its transients. No transient plays and the clock does not move."""
+        session = self._session
+        kept = session.protocol
+        try:
+            for card in cards:
+                session.protocol = card
+                vars(card).update(self._pinned)
+                session.acquire(session.plan(queued=False), prepare=True)
+        finally:
+            session.protocol = kept
 
     def stop(self):
         """End the run: the clock has counted the transients it played, and the next acquisition

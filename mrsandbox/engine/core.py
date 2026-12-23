@@ -282,23 +282,44 @@ class Engine:
         left out). For an uncoupled spin the response of a localization is the product
         of its three axis profiles over the centre's, which is how pulse design papers
         build a voxel from one-dimensional Bloch profiles; for coupled spins the
-        profile along one axis is exact and the product is not."""
+        profile along one axis is exact and the product is not. The first call of a
+        design, axis, number of positions and system `algebra` compiles (cached as
+        `graph`'s are); every further call, for any system of that algebra (its
+        eigensystem, shifts and thermal state are inputs) at any timings, positions,
+        relaxation, transmit scale and offset, replays."""
+        from nifti_mrs_plus.backend import jit
+
         from mrsandbox.sequences.events import Projection, Sequence
 
         played = Sequence(*(e for e in sequence.events if not isinstance(e, Projection)),
                           tr_s=sequence.tr_s, cycles=sequence.cycles)
-        ctx = dataclasses.replace(
-            self.context(system, b1_scale=b1_scale, offset_hz=offset_hz),
-            **{"gradient_" + axis:
-               ops.convert_to_tensor(np.asarray(positions_mm, dtype=precision.REAL))})
-        rho = played.run(ctx.rho_eq, ctx)
-        rho_e = ops.einsum("ai,...ab,bj->...ij", ops.conj(ctx.v), rho, ctx.v)
-        det_e = ops.einsum("ai,ab,bj->ij", ops.conj(ctx.v), ctx.fplus, ctx.v)
-        freqs = ops.expand_dims(ctx.lam, 1) - ops.expand_dims(ctx.lam, 0)
+        key = ("profile", played.structure(), self._timing_shapes(played.timings()),
+               self.algebra(system), axis, len(positions_mm), precision.REAL)
+        own = self.context(system)
+        if key not in self._compiled:
+            ctx0 = own
+
+            def fn(lam, v, nu_hz, rho_eq, t1_s, t2_s, b1_scale, offset_hz, timings, positions):
+                ctx = dataclasses.replace(ctx0, lam=lam, v=v, nu_hz=nu_hz, rho_eq=rho_eq,
+                                          t1_s=t1_s, t2_s=t2_s, b1_scale=b1_scale,
+                                          offset_hz=offset_hz, **{"gradient_" + axis: positions})
+                rho = played.bound(timings).run(ctx.rho_eq, ctx)
+                rho_e = ops.einsum("ai,...ab,bj->...ij", ops.conj(ctx.v), rho, ctx.v)
+                det_e = ops.einsum("ai,ab,bj->ij", ops.conj(ctx.v), ctx.fplus, ctx.v)
+                freqs = ops.expand_dims(ctx.lam, 1) - ops.expand_dims(ctx.lam, 0)
+                return ops.reshape(freqs, (-1,)), det_e * ops.einsum("...ij->...ji", rho_e)
+
+            self._compiled[key] = jit(fn)
+        real = lambda value: (None if value is None
+                              else ops.convert_to_tensor(value, dtype=precision.REAL))
+        freqs, amps = self._compiled[key](
+            own.lam, own.v, own.nu_hz, own.rho_eq, real(system.t1_s), real(system.t2_s),
+            real(b1_scale), real(offset_hz), self._timing_tensors(played),
+            real(np.asarray(positions_mm, dtype=np.float64)))
         phase = math.radians(self.receiver_phase_deg)
         receiver = complex(math.cos(phase), math.sin(phase))
-        amps = np.asarray(ops.convert_to_numpy(det_e * ops.einsum("...ij->...ji", rho_e)))
-        return (np.asarray(ops.convert_to_numpy(ops.reshape(freqs, (-1,)))),
+        amps = np.asarray(ops.convert_to_numpy(amps))
+        return (np.asarray(ops.convert_to_numpy(freqs)),
                 receiver * amps.reshape(len(positions_mm), -1))
 
     def _ensemble_context(self, sequence, ctx, isochromats, shift_mm=None):
