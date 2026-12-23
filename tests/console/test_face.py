@@ -75,3 +75,50 @@ class TestFaceSettings:
         assert (session.shim, session.shim_mm, session.frequency_mhz) == ("linear", 30.0, 123.25)
         face.adjust()
         assert (session.shim, session.shim_mm, session.frequency_mhz) == ("quadratic", None, None)
+
+
+#**************************************************************************************************#
+#                                          Class TestRun                                           #
+#**************************************************************************************************#
+@pytest.mark.render
+class TestRun:
+
+    def test_a_run_goes_on_over_the_blocks_the_agent_acquires_as_it_acts(self):
+        tracks = []
+        for blocks in ((8,), (4, 4)):
+            session = Session(ICBM)
+            session.seed, session.protocol.real = 3, False
+            face = ScannerFace(session)
+            face.card.water_suppression, face.card.water_reference = "assumed residual", 0
+            face.card.npoints = 1024
+            face.start(60.0)
+            for k, averages in enumerate(blocks):
+                face.card.averages = averages
+                # the agent moves the voxel between the blocks
+                if k:
+                    face.place((0.0, -30.0, 25.0), (20.0, 20.0, 20.0))
+                face.acquire()
+            tracks.append(np.concatenate([exam.tracks["frequency_hz"] for exam in session.queue]))
+        # one course through the blocks, a clock of the transients played
+        assert np.allclose(tracks[0], tracks[1])
+        assert face.clock_s == pytest.approx(8 * face.card.tr_ms / 1000.0)
+        # the moved voxel kept the run's adjustment: its shim box and its prescan
+        first, moved = session.queue
+        assert session.fields()["field"].shim_box[0] == first.position_mm
+        assert moved.prescan == first.prescan
+        # adjusting again shims and centres the next block at its own voxel
+        face.adjust()
+        face.card.averages = 2
+        face.acquire()
+        assert session.fields()["field"].shim_box[0] == moved.position_mm
+        assert session.queue[-1].prescan != first.prescan
+        # a run keeps its TR and its length
+        face.card.tr_ms *= 2.0
+        with pytest.raises(ValueError):
+            face.acquire()
+        face.card.tr_ms, face.card.averages = face.card.tr_ms / 2.0, 100
+        session.queue.clear()
+        with pytest.raises(ValueError):
+            face.acquire()
+        face.stop()
+        assert session.live is None

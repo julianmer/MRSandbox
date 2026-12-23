@@ -724,6 +724,16 @@ class Session:
             the voxel's centre; None shims over the voxel itself.
         frequency_mhz: The frequency the operator typed for the exams to play at, or None for the
             one the prescan finds.
+        live: The run going on, whose exams are its blocks, or None for exams that are runs of
+            their own: {"length_s": the scanner time it may take}, and once a block played, its
+            step (its scanner's state and course), TR, length and transients played, whether the
+            next block adjusts, and what the last adjustment found (the box it shimmed, the
+            suppression's factor, the prescan report, the frequency the run started from).
+            Every block continues the run's course (scan.Multiplex.transients `block`) with its
+            own card and voxel; the prescan runs on the first block and on the next after the
+            operator adjusts again (`adjust`), and between adjustments a moved voxel keeps the
+            shim and the frequency of the last one, as a scanner updating its sequence during a
+            run does. The run keeps its TR: its course runs on it.
     """
 
     THREADS = 4
@@ -837,6 +847,7 @@ class Session:
         self.transmit = None
         self.shim, self.shim_mm = "quadratic", None
         self.frequency_mhz = None
+        self.live = None
         self.overlay = "anatomy"
         self.coil_settings = {name: dict(settings) for name, settings in self.COIL_SETTINGS.items()}
         self.coils, self.own_noise = dict(self.COILS), None
@@ -1074,11 +1085,14 @@ class Session:
             self._bodies[key] = dict(field=field, transmit=None if self.transmit is None
                                      else self.volume(self.transmit))
         field = self._bodies[key]["field"]
-        # the adjustment as it stands now: the order, and the box about the planned voxel
+        # the adjustment as it stands now: the order, and the box about the planned voxel, or
+        # about the voxel a run was last adjusted at (a voxel moved since keeps that shim)
         if field is not None:
+            held = None if self.live is None else self.live.get("shimmed")
             field.shim = self.shim
-            field.shim_box = (None if self.shim_mm is None
-                              else (tuple(self.position_mm), float(self.shim_mm)))
+            field.shim_box = (held if self.shim_mm is None else
+                              (tuple(self.position_mm) if held is None else held[0],
+                               float(self.shim_mm)))
             field.weights = self.content()
         card = self.protocol if card is None else card
         mm = self._bodies.setdefault("mm", {"measured": MeasuredMM(), "coupled": CoupledMM()})
@@ -3031,6 +3045,22 @@ class Session:
         seed = self.seed if seed is None else seed
         exam.status = "running"
         card, sequence = exam.card, exam.sequence
+        step = self.queue.index(exam) + 1 if exam in self.queue else 0
+        live = self.live
+        if live is not None:
+            if card.sequence == MRSI:
+                raise ValueError("a run's blocks are single voxels")
+            # the first block starts the run: its scanner's state, its TR, its length
+            if "step" not in live:
+                live.update(step=step, tr_s=card.tr_ms / 1000.0, played=0, adjust=True,
+                            length=int(live["length_s"] * 1000.0 // card.tr_ms))
+            if card.tr_ms / 1000.0 != live["tr_s"]:
+                raise ValueError("a run keeps the TR it started with")
+            if live["played"] + card.averages > live["length"]:
+                raise ValueError(f"the run has {live['length'] - live['played']} transients left")
+            if live["adjust"]:
+                live["shimmed"] = (tuple(exam.position_mm), tuple(exam.size_mm),
+                                   turning(exam.turn_deg) if any(exam.turn_deg) else None)
         profile = self.profile()
         coils = self.array()
         if card.sequence == MRSI:
@@ -3076,9 +3106,10 @@ class Session:
         # what is the SCANNER'S of this exam is drawn anew for every exam (its place in the queue),
         # while the seed keeps the person: the frequency offset and phase the acquisition starts
         # with, its eddy currents, its spurious echoes, and the transmit gain, by which a
-        # suppression train's residual differs from exam to exam. What the operator set stays.
-        anew = int(np.random.SeedSequence([int(seed), self.queue.index(exam) + 1
-                                           if exam in self.queue else 0]).generate_state(1)[0])
+        # suppression train's residual differs from exam to exam (a run's blocks keep its own).
+        # What the operator set stays.
+        anew = int(np.random.SeedSequence([int(seed), step if live is None else live["step"]])
+                   .generate_state(1)[0])
         records = profile.records + self.run_records
         # the scanner's readings held at their values, a replica of the scans they were read
         # from; else every record a prior, as it states
@@ -3125,7 +3156,9 @@ class Session:
         turn = turning(exam.turn_deg) if any(exam.turn_deg) else None
         voxel = table.voxel(exam.position_mm, exam.size_mm, turn=turn)
         subject = table.params.sample(seed)
-        exam.adjustment = self.adjust(exam, voxel, subject, state)
+        exam.adjustment = self.adjust(exam, voxel, subject, state,
+                                      None if live is None or live["adjust"]
+                                      else live["adjustment"])
         # the frequency a prescan finds: the nominal one, the drift so far and the voxel's mean
         # field
         field, t = table.field, np.arange(8192) / 1000.0
@@ -3215,6 +3248,13 @@ class Session:
         started = ((-centre_hz if self.prescan else self.drift_hz_per_min * self.clock_s / 60.0)
                    if self.frequency_mhz is None
                    else (found_mhz - float(self.frequency_mhz)) * 1e6 - centre_hz)
+        # a run's block plays from what its last adjustment set, the drift since in its course
+        if live is not None:
+            if live["adjust"]:
+                live.update(adjust=False, adjustment=exam.adjustment, prescan=exam.prescan,
+                            started=started - self.drift_hz_per_min * live["played"]
+                            * live["tr_s"] / 60.0)
+            exam.prescan, started = live["prescan"], live["started"]
         if exam in self.queue:      # a preview leaves the scanner's clock alone
             self.clock_s += card.scan_time_s
         # what the optimum combination makes of every channel alone: its weights at the voxel
@@ -3223,12 +3263,15 @@ class Session:
             turning(exam.turn_deg) if any(exam.turn_deg) else None)
         exam.data = room.transients(exam.position_mm, exam.size_mm, schedule,
                                     tr_s=card.tr_ms / 1000.0, seed=seed, turn_deg=exam.turn_deg,
-                                    step=self.queue.index(exam) + 1 if exam in self.queue else 0,
-                                    frequency_start_hz=started, **run,
+                                    step=step, frequency_start_hz=started, **run,
+                                    block=None if live is None else (
+                                        live["step"], live["played"], live["length"]),
                                     paradigm=(Paradigm.blocks(card.rest_s, card.task_s,
                                                               int(card.cycles))
                                               if card.paradigm == "blocks" else None),
                                     npoints=card.npoints, dwell_s=1.0 / card.bandwidth_hz)
+        if live is not None:
+            live["played"] += len(schedule)
         self.display(exam)
         header = exam.data.hdr_ext.to_dict()
         exam.tracks = {key: header["SimulationSchedule"][key]
@@ -3246,7 +3289,7 @@ class Session:
     #****************#
     #   adjustment   #
     #****************#
-    def adjust(self, exam, voxel, truth, state):
+    def adjust(self, exam, voxel, truth, state, factor=None):
         """The scanner's water suppression adjustment for an exam, as a prescan finds it on the
         subject: the factor on the train's flips that leaves of the water what the scanner's own
         adjustment leaves: the drawn water.adjusted_residual (a record per scanner, read against
@@ -3263,7 +3306,8 @@ class Session:
         through them put the null where the closed form cannot follow, what recovers inside the
         excitation is tipped by the pulse's remainder, and each tissue decays through the echo
         as the pulses play it. The exam's designs get the adjusted train. 1.0 without a
-        prescan, without a train, or with the shortcut water."""
+        prescan, without a train, or with the shortcut water. A `factor` found before (a run's
+        adjustment, which its later blocks keep) is played without a new search."""
         card = exam.card
         if not self.prescan or card.water_suppression not in SUPPRESSION:
             return 1.0
@@ -3275,6 +3319,22 @@ class Session:
                 or not isinstance(design.events[0], (SelectivePulse, ShapedPulse))
                 for design in exam.conditions.values()):
             return 1.0
+
+        def tuned(factor):
+            # the designs with the train tuned by the factor in place of their own, timings kept
+            train_events = train.scaled(factor).events
+
+            def adjusted(design):
+                design = copy.copy(design)
+                design.events = (*train_events, *design.events[n:])
+                return design
+
+            exam.conditions = {name: adjusted(design) for name, design in exam.conditions.items()}
+            exam.sequence = adjusted(exam.sequence)
+            return factor
+
+        if factor is not None:
+            return tuned(factor)
         field = self.fields(card)["field"]
         groups = ([(mean, weight) for mean, weight, _ in field.groups(
                       exam.position_mm, exam.size_mm, np.zeros(1), 8,
@@ -3385,16 +3445,7 @@ class Session:
                            * error[k] / (error[k] - error[k + 1]))
         else:
             factor = float(factors[null])
-        tuned = train.scaled(factor)
-        # the design with the tuned train in place of its own, its timings kept
-        def adjusted(design):
-            design = copy.copy(design)
-            design.events = (*tuned.events, *design.events[n:])
-            return design
-
-        exam.conditions = {name: adjusted(design) for name, design in exam.conditions.items()}
-        exam.sequence = adjusted(exam.sequence)
-        return factor
+        return tuned(factor)
 
     #*************#
     #   display   #

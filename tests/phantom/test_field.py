@@ -21,6 +21,7 @@ import pytest
 
 from mrsandbox import Brain, FieldMap, Press, Scanner, VirtualScan
 from mrsandbox.phantom import Volume
+from mrsandbox.phantom.volume import turning
 from mrsandbox.resources import Resources
 
 T = np.arange(1024) / 4000.0
@@ -94,6 +95,12 @@ class TestKernel:
         # the voxel's own box is the default's fit
         field.shim_box = (BOX["position_mm"], BOX["size_mm"])
         assert field.offsets(**BOX, shim="linear").std() == pytest.approx(own, rel=1e-9)
+        # a box carrying the voxel's turn is the turned voxel's own fit
+        turn = turning((0.0, 0.0, 30.0))
+        field.shim_box = None
+        turned = field.offsets(**BOX, shim="linear", turn=turn)
+        field.shim_box = (BOX["position_mm"], BOX["size_mm"], turn)
+        assert np.allclose(field.offsets(**BOX, shim="linear", turn=turn), turned)
 
     #*********************#
     #   quadratic field   #

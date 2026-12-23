@@ -47,9 +47,10 @@ class FieldMap:
             the default), or "quadratic" (plus the five second-order shims).
 
     Attributes:
-        shim_box: None, or (centre_mm, size_mm) of a shim volume of the operator's own: the
-            shim is then fitted over that box and every voxel sits under its fields, as on
-            a scanner whose shim box is not the voxel. None fits over the voxel itself.
+        shim_box: None, or (centre_mm, size_mm) of a shim volume of the operator's own, or
+            (centre_mm, size_mm, turn) of one turned by that rotation: the shim is then fitted
+            over that box and every voxel sits under its fields, as on a scanner whose shim box
+            is not the voxel. None fits over the voxel itself.
     """
 
     PRESETS = ("bigbrain_mr", "bigbrain_mr_background", "qsm_rc2", "qsm_rc2_measured")
@@ -240,8 +241,8 @@ class FieldMap:
         shim = self.shim if shim is None else shim
         if shim not in self.SHIMS:
             raise ValueError(f"unknown shim {shim!r}; known: {', '.join(self.SHIMS)}")
-        # the operator's shim box stands square; the voxel's turns with it
-        at, size, around = ((*self.shim_box, None) if self.shim_box is not None
+        # the operator's shim box stands square unless it carries a turn; the voxel's turns with it
+        at, size, around = ((*self.shim_box, None)[:3] if self.shim_box is not None
                             else (position_mm, size_mm, turn))
         values, weights = self.volume.box(at, size, around)
         keep = (weights > 0.0) & (values != 0.0)     # the void beyond the map's head fits nothing

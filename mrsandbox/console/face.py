@@ -32,7 +32,10 @@ class ScannerFace:
     keys) and the room the loop sets (the scanner, the subject, the seed). The face hands over
     the localizer, places the voxel, edits the card, sets the adjustments (the shim, its box,
     the frequency), reads the card's outlook as the console's own checks do, and acquires: each
-    exam's data as the scanner writes it (scan.scanner_view) with its prescan report. What of
+    exam's data as the scanner writes it (scan.scanner_view) with its prescan report. Between
+    `start` and `stop` every acquisition is a block of one run, which the agent acts in as its
+    data arrive: the subject's course goes on across the blocks, and each block plays the card
+    and the voxel as they stand then (Session.live). What of
     the card is the simulation's and no scanner's (real pulses or ideal ones, the rendering
     under an MRSI cell) stays as the loop set it when the face was made.
 
@@ -88,10 +91,26 @@ class ScannerFace:
     def adjust(self, shim="quadratic", box_mm=None, frequency_mhz=None):
         """Set what the scanner's adjustments take for the next acquisitions: the shim's order
         (none, mean, linear, quadratic), the edge of its box about the voxel in mm (None: the
-        voxel itself), and the frequency to play at in MHz (None: the one the prescan finds)."""
+        voxel itself), and the frequency to play at in MHz (None: the one the prescan finds).
+        During a run the next block adjusts again with them, at its voxel."""
         session = self._session
         session.shim, session.shim_mm = shim, None if box_mm is None else float(box_mm)
         session.frequency_mhz = None if frequency_mhz is None else float(frequency_mhz)
+        if session.live is not None:
+            session.live["adjust"] = True
+
+    #*********#
+    #   run   #
+    #*********#
+    def start(self, length_s):
+        """Start a run of at most `length_s` seconds of scanner time: the acquisitions until `stop`
+        are its blocks, at the TR of the first."""
+        self._session.live = {"length_s": float(length_s)}
+
+    def stop(self):
+        """End the run: the clock has counted the transients it played, and the next acquisition
+        is a run of its own."""
+        self._session.live = None
 
     #*************#
     #   outlook   #

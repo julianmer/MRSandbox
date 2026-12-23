@@ -222,7 +222,7 @@ class Multiplex:
     def transients(self, position_mm, size_mm, schedule, tr_s=2.0, seed=None,
                    npoints=2048, dwell_s=1.0 / 4000.0, synthesis=None, displacement_mm=None,
                    motion_mm=None, rotation_deg=None, pivot_mm=(0.0, 0.0, 0.0), step=0,
-                   frequency_start_hz=0.0, turn_deg=None, paradigm=None):
+                   frequency_start_hz=0.0, turn_deg=None, paradigm=None, block=None):
         """Acquire a schedule of transients and return NIfTI-MRS on DIM_COIL then DIM_DYN.
 
         The schedule names one condition per transient (a closed loop may interleave
@@ -298,6 +298,13 @@ class Multiplex:
                 metabolite's plateau is rendered through the same path and the difference
                 scaled by its response (the basis is linear in the levels). The header records
                 the paradigm, every response and course and the BOLD track per transient.
+            block: This call as a block of a run that goes on over several calls, (step, start,
+                length), or None for a run of these transients alone: the run's course (the
+                synthesizer's tracks, the heart, the motion events, the spurious echoes, a task's
+                time) is drawn for its `length` transients from that step of the seed, and these
+                transients are the ones from `start` on. Blocks acquired one after the other, each
+                with its own conditions and voxel, so follow one course, while each takes noise
+                of its own (`step`). Recorded in the header.
         """
         try:
             import augmentrum
@@ -313,6 +320,7 @@ class Multiplex:
                                 self._stream(position_mm, size_mm))
 
         n = len(schedule)
+        start, total = (0, n) if block is None else (int(block[1]), int(block[2]))
         # the run's leaves of the drawn truth are the synthesizer's arguments unless
         # `synthesis` sets them
         drawn = {key: float(truth["run"][key]) for key in RUN_KEYS
@@ -320,7 +328,8 @@ class Multiplex:
         synthesis = {**drawn, **dict(synthesis or {})}
         if motion_mm is None and "run" in truth and float(truth["run"].get("motion_mm", 0.0)) > 0.0:
             motion_mm = (float(truth["run"]["motion_mm"]), float(truth["run"]["motion_mm"]))
-        synth_seed = int(rng.integers(2 ** 31))
+        synth_seed = int((rng if block is None else np.random.default_rng(
+            np.random.SeedSequence(seed, spawn_key=(int(block[0]), 0)))).integers(2 ** 31))
         # the heart beside the breathing: the frequency swings at the subject's rate (which the
         # TR aliases), the phase follows it as the synthesizer couples it to the frequency, and
         # the signal swings with the voxel's CSF, each from a phase of its own
@@ -328,13 +337,13 @@ class Multiplex:
         heart = {key: float(synthesis.pop(f"cardiac_{key}",
                                           truth.get("run", {}).get(f"cardiac_{key}", 0.0)))
                  for key in ("hz", "amp_hz", "csf_amp")}
-        synth = TransientSynthesizer(n_transients=n, tr_s=float(tr_s), seed=synth_seed,
+        synth = TransientSynthesizer(n_transients=total, tr_s=float(tr_s), seed=synth_seed,
                                      **synthesis)
         # the realized tracks, which Augmentrum applies through the same factor
         freq_hz, phase_rad, amplitude, broaden_hz = synth.tracks(synth.rng.numpy_rng())
         freq_hz = freq_hz + float(frequency_start_hz)
         if heart["amp_hz"] > 0.0 or heart["csf_amp"] > 0.0:
-            beats = 2.0 * np.pi * heart["hz"] * np.arange(n) * float(tr_s)
+            beats = 2.0 * np.pi * heart["hz"] * np.arange(total) * float(tr_s)
             turns = np.random.default_rng([synth_seed, 3]).uniform(0.0, 2.0 * np.pi, 2)
             swing = heart["amp_hz"] * np.cos(beats + turns[0])
             freq_hz = freq_hz + swing
@@ -345,8 +354,7 @@ class Multiplex:
             amplitude = amplitude * (1.0 + heart["csf_amp"] * csf
                                      * np.cos(beats + turns[1]))
 
-        moved = (np.zeros((n, 3)) if displacement_mm is None
-                 else np.asarray(displacement_mm, dtype=np.float64).reshape(n, 3).copy())
+        moved = np.zeros((total, 3))
         if motion_mm is not None:
             if not hasattr(synth, "last_events_"):
                 raise ImportError("motion_mm needs an Augmentrum whose TransientSynthesizer "
@@ -355,7 +363,13 @@ class Multiplex:
             for event in synth.last_events_:
                 direction = steps.standard_normal(3)
                 jump = steps.uniform(*motion_mm) * direction / np.linalg.norm(direction)
-                moved[event["start"]:n if event["persistent"] else event["stop"]] += jump
+                moved[event["start"]:total if event["persistent"] else event["stop"]] += jump
+        # this call's transients of the run
+        played = slice(start, start + n)
+        freq_hz, phase_rad, amplitude, broaden_hz, moved = (
+            track[played] for track in (freq_hz, phase_rad, amplitude, broaden_hz, moved))
+        if displacement_mm is not None:
+            moved = moved + np.asarray(displacement_mm, dtype=np.float64).reshape(n, 3)
         # where the voxel, fixed in the scanner, sits in the frame of the moved head:
         # the head went p -> R (p - pivot) + pivot + d, so the voxel reads the head at
         # R^T (p - pivot - d) + pivot
@@ -383,7 +397,7 @@ class Multiplex:
         # the lines are the same, the weights read the levels), and the BOLD track
         responses, course, bold, bold_hz, bold_rise = {}, {}, None, 0.0, 0.0
         if paradigm is not None:
-            times = np.arange(n) * float(tr_s)
+            times = (start + np.arange(n)) * float(tr_s)
             effects = {name: float(value) for name, value in truth.fmrs.effect.items()
                        if name in truth.conc and float(value) != 0.0}
             for name, effect in effects.items():
@@ -405,12 +419,13 @@ class Multiplex:
         # which transients carry the exam's echo, at what size and phase (scan.defaults spurious)
         spur = truth.spurious
         ghosts = np.random.default_rng([synth_seed, 2])
-        carries = ghosts.random(n) < spur.rate
+        carries = ghosts.random(total) < spur.rate
         for event in getattr(synth, "last_events_", ()):
             carries[event["start"]:event["stop"]] = True
         size = np.where(carries, spur.amplitude * ghosts.uniform(1.0 - spur.spread,
-                                                                 1.0 + spur.spread, n), 0.0)
-        turn = ghosts.uniform(0.0, 360.0, n)
+                                                                 1.0 + spur.spread, total), 0.0)
+        turn = ghosts.uniform(0.0, 360.0, total)
+        carries, size, turn = carries[played], size[played], turn[played]
 
         grid = np.arange(npoints) * dwell_s
         # the voxel as the scanner placed it: the channels and their noise do not follow the head
@@ -448,6 +463,8 @@ class Multiplex:
         hdr.set_user_def(
             "SimulationSchedule",
             {"conditions": schedule, "tr_s": float(tr_s),
+             "block": None if block is None else {"step": int(block[0]), "start": start,
+                                                  "length": total},
              "synthesis": {"module": "augmentrum.augmentation.TransientSynthesizer",
                            "version": augmentrum.__version__, "seed": synth_seed,
                            **{key: (list(value) if isinstance(value, tuple) else value)
