@@ -378,6 +378,27 @@ class TestGraph:
     #*********************#
     #   timing gradient   #
     #*********************#
+    def test_a_design_that_shares_a_pulse_otherwise_is_another_graph(self):
+        import copy
+
+        engine = Engine(3.0)
+        lac = SpinSystem.from_database("Lac")[0]
+        # ideal PRESS plays one refocusing pulse twice, which its graph replays as one
+        shared = Press(te1_s=0.011, te2_s=0.019)
+        k = [n for n, event in enumerate(shared.events) if isinstance(event, Pulse)][2]
+        assert shared.events[k] is shared.events[k - 4]
+        # the second a copy of its own, turned: what the graph of the shared one cannot play
+        apart = copy.copy(shared)
+        events = list(shared.events)
+        events[k] = copy.copy(events[k])
+        events[k].phase_deg = float(events[k].phase_deg) + 90.0
+        apart.events = tuple(events)
+        assert apart.structure() != shared.structure()
+        for sequence in (shared, apart):
+            np.testing.assert_allclose(self.replay(engine, sequence, lac),
+                                       self.eager(engine, sequence, lac), atol=1e-5)
+        assert len(engine._compiled) == 2
+
     def test_the_graph_is_differentiable_in_a_timing(self, needs_autograd):
         from nifti_mrs_plus.backend import value_and_grad
 

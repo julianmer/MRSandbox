@@ -533,7 +533,8 @@ class TestSession:
         # the same rate all session
         assert second[-1] - second[0] == pytest.approx(first[-1] - first[0])
         session.prescan = True
-        assert session.run(session.plan()).tracks["frequency_hz"][0] == 0.0
+        # on the voxel's water as the second-order shim leaves it, its line's centroid
+        assert session.run(session.plan()).tracks["frequency_hz"][0] == pytest.approx(0.0, abs=0.05)
         session.protocol.axes = "zxy"  # and the real PRESS orders its axes
         session.protocol.real = True
         # the 90, the broad one, selects along z now
@@ -549,17 +550,41 @@ class TestSession:
         session.overrides.update({"run.drift_hz_per_min": 0.0, "run.ar_sigma_hz": 0.0,
                                   "run.resp_amp_hz": 0.0, "run.events_per_min": 0.0,
                                   "run.cardiac_amp_hz": 0.0, "run.cardiac_csf_amp": 0.0})
-        found = session.run(session.plan()).prescan["frequency_mhz"]
+        automatic = session.run(session.plan())
+        found, started = automatic.prescan["frequency_mhz"], automatic.tracks["frequency_hz"][0]
         session.frequency_mhz = found
         assert session.run(session.plan()).tracks["frequency_hz"][0] == pytest.approx(
-            0.0, abs=1e-6)
+            started, abs=1e-6)
         # 10 Hz below the one found: the spins lie 10 Hz above the receiver
         session.frequency_mhz = found - 10e-6
         exam = session.run(session.plan())
-        assert exam.tracks["frequency_hz"][0] == pytest.approx(10.0, abs=1e-6)
+        assert exam.tracks["frequency_hz"][0] == pytest.approx(started + 10.0, abs=1e-6)
         assert exam.prescan["frequency_mhz"] == found - 10e-6
         session.reset()
         assert session.frequency_mhz is None
+
+    def test_a_prescan_centres_the_water_whatever_the_shim(self):
+        # no shim leaves the voxel's whole mean field, several Hz in the measured field; the
+        # frequency adjustment centres the water's line all the same
+        session = Session(ICBM)
+        session.protocol.water_reference = 0
+        session.protocol.water_suppression = "assumed residual"
+        session.protocol.real, session.protocol.averages, session.protocol.npoints = False, 2, 256
+        session.overrides.update({"run.drift_hz_per_min": 0.0, "run.ar_sigma_hz": 0.0,
+                                  "run.resp_amp_hz": 0.0, "run.events_per_min": 0.0,
+                                  "run.cardiac_amp_hz": 0.0, "run.cardiac_csf_amp": 0.0})
+        centres = {}
+        for shim in ("none", "quadratic"):
+            session.shim = shim
+            field = session.fields()["field"]
+            ends = field.kernel(tuple(session.position_mm), tuple(session.size_mm),
+                                np.array([0.0, 1e-3]))
+            centre = np.angle(ends[1] * np.conj(ends[0])) / (2.0 * np.pi * 1e-3)
+            centres[shim] = centre
+            # the transients start where they cancel the line's centroid
+            assert session.run(session.plan()).tracks["frequency_hz"][0] == pytest.approx(
+                -centre, abs=1e-6)
+        assert abs(centres["none"]) > 2.0 and abs(centres["quadratic"]) < 0.05
 
     def test_the_delta_frequency_centres_the_slices_on_its_shift(self):
         session = Session(ICBM)

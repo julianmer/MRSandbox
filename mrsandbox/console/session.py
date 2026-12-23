@@ -3133,6 +3133,11 @@ class Session:
                    field.offsets(exam.position_mm, exam.size_mm, shim="none", turn=turn))
         found_mhz = voxel._f0_mhz() + (self.drift_hz_per_min * self.clock_s / 60.0
                                        + float(np.mean(offsets))) * 1e-6
+        # where the voxel's water lies after the shim, its line's centroid off the carrier: what
+        # the adjustment centres, all of the mean field where the shim takes none of it
+        ends = (np.ones(2) if field is None else
+                field.kernel(exam.position_mm, exam.size_mm, np.array([0.0, 1e-3]), turn=turn))
+        centre_hz = float(np.angle(ends[1] * np.conj(ends[0]))) / (2.0 * np.pi * 1e-3)
         if self.prescan:
             # what the adjustments show: the frequency set (the one found, or the operator's), and
             # the water's width after the shim, its line as the field over the voxel, its T2 and
@@ -3204,11 +3209,12 @@ class Session:
                     for k, name in enumerate(exam.schedule)]
         run = {**exam.run, "synthesis": {"drift_hz_per_min": self.drift_hz_per_min,
                                          **exam.run.get("synthesis", {})}}
-        # from resonance the transients start on it after a prescan, where the drift has taken the
-        # scanner without one, or as far off as the operator's frequency lies from the one found
-        started = ((0.0 if self.prescan else self.drift_hz_per_min * self.clock_s / 60.0)
+        # from resonance the transients start on it after a prescan (the water's line centred),
+        # where the drift has taken the scanner without one, or as far off as the operator's
+        # frequency lies from the one found
+        started = ((-centre_hz if self.prescan else self.drift_hz_per_min * self.clock_s / 60.0)
                    if self.frequency_mhz is None
-                   else (found_mhz - float(self.frequency_mhz)) * 1e6)
+                   else (found_mhz - float(self.frequency_mhz)) * 1e6 - centre_hz)
         if exam in self.queue:      # a preview leaves the scanner's clock alone
             self.clock_s += card.scan_time_s
         # what the optimum combination makes of every channel alone: its weights at the voxel

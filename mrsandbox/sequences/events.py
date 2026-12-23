@@ -1384,8 +1384,15 @@ class Sequence:
     def structure(self):
         """The hashable key of the design: every event's structure in order, the
         cycle count, whether a TR is set, and a played spoiler's events. Two sequences
-        of one structure share one compiled graph and differ only in their timings."""
+        of one structure share one compiled graph and differ only in their timings. Where
+        one event object plays at several places the graph replays them as one (`bound`),
+        so the places it plays at join the key: a design that shares otherwise is another
+        graph."""
         key = (tuple(event.structure() for event in self.events), self.cycles, self.tr_s is None)
+        first = {}
+        places = tuple(first.setdefault(id(event), k) for k, event in enumerate(self.events))
+        if places != tuple(range(len(self.events))):
+            key = key + (("shared", places),)
         if self.whole:
             key = key + ("whole",)
         if self.spoiler is not None:
