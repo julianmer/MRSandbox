@@ -71,16 +71,21 @@ def warm(session, families=FAMILIES, said=lambda text: None):
     family first: each family's card (the session's card otherwise, four transients so an edited
     scheme has one each) is played in a run of its water reference, the card and the reference
     again, so the graphs of each design and of each after the other (a run's first transients,
-    Session.live) persist (Engine's exports, beside jax's cache), and the session's queue, clock
-    and run are left as they were; a family whose graphs this code built here
+    Session.live; an Augmentrum that draws no tracks at given times plays the three alone) persist
+    (Engine's exports, beside jax's cache), and the session's queue, clock and run are left as
+    they were; a family whose graphs this code built here
     before (a marker beside the exports,
     keyed by the engine's code salt) is skipped, so a launch after the first costs nothing.
     `said` hears each family's seconds. Returns [(sequence, played, seconds)] of the families
     built; nothing without a persistent cache (another backend)."""
+    import inspect
+
     import jax
+    from augmentrum.augmentation import TransientSynthesizer
 
     from mrsandbox.engine.core import Engine
 
+    timed = "times_s" in inspect.signature(TransientSynthesizer.tracks).parameters
     directory = jax.config.jax_compilation_cache_dir
     if directory is None:
         return []
@@ -96,7 +101,7 @@ def warm(session, families=FAMILIES, said=lambda text: None):
                                                    averages=4, water_reference=1,
                                                    water_reference_first=True)
             start = time.perf_counter()
-            session.live = {"length_s": 3600.0}
+            session.live = {"length_s": 3600.0} if timed else None
             exam = session.plan()
             reference = session.queue[-2]
             for one in (reference, exam, reference):
