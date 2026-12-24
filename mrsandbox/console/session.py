@@ -786,6 +786,18 @@ class Session:
     #   init   #
     #**********#
     def __init__(self, subject="Head, QSM challenge, 0.64 mm"):
+        # jax's compilation cache in the user's cache folder (unless one is set), so the engine's
+        # kernels compile once per machine and not once per process
+        import keras
+
+        if keras.backend.backend() == "jax":
+            import jax
+
+            if jax.config.jax_compilation_cache_dir is None:
+                jax.config.update("jax_compilation_cache_dir",
+                                  str(pathlib.Path.home() / ".cache" / "mrsandbox" / "jax"))
+                jax.config.update("jax_persistent_cache_min_compile_time_secs", 0.0)
+                jax.config.update("jax_persistent_cache_min_entry_size_bytes", -1)
         # a generic system at the field set in the top bar; specific ones in the scanner builder
         self.scanner = "generic_3t"
         self.field_t = None     # the field the scanner runs at; None is the preset's own

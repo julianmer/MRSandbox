@@ -111,8 +111,8 @@ class Cycled(Sequence):
     def timings(self):
         return super().timings() + (((self.jitter_deg,),) if self.jitter_deg is not None else ())
 
-    def bound(self, timings):
-        base = super().bound(timings[:-1] if self.jitter_deg is not None else timings)
+    def bound(self, timings, shared=None):
+        base = super().bound(timings[:-1] if self.jitter_deg is not None else timings, shared)
         jitter = timings[-1][0] if self.jitter_deg is not None else None
         cycled = Cycled(base, self.table, self.receiver_deg, jitter)
         cycled.prior = base.prior

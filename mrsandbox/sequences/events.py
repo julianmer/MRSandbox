@@ -1239,7 +1239,19 @@ class Sequence:
         return self._pass(rho, ctx, propagators)
 
     def after(self, prior):
-        """The same design played after `prior`, the design of the repetitions before."""
+        """The same design played after `prior`, the design of the repetitions before. An
+        event of the prior equal to one of the design's (structure and timings) plays as that
+        one, so a pulse the two share builds its propagator once."""
+        key = lambda event: (event.structure(), tuple(
+            (value.dtype.str, value.shape, value.tobytes())
+            for value in map(np.asarray, event.timings())))
+        own = {}
+        for event in self.events:
+            own.setdefault(key(event), event)
+        events = tuple(own.get(key(event), event) for event in prior.events)
+        if any(a is not b for a, b in zip(events, prior.events)):
+            prior = copy.copy(prior)
+            prior.events = events
         design = copy.copy(self)
         design.prior = prior
         return design
@@ -1314,7 +1326,7 @@ class Sequence:
         design = copy.copy(self)
         design.whole, design.spoiler = True, None if spoiler is None else tuple(spoiler)
         if self.prior is not None:
-            design.prior = self.prior.as_whole(self.prior.spoiler)
+            design = design.after(self.prior.as_whole(self.prior.spoiler))
         return design
 
     #**************#
@@ -1415,7 +1427,10 @@ class Sequence:
         if self.spoiler is not None:
             key = key + (tuple(event.structure() for event in self.spoiler),)
         if self.prior is not None:
-            key = key + (("prior", self.prior.structure()),)
+            # and which of the prior's events play as the design's own
+            mine = {id(event): k for k, event in enumerate(self.events)}
+            key = key + (("prior", self.prior.structure(),
+                          tuple(mine.get(id(event)) for event in self.prior.events)),)
         return key
 
     def timings(self):
@@ -1428,13 +1443,14 @@ class Sequence:
                 + ((self.tr_s,) if self.tr_s is not None else (),)
                 + (() if self.prior is None else (self.prior.timings(),)))
 
-    def bound(self, timings):
+    def bound(self, timings, shared=None):
         """The same design at other timings (as `timings` lays them out), as a plain
-        Sequence; this is what a compiled graph rebuilds from its inputs."""
+        Sequence; this is what a compiled graph rebuilds from its inputs. `shared` holds the
+        events bound already, by id (a design's, for its prior)."""
         if self.prior is not None:
-            timings, prior = timings[:-1], self.prior.bound(timings[-1])
+            timings, before = timings[:-1], timings[-1]
         # one event object at several places stays one object (its first timings)
-        bound = {}
+        bound = {} if shared is None else shared
         events = [bound.setdefault(id(event), event.bound(values))
                   for event, values in zip(self.events, timings[:len(self.events)])]
         spoiler = (None if self.spoiler is None else
@@ -1443,7 +1459,7 @@ class Sequence:
         design = Sequence(*events, tr_s=tr_s, cycles=self.cycles)
         design.whole, design.spoiler = self.whole, spoiler
         if self.prior is not None:
-            design.prior = prior
+            design.prior = self.prior.bound(before, bound)
         return design
 
     #**************#
@@ -1475,7 +1491,7 @@ class Sequence:
         design = copy.copy(self)
         design.events = tuple(events)
         if self.prior is not None:
-            design.prior = self.prior.confined(extent_mm)
+            design = design.after(self.prior.confined(extent_mm))
         return design
 
     #*****************#

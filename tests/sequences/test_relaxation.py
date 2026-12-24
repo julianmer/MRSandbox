@@ -294,6 +294,16 @@ class TestRepetition:
         assert after.structure() != design.structure()
         assert after.structure() == design.after(Press(0.072, 0.072, tr_s=3.0)).structure()
 
+    def test_a_prior_plays_the_events_it_shares_with_the_design_as_the_designs(self):
+        # an equal event of the prior is the design's own object, so its propagator is built
+        # once; which events are shared is part of the graph's key
+        design = Press(0.015, 0.015, tr_s=1.0)
+        same, longer = Press(0.015, 0.015, tr_s=2.0), Press(0.072, 0.072, tr_s=2.0)
+        own = {id(event) for event in design.events}
+        assert all(id(event) in own for event in design.after(same).prior.events)
+        assert not all(id(event) in own for event in design.after(longer).prior.events)
+        assert design.after(same).structure() != design.after(longer).structure()
+
     #*************#
     #   spoiler   #
     #*************#

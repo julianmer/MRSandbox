@@ -51,12 +51,9 @@ def started():
 #   working   #
 #*************#
 def working(nice=0):
-    """Ready a process to simulate for the console: jax's compilation cache in the user's cache
-    folder, so the engine's kernels compile once per machine and not once per launch, and the
-    process `nice` steps below the page in the scheduler, so the page and the computer stay
-    smooth while it works. A process with a parent (the worker) leaves when its parent does."""
-    import keras
-
+    """Ready a process to simulate for the console: `nice` steps below the page in the scheduler,
+    so the page and the computer stay smooth while it works (the compilation cache is the
+    Session's). A process with a parent (the worker) leaves when its parent does."""
     os.nice(nice)
     # a page killed without its cleanup (a signal, the native window closed) never stops its
     # pool, and the worker holds both ends of its own pipes, so it would wait forever: it watches
@@ -64,13 +61,6 @@ def working(nice=0):
     parent = multiprocessing.parent_process()
     if parent is not None:
         threading.Thread(target=lambda: (parent.join(), os._exit(0)), daemon=True).start()
-    if keras.backend.backend() == "jax":
-        import jax
-
-        jax.config.update("jax_compilation_cache_dir",
-                          str(pathlib.Path.home() / ".cache" / "mrsandbox" / "jax"))
-        jax.config.update("jax_persistent_cache_min_compile_time_secs", 0.0)
-        jax.config.update("jax_persistent_cache_min_entry_size_bytes", -1)
 
 
 #**********#
