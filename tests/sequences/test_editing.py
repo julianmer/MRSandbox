@@ -23,7 +23,7 @@ import pytest
 from keras import ops
 
 from mrsandbox import (Brain, CoherenceFilter, Engine, Hercules, Hermes, MegaPress, Multiplex,
-                       Params, Scanner, SelectivePulse, Sequence, SpinSystem)
+                       Params, Press, Scanner, SelectivePulse, Sequence, SpinSystem)
 
 QUIET = Params(noise=dict(sigma=0.0), spurious=dict(amplitude=0.0),
                acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
@@ -544,6 +544,23 @@ class TestTransients:
         volume = np.asarray(data[:])[0, 0, 0, :, 0]
         np.testing.assert_array_equal(volume[:, 0], volume[:, 2])
         np.testing.assert_array_equal(volume[:, 1], volume[:, 3])
+
+    def test_each_transient_follows_the_design_played_before_it(self):
+        # the first transient at TR 1 s recovered over the 2 s of the one before; the next is the
+        # shorter TR's own steady state, and a block's first after an earlier one's design plays
+        # the same render
+        multiplex = Multiplex(Brain.load("icbm152"), Scanner.preset("generic_3t"),
+                              {"slow": Press(0.015, 0.015, tr_s=2.0),
+                               "fast": Press(0.015, 0.015, tr_s=1.0)}, params=QUIET)
+        kw = dict(seed=3, npoints=256, synthesis=self.still())
+        data = multiplex.transients((10, -20, 5), 20.0, schedule=["slow", "fast", "fast"], **kw)
+        volume = np.asarray(data[:])[0, 0, 0, :, 0]
+        assert np.abs(volume[:, 1]).max() > 1.2 * np.abs(volume[:, 2]).max()
+        alone = multiplex.transients((10, -20, 5), 20.0, schedule=["fast"], **kw)
+        np.testing.assert_array_equal(np.asarray(alone[:])[0, 0, 0], volume[:, 2])
+        block = multiplex.transients((10, -20, 5), 20.0, schedule=["fast"],
+                                     prior=multiplex.scans["slow"].sequence, **kw)
+        np.testing.assert_array_equal(np.asarray(block[:])[0, 0, 0], volume[:, 1])
 
 
 #**************************************************************************************************#

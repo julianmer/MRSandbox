@@ -259,12 +259,14 @@ class Engine:
     @staticmethod
     def extents(sequence):
         """The span of the isochromat ensemble per axis in mm, {axis: extent} over the
-        axes a design's gradients use, its played spoiler's among them: the largest extent
-        its events name (a tilted slab names all three)."""
+        axes a design's gradients use, its played spoiler's and its prior's among them: the
+        largest extent its events name (a tilted slab names all three)."""
         from mrsandbox.sequences.events import Gradient, ShapedPulse
 
         extents = {}
-        for event in sequence.events + (getattr(sequence, "spoiler", None) or ()):
+        designs = (sequence,) + (() if sequence.prior is None else (sequence.prior,))
+        for event in (event for design in designs
+                      for event in design.events + (design.spoiler or ())):
             if isinstance(event, Gradient):
                 extents[event.axis] = max(extents.get(event.axis, 0.0), event.extent_mm)
             elif isinstance(event, ShapedPulse) and event.gradient_hz_per_mm:
@@ -291,8 +293,10 @@ class Engine:
 
         from mrsandbox.sequences.events import Projection, Sequence
 
-        played = Sequence(*(e for e in sequence.events if not isinstance(e, Projection)),
-                          tr_s=sequence.tr_s, cycles=sequence.cycles)
+        played, prior = (None if design is None else Sequence(
+            *(e for e in design.events if not isinstance(e, Projection)), tr_s=design.tr_s,
+            cycles=design.cycles) for design in (sequence, sequence.prior))
+        played = played if prior is None else played.after(prior)
         key = ("profile", played.structure(), self._timing_shapes(played.timings()),
                self.algebra(system), axis, len(positions_mm), precision.REAL)
         own = self.context(system)

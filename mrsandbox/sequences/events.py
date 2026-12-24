@@ -1191,7 +1191,15 @@ class Sequence:
             takes one played whole (`as_whole`) and refuses one otherwise, and the
             positions must resolve the spoiler's cycles over the extent (a discrete grid
             aliases a moment of as many cycles as it has positions).
+
+    A design may follow another (`after`): its `prior` is the design played in the
+    repetitions before, so the steady state is the prior's (its passes, spoiling and
+    recovery at its own TR) and the readout pass is this design's, the first transient
+    after a change of design. The eddy currents of earlier repetitions (scan.eddy) stay
+    this design's own.
     """
+
+    prior = None
 
     #**********#
     #   init   #
@@ -1219,15 +1227,22 @@ class Sequence:
         shaped pulses' propagators built ahead, by id(event) (Engine.framed); the rest
         are built as they are met."""
         propagators = {} if propagators is None else propagators
-        if self.tr_s is not None:
-            crush = self.spoiler or (CoherenceFilter(0),)
-            recover = Delay(self.tr_s - self.duration_s)
-            for _ in range(self.cycles):
-                rho = self._pass(rho, ctx, propagators)
+        before = self if self.prior is None else self.prior
+        if before.tr_s is not None:
+            crush = before.spoiler or (CoherenceFilter(0),)
+            recover = Delay(before.tr_s - before.duration_s)
+            for _ in range(before.cycles):
+                rho = before._pass(rho, ctx, propagators)
                 for event in crush:
                     rho = event.apply(rho, ctx)
                 rho = recover.apply(rho, ctx)
         return self._pass(rho, ctx, propagators)
+
+    def after(self, prior):
+        """The same design played after `prior`, the design of the repetitions before."""
+        design = copy.copy(self)
+        design.prior = prior
+        return design
 
     def _pass(self, rho, ctx, propagators):
         # a shaped pulse object played more than once (a refocusing pair, the passes
@@ -1295,9 +1310,11 @@ class Sequence:
         every axis and all their combinations, the projections only scaling): the exact
         slow path, equal to the projections for a separable design, that an ensemble
         living across the repetitions needs; with `spoiler` it plays the spoiler between
-        repetitions (see Sequence). The timings stay."""
+        repetitions (see Sequence). The timings stay; a prior plays whole with its own spoiler."""
         design = copy.copy(self)
         design.whole, design.spoiler = True, None if spoiler is None else tuple(spoiler)
+        if self.prior is not None:
+            design.prior = self.prior.as_whole(self.prior.spoiler)
         return design
 
     #**************#
@@ -1383,7 +1400,7 @@ class Sequence:
     #************************#
     def structure(self):
         """The hashable key of the design: every event's structure in order, the
-        cycle count, whether a TR is set, and a played spoiler's events. Two sequences
+        cycle count, whether a TR is set, a played spoiler's events, and the prior's. Two sequences
         of one structure share one compiled graph and differ only in their timings. Where
         one event object plays at several places the graph replays them as one (`bound`),
         so the places it plays at join the key: a design that shares otherwise is another
@@ -1397,19 +1414,25 @@ class Sequence:
             key = key + ("whole",)
         if self.spoiler is not None:
             key = key + (tuple(event.structure() for event in self.spoiler),)
+        if self.prior is not None:
+            key = key + (("prior", self.prior.structure()),)
         return key
 
     def timings(self):
         """The free values of every event, one tuple per event, a played spoiler's as
-        one tuple of tuples, then the TR as a last tuple (empty without one)."""
+        one tuple of tuples, then the TR as a tuple (empty without one), then the prior's
+        timings as one tuple where it has one."""
         spoiler = (() if self.spoiler is None
                    else (tuple(event.timings() for event in self.spoiler),))
         return (tuple(event.timings() for event in self.events) + spoiler
-                + ((self.tr_s,) if self.tr_s is not None else (),))
+                + ((self.tr_s,) if self.tr_s is not None else (),)
+                + (() if self.prior is None else (self.prior.timings(),)))
 
     def bound(self, timings):
         """The same design at other timings (as `timings` lays them out), as a plain
         Sequence; this is what a compiled graph rebuilds from its inputs."""
+        if self.prior is not None:
+            timings, prior = timings[:-1], self.prior.bound(timings[-1])
         # one event object at several places stays one object (its first timings)
         bound = {}
         events = [bound.setdefault(id(event), event.bound(values))
@@ -1419,6 +1442,8 @@ class Sequence:
         tr_s = timings[-1][0] if self.tr_s is not None else None
         design = Sequence(*events, tr_s=tr_s, cycles=self.cycles)
         design.whole, design.spoiler = self.whole, spoiler
+        if self.prior is not None:
+            design.prior = prior
         return design
 
     #**************#
@@ -1430,7 +1455,7 @@ class Sequence:
         axis a plain average (gain one): what the design leaves of a small part of
         the object, a cell of a lattice inside the box it selects, wherever the
         engine's shift places that part. A Projection belongs to the axis of the
-        gradient played last before it. The timings stay."""
+        gradient played last before it. The timings stay; a prior is confined alike."""
         extent = dict(zip("xyz", (None if e is None else float(e) for e in extent_mm)))
         events, last = [], None
         for event in self.events:
@@ -1449,6 +1474,8 @@ class Sequence:
             events.append(event)
         design = copy.copy(self)
         design.events = tuple(events)
+        if self.prior is not None:
+            design.prior = self.prior.confined(extent_mm)
         return design
 
     #*****************#

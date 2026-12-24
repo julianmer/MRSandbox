@@ -67,7 +67,8 @@ class Transfer:
     factor is its magnetization at the excitation with them over without them (each replaced by a
     delay of its length), what they take through the bound pool; the water's is its own with the
     bound pool's saturation over without it, and only where no saturation pulse hits the water
-    itself (a suppressed water's residual is the prescan's to set).
+    itself (a suppressed water's residual is the prescan's to set). A design after a prior
+    (Sequence.after) takes its excitation from the prior's steady state over the prior's TR.
 
     Args:
         pool_fraction: f, the bound pool's size over the free water's.
@@ -96,11 +97,16 @@ class Transfer:
         one-off voxel, no compile). `kept`, a dict, holds the pulses' responses between calls
         on one design."""
         kept = {} if kept is None else kept
-        events = list(sequence.events)
+        # the design repeated before (the prior, else the design itself), then the design from
+        # `begin` on
+        before = sequence if sequence.prior is None else sequence.prior
+        begin = 0 if sequence.prior is None else len(before.events)
+        events = list(sequence.events) if sequence.prior is None else [*before.events,
+                                                                         *sequence.events]
         saturating = {k for k, event in enumerate(events[:-1])
                       if isinstance(event, (Pulse, SelectivePulse, ShapedPulse))
                       and isinstance(events[k + 1], CoherenceFilter)
-                      and events[k + 1].orders == (0,)}
+                      and events[k + 1].orders == (0,) and k != begin - 1}
         pulses, fresh = {}, {}
         for k, event in enumerate(events):
             if isinstance(event, (Pulse, SelectivePulse, ShapedPulse)):
@@ -132,11 +138,13 @@ class Transfer:
         names = list(rates)
         rate = np.array([float(rates[name]) for name in names])
         r1 = np.array([1.0 / float(t1_s[name]) for name in names])
-        first = next((k for k in sorted(pulses) if k not in saturating), None)
+        first = next((k for k in sorted(pulses) if k not in saturating and k >= begin), None)
         if first is None:
             return {**{name: 1.0 for name in names}, "water": 1.0}
-        recovery = (None if sequence.tr_s is None
-                    else max(float(sequence.tr_s) - float(sequence.duration_s), 0.0))
+        lead = next(k for k in sorted(pulses) if k not in saturating) if begin else first
+        stop = begin or len(events)
+        recovery = (None if before.tr_s is None
+                    else max(float(before.tr_s) - float(before.duration_s), 0.0))
 
         def excited(plays, saturates):
             """The magnetizations (w, s, m...) just before the excitation, the first pulse that is
@@ -160,17 +168,22 @@ class Transfer:
 
             n = 2 + len(names)
             if recovery is None:
-                scale, shift = through(range(first), np.eye(n), np.zeros(n))
+                scale, shift = through(range(begin, first), np.eye(n), np.zeros(n))
                 return scale @ np.ones(n) + shift
-            scale, shift = through(range(first, len(events)), np.eye(n), np.zeros(n))
-            scale, shift = self._relax(recovery, water_t1_s, rate, r1, scale, shift)
-            scale, shift = through(range(first), scale, shift)
+            scale, shift = through(range(lead, stop), np.eye(n), np.zeros(n))
+            held = self._relax(recovery, water_t1_s, rate, r1, scale, shift)
+            scale, shift = through(range(lead), *held)
             # the steady state: the state the whole cycle maps onto itself
-            return np.linalg.solve(np.eye(n) - scale, shift)
+            steady = np.linalg.solve(np.eye(n) - scale, shift)
+            if not begin:
+                return steady
+            # from the prior's excitation through its readout and recovery to the design's
+            scale, shift = through(range(begin, first), *held)
+            return scale @ steady + shift
 
         with_all, without = excited(True, True), excited(False, True)
         found = {name: float(with_all[2 + i] / without[2 + i]) for i, name in enumerate(names)}
-        hits_water = any(pulses[k][0] < 0.9 for k in saturating)
+        hits_water = any(pulses[k][0] < 0.9 for k in saturating if k >= begin)
         found["water"] = 1.0 if hits_water else float(with_all[0] / excited(True, False)[0])
         return found
 

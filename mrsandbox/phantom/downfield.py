@@ -144,12 +144,14 @@ class ParameterizedDownfield(DownfieldSource):
         if tissue <= 0.0:
             return None
         later_s = _echo_time_s(sequence) - self.LEVEL_TE_S
+        # the recovery since the echo of the repetition before, the prior's where there is one
+        before = sequence if sequence.prior is None else sequence.prior
         freqs, amps, gauss = [], [], []
         for name, peak in downfield.OZDEMIR.items():
             level = truth.downfield.level[name] * self.relaxed(name) * tissue
             level *= np.exp(-later_s * 1000.0 / self.T2_MS[name])
-            if sequence.tr_s is not None:
-                waited_s = max(float(sequence.tr_s) - _echo_time_s(sequence), 0.0)
+            if before.tr_s is not None:
+                waited_s = max(float(before.tr_s) - _echo_time_s(before), 0.0)
                 level *= 1.0 - np.exp(-self.rate(name) * waited_s)
             if truth.downfield.presaturated:
                 level *= self.retention(name)

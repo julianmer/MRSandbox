@@ -128,7 +128,10 @@ def induced_sequence(sequence, scanner, response, position_mm, gamma_mhz_t=GAMMA
     where the state carries order zero alone (after a CoherenceFilter to it, through
     delays, gradients, projections and filters) it is one and left out: the state
     then stays the same on every isochromat. The copy keeps the design's own
-    attributes."""
+    attributes, its prior induced alike."""
+    if sequence.prior is not None:
+        sequence = sequence.after(induced_sequence(sequence.prior, scanner, response,
+                                                   position_mm, gamma_mhz_t, uniform))
     spans = event_spans(sequence)
     t, cycles, moments = induced_phase(sequence, scanner, response, spans[-1][1], gamma_mhz_t)
     if not any(np.any(m) for m in moments.values()) and not np.any(cycles):

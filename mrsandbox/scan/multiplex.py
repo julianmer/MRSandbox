@@ -52,9 +52,9 @@ class Multiplex:
     all conditions (the subject does not change between sub-acquisitions), while noise
     is drawn per condition. `acquire` stacks the conditions on DIM_EDIT in their given
     order, after the receive channels on DIM_COIL (an array's, or the one ideal channel).
-    `transients` keeps every condition's noiseless render at a place, per seed, voxel and
-    readout grid, so a run acquired in blocks renders each only once; the conditions are
-    not to be changed once acquired.
+    `transients` keeps every condition's noiseless render at a place, per seed, voxel,
+    readout grid and the design played before it, so a run acquired in blocks renders each
+    only once; the conditions are not to be changed once acquired.
 
     Args:
         brain, scanner: As for VirtualScan.
@@ -88,7 +88,7 @@ class Multiplex:
             kwargs["mm"] = CoupledMM()
         self._kwargs = dict(kwargs, engine=kwargs.pop("engine", None)
                             or Engine(scanner, isochromats=isochromats))
-        self.scans, self._renders = {}, {}
+        self.scans, self._renders, self._after = {}, {}, {}
         for name, sequence in sequences.items():
             self.add(name, sequence)
         self.params = self.scans[self.conditions[0]].params
@@ -224,29 +224,47 @@ class Multiplex:
     #****************#
     #   transients   #
     #****************#
-    def prepare(self, position_mm, size_mm, seed=None, npoints=2048, dwell_s=1.0 / 4000.0,
-                turn_deg=None):
-        """Render every condition at the voxel ahead of `transients`, which then plays the kept
-        renders (a run's later blocks); the arguments as there."""
+    def prepare(self, position_mm, size_mm, schedule, seed=None, npoints=2048,
+                dwell_s=1.0 / 4000.0, turn_deg=None, prior=None):
+        """Render a schedule's conditions at the voxel ahead of `transients`, which then plays
+        the kept renders (a run's later blocks); the arguments as there."""
         seed, truth, _ = draw(self.params, seed)
         planned = np.asarray(position_mm, dtype=np.float64)
         box = None if turn_deg is None or not np.any(turn_deg) else turning(turn_deg)
         # the head where it was planned, as `transients` places it
-        for name in self.conditions:
-            self._rendered(name, tuple(np.round(planned, 9)), planned, size_mm, box, seed, truth,
-                           npoints, dwell_s)
+        for name, before in set(zip(schedule, self._priors(schedule, prior))):
+            self._rendered(name, before, tuple(np.round(planned, 9)), planned, size_mm, box, seed,
+                           truth, npoints, dwell_s)
 
-    def _rendered(self, name, place, planned, size_mm, box, seed, truth, npoints, dwell_s):
-        """A condition's noiseless render where the head puts the voxel, the shim the one fitted
-        at the planned place: (spurious echo, the rest, the voxel), kept per seed, place, voxel
-        and readout grid."""
-        key = (seed, name, tuple(place), tuple(planned), tuple(np.broadcast_to(size_mm, 3)),
-               None if box is None else tuple(box.ravel()), int(npoints), float(dwell_s))
+    def _priors(self, schedule, prior=None):
+        """The design each transient of a schedule follows, None where that is its own: the
+        transient's before, and the first's `prior` (an earlier block's last design), else its
+        own, the dummy scans played with it."""
+        designs = [self.scans[name].sequence for name in schedule]
+        before = [prior] + designs[:-1]
+        return [None if one is own else one for one, own in zip(before, designs)]
+
+    def _rendered(self, name, prior, place, planned, size_mm, box, seed, truth, npoints,
+                  dwell_s):
+        """A condition's noiseless render after `prior` (Sequence.after; None after itself)
+        where the head puts the voxel, the shim the one fitted at the planned place: (spurious
+        echo, the rest, the voxel), kept per seed, prior, place, voxel and readout grid."""
+        key = (seed, name, prior, tuple(place), tuple(planned),
+               tuple(np.broadcast_to(size_mm, 3)), None if box is None else tuple(box.ravel()),
+               int(npoints), float(dwell_s))
         if key not in self._renders:
+            scan = self.scans[name]
+            if prior is not None:
+                # the condition after another design: its own scan of the one tree
+                if (name, prior) not in self._after:
+                    after = VirtualScan(self.brain, self.scanner, scan.sequence.after(prior),
+                                        **self._kwargs)
+                    after.params = scan.params
+                    self._after[name, prior] = after
+                scan = self._after[name, prior]
             still = np.allclose(place, planned)
-            voxel = self.scans[name].voxel(place, size_mm, compiled=self.compiled,
-                                           shim_at_mm=None if still else tuple(planned),
-                                           turn=box)
+            voxel = scan.voxel(place, size_mm, compiled=self.compiled,
+                               shim_at_mm=None if still else tuple(planned), turn=box)
             parts = voxel._component_fids(truth, npoints, dwell_s)
             self._renders[key] = (parts.pop("spurious", None), sum(parts.values()), voxel)
         return self._renders[key]
@@ -254,7 +272,8 @@ class Multiplex:
     def transients(self, position_mm, size_mm, schedule, tr_s=2.0, seed=None,
                    npoints=2048, dwell_s=1.0 / 4000.0, synthesis=None, displacement_mm=None,
                    motion_mm=None, rotation_deg=None, pivot_mm=(0.0, 0.0, 0.0), step=0,
-                   frequency_start_hz=0.0, turn_deg=None, paradigm=None, block=None):
+                   frequency_start_hz=0.0, turn_deg=None, paradigm=None, block=None,
+                   prior=None):
         """Acquire a schedule of transients and return NIfTI-MRS on DIM_COIL then DIM_DYN.
 
         The schedule names one condition per transient (a closed loop may interleave
@@ -280,6 +299,10 @@ class Multiplex:
         header records the size and phase per transient, so a processing step that
         rejects transients can be scored. A single acquisition (`acquire`) carries the
         exam's echo whole.
+
+        Every transient follows the design played in the repetition before it (Sequence.after):
+        the transient's before, and for the first an earlier block's (`prior`) or its own, the
+        dummy scans played with its design. A condition after itself is its own steady state.
 
         Args:
             position_mm, size_mm: The voxel placement.
@@ -339,6 +362,9 @@ class Multiplex:
                 last of them. The course at a time never depends on later ones, so blocks
                 acquired one after the other, each with its own conditions, voxel and TR, follow
                 one course, while each takes noise of its own (`step`). Recorded in the header.
+            prior: The design played in the repetition before the first transient, a Sequence
+                (an earlier block's last), or None for the dummy scans. The head and the voxel
+                are taken where they are now for it.
         """
         try:
             import augmentrum
@@ -423,10 +449,12 @@ class Multiplex:
             places.append(tuple(np.round(turning(angles).T @ (planned - pivot - shift) + pivot,
                                          9)))
         box = None if turn_deg is None or not np.any(turn_deg) else turning(turn_deg)
+        priors = self._priors(schedule, prior)
         clean, echo, voxels = {}, {}, {}
-        for name, place in set(zip(schedule, places)):
-            echo[name, place], clean[name, place], voxels[name, place] = self._rendered(
-                name, place, planned, size_mm, box, seed, truth, npoints, dwell_s)
+        for played in set(zip(schedule, priors, places)):
+            echo[played], clean[played], voxels[played] = self._rendered(
+                played[0], played[1], played[2], planned, size_mm, box, seed, truth, npoints,
+                dwell_s)
         # the task's courses: each course metabolite's response per transient and its change
         # at the plateau rendered on the one truth (its level set for the render and put back:
         # the lines are the same, the weights read the levels), and the BOLD track
@@ -440,11 +468,10 @@ class Multiplex:
                 level = float(truth.conc[name])
                 dict.__setitem__(truth.conc, name, level * (1.0 + effect))
                 try:
-                    for (condition, place), voxel in voxels.items():
+                    for played, voxel in voxels.items():
                         parts = voxel._component_fids(truth, npoints, dwell_s)
                         parts.pop("spurious", None)
-                        course[name, condition, place] = (sum(parts.values())
-                                                          - clean[condition, place])
+                        course[(name, *played)] = sum(parts.values()) - clean[played]
                 finally:
                     dict.__setitem__(truth.conc, name, level)
             bold = paradigm.response(here, float(truth.fmrs.bold_s), float(truth.fmrs.bold_s))
@@ -478,15 +505,16 @@ class Multiplex:
         for k, name in enumerate(schedule):
             modulation = amplitude[k] * np.exp(-np.pi * broaden_hz[k] * grid) * np.exp(
                 1j * (2.0 * np.pi * freq_hz[k] * grid + phase_rad[k]))
-            fid = clean[name, places[k]]
+            played = (name, priors[k], places[k])
+            fid = clean[played]
             if bold is not None:
                 for metabolite, response in responses.items():
-                    fid = fid + response[k] * course[metabolite, name, places[k]]
+                    fid = fid + response[k] * course[(metabolite, *played)]
                 modulation = modulation * (1.0 + bold_rise * bold[k]) * np.exp(
                     np.pi * bold_hz * bold[k] * grid)
             if size[k] > 0.0:
                 # the rendered echo, scaled to this transient's size and turned to its phase
-                fid = fid + echo[name, places[k]] * (size[k] / spur.amplitude) * np.exp(
+                fid = fid + echo[played] * (size[k] / spur.amplitude) * np.exp(
                     1j * np.radians(turn[k] - spur.phase_deg))
             data[0, 0, 0, :, :, k] = np.transpose(
                 sensitivities[:, None] * (fid * modulation)[None, :]

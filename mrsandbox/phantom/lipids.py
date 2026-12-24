@@ -159,15 +159,22 @@ class Skull(LipidSource):
             return None
         b1_scale, offset_hz = voxel.b1_scale(truth), voxel.offset_hz(truth)
         placed = voxel.shift_mm or {}  # a cell of a box: the profiles are the box's
-        # the tilted slabs (each with its filter) leave the axis profiles
-        tilted = [k for k, event in enumerate(sequence.events[:-1])
-                  if isinstance(event, ShapedPulse) and event.gradient_normal is not None
-                  and isinstance(sequence.events[k + 1], CoherenceFilter)]
-        slabs = [sequence.events[k] for k in tilted]
-        if tilted:
-            sequence = Sequence(*(event for k, event in enumerate(sequence.events)
-                                  if k not in tilted and k - 1 not in tilted),
-                                tr_s=sequence.tr_s, cycles=sequence.cycles)
+        # the tilted slabs (each with its filter) leave the axis profiles, the prior's alike
+        def tilted(design):
+            return [k for k, event in enumerate(design.events[:-1])
+                    if isinstance(event, ShapedPulse) and event.gradient_normal is not None
+                    and isinstance(design.events[k + 1], CoherenceFilter)]
+
+        def untilted(design):
+            cut = {k + i for k in tilted(design) for i in (0, 1)}
+            return Sequence(*(event for k, event in enumerate(design.events) if k not in cut),
+                            tr_s=design.tr_s, cycles=design.cycles)
+
+        slabs = [sequence.events[k] for k in tilted(sequence)]
+        prior = sequence.prior
+        if slabs or prior is not None and tilted(prior):
+            sequence = (untilted(sequence) if prior is None
+                        else untilted(sequence).after(untilted(prior)))
         freqs_all, amps_all = [], []
         for system in self.systems(f0_mhz / engine.b0_t):
             system = system.with_relaxation(t1_s=truth.lipids.t1_s, t2_s=truth.lipids.t2_s)

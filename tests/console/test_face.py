@@ -145,6 +145,28 @@ class TestRun:
             assert face.clock_s == pytest.approx(14.0)
         assert np.allclose(tracks[0], tracks[1])
 
+    def test_a_blocks_first_transient_follows_the_last_blocks_design(self):
+        session = Session(ICBM)
+        session.seed, session.protocol.real = 3, False
+        face = ScannerFace(session)
+        face.card.water_suppression, face.card.water_reference = "assumed residual", 0
+        face.card.averages, face.card.npoints = 2, 1024
+        face.start(60.0)
+        face.acquire()
+        last = session.live["prior"]
+        face.card.tr_ms = 1000.0
+        face.acquire()
+        (room,) = [room for room in session.live["rooms"].values()
+                   if any(key[2] is last for key in room._renders)]
+        clean = {key[2] is last: render[1] for key, render in room._renders.items()}
+        # the first repetition at 1 s recovered over the 2 s of the one before it
+        assert np.abs(clean[True]).max() > 1.2 * np.abs(clean[False]).max()
+        # the block after an adjustment starts from dummy scans of its own design
+        face.adjust()
+        face.acquire()
+        (room,) = session.live["rooms"].values()
+        assert all(key[2] is None for key in room._renders)
+
     def test_a_block_that_changes_nothing_plays_the_renders_again_exactly(self):
         data = []
         for fresh in (False, True):
@@ -156,7 +178,9 @@ class TestRun:
             face.start(60.0)
             face.acquire()
             if fresh:
+                # renders anew, after the dummy scans of the design the last block played
                 session.live["rooms"].clear()
+                session.live["prior"] = None
             face.acquire()
             assert len(session.live["rooms"]) == 1
             data.append(np.asarray(session.queue[-1].data[:]))
@@ -178,11 +202,12 @@ class TestRun:
                 face.prepare(longer)
                 assert (face.clock_s, session.live["times"]) == (clock, times)
                 rooms = dict(session.live["rooms"])
+                renders = {held: set(room._renders) for held, room in rooms.items()}
             face.card = longer
             face.acquire()
             if prepared:
                 # the block rendered nothing of its own
                 assert session.live["rooms"] == rooms
-                assert all(len(room._renders) == 1 for room in rooms.values())
+                assert {held: set(room._renders) for held, room in rooms.items()} == renders
             data.append(np.asarray(session.queue[-1].data[:]))
         assert np.array_equal(data[0], data[1])

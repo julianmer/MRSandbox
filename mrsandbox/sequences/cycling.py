@@ -92,7 +92,9 @@ class Cycled(Sequence):
                 names = [name for name in event.free if getattr(event, name) is not None]
                 events[k] = event.bound(tuple(phase if name == "phase_deg" else value
                                               for name, value in zip(names, event.timings())))
-            stepped = Sequence(*events, tr_s=self.tr_s, cycles=self.cycles).run(rho, ctx)
+            stepped = Sequence(*events, tr_s=self.tr_s, cycles=self.cycles)
+            stepped.prior = self.prior
+            stepped = stepped.run(rho, ctx)
             angle = (math.radians(float(self.receiver_deg[step]))
                      * ops.cast(ctx.q, precision.REAL))
             stepped = stepped * ops.exp(nops.complex_from(ops.zeros_like(angle), angle))
@@ -112,4 +114,6 @@ class Cycled(Sequence):
     def bound(self, timings):
         base = super().bound(timings[:-1] if self.jitter_deg is not None else timings)
         jitter = timings[-1][0] if self.jitter_deg is not None else None
-        return Cycled(base, self.table, self.receiver_deg, jitter)
+        cycled = Cycled(base, self.table, self.receiver_deg, jitter)
+        cycled.prior = base.prior
+        return cycled

@@ -271,6 +271,29 @@ class TestRepetition:
         assert Press(0.011, 0.019).timings()[-1] == ()
         assert abs(Press(0.011, 0.019).duration_s - 0.030) < 1e-12
 
+    #***********#
+    #   prior   #
+    #***********#
+    def test_a_design_after_another_reads_out_of_the_others_steady_state(self, engine):
+        # TE 30 at TR 1 s after TE 144 at TR 2 s is the prior's pass, its spoiling and its TR's
+        # recovery, then the design, eager and through the compiled graph; the first transient
+        # at the shorter TR recovered over the longer one
+        system = SpinSystem.from_database("NAA")[0].with_relaxation(t1_s=1.3, t2_s=0.15)
+        prior, design = Press(0.072, 0.072, tr_s=2.0), Press(0.015, 0.015, tr_s=1.0)
+        after = design.after(prior)
+        by_hand = Sequence(*prior.events, CoherenceFilter(0), Delay(2.0 - prior.duration_s),
+                           *design.events)
+        reference = np.asarray(ops.convert_to_numpy(engine.lines(by_hand, system)[1]))
+        eager = np.asarray(ops.convert_to_numpy(engine.lines(after, system)[1]))
+        args = tuple(ops.convert_to_tensor(np.float32(v)) for v in (1.3, 0.15, 1.0, 0.0))
+        compiled = np.asarray(ops.convert_to_numpy(engine.compiled(after, system)(*args)[1]))
+        np.testing.assert_allclose(eager, reference, atol=1e-6 * np.abs(reference).max())
+        np.testing.assert_allclose(compiled, reference, atol=1e-5 * np.abs(reference).max())
+        assert np.abs(eager).sum() > 1.3 * total_amplitude(engine, design, system)
+        # the prior is part of the graph's key, its TR a timing
+        assert after.structure() != design.structure()
+        assert after.structure() == design.after(Press(0.072, 0.072, tr_s=3.0)).structure()
+
     #*************#
     #   spoiler   #
     #*************#
