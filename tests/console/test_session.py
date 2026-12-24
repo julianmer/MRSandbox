@@ -24,6 +24,7 @@ import numpy as np
 import pytest
 from nifti_mrs.nifti_mrs import NIFTI_MRS
 
+from mrsandbox.console.face import ScannerFace
 from mrsandbox.console.session import Session
 
 # the subject every machine has; the console's own default is placed by hand
@@ -208,14 +209,17 @@ class TestSession:
 
         from mrsandbox.console.worker import warm
 
-        # the ideal PRESS warmed into a fresh cache: its exports appear and the family is marked;
-        # a second warm-up finds the marker and builds nothing; the card is left as it was
+        # the ideal PRESS warmed into a fresh cache: its exports appear, among them the run's
+        # designs after each other, and the family is marked; a second warm-up finds the marker
+        # and builds nothing; the card, the queue, the clock and the run are left as they were
         before = jax.config.jax_compilation_cache_dir
         jax.config.update("jax_compilation_cache_dir", str(tmp_path))
         try:
             session = Session(ICBM)
             session.protocol.water_suppression = "assumed residual"
+            session.protocol.sequence, session.protocol.real = "PRESS", False
             card = dataclasses.replace(session.protocol)
+            state = (list(session.queue), session.clock_s, session.live)
             said = []
             built = warm(session, families=(("PRESS", False),), said=said.append)
             assert [b[:2] for b in built] == [("PRESS", False)] and len(said) == 1
@@ -223,6 +227,15 @@ class TestSession:
             assert list((tmp_path / "warm").iterdir())[0].name.startswith("PRESS, ideal, ")
             assert warm(session, families=(("PRESS", False),)) == []
             assert session.protocol == card
+            assert (session.queue, session.clock_s, session.live) == state
+            # a run's reference after the card replays a graph the warm-up stored
+            exports = set((tmp_path / "exports").rglob("*.npz"))
+            face = ScannerFace(session)
+            face.card.averages = 2
+            face.start(60.0)
+            face.acquire()
+            face.acquire()
+            assert set((tmp_path / "exports").rglob("*.npz")) == exports
         finally:
             jax.config.update("jax_compilation_cache_dir", before)
 

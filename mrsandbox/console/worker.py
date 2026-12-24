@@ -69,8 +69,10 @@ def working(nice=0):
 def warm(session, families=FAMILIES, said=lambda text: None):
     """The designs' graphs of `families` built into this machine's cache, the default card's
     family first: each family's card (the session's card otherwise, four transients so an edited
-    scheme has one each, no reference) is played once as a preview and thrown away, so its
-    exports persist (Engine's, beside jax's cache); a family whose graphs this code built here
+    scheme has one each) is played in a run of its water reference, the card and the reference
+    again, so the graphs of each design and of each after the other (a run's first transients,
+    Session.live) persist (Engine's exports, beside jax's cache), and the session's queue, clock
+    and run are left as they were; a family whose graphs this code built here
     before (a marker beside the exports,
     keyed by the engine's code salt) is skipped, so a launch after the first costs nothing.
     `said` hears each family's seconds. Returns [(sequence, played, seconds)] of the families
@@ -84,21 +86,28 @@ def warm(session, families=FAMILIES, said=lambda text: None):
         return []
     marks = pathlib.Path(directory) / "warm"
     card, built = session.protocol, []
+    queue, clock_s, live = list(session.queue), session.clock_s, session.live
     try:
         for sequence, played in families:
             mark = marks / f"{sequence}, {'played' if played else 'ideal'}, {Engine._export_salt()}"
             if mark.exists():
                 continue
             session.protocol = dataclasses.replace(card, sequence=sequence, real=played,
-                                                   averages=4, water_reference=0)
+                                                   averages=4, water_reference=1,
+                                                   water_reference_first=True)
             start = time.perf_counter()
-            session.run(session.plan(queued=False))
+            session.live = {"length_s": 3600.0}
+            exam = session.plan()
+            reference = session.queue[-2]
+            for one in (reference, exam, reference):
+                session.run(one)
             marks.mkdir(parents=True, exist_ok=True)
             mark.touch()
             built.append((sequence, played, time.perf_counter() - start))
             said(f"{sequence}, {'played' if played else 'ideal'}: {built[-1][2]:.0f} s")
     finally:
-        session.protocol = card
+        session.protocol, session.queue[:], session.clock_s, session.live = (card, queue, clock_s,
+                                                                             live)
     return built
 
 
