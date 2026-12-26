@@ -165,6 +165,8 @@ class TestDownfieldInScan:
         def spectrum(**kwargs):
             params = quiet | kwargs.pop("params", Params())
             scan = VirtualScan(brain, *pieces, params=params, **kwargs)
+            # the stated width's draw, the NH lines narrow
+            scan.params = scan.params.select("literature")
             ppm, spec = scan.voxel(position_mm=(10.0, -20.0, 5.0), size_mm=20.0).spectrum(
                 seed=7, npoints=8192)
             return np.asarray(ppm), np.asarray(ops.convert_to_numpy(spec))

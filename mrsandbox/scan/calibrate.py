@@ -65,16 +65,21 @@ def _hold(truth, held):
 
 
 # the twin the readers invert through stands at one stated profile: the leaves the readers read
-# off data are held here, so a reading depends on the physics and the data alone, never on the
-# pooled readings before it
+# off data are held here and a leaf drawn from the pooled rows draws its literature where it has
+# one, so a reading depends on the physics and the data alone, never on the pooled readings
+# before it
 STATED = {"noise.sigma": 0.0, "acquisition.delay_s": 0.0, "acquisition.eddy_transient_rad": 0.0,
           "oov.fraction": 0.0, "water.adjusted_residual": 0.0}
 
 
 def _stated(voxel, seed, held=None):
-    """One drawn subject of `voxel` at the stated profile (STATED), `held` {path: value} the
-    acquisition's own readings on top of it."""
-    return _hold(voxel.sample(seed), {**STATED, **(held or {})})
+    """One drawn subject of `voxel` at the stated profile (STATED, the pooled rows given way to
+    the literature, the operator's own values kept), `held` {path: value} the acquisition's own
+    readings on top of it."""
+    params = voxel.scan.params
+    literature = {path: "literature" for path, leaf in params.sources().items()
+                  if leaf.chosen in ("pooled", "mixed") and leaf.literature is not None}
+    return _hold(params.select(**literature).sample(seed), {**STATED, **(held or {})})
 
 
 #*************#

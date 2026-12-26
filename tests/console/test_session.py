@@ -1346,24 +1346,24 @@ class TestSession:
         # protocol; an override makes the leaf custom
         session = Session(ICBM)
         sources = session.sources()
-        assert (sources["lineshape.gauss_hz"]["chosen"] == "literature"
+        assert (sources["lineshape.gauss_hz"]["chosen"] == "pooled"
                 and set(sources["lineshape.gauss_hz"]["sources"]) == {"literature", "pooled",
                                                                        "mixed"})
         assert (sources["noise.sigma"]["chosen"] == "pooled"
                 and sources["noise.sigma"]["provenance"]["pooled"].startswith("pooled over"))
         assert (sources["lineshape.gauss_hz"]["sources"]["literature"] == ("range", (2.0, 6.0))
                 and sources["lineshape.gauss_hz"]["sources"]["pooled"][0] == "empirical")
-        session.choices["lineshape.gauss_hz"] = "pooled"
+        session.choices["lineshape.gauss_hz"] = "literature"
         leaves = {path: (kind, numbers) for path, kind, numbers, _ in session.leaves()}
-        assert (leaves["lineshape.gauss_hz"][0] == "empirical"
-                and session.sources()["lineshape.gauss_hz"]["chosen"] == "pooled")
-        assert session.twin().params.lineshape.gauss_hz.chosen == "pooled"
+        assert (leaves["lineshape.gauss_hz"][0] == "range"
+                and session.sources()["lineshape.gauss_hz"]["chosen"] == "literature")
+        assert session.twin().params.lineshape.gauss_hz.chosen == "literature"
         session.LIBRARY = tmp_path
         session.save_protocol("chosen")
         fresh = Session(ICBM)
         fresh.LIBRARY = tmp_path
         fresh.load_protocol("chosen")
-        assert fresh.choices == {"lineshape.gauss_hz": "pooled"}
+        assert fresh.choices == {"lineshape.gauss_hz": "literature"}
 
     def test_the_card_promises_and_the_exam_delivers(self, tmp_path):
         session = Session(ICBM)

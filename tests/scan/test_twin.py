@@ -20,8 +20,8 @@ import pytest
 
 from mrsandbox import Brain, Params, Press, Scanner, VirtualScan
 from mrsandbox.phantom.water import Unsuppressed
-from mrsandbox.scan.calibrate import (STATED, MacromoleculeReading, NoiseReading, SpectrumReading,
-                                      _echo_top, _hold)
+from mrsandbox.scan.calibrate import (MacromoleculeReading, NoiseReading, SpectrumReading,
+                                      _echo_top, _stated)
 from mrsandbox.scan.calibrations import TWIN_VERSION, stale
 
 # the twin's numbers per version: the NAA width without broadening and creatine over NAA, the
@@ -71,7 +71,7 @@ class TestTwin:
                                     dwell_s=1.0 / 4000.0, f0_mhz=f0,
                                     header={}).twin(voxel, seeds=2)["peak_over_naa"]
         assert peak == pytest.approx(expected["peak_over_naa"], rel=1e-3)
-        truth, tops = _hold(voxel.sample(0), STATED), []
+        truth, tops = _stated(voxel, 0), []
         for te in (0.030, 0.068, 0.144):
             reference = VirtualScan(brain, scanner, Press(0.011, te - 0.011, tr_s=2.0),
                                     water=Unsuppressed()).voxel(**place)
@@ -99,6 +99,17 @@ class TestTwin:
                                   header={})
         assert reading.twin(other, seeds=2, gauss_hz=0.0) == reading.twin(plain, seeds=2,
                                                                           gauss_hz=0.0)
+        # the width and the macromolecules draw the pooled rows by default; the twin draws their
+        # literature, and the operator's own value as it stands
+        assert plain.scan.params.lineshape.gauss_hz.chosen == "pooled"
+        literature = plain.scan.params.select("literature")
+        for seed in range(3):
+            twin, drawn = _stated(plain, seed), literature.sample(seed)
+            assert (twin.lineshape.gauss_hz == drawn.lineshape.gauss_hz
+                    and twin.mm.level_mm == drawn.mm.level_mm)
+        own = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0),
+                          params=Params(lineshape=dict(gauss_hz=7.0))).voxel(**place)
+        assert float(_stated(own, 0).lineshape.gauss_hz) == 7.0
 
     #***********#
     #   stale   #

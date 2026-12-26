@@ -21,7 +21,7 @@ import pytest
 
 from mrsandbox import Brain, CoilArray, Params, Press, Scanner, ScannerProfile, VirtualScan
 from mrsandbox.scan import cohort as cohorts
-from mrsandbox.scan.calibrate import WaterReading, _raw
+from mrsandbox.scan.calibrate import WaterReading, _raw, _stated
 from mrsandbox.scan.calibrations import calibrations
 from mrsandbox.scan.voxel import CARRIER_PPM, noise_scale
 
@@ -134,7 +134,7 @@ class TestScannerProfile:
             coils=CoilArray.helmet().loaded(own_noise=share).calibrated(PLACE, SIZE))
         voxel = truth.scan(Brain.load("icbm152"), Press(te1_s=0.011, te2_s=0.024, tr_s=2.0),
                            params=CALM | Params(lineshape=dict(gauss_hz=7.0))).voxel(PLACE, SIZE)
-        _, fid = voxel._clean_fid(voxel.sample(0), n, dwell_s)
+        _, fid = voxel._clean_fid(_stated(voxel, 0), n, dwell_s)
         fid = np.asarray(fid) * np.exp(-2j * np.pi * 4.65 * voxel._f0_mhz() * np.arange(n)
                                        * dwell_s)
         rng = np.random.default_rng(1)
@@ -167,7 +167,7 @@ class TestScannerProfile:
         # the macromolecules' level off the 0.9 ppm peak: the raw is the twin's own, so the level
         # it drew, within the reading's noise
         assert not records["mm.level_mm"].failed
-        assert abs(records["mm.level_mm"].value / float(voxel.sample(0).mm.level_mm) - 1.0) < 0.25
+        assert abs(records["mm.level_mm"].value / float(_stated(voxel, 0).mm.level_mm) - 1.0) < 0.25
         # the run's tracks: the scanner's drift and jitters, not the person's breathing or moves
         assert {"run.drift_hz_per_min", "run.phase_jitter_deg"} <= set(records)
         assert not {"run.resp_amp_hz", "run.events_per_min"} & {r.leaf for r in profile.records}

@@ -227,6 +227,9 @@ class TestKernel:
         design = crushed_echo(moment)
         clean = VirtualScan(brain, Scanner.preset("generic_3t"), design, params=QUIET)
         warped = VirtualScan(brain, Scanner.preset("generic_3t"), design, params=QUIET | strong)
+        # the stated width's draw: the rows' draw of this seed counts the clean line one point
+        # lopsided on the 1 Hz grid
+        clean.params, warped.params = (scan.params.select("literature") for scan in (clean, warped))
         ppm, s0 = clean.voxel(**kw).spectrum(seed=7, npoints=4096)
         _, s1 = warped.voxel(**kw).spectrum(seed=7, npoints=4096)
         window = np.abs(ppm - 2.01) < 0.15

@@ -259,8 +259,8 @@ class TestFieldPriors:
         from mrsandbox import Uniform
         from mrsandbox.scan.defaults import default_params
 
-        assert default_params(b0_t=3.0).lineshape.gauss_hz == Uniform(2.0, 6.0)
-        assert default_params(b0_t=7.0).lineshape.gauss_hz == Uniform(
+        assert default_params(b0_t=3.0).lineshape.gauss_hz.literature == Uniform(2.0, 6.0)
+        assert default_params(b0_t=7.0).lineshape.gauss_hz.literature == Uniform(
             2.0 * 7.0 / 3.0, 6.0 * 7.0 / 3.0
         )
 
@@ -280,11 +280,12 @@ class TestFieldPriors:
     #*******************#
     #   three sources   #
     #*******************#
-    def test_the_literature_is_chosen_where_it_exists_and_the_pooled_readings_elsewhere(self):
-        # every leaf a reading serves is Sourced: the literature (de Graaf's creatine, the stated
-        # width) chosen where one is published, the pooled readings where none is (the noise, the
-        # residual, the delay, the transient, the leak: a zero for want of a number is not
-        # literature), each source with its provenance
+    def test_the_published_literature_is_chosen_and_the_pooled_readings_elsewhere(self):
+        # every leaf a reading serves is Sourced: the literature (de Graaf's creatine) chosen
+        # where one is published, the pooled readings where none is (the noise, the residual, the
+        # delay, the transient, the leak: a zero for want of a number is not literature) and
+        # where the literature is a stated range and the rows were read at the scanner's field
+        # (the width, the macromolecules' level and anchor), each source with its provenance
         from mrsandbox import Empirical, Sourced, Uniform
         from mrsandbox.scan.defaults import default_params
 
@@ -309,19 +310,21 @@ class TestFieldPriors:
                                        *transfer, *studied, *read}
         assert {path: leaf.chosen for path, leaf in tree.sources().items()
                 if not path.startswith("run.")} == {
-            "conc.Cr": "literature", "lineshape.gauss_hz": "literature",
+            "conc.Cr": "literature", "lineshape.gauss_hz": "pooled",
             "lineshape.contrast": "literature", "lineshape.csf": "literature",
             "noise.sigma": "pooled",
             "water.adjusted_residual": "pooled", "acquisition.delay_s": "pooled",
             "acquisition.eddy_transient_rad": "pooled", "oov.fraction": "pooled",
             "water.t1_s": "literature", "water.t2_s": "literature",
-            "mm.level_mm": "literature", "mm.kappa": "literature",
+            "mm.level_mm": "pooled", "mm.kappa": "pooled",
             **{path: "literature" for path in transfer},
             **{path: "literature" for path in studied}, **{path: "pooled" for path in read}}
-        # the run: the envelope until read; the head's move has no literature, the rows serve it
-        assert all(leaf.chosen == "literature" for path, leaf in tree.sources().items()
-                   if path.startswith("run.") and path != "run.motion_mm")
-        assert tree.conc.Cr == Uniform(3.0, 5.5) and tree.lineshape.gauss_hz == Uniform(2.0, 6.0)
+        # the run: the envelope until read; the head's move has no literature and the wander's is
+        # a stated range: the rows serve them
+        assert {path: leaf.chosen for path, leaf in tree.sources().items()
+                if path.startswith("run.") and leaf.chosen == "pooled"} == {
+            "run.motion_mm": "pooled", "run.ar_sigma_hz": "pooled"}
+        assert tree.conc.Cr == Uniform(3.0, 5.5) and tree.lineshape.gauss_hz.literature == Uniform(2.0, 6.0)
         assert tree.noise.sigma.literature is None and tree.acquisition.delay_s.literature is None
         # the rows themselves, one subject per draw
         assert (isinstance(tree.acquisition.eddy_transient_rad.pooled, Empirical)
@@ -336,6 +339,10 @@ class TestFieldPriors:
         literature = tree.select("literature")
         assert (literature.noise.sigma == tree.noise.sigma
                 and literature.acquisition.delay_s == tree.acquisition.delay_s)
+        # at 1.5 T no width or macromolecule row was read at the field: the stated ranges stay
+        low = default_params(b0_t=1.5, scanner="siemens_avanto_1p5t")
+        assert all(low._get(path).chosen == "literature"
+                   for path in ("lineshape.gauss_hz", "mm.level_mm", "mm.kappa"))
 
     #********************#
     #   eddy transient   #

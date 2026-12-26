@@ -217,8 +217,9 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
         #     the middle of total creatine, so the background does not move with
         #     the creatine range.
         #   level_mm: the level of the measured shape (MeasuredMM) and of the Gaussian
-        #     components (ParameterizedMM): a stated range, the readings of the package's
-        #     cohorts (the 0.9 ppm peak over NAA through the twin) pooled beside it.
+        #     components (ParameterizedMM): the readings of the package's cohorts (the
+        #     0.9 ppm peak over NAA through the twin) pooled where they serve the scanner,
+        #     a stated range otherwise.
         #   t1, t2: per component, typed from the consensus Appendix S1 3 T human
         #     columns (T2: Landheer 2020, else Hoefemann 2020; T1: Hoefemann 2020,
         #     fit-limit rows excluded; the database.macromolecules CONSENSUS
@@ -272,7 +273,8 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
         #     linewidth in the excellent-to-good grades of Oz et al. 2021 (5 to 10 Hz,
         #     16 to 19 at 7 T) on top of the Lorentzian 1 / (pi T2); susceptibility
         #     broadening scales with the field, so the range scales by B0 / 3 T. The
-        #     width read on the package's cohorts stands beside it as its measured source.
+        #     width read on the package's cohorts is drawn instead where it serves the
+        #     scanner and the voxel's place.
         #   contrast: the grey over white ratio of that width, parted as the levels are by
         #     their contrast (an equal mix plays the draw, pure tissues the ratio): the
         #     reversible water rate R2' per tissue at 3 T, the two studies' extremes
@@ -577,19 +579,24 @@ def _sourced(leaf, served, make, literature=None, cited=None):
     """A Sourced leaf: `literature` its published value (None where none is published: a
     zero for want of a number is not literature) with `cited` as its provenance, the
     pooled source made by `make` from the record that serves the leaf, its provenance the
-    record's dataset and date. The literature is chosen wherever it exists, the pooled one
-    otherwise; a leaf with neither is None."""
+    record's dataset and date. A published literature is chosen wherever it exists; a stated
+    range (`cited` says so) gives way to the rows, the closer to the scan, where they were read
+    at the scanner's field (a pool whose field held, or the scanner's own records); a leaf with
+    neither is None."""
     record = served.get(leaf)
     if literature is None and record is None:
         return None
     both = literature is not None and record is not None
+    measured = record.measured if both and isinstance(record.measured, dict) else {}
+    closer = (both and cited.startswith("a stated range")
+              and ("matched_on" not in measured or "field_t" in measured["matched_on"]))
     provenance = {**({"literature": cited} if literature is not None else {}),
                   **({"pooled": _cited(record)} if record is not None else {}),
                   **({"mixed": f"{cited}; {_cited(record)}: each an equal voice"} if both else {}),
                   **_withheld(leaf)}
     return Sourced(literature=literature, pooled=None if record is None else _spread(record, make),
                    mixed=_mixed((literature,), record, make) if both else None,
-                   chosen="literature" if literature is not None else "pooled",
+                   chosen="pooled" if literature is None or closer else "literature",
                    provenance=provenance)
 
 

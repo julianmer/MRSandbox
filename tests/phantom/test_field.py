@@ -158,6 +158,8 @@ class TestScan:
 
         def naa_height(field_map):
             scan = VirtualScan(brain, *pieces, field=field_map)
+            # the stated width's draw: a map wider than the drawn width takes its place
+            scan.params = scan.params.select("literature")
             ppm, spec = scan.voxel(position_mm=(10, -20, 5), size_mm=20).spectrum(
                 seed=7, npoints=8192)
             ppm, mag = np.asarray(ppm), np.abs(spec)

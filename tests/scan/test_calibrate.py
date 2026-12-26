@@ -22,7 +22,7 @@ from mrsandbox import (Brain, Params, PerTissue, Press, Scanner, Tissues, Unifor
 from mrsandbox.scan.calibrate import (CovarianceReading, DiffusionSeriesReading, GIRFReading,
                                       MacromoleculeReading, MetaboliteSeriesReading, NoiseReading,
                                       RelaxationReading, SpectrumReading, WaterSeriesReading,
-                                      _exponentials)
+                                      _exponentials, _stated)
 from mrsandbox.scan.voxel import noise_scale
 
 
@@ -129,7 +129,7 @@ class TestNoiseReading:
                            Press(te1_s=0.011, te2_s=0.024, tr_s=2.0), params=calm)
         voxel = scan.voxel(position_mm=(0.0, -45.0, 35.0), size_mm=30.0)
         n, dwell_s, sigma = 2048, 1.0 / 2000.0, 5.0
-        _, fid = voxel._clean_fid(voxel.sample(0), n, dwell_s)
+        _, fid = voxel._clean_fid(_stated(voxel, 0), n, dwell_s)
         # a scanner's carrier sits on water; the package's FIDs are referenced to 0 ppm
         fid = np.asarray(fid) * np.exp(-2j * np.pi * 4.65 * voxel._f0_mhz() * np.arange(n)
                                        * dwell_s)
@@ -170,7 +170,7 @@ class TestNoiseReading:
         place, size = (0.0, -45.0, 35.0), 30.0
         voxel = scan.voxel(position_mm=place, size_mm=size)
         n, dwell_s, sigma = 2048, 1.0 / 2000.0, 5.0
-        _, fid = voxel._clean_fid(voxel.sample(0), n, dwell_s)
+        _, fid = voxel._clean_fid(_stated(voxel, 0), n, dwell_s)
         fid = np.asarray(fid) * np.exp(-2j * np.pi * 4.65 * voxel._f0_mhz() * np.arange(n)
                                        * dwell_s)
         per_point = sigma * noise_scale(voxel.volume_ml, 3.0, dwell_s)
@@ -224,7 +224,7 @@ class TestNoiseReading:
                            water=Unsuppressed())
         voxel = scan.voxel(position_mm=(0.0, 0.0, 0.0), size_mm=20.0)
         n, dwell_s, sigma = 2048, 1.0 / 2000.0, 6.0
-        _, fid = voxel._clean_fid(voxel.sample(0), n, dwell_s)
+        _, fid = voxel._clean_fid(_stated(voxel, 0), n, dwell_s)
         # a scanner's carrier sits on the water it sees
         f0 = voxel._f0_mhz()
         fid = np.asarray(fid) * np.exp(-2j * np.pi * (4.65 + 0.0103 * 16.0) * f0 * np.arange(n)
@@ -438,7 +438,7 @@ class TestSpectrumReading:
         n, dwell_s = 2048, 1.0 / 2000.0
 
         def raw(subject):
-            _, fid = subject._clean_fid(subject.sample(0), n, dwell_s)
+            _, fid = subject._clean_fid(_stated(subject, 0), n, dwell_s)
             fid = np.asarray(fid) * np.exp(-2j * np.pi * 4.65 * subject._f0_mhz() * np.arange(n)
                                            * dwell_s)
             rng = np.random.default_rng(4)
@@ -451,7 +451,7 @@ class TestSpectrumReading:
         assert reading.coils == 2 and reading.transients == 16
         assert abs(reading.naa_fwhm_hz / twin["naa_fwhm_hz"] - 1.0) < 0.05
         assert abs(reading.creatine_over_naa / twin["creatine_over_naa"] - 1.0) < 0.03
-        truth = voxel.sample(0)
+        truth = _stated(voxel, 0)
         drawn = float(voxel.resolve(truth.conc.Cr)) + float(voxel.resolve(truth.conc.PCr))
         assert abs(reading.total_creatine_mm(voxel, seeds=1) / drawn - 1.0) < 0.03
         lean = VirtualScan(*pieces, params=calm | Params(
@@ -582,7 +582,7 @@ class TestMacromoleculeReading:
         n, dwell_s = 2048, 1.0 / 2000.0
 
         def raw(voxel):
-            _, fid = voxel._clean_fid(voxel.sample(0), n, dwell_s)
+            _, fid = voxel._clean_fid(_stated(voxel, 0), n, dwell_s)
             fid = np.asarray(fid) * np.exp(-2j * np.pi * 4.65 * voxel._f0_mhz() * np.arange(n)
                                            * dwell_s)
             rng = np.random.default_rng(4)
@@ -599,7 +599,7 @@ class TestMacromoleculeReading:
         # the measured source scales with its level, which the record reads back; a subject at
         # twice the level reads twice
         record = reading.record(voxel, "the twin", seeds=1)
-        drawn = float(voxel.sample(0).mm.level_mm)
+        drawn = float(_stated(voxel, 0).mm.level_mm)
         assert record.leaf == "mm.level_mm" and record.carried_by == "subject" and not record.failed
         assert record.value == pytest.approx(drawn, rel=0.05)
         rich = VirtualScan(*pieces, params=calm | Params(mm=dict(level_mm=2.0 * drawn))).voxel(**kw)
@@ -610,7 +610,7 @@ class TestMacromoleculeReading:
         kappa = MacromoleculeReading.from_arrays(raw(coupled), dwell_s, voxel._f0_mhz()).record(
             coupled, "the twin", seeds=1)
         assert kappa.leaf == "mm.kappa"
-        assert kappa.value == pytest.approx(float(coupled.sample(0).mm.kappa), rel=0.05)
+        assert kappa.value == pytest.approx(float(_stated(coupled, 0).mm.kappa), rel=0.05)
         # a long echo has taken the peak down: refused
         late = VirtualScan(pieces[0], pieces[1], Press(te1_s=0.011, te2_s=0.069, tr_s=2.0),
                            params=calm).voxel(**kw)
@@ -644,7 +644,7 @@ class TestMetaboliteSeriesReading:
                           params=calm | Params(conc={name: 0.0 for name in twin.params.conc}),
                           water=Unsuppressed(), mm=NoMM(), lipids=NoLipids())
         voxels = {te: twin.scans[te].voxel(**kw) for te in series}
-        truth = voxels[0.035].sample(0)
+        truth = _stated(voxels[0.035], 0)
         rng = np.random.default_rng(0)
 
         def raw(fid, sigma):
@@ -660,7 +660,7 @@ class TestMetaboliteSeriesReading:
                 _, fid = twin.scans[te].voxel(**kw)._clean_fid(truth, n, dwell_s)
                 runs[te] = raw(fid, 2e-4 * np.abs(fid).max())
                 ref = np.asarray(water.scans[te].voxel(**kw)._component_fids(
-                    water.params.sample(0), n, dwell_s)["water"])
+                    _stated(water.scans[te].voxel(**kw), 0), n, dwell_s)["water"])
                 refs[te] = raw(ref, 1e-3 * abs(ref[0]))
             return runs, refs
 
@@ -681,7 +681,7 @@ class TestMetaboliteSeriesReading:
         half = PerTissue(gm=0.5 * drawn["NAA"].gm, wm=0.5 * drawn["NAA"].wm)
         shorter = Multiplex(*pieces, params=calm | Params(t2=dict(NAA=half)))
         halved = MetaboliteSeriesReading.from_arrays(
-            *data(shorter, shorter.scans[0.035].voxel(**kw).sample(0)), dwell_s, f0_mhz,
+            *data(shorter, _stated(shorter.scans[0.035].voxel(**kw), 0)), dwell_s, f0_mhz,
             header).t2_s(voxels, seeds=1)
         assert halved["NAA"][:2] == pytest.approx((half.gm.value, half.wm.value), rel=0.1)
         assert halved["Cr"][:2] == pytest.approx(drawn["Cr"][:2], rel=0.1)
@@ -734,7 +734,7 @@ class TestDiffusionSeriesReading:
         kw = dict(position_mm=(0.0, -20.0, 20.0), size_mm=20.0)
         twin = Multiplex(*pieces, params=calm)
         voxels = {b: twin.scans[b].voxel(**kw) for b in series}
-        truth = voxels[0.0].sample(0)
+        truth = _stated(voxels[0.0], 0)
         rng = np.random.default_rng(0)
 
         def data(truth):
@@ -758,7 +758,7 @@ class TestDiffusionSeriesReading:
         for leaf in adc:
             assert adc[leaf].wm == pytest.approx(truth.diffusion.adc[leaf].wm, rel=0.03)
         # a subject whose NAA diffuses half again as fast reads so, the rest of the twin held
-        faster = voxels[0.0].sample(0)
+        faster = _stated(voxels[0.0], 0)
         dict.__setitem__(faster.diffusion.adc, "NAA",
                          Tissues(*(1.5 * value for value in truth.diffusion.adc["NAA"])))
         quick = DiffusionSeriesReading.from_arrays(data(faster), dwell_s, f0_mhz,
