@@ -295,6 +295,36 @@ class TestPooled:
         cohorts.forget()
         assert widths(place="temporal") == [6.0, 10.0] and widths() == [4.0, 5.0, 6.0]
 
+    def test_the_voxels_size_is_a_condition_of_the_shim(self, monkeypatch):
+        def sized(name, width, size_mm, region="temporal"):
+            return Member(name, ScannerProfile(Scanner.preset("siemens_trio_3t"), (
+                record("lineshape.gauss_hz", width), record("noise.sigma", 5.0))),
+                          PLACE, size_mm, region=region)
+        sizes = Cohort("sizes", (sized("A", 8.0, (15.0, 15.0, 15.0)),
+                                 sized("B", 10.0, (25.0, 40.0, 20.0)),
+                                 sized("C", 5.0, (15.0, 15.0, 15.0), region="frontal")))
+        monkeypatch.setattr(cohorts, "package", lambda: (sizes,))
+        cohorts.forget()
+        trio = Scanner.preset("siemens_trio_3t")
+
+        def widths(**asked):
+            return cohorts.pooled("lineshape.gauss_hz", trio, place="temporal",
+                                  **asked).measured["values"]
+        # a volume within a factor of two of the one asked: the small box's row, the large one's
+        assert widths() == [8.0, 10.0]
+        assert widths(voxel_mm=15.0) == [8.0] and widths(voxel_mm=(20.0, 40.0, 25.0)) == [10.0]
+        # a size no row holds gives way, named, before the place does
+        huge = cohorts.pooled("lineshape.gauss_hz", trio, place="temporal", voxel_mm=60.0)
+        assert huge.measured["size_dropped"] and huge.measured["values"] == [8.0, 10.0]
+        assert huge.measured["size_ml"] == 216.0 and not huge.measured["place_dropped"]
+        # the other leaves ask no size; the scan and a member hand theirs to the pool
+        noise = cohorts.pooled("noise.sigma", trio, voxel_mm=15.0)
+        assert noise.measured["subjects"] == 3 and "size_ml" not in noise.measured
+        scan = VirtualScan(Brain.load("icbm152"), trio, Press(te1_s=0.011, te2_s=0.024),
+                           place="temporal", voxel_mm=15.0)
+        assert scan.params.lineshape.gauss_hz.pooled.values == (8.0,)
+        assert sizes.members[1].scan(scan.sequence).voxel_mm == (25.0, 40.0, 20.0)
+
     def test_a_map_row_of_an_unfaithful_method_joins_only_when_asked_or_alone(self, monkeypatch):
         def mapped(name, t1, method, model="Prisma", age_y=30.0):
             row = dataclasses.replace(record("water.t1_s.wm", t1, model=model),

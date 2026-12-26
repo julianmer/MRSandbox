@@ -1256,9 +1256,9 @@ class TestSession:
         assert subjects("noise.sigma") == everyone
 
     def test_the_voxels_region_narrows_the_pooled_shim(self):
-        # the pooled width comes from the rows of the planned voxel's place: a usual place reads
-        # the usual rows, a temporal voxel the temporal ones; a planned exam keeps the place it
-        # was planned at and a phantom has none
+        # the pooled width comes from the rows of the planned voxel's place and size: a usual
+        # place reads the usual rows, a temporal voxel the temporal ones; a planned exam keeps the
+        # place and size it was planned at and a phantom has no place
         session = Session(ICBM)
 
         def pooled():
@@ -1269,6 +1269,9 @@ class TestSession:
         session.position_mm = [50.0, -20.0, -15.0]
         assert session.twin().place == "temporal" and pooled() != usual
         assert session.twin(exam=exam).place == "posterior_cingulate"
+        session.size_mm = [15.0, 15.0, 15.0]
+        assert (session.twin().voxel_mm == (15.0, 15.0, 15.0)
+                and session.twin(exam=exam).voxel_mm == tuple(exam.size_mm))
         session.subject, session.position_mm = "Phantom, SPECTRE sphere", [0.0, 0.0, 0.0]
         assert session.twin().place is None
 

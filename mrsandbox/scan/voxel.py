@@ -1258,7 +1258,8 @@ class Voxel:
              "calibrations": {leaf: c.record(self.scan)
                               for leaf, c in calibrations(
                                   self.scan.scanner, self.scan.records,
-                                  subject=self.scan.subject, place=self.scan.place).items()}},
+                                  subject=self.scan.subject, place=self.scan.place,
+                                  voxel_mm=self.scan.voxel_mm).items()}},
             "MRSandbox: the virtual brain, the transmit map, the receiver, and the voxel "
             "placement.",
         )

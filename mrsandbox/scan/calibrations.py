@@ -411,13 +411,14 @@ CALIBRATIONS = (CREATINE_THREE_DATASETS_3T, *TRANSFER_BACON_2026)
 #******************#
 #   calibrations   #
 #******************#
-def calibrations(scanner=None, records=(), channels=None, subject=None, within=(), place=None):
+def calibrations(scanner=None, records=(), channels=None, subject=None, within=(), place=None,
+                 voxel_mm=None):
     """{leaf: Calibration} for a hardware.Scanner (or a preset name): for every leaf the
     package's cohorts hold readings of, the rows pooled under the scanner's conditions
     (scan.cohort.pooled; `channels` the receive array's count, `subject` the person's
     traits, a healthy adult unless named, `within` the population's cohorts and subjects,
     every row unless named, `place` the region the voxel lies in, the usual place unless
-    named); for the others the typed record that names its
+    named, `voxel_mm` the voxel's edges, any size unless named); for the others the typed record that names its
     preset, else the leaf's fallback, one inverted under an earlier twin withheld (stale).
     `records` are the scanner's own (scan.profile) and outrank all, a failed or stale one
     aside (`serves`)."""
@@ -437,7 +438,7 @@ def calibrations(scanner=None, records=(), channels=None, subject=None, within=(
         hardware = scanner if isinstance(scanner, Scanner) else Scanner.preset(scanner)
         for leaf in cohort.leaves():
             record = cohort.pooled(leaf, hardware, channels, within=within, subject=subject,
-                                   place=place)
+                                   place=place, voxel_mm=voxel_mm)
             if record is not None:
                 chosen[leaf] = record
     chosen.update({record.leaf: record for record in records if serves(record)})

@@ -1994,10 +1994,12 @@ class Session:
         literature and pooled value, each (5th, 50th, 95th percentile), None where the room
         has none."""
         profile, array, member = self.profile(), self.array(), self.member()
+        narrowing = self.narrowing()
         record = calibrations(profile.scanner, profile.records,
                               channels=None if array is None else len(array),
                               subject=(member.traits if member is not None else self.person)
-                              or None, place=self.narrowing()["place"]).get(leaf)
+                              or None, place=narrowing["place"],
+                              voxel_mm=narrowing["voxel_mm"]).get(leaf)
         share = record.measured.get("dataset_share", {}) if record is not None else {}
         points = []
         for cohort in package():
@@ -2531,16 +2533,17 @@ class Session:
         return self.chosen(scan)
 
     def narrowing(self, exam=None):
-        """The person on the table, the population the pooled values come from and the region
+        """The person on the table, the population the pooled values come from, the region
         the voxel lies in (the planned voxel's, or `exam`'s; none for a phantom or an anatomy
-        without regions), as VirtualScan takes them."""
+        without regions) and the voxel's edges, as VirtualScan takes them."""
         member, body = self.member(), self.body()
         box = ((tuple(self.position_mm), tuple(self.size_mm), self.turn) if exam is None
                else (exam.position_mm, exam.size_mm,
                      turning(exam.turn_deg) if any(exam.turn_deg) else None))
         return dict(subject=(member.traits if member is not None else self.person) or None,
                     within=self.population_within(),
-                    place=None if hasattr(body, "contents") else body.region(*box))
+                    place=None if hasattr(body, "contents") else body.region(*box),
+                    voxel_mm=box[1])
 
     def chosen(self, scan):
         """A scan with the operator's source choices on its tree (`choices`: a leaf's literature
