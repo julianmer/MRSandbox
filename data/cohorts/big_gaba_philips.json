@@ -228,18 +228,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.000931,
+      "value": 0.0002362,
       "prior": [
-       -0.0011638,
-       -0.0006983
+       0.0001771,
+       0.0002952
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -931.0,
-       "creatine_phase_deg": -42.7,
-       "intrinsic_phase_deg": 1.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 236.2,
+       "naa_phase_deg": -17.6,
+       "intrinsic_phase_deg": 11.1,
        "twin": 5,
-       "creatine_offset_hz": 131.5
+       "naa_offset_hz": -338.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -281,13 +281,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -954,18 +954,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006875,
+      "value": 0.000186,
       "prior": [
-       -0.0008594,
-       -0.0005157
+       0.0001395,
+       0.0002325
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -687.5,
-       "creatine_phase_deg": -34.5,
-       "intrinsic_phase_deg": -2.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 186.0,
+       "naa_phase_deg": -15.8,
+       "intrinsic_phase_deg": 7.0,
        "twin": 5,
-       "creatine_offset_hz": 130.6
+       "naa_offset_hz": -339.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -1007,13 +1007,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -1680,18 +1680,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008671,
+      "value": 0.0002897,
       "prior": [
-       -0.0010838,
-       -0.0006503
+       0.0002173,
+       0.0003622
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -867.1,
-       "creatine_phase_deg": -41.0,
-       "intrinsic_phase_deg": -0.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 289.7,
+       "naa_phase_deg": -24.7,
+       "intrinsic_phase_deg": 10.5,
        "twin": 5,
-       "creatine_offset_hz": 131.3
+       "naa_offset_hz": -338.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -1733,13 +1733,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -2406,18 +2406,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0011365,
+      "value": 0.000445,
       "prior": [
-       -0.0014206,
-       -0.0008524
+       0.0003338,
+       0.0005563
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1136.5,
-       "creatine_phase_deg": -46.5,
-       "intrinsic_phase_deg": 7.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 445.0,
+       "naa_phase_deg": -23.9,
+       "intrinsic_phase_deg": 30.2,
        "twin": 5,
-       "creatine_offset_hz": 132.1
+       "naa_offset_hz": -337.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -2459,13 +2459,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -3132,18 +3132,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008358,
+      "value": 0.0003593,
       "prior": [
-       -0.0010447,
-       -0.0006268
+       0.0002695,
+       0.0004492
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -835.8,
-       "creatine_phase_deg": -36.8,
-       "intrinsic_phase_deg": 2.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 359.3,
+       "naa_phase_deg": -24.6,
+       "intrinsic_phase_deg": 19.1,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -338.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -3185,13 +3185,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -3858,18 +3858,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.000893,
+      "value": 0.0002868,
       "prior": [
-       -0.0011163,
-       -0.0006698
+       0.0002151,
+       0.0003585
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -893.0,
-       "creatine_phase_deg": -41.4,
-       "intrinsic_phase_deg": 1.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 286.8,
+       "naa_phase_deg": -24.4,
+       "intrinsic_phase_deg": 10.5,
        "twin": 5,
-       "creatine_offset_hz": 131.8
+       "naa_offset_hz": -338.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -3911,13 +3911,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -4584,18 +4584,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007922,
+      "value": 0.0003405,
       "prior": [
-       -0.0009902,
-       -0.0005941
+       0.0002554,
+       0.0004256
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -792.2,
-       "creatine_phase_deg": -36.2,
-       "intrinsic_phase_deg": 1.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 340.5,
+       "naa_phase_deg": -31.5,
+       "intrinsic_phase_deg": 9.8,
        "twin": 5,
-       "creatine_offset_hz": 131.7
+       "naa_offset_hz": -337.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -4637,13 +4637,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -5310,18 +5310,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007952,
+      "value": 0.0002345,
       "prior": [
-       -0.0009941,
-       -0.0005964
+       0.0001758,
+       0.0002931
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -795.2,
-       "creatine_phase_deg": -38.3,
-       "intrinsic_phase_deg": -0.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 234.5,
+       "naa_phase_deg": -19.5,
+       "intrinsic_phase_deg": 9.2,
        "twin": 5,
-       "creatine_offset_hz": 131.4
+       "naa_offset_hz": -339.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -5363,13 +5363,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -6036,18 +6036,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0010998,
+      "value": 0.0003601,
       "prior": [
-       -0.0013747,
-       -0.0008248
+       0.0002701,
+       0.0004502
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1099.8,
-       "creatine_phase_deg": -45.2,
-       "intrinsic_phase_deg": 6.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 360.1,
+       "naa_phase_deg": -14.8,
+       "intrinsic_phase_deg": 29.1,
        "twin": 5,
-       "creatine_offset_hz": 131.7
+       "naa_offset_hz": -338.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -6089,13 +6089,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -6762,18 +6762,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009358,
+      "value": 0.0002636,
       "prior": [
-       -0.0011698,
-       -0.0007019
+       0.0001977,
+       0.0003295
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -935.8,
-       "creatine_phase_deg": -42.6,
-       "intrinsic_phase_deg": 1.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 263.6,
+       "naa_phase_deg": -21.3,
+       "intrinsic_phase_deg": 10.8,
        "twin": 5,
-       "creatine_offset_hz": 131.9
+       "naa_offset_hz": -338.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -6815,13 +6815,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -7488,18 +7488,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008932,
+      "value": 0.0002263,
       "prior": [
-       -0.0011165,
-       -0.0006699
+       0.0001697,
+       0.0002828
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -893.2,
-       "creatine_phase_deg": -40.9,
-       "intrinsic_phase_deg": 1.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 226.3,
+       "naa_phase_deg": -16.8,
+       "intrinsic_phase_deg": 10.8,
        "twin": 5,
-       "creatine_offset_hz": 132.1
+       "naa_offset_hz": -339.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -7541,13 +7541,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -8214,18 +8214,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007355,
+      "value": 0.0001706,
       "prior": [
-       -0.0009194,
-       -0.0005516
+       0.000128,
+       0.0002133
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -735.5,
-       "creatine_phase_deg": -35.8,
-       "intrinsic_phase_deg": -1.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 170.6,
+       "naa_phase_deg": -13.5,
+       "intrinsic_phase_deg": 7.4,
        "twin": 5,
-       "creatine_offset_hz": 131.1
+       "naa_offset_hz": -339.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -8267,13 +8267,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -8940,18 +8940,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004451,
+      "value": -0.0002935,
       "prior": [
-       0.0003338,
-       0.0005563
+       -0.0003669,
+       -0.0002202
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 445.1,
-       "creatine_phase_deg": 20.9,
-       "intrinsic_phase_deg": 0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -293.5,
+       "naa_phase_deg": 39.6,
+       "intrinsic_phase_deg": 3.6,
        "twin": 5,
-       "creatine_offset_hz": 128.5
+       "naa_offset_hz": -340.9
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -8993,13 +8993,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -9668,18 +9668,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003553,
+      "value": -0.0001732,
       "prior": [
-       0.0002665,
-       0.0004442
+       -0.0002166,
+       -0.0001299
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 355.3,
-       "creatine_phase_deg": 17.5,
-       "intrinsic_phase_deg": 1.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -173.2,
+       "naa_phase_deg": 29.0,
+       "intrinsic_phase_deg": 7.7,
        "twin": 5,
-       "creatine_offset_hz": 129.0
+       "naa_offset_hz": -340.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -9721,13 +9721,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -10084,18 +10084,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004215,
+      "value": -0.0002547,
       "prior": [
-       0.0003161,
-       0.0005268
+       -0.0003183,
+       -0.000191
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 421.5,
-       "creatine_phase_deg": 18.1,
-       "intrinsic_phase_deg": -1.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -254.7,
+       "naa_phase_deg": 36.1,
+       "intrinsic_phase_deg": 4.9,
        "twin": 5,
-       "creatine_offset_hz": 128.8
+       "naa_offset_hz": -339.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -10137,13 +10137,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -10810,18 +10810,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004631,
+      "value": -0.0002193,
       "prior": [
-       0.0003473,
-       0.0005789
+       -0.0002742,
+       -0.0001645
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 463.1,
-       "creatine_phase_deg": 20.4,
-       "intrinsic_phase_deg": -1.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -219.3,
+       "naa_phase_deg": 29.3,
+       "intrinsic_phase_deg": 2.6,
        "twin": 5,
-       "creatine_offset_hz": 128.5
+       "naa_offset_hz": -339.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -10863,13 +10863,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -11536,18 +11536,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002773,
+      "value": -0.0001753,
       "prior": [
-       0.000208,
-       0.0003466
+       -0.0002192,
+       -0.0001315
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 277.3,
-       "creatine_phase_deg": 12.6,
-       "intrinsic_phase_deg": -0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -175.3,
+       "naa_phase_deg": 30.2,
+       "intrinsic_phase_deg": 8.9,
        "twin": 5,
-       "creatine_offset_hz": 129.3
+       "naa_offset_hz": -338.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -11589,13 +11589,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -12262,18 +12262,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005362,
+      "value": -0.0003091,
       "prior": [
-       0.0004021,
-       0.0006702
+       -0.0003864,
+       -0.0002319
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 536.2,
-       "creatine_phase_deg": 21.9,
-       "intrinsic_phase_deg": -2.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -309.1,
+       "naa_phase_deg": 40.6,
+       "intrinsic_phase_deg": 2.9,
        "twin": 5,
-       "creatine_offset_hz": 128.2
+       "naa_offset_hz": -339.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -12315,13 +12315,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -12990,18 +12990,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000131,
+      "value": -0.0002688,
       "prior": [
-       9.82e-05,
-       0.0001637
+       -0.000336,
+       -0.0002016
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 131.0,
-       "creatine_phase_deg": 9.6,
-       "intrinsic_phase_deg": 3.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -268.8,
+       "naa_phase_deg": 43.5,
+       "intrinsic_phase_deg": 10.7,
        "twin": 5,
-       "creatine_offset_hz": 129.3
+       "naa_offset_hz": -339.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -13043,13 +13043,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -13406,18 +13406,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005509,
+      "value": -0.0003316,
       "prior": [
-       0.0004132,
-       0.0006886
+       -0.0004146,
+       -0.0002487
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 550.9,
-       "creatine_phase_deg": 21.7,
-       "intrinsic_phase_deg": -3.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -331.6,
+       "naa_phase_deg": 43.0,
+       "intrinsic_phase_deg": 2.5,
        "twin": 5,
-       "creatine_offset_hz": 128.3
+       "naa_offset_hz": -339.6
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -13459,13 +13459,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -14134,18 +14134,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005535,
+      "value": -0.0002411,
       "prior": [
-       0.0004151,
-       0.0006919
+       -0.0003014,
+       -0.0001808
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 553.5,
-       "creatine_phase_deg": 23.9,
-       "intrinsic_phase_deg": -1.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -241.1,
+       "naa_phase_deg": 32.5,
+       "intrinsic_phase_deg": 3.0,
        "twin": 5,
-       "creatine_offset_hz": 128.7
+       "naa_offset_hz": -339.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -14187,13 +14187,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -14550,18 +14550,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003742,
+      "value": -0.000226,
       "prior": [
-       0.0002806,
-       0.0004677
+       -0.0002825,
+       -0.0001695
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 374.2,
-       "creatine_phase_deg": 15.8,
-       "intrinsic_phase_deg": -1.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -226.0,
+       "naa_phase_deg": 33.7,
+       "intrinsic_phase_deg": 6.1,
        "twin": 5,
-       "creatine_offset_hz": 129.0
+       "naa_offset_hz": -338.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -14603,13 +14603,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -15276,18 +15276,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0005301,
+      "value": -0.0002366,
       "prior": [
-       0.0003975,
-       0.0006626
+       -0.0002958,
+       -0.0001775
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 530.1,
-       "creatine_phase_deg": 23.7,
-       "intrinsic_phase_deg": -0.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -236.6,
+       "naa_phase_deg": 33.8,
+       "intrinsic_phase_deg": 4.8,
        "twin": 5,
-       "creatine_offset_hz": 128.5
+       "naa_offset_hz": -340.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -15329,13 +15329,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -16002,18 +16002,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0006017,
+      "value": -0.0002479,
       "prior": [
-       0.0004513,
-       0.0007522
+       -0.0003098,
+       -0.0001859
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 601.7,
-       "creatine_phase_deg": 24.8,
-       "intrinsic_phase_deg": -3.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -247.9,
+       "naa_phase_deg": 31.6,
+       "intrinsic_phase_deg": 1.4,
        "twin": 5,
-       "creatine_offset_hz": 128.2
+       "naa_offset_hz": -338.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -16055,13 +16055,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -16728,18 +16728,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009652,
+      "value": 0.0003193,
       "prior": [
-       -0.0012065,
-       -0.0007239
+       0.0002395,
+       0.0003991
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -965.2,
-       "creatine_phase_deg": -42.2,
-       "intrinsic_phase_deg": 3.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 319.3,
+       "naa_phase_deg": -14.7,
+       "intrinsic_phase_deg": 24.1,
        "twin": 5,
-       "creatine_offset_hz": 131.4
+       "naa_offset_hz": -337.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -16781,13 +16781,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -17454,18 +17454,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008876,
+      "value": 0.0001735,
       "prior": [
-       -0.0011095,
-       -0.0006657
+       0.0001302,
+       0.0002169
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -887.6,
-       "creatine_phase_deg": -42.9,
-       "intrinsic_phase_deg": -0.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 173.5,
+       "naa_phase_deg": -12.0,
+       "intrinsic_phase_deg": 9.1,
        "twin": 5,
-       "creatine_offset_hz": 131.4
+       "naa_offset_hz": -337.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -17507,13 +17507,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -18180,18 +18180,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009373,
+      "value": 0.0001991,
       "prior": [
-       -0.0011717,
-       -0.000703
+       0.0001493,
+       0.0002488
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -937.3,
-       "creatine_phase_deg": -44.4,
-       "intrinsic_phase_deg": 0.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 199.1,
+       "naa_phase_deg": -14.7,
+       "intrinsic_phase_deg": 9.4,
        "twin": 5,
-       "creatine_offset_hz": 131.6
+       "naa_offset_hz": -337.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -18233,13 +18233,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -18906,18 +18906,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008454,
+      "value": 0.0001366,
       "prior": [
-       -0.0010568,
-       -0.0006341
+       0.0001025,
+       0.0001708
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -845.4,
-       "creatine_phase_deg": -41.2,
-       "intrinsic_phase_deg": -1.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 136.6,
+       "naa_phase_deg": -7.4,
+       "intrinsic_phase_deg": 9.3,
        "twin": 5,
-       "creatine_offset_hz": 131.4
+       "naa_offset_hz": -339.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -18959,13 +18959,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -19632,18 +19632,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008343,
+      "value": 0.0001987,
       "prior": [
-       -0.0010429,
-       -0.0006257
+       0.000149,
+       0.0002484
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -834.3,
-       "creatine_phase_deg": -37.6,
-       "intrinsic_phase_deg": 1.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 198.7,
+       "naa_phase_deg": -7.2,
+       "intrinsic_phase_deg": 17.0,
        "twin": 5,
-       "creatine_offset_hz": 130.9
+       "naa_offset_hz": -338.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -19685,13 +19685,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -20358,18 +20358,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009164,
+      "value": 0.0002538,
       "prior": [
-       -0.0011455,
-       -0.0006873
+       0.0001904,
+       0.0003173
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -916.4,
-       "creatine_phase_deg": -41.2,
-       "intrinsic_phase_deg": 2.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 253.8,
+       "naa_phase_deg": -12.2,
+       "intrinsic_phase_deg": 18.7,
        "twin": 5,
-       "creatine_offset_hz": 131.5
+       "naa_offset_hz": -337.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -20411,13 +20411,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -21084,18 +21084,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007343,
+      "value": 0.0001211,
       "prior": [
-       -0.0009179,
-       -0.0005508
+       9.08e-05,
+       0.0001514
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -734.3,
-       "creatine_phase_deg": -38.3,
-       "intrinsic_phase_deg": -3.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 121.1,
+       "naa_phase_deg": -7.4,
+       "intrinsic_phase_deg": 7.3,
        "twin": 5,
-       "creatine_offset_hz": 131.1
+       "naa_offset_hz": -338.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -21137,13 +21137,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -21810,18 +21810,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007535,
+      "value": 0.0001359,
       "prior": [
-       -0.0009419,
-       -0.0005651
+       0.0001019,
+       0.0001699
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -753.5,
-       "creatine_phase_deg": -37.4,
-       "intrinsic_phase_deg": -1.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 135.9,
+       "naa_phase_deg": -8.9,
+       "intrinsic_phase_deg": 7.7,
        "twin": 5,
-       "creatine_offset_hz": 130.9
+       "naa_offset_hz": -338.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -21863,13 +21863,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -22536,18 +22536,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009283,
+      "value": 0.0001658,
       "prior": [
-       -0.0011604,
-       -0.0006962
+       0.0001243,
+       0.0002072
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -928.3,
-       "creatine_phase_deg": -44.5,
-       "intrinsic_phase_deg": -0.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 165.8,
+       "naa_phase_deg": -10.9,
+       "intrinsic_phase_deg": 9.3,
        "twin": 5,
-       "creatine_offset_hz": 131.3
+       "naa_offset_hz": -338.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -22589,13 +22589,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -23262,18 +23262,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007273,
+      "value": 0.0001317,
       "prior": [
-       -0.0009092,
-       -0.0005455
+       9.88e-05,
+       0.0001647
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -727.3,
-       "creatine_phase_deg": -37.4,
-       "intrinsic_phase_deg": -3.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 131.7,
+       "naa_phase_deg": -8.6,
+       "intrinsic_phase_deg": 7.4,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -338.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -23315,13 +23315,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -23988,18 +23988,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009386,
+      "value": 0.0001988,
       "prior": [
-       -0.0011732,
-       -0.0007039
+       0.0001491,
+       0.0002485
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -938.6,
-       "creatine_phase_deg": -44.5,
-       "intrinsic_phase_deg": -0.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 198.8,
+       "naa_phase_deg": -14.4,
+       "intrinsic_phase_deg": 9.8,
        "twin": 5,
-       "creatine_offset_hz": 131.2
+       "naa_offset_hz": -337.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -24041,13 +24041,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -24714,18 +24714,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0011753,
+      "value": 0.0002782,
       "prior": [
-       -0.0014691,
-       -0.0008814
+       0.0002086,
+       0.0003477
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1175.3,
-       "creatine_phase_deg": -49.8,
-       "intrinsic_phase_deg": 6.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 278.2,
+       "naa_phase_deg": -9.9,
+       "intrinsic_phase_deg": 24.0,
        "twin": 5,
-       "creatine_offset_hz": 132.0
+       "naa_offset_hz": -338.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -24767,13 +24767,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -25440,18 +25440,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009251,
+      "value": 0.0001863,
       "prior": [
-       -0.0011563,
-       -0.0006938
+       0.0001398,
+       0.0002329
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -925.1,
-       "creatine_phase_deg": -42.7,
-       "intrinsic_phase_deg": 0.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 186.3,
+       "naa_phase_deg": -11.8,
+       "intrinsic_phase_deg": 11.0,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -340.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -25493,13 +25493,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -26166,18 +26166,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008385,
+      "value": 0.0002125,
       "prior": [
-       -0.0010481,
-       -0.0006288
+       0.0001594,
+       0.0002656
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -838.5,
-       "creatine_phase_deg": -39.9,
-       "intrinsic_phase_deg": -0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 212.5,
+       "naa_phase_deg": -16.2,
+       "intrinsic_phase_deg": 9.6,
        "twin": 5,
-       "creatine_offset_hz": 131.1
+       "naa_offset_hz": -337.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -26219,13 +26219,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -26892,18 +26892,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009938,
+      "value": 0.0002873,
       "prior": [
-       -0.0012422,
-       -0.0007453
+       0.0002155,
+       0.0003592
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -993.8,
-       "creatine_phase_deg": -42.4,
-       "intrinsic_phase_deg": 4.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 287.3,
+       "naa_phase_deg": -11.6,
+       "intrinsic_phase_deg": 23.2,
        "twin": 5,
-       "creatine_offset_hz": 131.4
+       "naa_offset_hz": -336.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -26945,13 +26945,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -27618,18 +27618,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007303,
+      "value": 0.0002417,
       "prior": [
-       -0.0009129,
-       -0.0005477
+       0.0001813,
+       0.0003021
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -730.3,
-       "creatine_phase_deg": -36.7,
-       "intrinsic_phase_deg": -2.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 241.7,
+       "naa_phase_deg": -21.0,
+       "intrinsic_phase_deg": 8.3,
        "twin": 5,
-       "creatine_offset_hz": 130.8
+       "naa_offset_hz": -336.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -27671,13 +27671,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -28344,18 +28344,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0010593,
+      "value": 0.0001684,
       "prior": [
-       -0.0013241,
-       -0.0007945
+       0.0001263,
+       0.0002104
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1059.3,
-       "creatine_phase_deg": -47.3,
-       "intrinsic_phase_deg": 2.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 168.4,
+       "naa_phase_deg": -6.6,
+       "intrinsic_phase_deg": 13.8,
        "twin": 5,
-       "creatine_offset_hz": 131.4
+       "naa_offset_hz": -337.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -28397,13 +28397,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -29070,18 +29070,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007728,
+      "value": 0.000177,
       "prior": [
-       -0.0009659,
-       -0.0005796
+       0.0001327,
+       0.0002212
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -772.8,
-       "creatine_phase_deg": -38.3,
-       "intrinsic_phase_deg": -1.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 177.0,
+       "naa_phase_deg": -13.5,
+       "intrinsic_phase_deg": 8.1,
        "twin": 5,
-       "creatine_offset_hz": 130.7
+       "naa_offset_hz": -338.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -29123,13 +29123,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -29796,18 +29796,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008905,
+      "value": 0.0001715,
       "prior": [
-       -0.0011131,
-       -0.0006679
+       0.0001286,
+       0.0002143
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -890.5,
-       "creatine_phase_deg": -43.6,
-       "intrinsic_phase_deg": -1.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 171.5,
+       "naa_phase_deg": -13.2,
+       "intrinsic_phase_deg": 7.6,
        "twin": 5,
-       "creatine_offset_hz": 130.8
+       "naa_offset_hz": -337.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -29849,13 +29849,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -30522,18 +30522,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0011587,
+      "value": 0.0003284,
       "prior": [
-       -0.0014483,
-       -0.000869
+       0.0002463,
+       0.0004105
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1158.7,
-       "creatine_phase_deg": -48.7,
-       "intrinsic_phase_deg": 6.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 328.4,
+       "naa_phase_deg": -9.4,
+       "intrinsic_phase_deg": 30.5,
        "twin": 5,
-       "creatine_offset_hz": 131.2
+       "naa_offset_hz": -337.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -30575,13 +30575,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -31248,18 +31248,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007089,
+      "value": 0.0002159,
       "prior": [
-       -0.0008862,
-       -0.0005317
+       0.0001619,
+       0.0002698
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -708.9,
-       "creatine_phase_deg": -33.0,
-       "intrinsic_phase_deg": 0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 215.9,
+       "naa_phase_deg": -13.4,
+       "intrinsic_phase_deg": 12.7,
        "twin": 5,
-       "creatine_offset_hz": 130.6
+       "naa_offset_hz": -337.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -31301,13 +31301,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -31974,18 +31974,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009023,
+      "value": 0.0001896,
       "prior": [
-       -0.0011279,
-       -0.0006767
+       0.0001422,
+       0.000237
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -902.3,
-       "creatine_phase_deg": -44.0,
-       "intrinsic_phase_deg": -1.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 189.6,
+       "naa_phase_deg": -12.3,
+       "intrinsic_phase_deg": 10.7,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -337.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -32027,13 +32027,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -32700,18 +32700,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008543,
+      "value": 0.0001549,
       "prior": [
-       -0.0010679,
-       -0.0006407
+       0.0001161,
+       0.0001936
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -854.3,
-       "creatine_phase_deg": -40.4,
-       "intrinsic_phase_deg": -0.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 154.9,
+       "naa_phase_deg": -9.6,
+       "intrinsic_phase_deg": 9.3,
        "twin": 5,
-       "creatine_offset_hz": 130.7
+       "naa_offset_hz": -338.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -32753,13 +32753,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -33426,18 +33426,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006876,
+      "value": 0.0001835,
       "prior": [
-       -0.0008595,
-       -0.0005157
+       0.0001376,
+       0.0002293
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -687.6,
-       "creatine_phase_deg": -35.0,
-       "intrinsic_phase_deg": -2.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 183.5,
+       "naa_phase_deg": -14.6,
+       "intrinsic_phase_deg": 7.7,
        "twin": 5,
-       "creatine_offset_hz": 130.6
+       "naa_offset_hz": -338.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -33479,13 +33479,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -34152,18 +34152,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006658,
+      "value": 0.0001397,
       "prior": [
-       -0.0008323,
-       -0.0004994
+       0.0001048,
+       0.0001746
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -665.8,
-       "creatine_phase_deg": -34.1,
-       "intrinsic_phase_deg": -2.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 139.7,
+       "naa_phase_deg": -10.2,
+       "intrinsic_phase_deg": 6.8,
        "twin": 5,
-       "creatine_offset_hz": 130.4
+       "naa_offset_hz": -337.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -34205,13 +34205,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -34878,18 +34878,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007067,
+      "value": 0.0002335,
       "prior": [
-       -0.0008833,
-       -0.00053
+       0.0001751,
+       0.0002918
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -706.7,
-       "creatine_phase_deg": -34.8,
-       "intrinsic_phase_deg": -1.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 233.5,
+       "naa_phase_deg": -19.1,
+       "intrinsic_phase_deg": 9.3,
        "twin": 5,
-       "creatine_offset_hz": 130.8
+       "naa_offset_hz": -336.9
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -34931,13 +34931,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -35604,18 +35604,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0010377,
+      "value": 0.0002898,
       "prior": [
-       -0.0012971,
-       -0.0007783
+       0.0002173,
+       0.0003622
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1037.7,
-       "creatine_phase_deg": -42.5,
-       "intrinsic_phase_deg": 6.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 289.8,
+       "naa_phase_deg": -11.2,
+       "intrinsic_phase_deg": 24.0,
        "twin": 5,
-       "creatine_offset_hz": 130.7
+       "naa_offset_hz": -337.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -35657,13 +35657,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -36330,18 +36330,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0005707,
+      "value": 8.61e-05,
       "prior": [
-       -0.0007134,
-       -0.000428
+       6.46e-05,
+       0.0001076
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -570.7,
-       "creatine_phase_deg": -29.8,
-       "intrinsic_phase_deg": -3.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 86.1,
+       "naa_phase_deg": -3.0,
+       "intrinsic_phase_deg": 7.5,
        "twin": 5,
-       "creatine_offset_hz": 130.6
+       "naa_offset_hz": -338.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -36383,13 +36383,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -37056,18 +37056,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008502,
+      "value": 0.0002258,
       "prior": [
-       -0.0010627,
-       -0.0006376
+       0.0001694,
+       0.0002823
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -850.2,
-       "creatine_phase_deg": -40.2,
-       "intrinsic_phase_deg": 0.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 225.8,
+       "naa_phase_deg": -16.9,
+       "intrinsic_phase_deg": 10.5,
        "twin": 5,
-       "creatine_offset_hz": 131.3
+       "naa_offset_hz": -336.9
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -37109,13 +37109,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -37782,18 +37782,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0005777,
+      "value": 0.0001427,
       "prior": [
-       -0.0007222,
-       -0.0004333
+       0.000107,
+       0.0001784
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -577.7,
-       "creatine_phase_deg": -30.1,
-       "intrinsic_phase_deg": -2.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 142.7,
+       "naa_phase_deg": -10.0,
+       "intrinsic_phase_deg": 7.4,
        "twin": 5,
-       "creatine_offset_hz": 130.4
+       "naa_offset_hz": -338.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -37835,13 +37835,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -38508,18 +38508,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008211,
+      "value": 0.0001813,
       "prior": [
-       -0.0010264,
-       -0.0006158
+       0.000136,
+       0.0002266
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -821.1,
-       "creatine_phase_deg": -39.2,
-       "intrinsic_phase_deg": -0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 181.3,
+       "naa_phase_deg": -12.7,
+       "intrinsic_phase_deg": 9.3,
        "twin": 5,
-       "creatine_offset_hz": 130.7
+       "naa_offset_hz": -338.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -38561,13 +38561,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -39234,18 +39234,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006346,
+      "value": 0.0001731,
       "prior": [
-       -0.0007932,
-       -0.0004759
+       0.0001298,
+       0.0002164
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -634.6,
-       "creatine_phase_deg": -31.8,
-       "intrinsic_phase_deg": -2.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 173.1,
+       "naa_phase_deg": -13.4,
+       "intrinsic_phase_deg": 7.7,
        "twin": 5,
-       "creatine_offset_hz": 130.3
+       "naa_offset_hz": -338.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -39287,13 +39287,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -39960,18 +39960,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003853,
+      "value": -0.0002598,
       "prior": [
-       0.0002889,
-       0.0004816
+       -0.0003247,
+       -0.0001948
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 385.3,
-       "creatine_phase_deg": 17.9,
-       "intrinsic_phase_deg": -0.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -259.8,
+       "naa_phase_deg": 36.1,
+       "intrinsic_phase_deg": 4.2,
        "twin": 5,
-       "creatine_offset_hz": 129.9
+       "naa_offset_hz": -340.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -40013,13 +40013,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -40686,18 +40686,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 7.73e-05,
+      "value": -0.0001601,
       "prior": [
-       5.8e-05,
-       9.66e-05
+       -0.0002002,
+       -0.0001201
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 77.3,
-       "creatine_phase_deg": 7.4,
-       "intrinsic_phase_deg": 3.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -160.1,
+       "naa_phase_deg": 28.4,
+       "intrinsic_phase_deg": 8.8,
        "twin": 5,
-       "creatine_offset_hz": 131.8
+       "naa_offset_hz": -340.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -40739,13 +40739,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -41412,18 +41412,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0008242,
+      "value": -0.0002765,
       "prior": [
-       0.0006182,
-       0.0010303
+       -0.0003456,
+       -0.0002074
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 824.2,
-       "creatine_phase_deg": 30.8,
-       "intrinsic_phase_deg": -7.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -276.5,
+       "naa_phase_deg": 29.1,
+       "intrinsic_phase_deg": -4.7,
        "twin": 5,
-       "creatine_offset_hz": 128.7
+       "naa_offset_hz": -339.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -41465,13 +41465,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -42138,18 +42138,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0006478,
+      "value": -0.0003189,
       "prior": [
-       0.0004859,
-       0.0008098
+       -0.0003986,
+       -0.0002392
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 647.8,
-       "creatine_phase_deg": 24.9,
-       "intrinsic_phase_deg": -5.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -318.9,
+       "naa_phase_deg": 35.7,
+       "intrinsic_phase_deg": -3.5,
        "twin": 5,
-       "creatine_offset_hz": 128.8
+       "naa_offset_hz": -341.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -42191,13 +42191,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -42864,18 +42864,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003586,
+      "value": -0.0002174,
       "prior": [
-       0.0002689,
-       0.0004482
+       -0.0002717,
+       -0.000163
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 358.6,
-       "creatine_phase_deg": 16.4,
-       "intrinsic_phase_deg": -0.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -217.4,
+       "naa_phase_deg": 28.0,
+       "intrinsic_phase_deg": 1.5,
        "twin": 5,
-       "creatine_offset_hz": 130.2
+       "naa_offset_hz": -338.6
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -42917,13 +42917,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -43590,18 +43590,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002419,
+      "value": -0.0002327,
       "prior": [
-       0.0001814,
-       0.0003023
+       -0.0002909,
+       -0.0001746
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 241.9,
-       "creatine_phase_deg": 12.7,
-       "intrinsic_phase_deg": 1.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -232.7,
+       "naa_phase_deg": 35.1,
+       "intrinsic_phase_deg": 6.6,
        "twin": 5,
-       "creatine_offset_hz": 130.3
+       "naa_offset_hz": -340.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -43643,13 +43643,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -44316,18 +44316,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003155,
+      "value": -0.0003078,
       "prior": [
-       0.0002366,
-       0.0003943
+       -0.0003848,
+       -0.0002309
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 315.5,
-       "creatine_phase_deg": 14.8,
-       "intrinsic_phase_deg": 0.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -307.8,
+       "naa_phase_deg": 40.5,
+       "intrinsic_phase_deg": 2.7,
        "twin": 5,
-       "creatine_offset_hz": 130.2
+       "naa_offset_hz": -341.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -44369,13 +44369,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -45042,18 +45042,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002811,
+      "value": -0.0003055,
       "prior": [
-       0.0002109,
-       0.0003514
+       -0.0003818,
+       -0.0002291
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 281.1,
-       "creatine_phase_deg": 13.0,
-       "intrinsic_phase_deg": -0.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -305.5,
+       "naa_phase_deg": 41.2,
+       "intrinsic_phase_deg": 3.6,
        "twin": 5,
-       "creatine_offset_hz": 130.6
+       "naa_offset_hz": -341.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -45095,13 +45095,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -45768,18 +45768,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003295,
+      "value": -0.0002898,
       "prior": [
-       0.0002471,
-       0.0004118
+       -0.0003622,
+       -0.0002173
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 329.5,
-       "creatine_phase_deg": 14.9,
-       "intrinsic_phase_deg": -0.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -289.8,
+       "naa_phase_deg": 38.1,
+       "intrinsic_phase_deg": 2.4,
        "twin": 5,
-       "creatine_offset_hz": 130.1
+       "naa_offset_hz": -341.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -45821,13 +45821,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -46494,18 +46494,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004175,
+      "value": -0.0002341,
       "prior": [
-       0.0003132,
-       0.0005219
+       -0.0002926,
+       -0.0001756
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 417.5,
-       "creatine_phase_deg": 18.1,
-       "intrinsic_phase_deg": -1.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -234.1,
+       "naa_phase_deg": 29.6,
+       "intrinsic_phase_deg": 1.0,
        "twin": 5,
-       "creatine_offset_hz": 129.8
+       "naa_offset_hz": -339.9
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -46547,13 +46547,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -47220,18 +47220,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002005,
+      "value": -0.0002297,
       "prior": [
-       0.0001504,
-       0.0002506
+       -0.0002871,
+       -0.0001723
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 200.5,
-       "creatine_phase_deg": 10.4,
-       "intrinsic_phase_deg": 0.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -229.7,
+       "naa_phase_deg": 33.2,
+       "intrinsic_phase_deg": 5.1,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -340.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -47273,13 +47273,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -47946,18 +47946,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003602,
+      "value": -0.0002142,
       "prior": [
-       0.0002701,
-       0.0004502
+       -0.0002677,
+       -0.0001606
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 360.2,
-       "creatine_phase_deg": 16.3,
-       "intrinsic_phase_deg": -0.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -214.2,
+       "naa_phase_deg": 30.0,
+       "intrinsic_phase_deg": 3.7,
        "twin": 5,
-       "creatine_offset_hz": 130.2
+       "naa_offset_hz": -341.1
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -47999,13 +47999,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -48672,18 +48672,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007365,
+      "value": 0.0001312,
       "prior": [
-       -0.0009206,
-       -0.0005523
+       9.84e-05,
+       0.000164
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -736.5,
-       "creatine_phase_deg": -37.0,
-       "intrinsic_phase_deg": -2.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 131.2,
+       "naa_phase_deg": -8.3,
+       "intrinsic_phase_deg": 7.6,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -338.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -48725,13 +48725,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -49398,18 +49398,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007298,
+      "value": 9.42e-05,
       "prior": [
-       -0.0009122,
-       -0.0005473
+       7.07e-05,
+       0.0001178
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -729.8,
-       "creatine_phase_deg": -37.3,
-       "intrinsic_phase_deg": -2.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 94.2,
+       "naa_phase_deg": -4.0,
+       "intrinsic_phase_deg": 7.5,
        "twin": 5,
-       "creatine_offset_hz": 130.9
+       "naa_offset_hz": -338.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -49451,13 +49451,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -50124,18 +50124,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006797,
+      "value": 9.85e-05,
       "prior": [
-       -0.0008496,
-       -0.0005098
+       7.38e-05,
+       0.0001231
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -679.7,
-       "creatine_phase_deg": -35.0,
-       "intrinsic_phase_deg": -2.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 98.5,
+       "naa_phase_deg": -4.7,
+       "intrinsic_phase_deg": 7.4,
        "twin": 5,
-       "creatine_offset_hz": 131.0
+       "naa_offset_hz": -339.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -50177,13 +50177,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -50850,18 +50850,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007382,
+      "value": 0.0001413,
       "prior": [
-       -0.0009227,
-       -0.0005536
+       0.000106,
+       0.0001767
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -738.2,
-       "creatine_phase_deg": -36.4,
-       "intrinsic_phase_deg": -1.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 141.3,
+       "naa_phase_deg": -8.4,
+       "intrinsic_phase_deg": 8.9,
        "twin": 5,
-       "creatine_offset_hz": 131.3
+       "naa_offset_hz": -338.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -50903,13 +50903,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -51576,18 +51576,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006911,
+      "value": 0.0001555,
       "prior": [
-       -0.0008639,
-       -0.0005183
+       0.0001166,
+       0.0001943
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -691.1,
-       "creatine_phase_deg": -34.7,
-       "intrinsic_phase_deg": -2.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 155.5,
+       "naa_phase_deg": -11.1,
+       "intrinsic_phase_deg": 7.8,
        "twin": 5,
-       "creatine_offset_hz": 131.2
+       "naa_offset_hz": -337.6
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -51629,13 +51629,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -52302,18 +52302,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0009872,
+      "value": 0.0001398,
       "prior": [
-       -0.001234,
-       -0.0007404
+       0.0001049,
+       0.0001748
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -987.2,
-       "creatine_phase_deg": -45.8,
-       "intrinsic_phase_deg": 1.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 139.8,
+       "naa_phase_deg": -6.1,
+       "intrinsic_phase_deg": 10.9,
        "twin": 5,
-       "creatine_offset_hz": 131.8
+       "naa_offset_hz": -336.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -52355,13 +52355,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -53028,18 +53028,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007326,
+      "value": 0.0001034,
       "prior": [
-       -0.0009158,
-       -0.0005495
+       7.76e-05,
+       0.0001293
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -732.6,
-       "creatine_phase_deg": -36.6,
-       "intrinsic_phase_deg": -2.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 103.4,
+       "naa_phase_deg": -5.0,
+       "intrinsic_phase_deg": 7.6,
        "twin": 5,
-       "creatine_offset_hz": 130.8
+       "naa_offset_hz": -337.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -53081,13 +53081,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -53754,18 +53754,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007972,
+      "value": 0.0001803,
       "prior": [
-       -0.0009965,
-       -0.0005979
+       0.0001352,
+       0.0002254
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -797.2,
-       "creatine_phase_deg": -37.3,
-       "intrinsic_phase_deg": 0.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 180.3,
+       "naa_phase_deg": -12.3,
+       "intrinsic_phase_deg": 9.5,
        "twin": 5,
-       "creatine_offset_hz": 131.3
+       "naa_offset_hz": -335.9
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -53807,13 +53807,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -54480,18 +54480,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007156,
+      "value": 0.0001259,
       "prior": [
-       -0.0008945,
-       -0.0005367
+       9.44e-05,
+       0.0001574
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -715.6,
-       "creatine_phase_deg": -35.8,
-       "intrinsic_phase_deg": -2.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 125.9,
+       "naa_phase_deg": -7.7,
+       "intrinsic_phase_deg": 7.7,
        "twin": 5,
-       "creatine_offset_hz": 131.1
+       "naa_offset_hz": -339.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -54533,13 +54533,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -55206,18 +55206,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0006241,
+      "value": 5.17e-05,
       "prior": [
-       -0.0007801,
-       -0.0004681
+       3.88e-05,
+       6.46e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -624.1,
-       "creatine_phase_deg": -33.5,
-       "intrinsic_phase_deg": -4.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 51.7,
+       "naa_phase_deg": -0.0,
+       "intrinsic_phase_deg": 6.3,
        "twin": 5,
-       "creatine_offset_hz": 130.9
+       "naa_offset_hz": -338.8
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -55259,13 +55259,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -55932,18 +55932,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0007452,
+      "value": 0.0001178,
       "prior": [
-       -0.0009315,
-       -0.0005589
+       8.84e-05,
+       0.0001473
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -745.2,
-       "creatine_phase_deg": -37.4,
-       "intrinsic_phase_deg": -2.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 117.8,
+       "naa_phase_deg": -5.0,
+       "intrinsic_phase_deg": 9.3,
        "twin": 5,
-       "creatine_offset_hz": 131.1
+       "naa_offset_hz": -339.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -55985,13 +55985,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -56658,18 +56658,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0008654,
+      "value": 0.0001235,
       "prior": [
-       -0.0010818,
-       -0.0006491
+       9.26e-05,
+       0.0001544
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -865.4,
-       "creatine_phase_deg": -40.8,
-       "intrinsic_phase_deg": 0.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 123.5,
+       "naa_phase_deg": -5.4,
+       "intrinsic_phase_deg": 9.6,
        "twin": 5,
-       "creatine_offset_hz": 131.5
+       "naa_offset_hz": -338.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -56711,13 +56711,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -57384,18 +57384,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003212,
+      "value": -0.0002298,
       "prior": [
-       0.0002409,
-       0.0004015
+       -0.0002872,
+       -0.0001723
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 321.2,
-       "creatine_phase_deg": 15.4,
-       "intrinsic_phase_deg": 0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -229.8,
+       "naa_phase_deg": 34.4,
+       "intrinsic_phase_deg": 6.3,
        "twin": 5,
-       "creatine_offset_hz": 129.3
+       "naa_offset_hz": -339.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -57437,13 +57437,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -58110,18 +58110,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003189,
+      "value": -0.0002145,
       "prior": [
-       0.0002392,
-       0.0003986
+       -0.0002681,
+       -0.0001609
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 318.9,
-       "creatine_phase_deg": 15.1,
-       "intrinsic_phase_deg": 0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -214.5,
+       "naa_phase_deg": 32.9,
+       "intrinsic_phase_deg": 6.7,
        "twin": 5,
-       "creatine_offset_hz": 129.0
+       "naa_offset_hz": -338.6
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -58163,13 +58163,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -58836,18 +58836,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000513,
+      "value": -0.0001865,
       "prior": [
-       0.0003848,
-       0.0006413
+       -0.0002331,
+       -0.0001398
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 513.0,
-       "creatine_phase_deg": 20.8,
-       "intrinsic_phase_deg": -3.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -186.5,
+       "naa_phase_deg": 24.5,
+       "intrinsic_phase_deg": 1.8,
        "twin": 5,
-       "creatine_offset_hz": 128.5
+       "naa_offset_hz": -338.6
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -58889,13 +58889,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -59562,18 +59562,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001213,
+      "value": -0.0001924,
       "prior": [
-       9.1e-05,
-       0.0001516
+       -0.0002405,
+       -0.0001443
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 121.3,
-       "creatine_phase_deg": 8.1,
-       "intrinsic_phase_deg": 2.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -192.4,
+       "naa_phase_deg": 34.0,
+       "intrinsic_phase_deg": 10.4,
        "twin": 5,
-       "creatine_offset_hz": 129.5
+       "naa_offset_hz": -340.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -59615,13 +59615,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -60288,18 +60288,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000484,
+      "value": -0.0002447,
       "prior": [
-       0.000363,
-       0.000605
+       -0.0003058,
+       -0.0001835
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 484.0,
-       "creatine_phase_deg": 20.8,
-       "intrinsic_phase_deg": -1.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -244.7,
+       "naa_phase_deg": 32.9,
+       "intrinsic_phase_deg": 3.0,
        "twin": 5,
-       "creatine_offset_hz": 128.7
+       "naa_offset_hz": -339.4
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -60341,13 +60341,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -61014,18 +61014,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002585,
+      "value": -0.000236,
       "prior": [
-       0.0001939,
-       0.0003231
+       -0.000295,
+       -0.000177
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 258.5,
-       "creatine_phase_deg": 13.7,
-       "intrinsic_phase_deg": 1.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -236.0,
+       "naa_phase_deg": 37.0,
+       "intrinsic_phase_deg": 8.1,
        "twin": 5,
-       "creatine_offset_hz": 129.1
+       "naa_offset_hz": -339.2
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -61067,13 +61067,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -61740,18 +61740,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.000491,
+      "value": -0.0002474,
       "prior": [
-       0.0003683,
-       0.0006138
+       -0.0003092,
+       -0.0001855
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 491.0,
-       "creatine_phase_deg": 20.8,
-       "intrinsic_phase_deg": -2.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -247.4,
+       "naa_phase_deg": 32.1,
+       "intrinsic_phase_deg": 1.9,
        "twin": 5,
-       "creatine_offset_hz": 128.5
+       "naa_offset_hz": -339.3
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -61793,13 +61793,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -62466,18 +62466,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003916,
+      "value": -0.0002936,
       "prior": [
-       0.0002937,
-       0.0004895
+       -0.0003671,
+       -0.0002202
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 391.6,
-       "creatine_phase_deg": 17.0,
-       "intrinsic_phase_deg": -1.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -293.6,
+       "naa_phase_deg": 39.9,
+       "intrinsic_phase_deg": 4.0,
        "twin": 5,
-       "creatine_offset_hz": 129.1
+       "naa_offset_hz": -339.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -62519,13 +62519,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -63192,18 +63192,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002938,
+      "value": -0.0002271,
       "prior": [
-       0.0002203,
-       0.0003672
+       -0.0002838,
+       -0.0001703
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 293.8,
-       "creatine_phase_deg": 14.3,
-       "intrinsic_phase_deg": 0.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -227.1,
+       "naa_phase_deg": 35.3,
+       "intrinsic_phase_deg": 7.6,
        "twin": 5,
-       "creatine_offset_hz": 129.2
+       "naa_offset_hz": -339.0
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -63245,13 +63245,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -63918,18 +63918,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004129,
+      "value": -0.0002353,
       "prior": [
-       0.0003097,
-       0.0005162
+       -0.0002941,
+       -0.0001764
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 412.9,
-       "creatine_phase_deg": 19.5,
-       "intrinsic_phase_deg": 0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -235.3,
+       "naa_phase_deg": 34.1,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 129.0
+       "naa_offset_hz": -339.5
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -63971,13 +63971,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -64644,18 +64644,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0003532,
+      "value": -0.0002246,
       "prior": [
-       0.0002649,
-       0.0004415
+       -0.0002808,
+       -0.0001685
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 353.2,
-       "creatine_phase_deg": 15.4,
-       "intrinsic_phase_deg": -1.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -224.6,
+       "naa_phase_deg": 32.3,
+       "intrinsic_phase_deg": 4.8,
        "twin": 5,
-       "creatine_offset_hz": 129.1
+       "naa_offset_hz": -339.6
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -64697,13 +64697,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",
@@ -65370,18 +65370,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004575,
+      "value": -0.0002632,
       "prior": [
-       0.0003431,
-       0.0005718
+       -0.0003289,
+       -0.0001974
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 457.5,
-       "creatine_phase_deg": 20.3,
-       "intrinsic_phase_deg": -0.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -263.2,
+       "naa_phase_deg": 36.0,
+       "intrinsic_phase_deg": 3.8,
        "twin": 5,
-       "creatine_offset_hz": 128.8
+       "naa_offset_hz": -339.7
       },
       "source": {
        "dataset": "Big GABA, PRESS arm, Philips sites P1 to P10 (the scanner's averaged export with its water reference)",
@@ -65423,13 +65423,13 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "the scan and its reference hold no common phase (each phased on its own first sample, or acquired apart): no delay is read against it"
      },
      {
       "leaf": "oov.fraction",

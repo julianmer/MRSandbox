@@ -330,18 +330,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -4.88e-05,
+      "value": -0.0001959,
       "prior": [
-       -6.1e-05,
-       -3.66e-05
+       -0.0002449,
+       -0.0001469
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -48.8,
-       "creatine_phase_deg": -5.1,
-       "intrinsic_phase_deg": 0.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -195.9,
+       "naa_phase_deg": 61.2,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 303.3
+       "naa_offset_hz": -791.5
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -383,8 +383,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -2689,18 +2689,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 1.57e-05,
+      "value": -6.58e-05,
       "prior": [
-       1.17e-05,
-       1.96e-05
+       -8.23e-05,
+       -4.94e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 15.7,
-       "creatine_phase_deg": 2.6,
-       "intrinsic_phase_deg": 0.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -65.8,
+       "naa_phase_deg": 23.9,
+       "intrinsic_phase_deg": 5.2,
        "twin": 5,
-       "creatine_offset_hz": 302.6
+       "naa_offset_hz": -788.3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -2742,8 +2742,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -5048,18 +5048,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -5.15e-05,
+      "value": -9.54e-05,
       "prior": [
-       -6.44e-05,
-       -3.86e-05
+       -0.0001192,
+       -7.15e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -51.5,
-       "creatine_phase_deg": -4.3,
-       "intrinsic_phase_deg": 1.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -95.4,
+       "naa_phase_deg": 32.6,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 303.1
+       "naa_offset_hz": -791.5
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -5101,8 +5101,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -7407,18 +7407,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001205,
+      "value": 3.6e-06,
       "prior": [
-       -0.0001507,
-       -9.04e-05
+       2.7e-06,
+       4.5e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -120.5,
-       "creatine_phase_deg": -10.0,
-       "intrinsic_phase_deg": 3.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 3.6,
+       "naa_phase_deg": 5.6,
+       "intrinsic_phase_deg": 6.6,
        "twin": 5,
-       "creatine_offset_hz": 302.7
+       "naa_offset_hz": -787.4
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -7460,8 +7460,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -9766,18 +9766,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 3.4e-06,
+      "value": -0.0001303,
       "prior": [
-       2.5e-06,
-       4.2e-06
+       -0.0001629,
+       -9.77e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 3.4,
-       "creatine_phase_deg": 0.5,
-       "intrinsic_phase_deg": 0.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -130.3,
+       "naa_phase_deg": 42.5,
+       "intrinsic_phase_deg": 5.3,
        "twin": 5,
-       "creatine_offset_hz": 303.5
+       "naa_offset_hz": -792.2
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -9819,8 +9819,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -12125,18 +12125,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -6.41e-05,
+      "value": 0.0002846,
       "prior": [
-       -8.01e-05,
-       -4.81e-05
+       0.0002135,
+       0.0003558
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -64.1,
-       "creatine_phase_deg": -6.5,
-       "intrinsic_phase_deg": 0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 284.6,
+       "naa_phase_deg": -75.3,
+       "intrinsic_phase_deg": 5.6,
        "twin": 5,
-       "creatine_offset_hz": 303.3
+       "naa_offset_hz": -789.1
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -12178,8 +12178,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -14484,18 +14484,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.25e-05,
+      "value": 7.9e-06,
       "prior": [
-       3.94e-05,
-       6.57e-05
+       5.9e-06,
+       9.9e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 52.5,
-       "creatine_phase_deg": 6.2,
-       "intrinsic_phase_deg": 0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 7.9,
+       "naa_phase_deg": 3.3,
+       "intrinsic_phase_deg": 5.5,
        "twin": 5,
-       "creatine_offset_hz": 302.0
+       "naa_offset_hz": -788.1
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -14537,8 +14537,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -16843,18 +16843,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 2.9e-06,
+      "value": -1.05e-05,
       "prior": [
-       2.2e-06,
-       3.6e-06
+       -1.31e-05,
+       -7.9e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 2.9,
-       "creatine_phase_deg": 2.5,
-       "intrinsic_phase_deg": 2.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -10.5,
+       "naa_phase_deg": 8.4,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 301.1
+       "naa_offset_hz": -789.3
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -16896,8 +16896,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -19202,18 +19202,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 8.4e-06,
+      "value": 0.0001472,
       "prior": [
-       6.3e-06,
-       1.05e-05
+       0.0001104,
+       0.000184
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 8.4,
-       "creatine_phase_deg": 2.3,
-       "intrinsic_phase_deg": 1.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 147.2,
+       "naa_phase_deg": -36.4,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 301.8
+       "naa_offset_hz": -790.2
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -19255,8 +19255,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -21561,18 +21561,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -6.79e-05,
+      "value": 0.0001232,
       "prior": [
-       -8.49e-05,
-       -5.1e-05
+       9.24e-05,
+       0.000154
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -67.9,
-       "creatine_phase_deg": -6.9,
-       "intrinsic_phase_deg": 0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 123.2,
+       "naa_phase_deg": -29.5,
+       "intrinsic_phase_deg": 5.6,
        "twin": 5,
-       "creatine_offset_hz": 303.2
+       "naa_offset_hz": -790.9
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -21614,8 +21614,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -23920,18 +23920,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 6.28e-05,
+      "value": 1.64e-05,
       "prior": [
-       4.71e-05,
-       7.84e-05
+       1.23e-05,
+       2.05e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 62.8,
-       "creatine_phase_deg": 8.1,
-       "intrinsic_phase_deg": 1.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 16.4,
+       "naa_phase_deg": 0.7,
+       "intrinsic_phase_deg": 5.3,
        "twin": 5,
-       "creatine_offset_hz": 302.4
+       "naa_offset_hz": -790.2
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -23973,8 +23973,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -26279,18 +26279,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -3.8e-05,
+      "value": -1.8e-06,
       "prior": [
-       -4.75e-05,
-       -2.85e-05
+       -2.2e-06,
+       -1.3e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -38.0,
-       "creatine_phase_deg": -0.7,
-       "intrinsic_phase_deg": 3.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -1.8,
+       "naa_phase_deg": 7.2,
+       "intrinsic_phase_deg": 6.7,
        "twin": 5,
-       "creatine_offset_hz": 302.1
+       "naa_offset_hz": -790.9
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -26332,8 +26332,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -28638,18 +28638,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004023,
+      "value": -0.0005535,
       "prior": [
-       0.0003017,
-       0.0005029
+       -0.0006919,
+       -0.0004151
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 402.3,
-       "creatine_phase_deg": 45.0,
-       "intrinsic_phase_deg": 1.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -553.5,
+       "naa_phase_deg": 163.3,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 297.2
+       "naa_offset_hz": -792.2
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -28691,13 +28691,13 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (2.24): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -30997,18 +30997,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -9.6e-05,
+      "value": -0.0001803,
       "prior": [
-       -0.0001199,
-       -7.2e-05
+       -0.0002254,
+       -0.0001353
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -96.0,
-       "creatine_phase_deg": -9.0,
-       "intrinsic_phase_deg": 1.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -180.3,
+       "naa_phase_deg": 56.9,
+       "intrinsic_phase_deg": 5.5,
        "twin": 5,
-       "creatine_offset_hz": 303.8
+       "naa_offset_hz": -791.9
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -31050,8 +31050,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -33356,18 +33356,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001192,
+      "value": -0.0003883,
       "prior": [
-       -0.000149,
-       -8.94e-05
+       -0.0004854,
+       -0.0002913
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -119.2,
-       "creatine_phase_deg": -10.4,
-       "intrinsic_phase_deg": 2.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -388.3,
+       "naa_phase_deg": 116.1,
+       "intrinsic_phase_deg": 5.5,
        "twin": 5,
-       "creatine_offset_hz": 303.1
+       "naa_offset_hz": -791.4
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -33409,13 +33409,13 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "NAA's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
      },
      {
       "leaf": "oov.fraction",
@@ -35715,18 +35715,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -2.78e-05,
+      "value": -3.81e-05,
       "prior": [
-       -3.47e-05,
-       -2.08e-05
+       -4.76e-05,
+       -2.86e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -27.8,
-       "creatine_phase_deg": -2.6,
-       "intrinsic_phase_deg": 0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -38.1,
+       "naa_phase_deg": 16.4,
+       "intrinsic_phase_deg": 5.5,
        "twin": 5,
-       "creatine_offset_hz": 304.1
+       "naa_offset_hz": -789.6
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -35768,8 +35768,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -38074,18 +38074,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -2.74e-05,
+      "value": -0.0001252,
       "prior": [
-       -3.42e-05,
-       -2.05e-05
+       -0.0001565,
+       -9.39e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -27.4,
-       "creatine_phase_deg": -2.2,
-       "intrinsic_phase_deg": 0.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -125.2,
+       "naa_phase_deg": 39.9,
+       "intrinsic_phase_deg": 4.2,
        "twin": 5,
-       "creatine_offset_hz": 303.1
+       "naa_offset_hz": -791.9
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -38127,8 +38127,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -40433,18 +40433,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.17e-05,
+      "value": -2.17e-05,
       "prior": [
-       -0.0001021,
-       -6.13e-05
+       -2.71e-05,
+       -1.63e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -81.7,
-       "creatine_phase_deg": -8.1,
-       "intrinsic_phase_deg": 0.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -21.7,
+       "naa_phase_deg": 10.4,
+       "intrinsic_phase_deg": 4.3,
        "twin": 5,
-       "creatine_offset_hz": 302.7
+       "naa_offset_hz": -790.6
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -40486,8 +40486,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -42792,18 +42792,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.1e-05,
+      "value": 0.0001048,
       "prior": [
-       3.83e-05,
-       6.38e-05
+       7.86e-05,
+       0.000131
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 51.0,
-       "creatine_phase_deg": 6.9,
-       "intrinsic_phase_deg": 1.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 104.8,
+       "naa_phase_deg": -24.5,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 300.9
+       "naa_offset_hz": -790.6
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -42845,8 +42845,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -45151,18 +45151,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 3e-07,
+      "value": -0.0001053,
       "prior": [
-       2e-07,
-       3e-07
+       -0.0001316,
+       -7.9e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 0.3,
-       "creatine_phase_deg": 2.5,
-       "intrinsic_phase_deg": 2.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -105.3,
+       "naa_phase_deg": 35.2,
+       "intrinsic_phase_deg": 5.3,
        "twin": 5,
-       "creatine_offset_hz": 301.3
+       "naa_offset_hz": -790.0
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -45204,8 +45204,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -47510,18 +47510,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -5.36e-05,
+      "value": 5.02e-05,
       "prior": [
-       -6.7e-05,
-       -4.02e-05
+       3.77e-05,
+       6.28e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -53.6,
-       "creatine_phase_deg": -5.1,
-       "intrinsic_phase_deg": 0.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 50.2,
+       "naa_phase_deg": -10.1,
+       "intrinsic_phase_deg": 4.2,
        "twin": 5,
-       "creatine_offset_hz": 303.3
+       "naa_offset_hz": -791.9
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -47563,8 +47563,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -49869,18 +49869,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 4.7e-06,
+      "value": 0.0001987,
       "prior": [
-       3.5e-06,
-       5.8e-06
+       0.000149,
+       0.0002484
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 4.7,
-       "creatine_phase_deg": 1.8,
-       "intrinsic_phase_deg": 1.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 198.7,
+       "naa_phase_deg": -51.2,
+       "intrinsic_phase_deg": 5.4,
        "twin": 5,
-       "creatine_offset_hz": 302.0
+       "naa_offset_hz": -790.5
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -49922,8 +49922,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -52228,18 +52228,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001899,
+      "value": 3.05e-05,
       "prior": [
-       -0.0002374,
-       -0.0001424
+       2.29e-05,
+       3.81e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -189.9,
-       "creatine_phase_deg": -20.3,
-       "intrinsic_phase_deg": 0.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 30.5,
+       "naa_phase_deg": -3.1,
+       "intrinsic_phase_deg": 5.6,
        "twin": 5,
-       "creatine_offset_hz": 304.7
+       "naa_offset_hz": -792.5
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -52281,8 +52281,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -54585,18 +54585,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -7.33e-05,
+      "value": -0.0001479,
       "prior": [
-       -9.17e-05,
-       -5.5e-05
+       -0.0001849,
+       -0.000111
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -73.3,
-       "creatine_phase_deg": -7.1,
-       "intrinsic_phase_deg": 0.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -147.9,
+       "naa_phase_deg": 46.3,
+       "intrinsic_phase_deg": 4.2,
        "twin": 5,
-       "creatine_offset_hz": 302.9
+       "naa_offset_hz": -790.6
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -54638,8 +54638,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -56944,18 +56944,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001107,
+      "value": -1.62e-05,
       "prior": [
-       -0.0001384,
-       -8.3e-05
+       -2.02e-05,
+       -1.21e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -110.7,
-       "creatine_phase_deg": -10.5,
-       "intrinsic_phase_deg": 1.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -16.2,
+       "naa_phase_deg": 10.1,
+       "intrinsic_phase_deg": 5.5,
        "twin": 5,
-       "creatine_offset_hz": 303.2
+       "naa_offset_hz": -789.7
       },
       "source": {
        "dataset": "OpenNeuro ds005917, NIMH ketamine mechanism of action study, the baseline sessions (CC0)",
@@ -56997,8 +56997,8 @@
         8.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,

@@ -329,18 +329,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0045076,
+      "value": 0.0011788,
       "prior": [
-       0.0033807,
-       0.0056345
+       0.0008841,
+       0.0014735
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 4507.6,
-       "creatine_phase_deg": 171.2,
-       "intrinsic_phase_deg": -22.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1178.8,
+       "naa_phase_deg": -112.0,
+       "intrinsic_phase_deg": 25.3,
        "twin": 5,
-       "creatine_offset_hz": 119.3
+       "naa_offset_hz": -323.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -382,13 +382,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -2687,18 +2687,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0034158,
+      "value": -0.001445,
       "prior": [
-       -0.0042698,
-       -0.0025619
+       -0.0018062,
+       -0.0010837
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -3415.8,
-       "creatine_phase_deg": -166.0,
-       "intrinsic_phase_deg": -22.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -1445.0,
+       "naa_phase_deg": -170.3,
+       "intrinsic_phase_deg": 25.5,
        "twin": 5,
-       "creatine_offset_hz": 116.9
+       "naa_offset_hz": -315.8
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -2740,13 +2740,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -5045,18 +5045,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0039785,
+      "value": 0.0015649,
       "prior": [
-       0.0029838,
-       0.0049731
+       0.0011737,
+       0.0019561
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 3978.5,
-       "creatine_phase_deg": 145.1,
-       "intrinsic_phase_deg": -22.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1564.9,
+       "naa_phase_deg": -154.6,
+       "intrinsic_phase_deg": 25.1,
        "twin": 5,
-       "creatine_offset_hz": 116.9
+       "naa_offset_hz": -319.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -5098,13 +5098,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -7404,18 +7404,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001738,
+      "value": -8.07e-05,
       "prior": [
-       -0.0002173,
-       -0.0001304
+       -0.0001008,
+       -6.05e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -173.8,
-       "creatine_phase_deg": -28.6,
-       "intrinsic_phase_deg": -20.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -80.7,
+       "naa_phase_deg": 29.6,
+       "intrinsic_phase_deg": 20.1,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -326.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -7457,8 +7457,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -9763,18 +9763,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002162,
+      "value": -0.0001691,
       "prior": [
-       -0.0002702,
-       -0.0001621
+       -0.0002113,
+       -0.0001268
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -216.2,
-       "creatine_phase_deg": -26.8,
-       "intrinsic_phase_deg": -17.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -169.1,
+       "naa_phase_deg": 42.3,
+       "intrinsic_phase_deg": 22.4,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -326.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -9816,8 +9816,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -12122,18 +12122,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.000246,
+      "value": -0.0001015,
       "prior": [
-       -0.0003074,
-       -0.0001845
+       -0.0001269,
+       -7.61e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -246.0,
-       "creatine_phase_deg": -31.2,
-       "intrinsic_phase_deg": -20.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -101.5,
+       "naa_phase_deg": 33.3,
+       "intrinsic_phase_deg": 21.3,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -326.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -12175,8 +12175,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -14481,18 +14481,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.52e-05,
+      "value": -9.46e-05,
       "prior": [
-       -0.0001065,
-       -6.39e-05
+       -0.0001182,
+       -7.09e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -85.2,
-       "creatine_phase_deg": -26.2,
-       "intrinsic_phase_deg": -22.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -94.6,
+       "naa_phase_deg": 32.6,
+       "intrinsic_phase_deg": 21.5,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -327.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -14534,8 +14534,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -16840,18 +16840,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001844,
+      "value": -0.0001069,
       "prior": [
-       -0.0002305,
-       -0.0001383
+       -0.0001336,
+       -8.02e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -184.4,
-       "creatine_phase_deg": -29.3,
-       "intrinsic_phase_deg": -20.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -106.9,
+       "naa_phase_deg": 35.0,
+       "intrinsic_phase_deg": 22.4,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.3
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -16893,8 +16893,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -19199,18 +19199,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002318,
+      "value": -8.93e-05,
       "prior": [
-       -0.0002897,
-       -0.0001738
+       -0.0001116,
+       -6.7e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -231.8,
-       "creatine_phase_deg": -31.1,
-       "intrinsic_phase_deg": -20.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -89.3,
+       "naa_phase_deg": 33.2,
+       "intrinsic_phase_deg": 22.7,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -327.8
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -19252,8 +19252,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -21558,18 +21558,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001487,
+      "value": -1.67e-05,
       "prior": [
-       -0.0001858,
-       -0.0001115
+       -2.08e-05,
+       -1.25e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -148.7,
-       "creatine_phase_deg": -28.1,
-       "intrinsic_phase_deg": -21.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -16.7,
+       "naa_phase_deg": 25.4,
+       "intrinsic_phase_deg": 23.4,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -329.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -21611,8 +21611,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -23917,18 +23917,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.00013,
+      "value": -0.0001563,
       "prior": [
-       -0.0001625,
-       -9.75e-05
+       -0.0001954,
+       -0.0001172
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -130.0,
-       "creatine_phase_deg": -26.2,
-       "intrinsic_phase_deg": -20.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -156.3,
+       "naa_phase_deg": 43.4,
+       "intrinsic_phase_deg": 24.9,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -328.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -23970,8 +23970,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -26276,18 +26276,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001185,
+      "value": -0.000142,
       "prior": [
-       -0.0001481,
-       -8.89e-05
+       -0.0001774,
+       -0.0001065
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -118.5,
-       "creatine_phase_deg": -25.5,
-       "intrinsic_phase_deg": -20.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -142.0,
+       "naa_phase_deg": 41.8,
+       "intrinsic_phase_deg": 25.0,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -26329,8 +26329,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -28635,18 +28635,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002072,
+      "value": -0.0001108,
       "prior": [
-       -0.000259,
-       -0.0001554
+       -0.0001385,
+       -8.31e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -207.2,
-       "creatine_phase_deg": -29.8,
-       "intrinsic_phase_deg": -20.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -110.8,
+       "naa_phase_deg": 34.3,
+       "intrinsic_phase_deg": 21.2,
        "twin": 5,
-       "creatine_offset_hz": 126.2
+       "naa_offset_hz": -328.2
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -28688,8 +28688,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -30994,18 +30994,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002157,
+      "value": -3.03e-05,
       "prior": [
-       -0.0002696,
-       -0.0001618
+       -3.79e-05,
+       -2.27e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -215.7,
-       "creatine_phase_deg": -28.3,
-       "intrinsic_phase_deg": -18.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -30.3,
+       "naa_phase_deg": 27.6,
+       "intrinsic_phase_deg": 24.0,
        "twin": 5,
-       "creatine_offset_hz": 126.2
+       "naa_offset_hz": -327.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -31047,8 +31047,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -33353,18 +33353,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.000139,
+      "value": -0.000101,
       "prior": [
-       -0.0001737,
-       -0.0001042
+       -0.0001262,
+       -7.57e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -139.0,
-       "creatine_phase_deg": -27.5,
-       "intrinsic_phase_deg": -21.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -101.0,
+       "naa_phase_deg": 34.6,
+       "intrinsic_phase_deg": 22.7,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -328.2
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -33406,8 +33406,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -35712,18 +35712,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0005469,
+      "value": 0.0015122,
       "prior": [
-       -0.0006837,
-       -0.0004102
+       0.0011342,
+       0.0018903
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -546.9,
-       "creatine_phase_deg": -47.4,
-       "intrinsic_phase_deg": -24.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1512.2,
+       "naa_phase_deg": -150.2,
+       "intrinsic_phase_deg": 25.2,
        "twin": 5,
-       "creatine_offset_hz": 116.7
+       "naa_offset_hz": -322.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -35765,13 +35765,13 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "NAA's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
      },
      {
       "leaf": "oov.fraction",
@@ -38069,18 +38069,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0033999,
+      "value": -0.0008409,
       "prior": [
-       -0.0042499,
-       -0.0025499
+       -0.0010511,
+       -0.0006307
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -3399.9,
-       "creatine_phase_deg": -158.7,
-       "intrinsic_phase_deg": -15.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -840.9,
+       "naa_phase_deg": 112.9,
+       "intrinsic_phase_deg": 14.1,
        "twin": 5,
-       "creatine_offset_hz": 116.8
+       "naa_offset_hz": -326.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -38122,8 +38122,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -40427,18 +40427,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0029589,
+      "value": -0.000729,
       "prior": [
-       -0.0036986,
-       -0.0022192
+       -0.0009113,
+       -0.0005468
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -2958.9,
-       "creatine_phase_deg": -147.5,
-       "intrinsic_phase_deg": -24.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -729.0,
+       "naa_phase_deg": 110.0,
+       "intrinsic_phase_deg": 24.8,
        "twin": 5,
-       "creatine_offset_hz": 115.8
+       "naa_offset_hz": -324.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -40480,13 +40480,13 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": ""
      },
      {
       "leaf": "oov.fraction",
@@ -42785,18 +42785,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.002295,
+      "value": 0.0011773,
       "prior": [
-       -0.0028688,
-       -0.0017213
+       0.000883,
+       0.0014717
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -2295.0,
-       "creatine_phase_deg": -129.8,
-       "intrinsic_phase_deg": -22.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1177.3,
+       "naa_phase_deg": -115.5,
+       "intrinsic_phase_deg": 24.5,
        "twin": 5,
-       "creatine_offset_hz": 129.6
+       "naa_offset_hz": -330.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -42838,13 +42838,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -45143,18 +45143,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0030412,
+      "value": 0.0014885,
       "prior": [
-       -0.0038014,
-       -0.0022809
+       0.0011164,
+       0.0018607
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -3041.2,
-       "creatine_phase_deg": -164.2,
-       "intrinsic_phase_deg": -18.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1488.5,
+       "naa_phase_deg": -155.6,
+       "intrinsic_phase_deg": 22.3,
        "twin": 5,
-       "creatine_offset_hz": 132.7
+       "naa_offset_hz": -332.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -45196,13 +45196,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -47502,18 +47502,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 3.95e-05,
+      "value": 0.0013209,
       "prior": [
-       2.96e-05,
-       4.93e-05
+       0.0009907,
+       0.0016511
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 39.5,
-       "creatine_phase_deg": -20.1,
-       "intrinsic_phase_deg": -22.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1320.9,
+       "naa_phase_deg": -131.7,
+       "intrinsic_phase_deg": 25.3,
        "twin": 5,
-       "creatine_offset_hz": 142.3
+       "naa_offset_hz": -330.3
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -47555,13 +47555,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -49861,18 +49861,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002461,
+      "value": -0.000115,
       "prior": [
-       -0.0003076,
-       -0.0001846
+       -0.0001438,
+       -8.63e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -246.1,
-       "creatine_phase_deg": -30.9,
-       "intrinsic_phase_deg": -19.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -115.0,
+       "naa_phase_deg": 35.8,
+       "intrinsic_phase_deg": 22.2,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -327.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -49914,8 +49914,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -52220,18 +52220,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001036,
+      "value": -0.0002023,
       "prior": [
-       -0.0001295,
-       -7.77e-05
+       -0.0002529,
+       -0.0001518
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -103.6,
-       "creatine_phase_deg": -23.8,
-       "intrinsic_phase_deg": -19.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -202.3,
+       "naa_phase_deg": 47.6,
+       "intrinsic_phase_deg": 23.5,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -330.2
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -52273,8 +52273,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -54579,18 +54579,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001862,
+      "value": -9.85e-05,
       "prior": [
-       -0.0002328,
-       -0.0001397
+       -0.0001231,
+       -7.39e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -186.2,
-       "creatine_phase_deg": -27.3,
-       "intrinsic_phase_deg": -18.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -98.5,
+       "naa_phase_deg": 35.4,
+       "intrinsic_phase_deg": 23.8,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -54632,8 +54632,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -56938,18 +56938,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001281,
+      "value": -8.39e-05,
       "prior": [
-       -0.0001601,
-       -9.61e-05
+       -0.0001049,
+       -6.29e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -128.1,
-       "creatine_phase_deg": -26.6,
-       "intrinsic_phase_deg": -20.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -83.9,
+       "naa_phase_deg": 32.3,
+       "intrinsic_phase_deg": 22.4,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -326.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -56991,8 +56991,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -59297,18 +59297,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001978,
+      "value": -0.0001668,
       "prior": [
-       -0.0002472,
-       -0.0001483
+       -0.0002085,
+       -0.0001251
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -197.8,
-       "creatine_phase_deg": -28.1,
-       "intrinsic_phase_deg": -19.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -166.8,
+       "naa_phase_deg": 44.3,
+       "intrinsic_phase_deg": 24.6,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -59350,8 +59350,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -61656,18 +61656,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 3.2e-05,
+      "value": -7.71e-05,
       "prior": [
-       2.4e-05,
-       4e-05
+       -9.64e-05,
+       -5.78e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 32.0,
-       "creatine_phase_deg": -19.1,
-       "intrinsic_phase_deg": -20.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -77.1,
+       "naa_phase_deg": 31.6,
+       "intrinsic_phase_deg": 22.5,
        "twin": 5,
-       "creatine_offset_hz": 125.4
+       "naa_offset_hz": -327.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -61709,8 +61709,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -64013,18 +64013,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0023127,
+      "value": -0.000245,
       "prior": [
-       0.0017345,
-       0.0028909
+       -0.0003063,
+       -0.0001838
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 2312.7,
-       "creatine_phase_deg": 89.4,
-       "intrinsic_phase_deg": -13.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -245.0,
+       "naa_phase_deg": 42.4,
+       "intrinsic_phase_deg": 13.2,
        "twin": 5,
-       "creatine_offset_hz": 123.9
+       "naa_offset_hz": -330.2
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -64066,8 +64066,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -66370,18 +66370,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0004651,
+      "value": -0.0004104,
       "prior": [
-       0.0003488,
-       0.0005814
+       -0.000513,
+       -0.0003078
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 465.1,
-       "creatine_phase_deg": 8.0,
-       "intrinsic_phase_deg": -13.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -410.4,
+       "naa_phase_deg": 60.6,
+       "intrinsic_phase_deg": 13.2,
        "twin": 5,
-       "creatine_offset_hz": 130.2
+       "naa_offset_hz": -320.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -66423,8 +66423,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -68727,18 +68727,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0016905,
+      "value": -0.0003774,
       "prior": [
-       0.0012679,
-       0.0021131
+       -0.0004718,
+       -0.0002831
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 1690.5,
-       "creatine_phase_deg": 61.0,
-       "intrinsic_phase_deg": -13.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -377.4,
+       "naa_phase_deg": 56.8,
+       "intrinsic_phase_deg": 13.2,
        "twin": 5,
-       "creatine_offset_hz": 122.9
+       "naa_offset_hz": -320.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -68780,8 +68780,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -71086,18 +71086,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.81e-05,
+      "value": -8.09e-05,
       "prior": [
-       -0.0001102,
-       -6.61e-05
+       -0.0001011,
+       -6.07e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -88.1,
-       "creatine_phase_deg": -24.3,
-       "intrinsic_phase_deg": -20.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -80.9,
+       "naa_phase_deg": 30.5,
+       "intrinsic_phase_deg": 20.9,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -328.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -71139,8 +71139,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -73445,18 +73445,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001342,
+      "value": -0.0001077,
       "prior": [
-       -0.0001678,
-       -0.0001007
+       -0.0001346,
+       -8.08e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -134.2,
-       "creatine_phase_deg": -25.4,
-       "intrinsic_phase_deg": -19.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -107.7,
+       "naa_phase_deg": 34.7,
+       "intrinsic_phase_deg": 21.9,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.7
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -73498,8 +73498,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -75804,18 +75804,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001309,
+      "value": -6.25e-05,
       "prior": [
-       -0.0001636,
-       -9.82e-05
+       -7.81e-05,
+       -4.69e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -130.9,
-       "creatine_phase_deg": -25.6,
-       "intrinsic_phase_deg": -19.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -62.5,
+       "naa_phase_deg": 29.4,
+       "intrinsic_phase_deg": 22.0,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -75857,8 +75857,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -78161,18 +78161,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.003525,
+      "value": 0.0010256,
       "prior": [
-       0.0026438,
-       0.0044063
+       0.0007692,
+       0.001282
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 3525.0,
-       "creatine_phase_deg": 124.0,
-       "intrinsic_phase_deg": -15.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1025.6,
+       "naa_phase_deg": -103.7,
+       "intrinsic_phase_deg": 14.1,
        "twin": 5,
-       "creatine_offset_hz": 110.1
+       "naa_offset_hz": -319.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -78214,8 +78214,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -80519,18 +80519,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0039341,
+      "value": -0.0014551,
       "prior": [
-       0.0029506,
-       0.0049176
+       -0.0018189,
+       -0.0010913
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 3934.1,
-       "creatine_phase_deg": 142.2,
-       "intrinsic_phase_deg": -24.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -1455.1,
+       "naa_phase_deg": -163.8,
+       "intrinsic_phase_deg": 25.2,
        "twin": 5,
-       "creatine_offset_hz": 117.6
+       "naa_offset_hz": -326.3
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -80572,13 +80572,13 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -82876,18 +82876,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0042228,
+      "value": -0.0013565,
       "prior": [
-       0.0031671,
-       0.0052784
+       -0.0016956,
+       -0.0010173
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 4222.8,
-       "creatine_phase_deg": 159.1,
-       "intrinsic_phase_deg": -15.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -1356.5,
+       "naa_phase_deg": 171.4,
+       "intrinsic_phase_deg": 14.1,
        "twin": 5,
-       "creatine_offset_hz": 115.0
+       "naa_offset_hz": -322.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -82929,8 +82929,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -85235,18 +85235,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -3.4e-06,
+      "value": -0.000129,
       "prior": [
-       -4.3e-06,
-       -2.6e-06
+       -0.0001613,
+       -9.68e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -3.4,
-       "creatine_phase_deg": -18.9,
-       "intrinsic_phase_deg": -18.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -129.0,
+       "naa_phase_deg": 35.9,
+       "intrinsic_phase_deg": 20.7,
        "twin": 5,
-       "creatine_offset_hz": 125.4
+       "naa_offset_hz": -328.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -85288,8 +85288,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -87594,18 +87594,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001734,
+      "value": -0.0001377,
       "prior": [
-       -0.0002167,
-       -0.00013
+       -0.0001721,
+       -0.0001033
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -173.4,
-       "creatine_phase_deg": -26.1,
-       "intrinsic_phase_deg": -18.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -137.7,
+       "naa_phase_deg": 39.0,
+       "intrinsic_phase_deg": 22.7,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -327.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -87647,8 +87647,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -89953,18 +89953,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001463,
+      "value": -0.0001006,
       "prior": [
-       -0.0001828,
-       -0.0001097
+       -0.0001257,
+       -7.54e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -146.3,
-       "creatine_phase_deg": -22.3,
-       "intrinsic_phase_deg": -15.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -100.6,
+       "naa_phase_deg": 35.1,
+       "intrinsic_phase_deg": 23.2,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -327.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -90006,8 +90006,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -92312,18 +92312,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002349,
+      "value": -4.09e-05,
       "prior": [
-       -0.0002936,
-       -0.0001762
+       -5.12e-05,
+       -3.07e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -234.9,
-       "creatine_phase_deg": -31.0,
-       "intrinsic_phase_deg": -20.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -40.9,
+       "naa_phase_deg": 26.2,
+       "intrinsic_phase_deg": 21.3,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -327.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -92365,8 +92365,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -94671,18 +94671,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001852,
+      "value": -0.0001364,
       "prior": [
-       -0.0002315,
-       -0.0001389
+       -0.0001705,
+       -0.0001023
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -185.2,
-       "creatine_phase_deg": -26.9,
-       "intrinsic_phase_deg": -18.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -136.4,
+       "naa_phase_deg": 40.1,
+       "intrinsic_phase_deg": 24.0,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.8
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -94724,8 +94724,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -97030,18 +97030,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001535,
+      "value": -5.27e-05,
       "prior": [
-       -0.0001918,
-       -0.0001151
+       -6.58e-05,
+       -3.95e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -153.5,
-       "creatine_phase_deg": -26.1,
-       "intrinsic_phase_deg": -19.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -52.7,
+       "naa_phase_deg": 29.3,
+       "intrinsic_phase_deg": 23.1,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -97083,8 +97083,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -99389,18 +99389,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001582,
+      "value": -0.0001138,
       "prior": [
-       -0.0001977,
-       -0.0001186
+       -0.0001423,
+       -8.54e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -158.2,
-       "creatine_phase_deg": -28.8,
-       "intrinsic_phase_deg": -21.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -113.8,
+       "naa_phase_deg": 33.5,
+       "intrinsic_phase_deg": 20.1,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -99442,8 +99442,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -101748,18 +101748,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001315,
+      "value": -0.0001068,
       "prior": [
-       -0.0001644,
-       -9.86e-05
+       -0.0001335,
+       -8.01e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -131.5,
-       "creatine_phase_deg": -25.9,
-       "intrinsic_phase_deg": -20.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -106.8,
+       "naa_phase_deg": 34.5,
+       "intrinsic_phase_deg": 21.9,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -327.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -101801,8 +101801,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -104107,18 +104107,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -4.3e-05,
+      "value": -6.03e-05,
       "prior": [
-       -5.38e-05,
-       -3.23e-05
+       -7.54e-05,
+       -4.52e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -43.0,
-       "creatine_phase_deg": -21.0,
-       "intrinsic_phase_deg": -19.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -60.3,
+       "naa_phase_deg": 29.5,
+       "intrinsic_phase_deg": 22.4,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -327.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -104160,8 +104160,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -106464,18 +106464,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.001995,
+      "value": 0.0010687,
       "prior": [
-       -0.0024938,
-       -0.0014963
+       0.0008016,
+       0.0013359
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -1995.0,
-       "creatine_phase_deg": -95.8,
-       "intrinsic_phase_deg": -13.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 1068.7,
+       "naa_phase_deg": -109.0,
+       "intrinsic_phase_deg": 13.2,
        "twin": 5,
-       "creatine_offset_hz": 114.1
+       "naa_offset_hz": -317.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -106517,8 +106517,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -108822,18 +108822,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0022236,
+      "value": 0.0006171,
       "prior": [
-       0.0016677,
-       0.0027795
+       0.0004628,
+       0.0007714
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 2223.6,
-       "creatine_phase_deg": 98.8,
-       "intrinsic_phase_deg": -13.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 617.1,
+       "naa_phase_deg": -58.2,
+       "intrinsic_phase_deg": 13.3,
        "twin": 5,
-       "creatine_offset_hz": 140.7
+       "naa_offset_hz": -322.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -108875,13 +108875,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -111181,18 +111181,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0002721,
+      "value": -0.0007523,
       "prior": [
-       0.0002041,
-       0.0003401
+       -0.0009404,
+       -0.0005643
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 272.1,
-       "creatine_phase_deg": 0.2,
-       "intrinsic_phase_deg": -13.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -752.3,
+       "naa_phase_deg": 101.8,
+       "intrinsic_phase_deg": 13.3,
        "twin": 5,
-       "creatine_offset_hz": 143.3
+       "naa_offset_hz": -327.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -111234,13 +111234,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -113540,18 +113540,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -4.95e-05,
+      "value": -3.76e-05,
       "prior": [
-       -6.19e-05,
-       -3.71e-05
+       -4.7e-05,
+       -2.82e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -49.5,
-       "creatine_phase_deg": -22.2,
-       "intrinsic_phase_deg": -19.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -37.6,
+       "naa_phase_deg": 26.5,
+       "intrinsic_phase_deg": 22.0,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -327.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -113593,8 +113593,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -115899,18 +115899,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -9.76e-05,
+      "value": -4.36e-05,
       "prior": [
-       -0.0001221,
-       -7.32e-05
+       -5.45e-05,
+       -3.27e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -97.6,
-       "creatine_phase_deg": -23.6,
-       "intrinsic_phase_deg": -19.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -43.6,
+       "naa_phase_deg": 28.1,
+       "intrinsic_phase_deg": 23.0,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -327.3
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -115952,8 +115952,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -118258,18 +118258,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002182,
+      "value": -0.0001165,
       "prior": [
-       -0.0002728,
-       -0.0001637
+       -0.0001456,
+       -8.74e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -218.2,
-       "creatine_phase_deg": -29.3,
-       "intrinsic_phase_deg": -19.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -116.5,
+       "naa_phase_deg": 36.7,
+       "intrinsic_phase_deg": 22.9,
        "twin": 5,
-       "creatine_offset_hz": 126.2
+       "naa_offset_hz": -327.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -118311,8 +118311,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -120617,18 +120617,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 2.47e-05,
+      "value": -0.0001252,
       "prior": [
-       1.85e-05,
-       3.08e-05
+       -0.0001565,
+       -9.39e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 24.7,
-       "creatine_phase_deg": -22.0,
-       "intrinsic_phase_deg": -23.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -125.2,
+       "naa_phase_deg": 36.7,
+       "intrinsic_phase_deg": 21.9,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -329.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -120670,8 +120670,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -122976,18 +122976,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001696,
+      "value": -0.0001106,
       "prior": [
-       -0.000212,
-       -0.0001272
+       -0.0001382,
+       -8.29e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -169.6,
-       "creatine_phase_deg": -25.9,
-       "intrinsic_phase_deg": -18.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -110.6,
+       "naa_phase_deg": 37.4,
+       "intrinsic_phase_deg": 24.3,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -123029,8 +123029,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -125335,18 +125335,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8e-05,
+      "value": -0.0002314,
       "prior": [
-       -9.99e-05,
-       -6e-05
+       -0.0002893,
+       -0.0001736
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -80.0,
-       "creatine_phase_deg": -25.0,
-       "intrinsic_phase_deg": -21.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -231.4,
+       "naa_phase_deg": 50.9,
+       "intrinsic_phase_deg": 23.5,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -125388,8 +125388,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -127694,18 +127694,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001942,
+      "value": -8.04e-05,
       "prior": [
-       -0.0002428,
-       -0.0001457
+       -0.0001006,
+       -6.03e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -194.2,
-       "creatine_phase_deg": -27.6,
-       "intrinsic_phase_deg": -18.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -80.4,
+       "naa_phase_deg": 30.0,
+       "intrinsic_phase_deg": 20.5,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -327.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -127747,8 +127747,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -130053,18 +130053,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001565,
+      "value": -0.0005647,
       "prior": [
-       -0.0001956,
-       -0.0001174
+       -0.0007059,
+       -0.0004235
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -156.5,
-       "creatine_phase_deg": -25.1,
-       "intrinsic_phase_deg": -18.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -564.7,
+       "naa_phase_deg": 89.9,
+       "intrinsic_phase_deg": 23.1,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -328.7
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -130106,8 +130106,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -132412,18 +132412,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001744,
+      "value": -0.0003153,
       "prior": [
-       -0.000218,
-       -0.0001308
+       -0.0003941,
+       -0.0002364
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -174.4,
-       "creatine_phase_deg": -23.9,
-       "intrinsic_phase_deg": -16.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -315.3,
+       "naa_phase_deg": 60.3,
+       "intrinsic_phase_deg": 23.1,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -327.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -132465,8 +132465,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -134771,18 +134771,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002277,
+      "value": -7.4e-06,
       "prior": [
-       -0.0002847,
-       -0.0001708
+       -9.2e-06,
+       -5.5e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -227.7,
-       "creatine_phase_deg": -30.2,
-       "intrinsic_phase_deg": -19.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -7.4,
+       "naa_phase_deg": 22.4,
+       "intrinsic_phase_deg": 21.5,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -326.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -134824,8 +134824,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -137130,18 +137130,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.000134,
+      "value": 9.15e-05,
       "prior": [
-       -0.0001676,
-       -0.0001005
+       6.86e-05,
+       0.0001144
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -134.0,
-       "creatine_phase_deg": -25.4,
-       "intrinsic_phase_deg": -19.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 91.5,
+       "naa_phase_deg": 12.1,
+       "intrinsic_phase_deg": 22.9,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -327.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -137183,8 +137183,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -139489,18 +139489,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001282,
+      "value": -0.0004949,
       "prior": [
-       -0.0001602,
-       -9.61e-05
+       -0.0006186,
+       -0.0003712
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -128.2,
-       "creatine_phase_deg": -26.5,
-       "intrinsic_phase_deg": -20.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -494.9,
+       "naa_phase_deg": 80.1,
+       "intrinsic_phase_deg": 21.7,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -139542,8 +139542,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -141847,18 +141847,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0023941,
+      "value": -0.0007926,
       "prior": [
-       0.0017955,
-       0.0029926
+       -0.0009908,
+       -0.0005945
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 2394.1,
-       "creatine_phase_deg": 84.2,
-       "intrinsic_phase_deg": -24.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -792.6,
+       "naa_phase_deg": 120.9,
+       "intrinsic_phase_deg": 25.2,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -335.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -141900,13 +141900,13 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "NAA's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
      },
      {
       "leaf": "oov.fraction",
@@ -144204,18 +144204,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0047558,
+      "value": -0.0005814,
       "prior": [
-       0.0035669,
-       0.0059448
+       -0.0007267,
+       -0.000436
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 4755.8,
-       "creatine_phase_deg": 176.5,
-       "intrinsic_phase_deg": -15.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -581.4,
+       "naa_phase_deg": 81.6,
+       "intrinsic_phase_deg": 14.1,
        "twin": 5,
-       "creatine_offset_hz": 112.3
+       "naa_offset_hz": -322.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -144257,8 +144257,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -146561,18 +146561,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0041379,
+      "value": -6.88e-05,
       "prior": [
-       -0.0051723,
-       -0.0031034
+       -8.59e-05,
+       -5.16e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -4137.9,
-       "creatine_phase_deg": -175.2,
-       "intrinsic_phase_deg": -15.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -68.8,
+       "naa_phase_deg": 21.9,
+       "intrinsic_phase_deg": 14.1,
        "twin": 5,
-       "creatine_offset_hz": 107.1
+       "naa_offset_hz": -316.7
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -146614,8 +146614,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -148920,18 +148920,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -9.44e-05,
+      "value": -0.0002391,
       "prior": [
-       -0.000118,
-       -7.08e-05
+       -0.0002989,
+       -0.0001793
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -94.4,
-       "creatine_phase_deg": -20.9,
-       "intrinsic_phase_deg": -16.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -239.1,
+       "naa_phase_deg": 49.1,
+       "intrinsic_phase_deg": 21.1,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -326.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -148973,8 +148973,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -151279,18 +151279,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0014781,
+      "value": -0.0008897,
       "prior": [
-       0.0011086,
-       0.0018476
+       -0.0011122,
+       -0.0006673
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 1478.1,
-       "creatine_phase_deg": 46.1,
-       "intrinsic_phase_deg": -22.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -889.7,
+       "naa_phase_deg": 132.5,
+       "intrinsic_phase_deg": 25.1,
        "twin": 5,
-       "creatine_offset_hz": 128.2
+       "naa_offset_hz": -335.3
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -151332,13 +151332,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": ""
+      "failed": "NAA's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
      },
      {
       "leaf": "oov.fraction",
@@ -153637,18 +153637,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.002883,
+      "value": -0.0009128,
       "prior": [
-       0.0021623,
-       0.0036038
+       -0.001141,
+       -0.0006846
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 2883.0,
-       "creatine_phase_deg": 113.7,
-       "intrinsic_phase_deg": -22.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -912.8,
+       "naa_phase_deg": 129.5,
+       "intrinsic_phase_deg": 25.1,
        "twin": 5,
-       "creatine_offset_hz": 131.1
+       "naa_offset_hz": -317.6
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -153690,13 +153690,13 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "creatine's phase lies past a quarter turn from the twin's: an inverted or misplaced line, not a delay"
+      "failed": "read against a failed width: the run's noise reads over twice its cohort's median (4.69): a failed acquisition"
      },
      {
       "leaf": "oov.fraction",
@@ -155996,18 +155996,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003086,
+      "value": -9.77e-05,
       "prior": [
-       -0.0003858,
-       -0.0002315
+       -0.0001222,
+       -7.33e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -308.6,
-       "creatine_phase_deg": -32.5,
-       "intrinsic_phase_deg": -18.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -97.7,
+       "naa_phase_deg": 31.0,
+       "intrinsic_phase_deg": 19.5,
        "twin": 5,
-       "creatine_offset_hz": 126.3
+       "naa_offset_hz": -327.3
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -156049,8 +156049,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -158355,18 +158355,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001226,
+      "value": -0.0001078,
       "prior": [
-       -0.0001532,
-       -9.19e-05
+       -0.0001348,
+       -8.09e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -122.6,
-       "creatine_phase_deg": -22.6,
-       "intrinsic_phase_deg": -17.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -107.8,
+       "naa_phase_deg": 35.1,
+       "intrinsic_phase_deg": 22.4,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -327.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -158408,8 +158408,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -160714,18 +160714,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001007,
+      "value": -0.0001524,
       "prior": [
-       -0.0001259,
-       -7.55e-05
+       -0.0001905,
+       -0.0001143
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -100.7,
-       "creatine_phase_deg": -22.0,
-       "intrinsic_phase_deg": -17.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -152.4,
+       "naa_phase_deg": 40.1,
+       "intrinsic_phase_deg": 22.1,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -328.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -160767,8 +160767,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -163073,18 +163073,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -1.3e-05,
+      "value": -0.0001111,
       "prior": [
-       -1.63e-05,
-       -9.8e-06
+       -0.0001389,
+       -8.33e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -13.0,
-       "creatine_phase_deg": -21.3,
-       "intrinsic_phase_deg": -20.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -111.1,
+       "naa_phase_deg": 35.7,
+       "intrinsic_phase_deg": 22.6,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -326.7
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -163126,8 +163126,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -165432,18 +165432,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.57e-05,
+      "value": -0.0001142,
       "prior": [
-       -0.0001071,
-       -6.42e-05
+       -0.0001427,
+       -8.56e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -85.7,
-       "creatine_phase_deg": -23.8,
-       "intrinsic_phase_deg": -20.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -114.2,
+       "naa_phase_deg": 36.5,
+       "intrinsic_phase_deg": 23.0,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -327.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -165485,8 +165485,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -167791,18 +167791,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.81e-05,
+      "value": -0.0001177,
       "prior": [
-       -0.0001101,
-       -6.61e-05
+       -0.0001472,
+       -8.83e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -88.1,
-       "creatine_phase_deg": -23.1,
-       "intrinsic_phase_deg": -19.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -117.7,
+       "naa_phase_deg": 34.6,
+       "intrinsic_phase_deg": 20.7,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -327.8
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -167844,8 +167844,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -170150,18 +170150,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -3.56e-05,
+      "value": -0.0001711,
       "prior": [
-       -4.44e-05,
-       -2.67e-05
+       -0.0002139,
+       -0.0001283
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -35.6,
-       "creatine_phase_deg": -19.3,
-       "intrinsic_phase_deg": -17.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -171.1,
+       "naa_phase_deg": 43.1,
+       "intrinsic_phase_deg": 22.9,
        "twin": 5,
-       "creatine_offset_hz": 125.5
+       "naa_offset_hz": -328.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -170203,8 +170203,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -172509,18 +172509,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.33e-05,
+      "value": -0.0007065,
       "prior": [
-       -0.0001042,
-       -6.25e-05
+       -0.0008831,
+       -0.0005299
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -83.3,
-       "creatine_phase_deg": -19.6,
-       "intrinsic_phase_deg": -15.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -706.5,
+       "naa_phase_deg": 106.5,
+       "intrinsic_phase_deg": 23.1,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -328.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -172562,8 +172562,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -174868,18 +174868,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0010352,
+      "value": -0.0006308,
       "prior": [
-       0.0007764,
-       0.0012941
+       -0.0007884,
+       -0.0004731
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 1035.2,
-       "creatine_phase_deg": 31.4,
-       "intrinsic_phase_deg": -21.6,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -630.8,
+       "naa_phase_deg": 101.5,
+       "intrinsic_phase_deg": 25.3,
        "twin": 5,
-       "creatine_offset_hz": 142.3
+       "naa_offset_hz": -335.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -174921,8 +174921,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -177227,18 +177227,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002087,
+      "value": -2.12e-05,
       "prior": [
-       -0.0002608,
-       -0.0001565
+       -2.65e-05,
+       -1.59e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -208.7,
-       "creatine_phase_deg": -27.2,
-       "intrinsic_phase_deg": -17.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -21.2,
+       "naa_phase_deg": 23.1,
+       "intrinsic_phase_deg": 20.6,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -177280,8 +177280,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -179586,18 +179586,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001256,
+      "value": -0.0001126,
       "prior": [
-       -0.0001569,
-       -9.42e-05
+       -0.0001407,
+       -8.44e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -125.6,
-       "creatine_phase_deg": -25.4,
-       "intrinsic_phase_deg": -19.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -112.6,
+       "naa_phase_deg": 35.3,
+       "intrinsic_phase_deg": 22.0,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -179639,8 +179639,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -181945,18 +181945,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001575,
+      "value": -0.000105,
       "prior": [
-       -0.0001969,
-       -0.0001181
+       -0.0001312,
+       -7.87e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -157.5,
-       "creatine_phase_deg": -25.6,
-       "intrinsic_phase_deg": -18.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -105.0,
+       "naa_phase_deg": 32.7,
+       "intrinsic_phase_deg": 20.3,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -181998,8 +181998,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -184304,18 +184304,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -4.75e-05,
+      "value": -3.84e-05,
       "prior": [
-       -5.94e-05,
-       -3.56e-05
+       -4.8e-05,
+       -2.88e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -47.5,
-       "creatine_phase_deg": -24.4,
-       "intrinsic_phase_deg": -22.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -38.4,
+       "naa_phase_deg": 24.3,
+       "intrinsic_phase_deg": 19.8,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -327.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -184357,8 +184357,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -186663,18 +186663,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -6.23e-05,
+      "value": -0.0001633,
       "prior": [
-       -7.79e-05,
-       -4.67e-05
+       -0.0002041,
+       -0.0001225
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -62.3,
-       "creatine_phase_deg": -24.2,
-       "intrinsic_phase_deg": -21.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -163.3,
+       "naa_phase_deg": 39.5,
+       "intrinsic_phase_deg": 20.2,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -328.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -186716,8 +186716,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -189022,18 +189022,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001835,
+      "value": -0.0001443,
       "prior": [
-       -0.0002294,
-       -0.0001376
+       -0.0001804,
+       -0.0001082
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -183.5,
-       "creatine_phase_deg": -27.0,
-       "intrinsic_phase_deg": -18.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -144.3,
+       "naa_phase_deg": 37.6,
+       "intrinsic_phase_deg": 20.6,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -327.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -189075,8 +189075,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -191381,18 +191381,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 4.63e-05,
+      "value": -0.0002257,
       "prior": [
-       3.47e-05,
-       5.79e-05
+       -0.0002821,
+       -0.0001693
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 46.3,
-       "creatine_phase_deg": -18.2,
-       "intrinsic_phase_deg": -20.3,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -225.7,
+       "naa_phase_deg": 50.3,
+       "intrinsic_phase_deg": 23.6,
        "twin": 5,
-       "creatine_offset_hz": 125.2
+       "naa_offset_hz": -329.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -191434,8 +191434,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -193740,18 +193740,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001322,
+      "value": -0.0001772,
       "prior": [
-       -0.0001652,
-       -9.91e-05
+       -0.0002215,
+       -0.0001329
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -132.2,
-       "creatine_phase_deg": -21.5,
-       "intrinsic_phase_deg": -15.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -177.2,
+       "naa_phase_deg": 45.6,
+       "intrinsic_phase_deg": 24.7,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -328.5
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -193793,8 +193793,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -196099,18 +196099,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001413,
+      "value": -0.0001187,
       "prior": [
-       -0.0001766,
-       -0.000106
+       -0.0001484,
+       -8.9e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -141.3,
-       "creatine_phase_deg": -24.2,
-       "intrinsic_phase_deg": -17.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -118.7,
+       "naa_phase_deg": 37.7,
+       "intrinsic_phase_deg": 23.6,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.9
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -196152,8 +196152,8 @@
         18.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -198458,18 +198458,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001793,
+      "value": -4.7e-05,
       "prior": [
-       -0.0002242,
-       -0.0001345
+       -5.88e-05,
+       -3.53e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -179.3,
-       "creatine_phase_deg": -28.1,
-       "intrinsic_phase_deg": -19.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -47.0,
+       "naa_phase_deg": 26.7,
+       "intrinsic_phase_deg": 21.1,
        "twin": 5,
-       "creatine_offset_hz": 126.0
+       "naa_offset_hz": -328.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -198511,8 +198511,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -200817,18 +200817,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002183,
+      "value": 7.8e-06,
       "prior": [
-       -0.0002729,
-       -0.0001637
+       5.9e-06,
+       9.8e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -218.3,
-       "creatine_phase_deg": -27.6,
-       "intrinsic_phase_deg": -17.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 7.8,
+       "naa_phase_deg": 21.1,
+       "intrinsic_phase_deg": 22.1,
        "twin": 5,
-       "creatine_offset_hz": 126.1
+       "naa_offset_hz": -328.2
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -200870,8 +200870,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -203176,18 +203176,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.52e-05,
+      "value": -0.0001804,
       "prior": [
-       -0.0001066,
-       -6.39e-05
+       -0.0002255,
+       -0.0001353
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -85.2,
-       "creatine_phase_deg": -22.9,
-       "intrinsic_phase_deg": -19.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -180.4,
+       "naa_phase_deg": 44.5,
+       "intrinsic_phase_deg": 23.1,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -328.1
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -203229,8 +203229,8 @@
         21.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -205535,18 +205535,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001337,
+      "value": -6.82e-05,
       "prior": [
-       -0.0001671,
-       -0.0001002
+       -8.53e-05,
+       -5.12e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -133.7,
-       "creatine_phase_deg": -26.9,
-       "intrinsic_phase_deg": -20.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -68.2,
+       "naa_phase_deg": 30.5,
+       "intrinsic_phase_deg": 22.5,
        "twin": 5,
-       "creatine_offset_hz": 125.9
+       "naa_offset_hz": -328.2
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -205588,8 +205588,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -207894,18 +207894,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -8.8e-05,
+      "value": -6.3e-05,
       "prior": [
-       -0.00011,
-       -6.6e-05
+       -7.87e-05,
+       -4.72e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -88.0,
-       "creatine_phase_deg": -21.9,
-       "intrinsic_phase_deg": -17.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -63.0,
+       "naa_phase_deg": 30.4,
+       "intrinsic_phase_deg": 23.0,
        "twin": 5,
-       "creatine_offset_hz": 125.6
+       "naa_offset_hz": -328.4
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -207947,8 +207947,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -210253,18 +210253,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001363,
+      "value": -0.0001889,
       "prior": [
-       -0.0001703,
-       -0.0001022
+       -0.0002361,
+       -0.0001417
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -136.3,
-       "creatine_phase_deg": -23.9,
-       "intrinsic_phase_deg": -17.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -188.9,
+       "naa_phase_deg": 45.4,
+       "intrinsic_phase_deg": 23.1,
        "twin": 5,
-       "creatine_offset_hz": 125.7
+       "naa_offset_hz": -329.0
       },
       "source": {
        "dataset": "COWS, OpenNeuro ds006812, the metabolite scans of all subjects, schemes and regions (the water reference in the same file)",
@@ -210306,8 +210306,8 @@
         50.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,

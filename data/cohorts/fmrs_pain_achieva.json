@@ -242,18 +242,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002438,
+      "value": 1.45e-05,
       "prior": [
-       -0.0003047,
-       -0.0001828
+       1.08e-05,
+       1.81e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -243.8,
-       "creatine_phase_deg": -8.9,
-       "intrinsic_phase_deg": 2.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 14.5,
+       "naa_phase_deg": 26.1,
+       "intrinsic_phase_deg": 27.9,
        "twin": 5,
-       "creatine_offset_hz": 130.3
+       "naa_offset_hz": -340.3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -299,8 +299,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -1354,18 +1354,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 6.78e-05,
+      "value": 2.45e-05,
       "prior": [
-       5.08e-05,
-       8.47e-05
+       1.84e-05,
+       3.06e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 67.8,
-       "creatine_phase_deg": -20.3,
-       "intrinsic_phase_deg": -23.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 24.5,
+       "naa_phase_deg": 14.4,
+       "intrinsic_phase_deg": 17.4,
        "twin": 5,
-       "creatine_offset_hz": 130.5
+       "naa_offset_hz": -339.9
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -1411,8 +1411,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -2466,18 +2466,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -1.18e-05,
+      "value": -0.0001284,
       "prior": [
-       -1.47e-05,
-       -8.8e-06
+       -0.0001605,
+       -9.63e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -11.8,
-       "creatine_phase_deg": -3.0,
-       "intrinsic_phase_deg": -2.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -128.4,
+       "naa_phase_deg": 35.1,
+       "intrinsic_phase_deg": 19.4,
        "twin": 5,
-       "creatine_offset_hz": 130.1
+       "naa_offset_hz": -340.0
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -2523,8 +2523,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -3578,18 +3578,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003196,
+      "value": 5.04e-05,
       "prior": [
-       -0.0003995,
-       -0.0002397
+       3.78e-05,
+       6.3e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -319.6,
-       "creatine_phase_deg": -10.6,
-       "intrinsic_phase_deg": 4.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 50.4,
+       "naa_phase_deg": 22.0,
+       "intrinsic_phase_deg": 28.2,
        "twin": 5,
-       "creatine_offset_hz": 130.0
+       "naa_offset_hz": -340.1
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -3635,8 +3635,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -4690,18 +4690,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0001194,
+      "value": -2.55e-05,
       "prior": [
-       -0.0001492,
-       -8.95e-05
+       -3.18e-05,
+       -1.91e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -119.4,
-       "creatine_phase_deg": -20.1,
-       "intrinsic_phase_deg": -14.5,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -25.5,
+       "naa_phase_deg": 25.9,
+       "intrinsic_phase_deg": 22.7,
        "twin": 5,
-       "creatine_offset_hz": 130.9
+       "naa_offset_hz": -340.3
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -4747,8 +4747,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -5802,18 +5802,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.94e-05,
+      "value": 1.86e-05,
       "prior": [
-       4.45e-05,
-       7.42e-05
+       1.4e-05,
+       2.33e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 59.4,
-       "creatine_phase_deg": -18.6,
-       "intrinsic_phase_deg": -21.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 18.6,
+       "naa_phase_deg": 17.6,
+       "intrinsic_phase_deg": 19.8,
        "twin": 5,
-       "creatine_offset_hz": 130.4
+       "naa_offset_hz": -339.6
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -5859,8 +5859,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -6914,18 +6914,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003692,
+      "value": 4.94e-05,
       "prior": [
-       -0.0004615,
-       -0.0002769
+       3.7e-05,
+       6.17e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -369.2,
-       "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": 9.1,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 49.4,
+       "naa_phase_deg": 24.5,
+       "intrinsic_phase_deg": 30.6,
        "twin": 5,
-       "creatine_offset_hz": 130.2
+       "naa_offset_hz": -340.2
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -6971,8 +6971,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -8026,18 +8026,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -3.87e-05,
+      "value": 1.12e-05,
       "prior": [
-       -4.84e-05,
-       -2.91e-05
+       8.4e-06,
+       1.4e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -38.7,
-       "creatine_phase_deg": -12.5,
-       "intrinsic_phase_deg": -10.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 11.2,
+       "naa_phase_deg": 18.8,
+       "intrinsic_phase_deg": 20.1,
        "twin": 5,
-       "creatine_offset_hz": 130.0
+       "naa_offset_hz": -339.9
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -8083,8 +8083,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -9138,18 +9138,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 0.0001521,
+      "value": -1.32e-05,
       "prior": [
-       0.0001141,
-       0.0001902
+       -1.65e-05,
+       -9.9e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 152.1,
-       "creatine_phase_deg": -4.8,
-       "intrinsic_phase_deg": -11.9,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -13.2,
+       "naa_phase_deg": 18.1,
+       "intrinsic_phase_deg": 16.5,
        "twin": 5,
-       "creatine_offset_hz": 129.8
+       "naa_offset_hz": -339.7
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -9195,8 +9195,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -10250,18 +10250,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002583,
+      "value": 0.000133,
       "prior": [
-       -0.0003229,
-       -0.0001937
+       9.98e-05,
+       0.0001663
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -258.3,
-       "creatine_phase_deg": -1.0,
-       "intrinsic_phase_deg": 11.0,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 133.0,
+       "naa_phase_deg": 19.4,
+       "intrinsic_phase_deg": 35.7,
        "twin": 5,
-       "creatine_offset_hz": 129.7
+       "naa_offset_hz": -339.5
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -10307,8 +10307,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -11362,18 +11362,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0004107,
+      "value": 6.48e-05,
       "prior": [
-       -0.0005134,
-       -0.000308
+       4.86e-05,
+       8.11e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -410.7,
-       "creatine_phase_deg": -9.1,
-       "intrinsic_phase_deg": 10.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 64.8,
+       "naa_phase_deg": 25.5,
+       "intrinsic_phase_deg": 33.4,
        "twin": 5,
-       "creatine_offset_hz": 130.2
+       "naa_offset_hz": -339.8
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -11419,8 +11419,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -12474,18 +12474,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": 5.52e-05,
+      "value": -4.71e-05,
       "prior": [
-       4.14e-05,
-       6.9e-05
+       -5.88e-05,
+       -3.53e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": 55.2,
-       "creatine_phase_deg": 1.2,
-       "intrinsic_phase_deg": -1.4,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": -47.1,
+       "naa_phase_deg": 26.5,
+       "intrinsic_phase_deg": 20.8,
        "twin": 5,
-       "creatine_offset_hz": 129.6
+       "naa_offset_hz": -340.0
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -12531,8 +12531,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -13586,18 +13586,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0003961,
+      "value": 3.28e-05,
       "prior": [
-       -0.0004951,
-       -0.0002971
+       2.46e-05,
+       4.1e-05
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -396.1,
-       "creatine_phase_deg": -11.9,
-       "intrinsic_phase_deg": 6.7,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 32.8,
+       "naa_phase_deg": 26.0,
+       "intrinsic_phase_deg": 30.0,
        "twin": 5,
-       "creatine_offset_hz": 130.1
+       "naa_offset_hz": -339.5
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -13643,8 +13643,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -14698,18 +14698,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -0.0002498,
+      "value": 8e-07,
       "prior": [
-       -0.0003123,
-       -0.0001874
+       6e-07,
+       9e-07
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -249.8,
-       "creatine_phase_deg": -24.0,
-       "intrinsic_phase_deg": -12.2,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 0.8,
+       "naa_phase_deg": 21.6,
+       "intrinsic_phase_deg": 21.7,
        "twin": 5,
-       "creatine_offset_hz": 130.7
+       "naa_offset_hz": -340.5
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -14755,8 +14755,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,
@@ -15810,18 +15810,18 @@
      },
      {
       "leaf": "acquisition.delay_s",
-      "value": -7.25e-05,
+      "value": 6.2e-06,
       "prior": [
-       -9.07e-05,
-       -5.44e-05
+       4.7e-06,
+       7.8e-06
       ],
       "measured": {
-       "statistic": "phase of creatine against NAA beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
-       "delay_us": -72.5,
-       "creatine_phase_deg": -8.2,
-       "intrinsic_phase_deg": -4.8,
+       "statistic": "phase of NAA against the water reference's water beyond the twin's intrinsic phase, over their frequency difference, as seconds (scan.calibrate.WaterReading)",
+       "delay_us": 6.2,
+       "naa_phase_deg": 22.2,
+       "intrinsic_phase_deg": 23.0,
        "twin": 5,
-       "creatine_offset_hz": 129.9
+       "naa_offset_hz": -340.2
       },
       "source": {
        "dataset": "fMRS in pain, the functional runs (with their water reference)",
@@ -15867,8 +15867,8 @@
         20.0
        ]
       },
-      "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum sixteenfold zero filled, each peak's value the mean within 1.5 Hz of its maximum",
-      "date": "26/12/26",
+      "processing": "NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on both files, the reference's phase taken out of the suppressed mean FID sample for sample, its spectrum sixteenfold zero filled, the peak's value the mean within 1.5 Hz of its maximum",
+      "date": "27/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": false,

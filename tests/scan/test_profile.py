@@ -65,18 +65,18 @@ class TestScannerProfile:
                 round(scan.params.noise.sigma.high, 7)) == eight.prior
 
     def test_the_pool_is_as_specific_as_the_scanner_on_the_floor(self):
-        # the receiver delay: the Trio's own rows for the Trio, every 3 T system for the generic
-        # 3 T, the vendor's for a Philips system the package has no rows of, and everything for a
-        # field it has none at, the departure named
-        trio = calibrations("siemens_trio_3t")["acquisition.delay_s"]
-        assert trio.measured["matched_on"]["model"] == "TrioTim" and trio.value < 0.0
-        scan = ScannerProfile(Scanner.preset("siemens_trio_3t")).scan(
+        # the receiver delay: the Prisma's own rows for the Prisma, every 3 T system for the
+        # generic 3 T, the vendor's for a Philips system the package has no rows of, and
+        # everything for a field it has none at, the departure named
+        prisma = calibrations("siemens_prisma_3t")["acquisition.delay_s"]
+        assert prisma.measured["matched_on"]["model"] == "Prisma" and prisma.value < 0.0
+        scan = ScannerProfile(Scanner.preset("siemens_prisma_3t")).scan(
             Brain.load("icbm152"), Press(te1_s=0.011, te2_s=0.024))
         assert (round(scan.params.acquisition.delay_s.low, 7),
-                round(scan.params.acquisition.delay_s.high, 7)) == trio.prior
+                round(scan.params.acquisition.delay_s.high, 7)) == prisma.prior
         generic = calibrations("generic_3t")["acquisition.delay_s"]
         assert (generic.measured["matched_on"] == {"field_t": 3.0}
-                and generic.measured["subjects"] > trio.measured["subjects"])
+                and generic.measured["subjects"] > prisma.measured["subjects"])
         pooled = ScannerProfile.preset("generic_3t").scan(Brain.load("icbm152"),
                                                           Press(te1_s=0.011, te2_s=0.024))
         assert (round(pooled.params.acquisition.delay_s.low, 7),
@@ -307,19 +307,27 @@ class TestScannerProfile:
         assert (records["oov.fraction"].value < 0.002
                 and abs(records["acquisition.eddy_transient_rad"].value) < 0.05)
         assert not records["acquisition.eddy_transient_rad"].fallback
-        # beyond PRESS's own phase on creatine and the residual's wing; one acquisition reads its
-        # delay to about a third (three degrees of noise on creatine's phase and the twin's draws
-        # are 60 to 100 us each)
+        # NAA against the reference's water, beyond the phase PRESS's own evolution and the
+        # residual's wing put under NAA
         assert records["acquisition.delay_s"].value == pytest.approx(-0.0004, rel=0.4)
         assert not records["acquisition.delay_s"].fallback
-        # the twin's own creatine phase, taken out
+        # the twin's own NAA phase, taken out
         intrinsic = records["acquisition.delay_s"].measured["intrinsic_phase_deg"]
         assert intrinsic != 0.0 and -30.0 < intrinsic < 30.0
         assert "quarter turn" not in records["acquisition.delay_s"].failed
-        # creatine nearly inverted against its twin reads no delay: the rule fails it
+        # NAA nearly inverted against its twin reads no delay: the rule fails it
         inverted = dataclasses.replace(WaterReading.from_nifti(files["scan"], files["reference"]),
-                                       creatine_phase_deg=intrinsic + 160.0)
+                                       naa_phase_deg=intrinsic + 160.0)
         assert "quarter turn" in inverted.record_delay(twin, "inverted").failed
+        # a scanner's combined export phases each file on its own first sample, and a reference
+        # may be said to be acquired apart: no common phase, no delay
+        alone = WaterReading.from_arrays(
+            *(x.mean(axis=2, keepdims=True) * np.exp(-1j * np.angle(x[0].mean()))
+              for x in (arrays["scan"], arrays["reference"])), dwell_s, voxel._f0_mhz())
+        stated = WaterReading.from_arrays(arrays["scan"], arrays["reference"], dwell_s,
+                                          voxel._f0_mhz(), common_phase=False)
+        for reading in (alone, stated):
+            assert "no common phase" in reading.record_delay(twin, "apart").failed
         # the interleaved run is parted on loading: the run alone, and its water as its own
         # reference, read as the two files
         assert (_raw(files["mixed"])[0].shape[2] == 8
@@ -327,7 +335,7 @@ class TestScannerProfile:
         apart, together = (WaterReading.from_nifti(files["scan"], files["reference"]),
                            WaterReading.from_nifti(files["mixed"]))
         assert together.residual_over_full == pytest.approx(apart.residual_over_full, rel=0.05)
-        assert together.creatine_phase_deg == pytest.approx(apart.creatine_phase_deg, abs=0.5)
+        assert together.naa_phase_deg == pytest.approx(apart.naa_phase_deg, abs=0.5)
         with pytest.raises(ValueError, match="interleaves no water"):
             WaterReading.from_nifti(files["scan"])
         # the reading's twin carries both in its tree, as the console's does after a calibration

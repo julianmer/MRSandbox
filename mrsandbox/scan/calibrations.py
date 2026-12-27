@@ -122,9 +122,10 @@ class Calibration:
 #******************#
 # what a reading inverted through the twin was inverted under: a number the twin's physics gives
 # (its NAA width without broadening, its SNR, its water's echo tops, its 0.9 ppm peak over NAA,
-# creatine's phase and height against NAA), raised with every change that moves one of them, so a
-# value inverted under an earlier twin is known as such (tests/scan/test_twin.py holds the
-# numbers of this version and fails when the physics moves them)
+# creatine's height against NAA, NAA's phase against the water), raised with every change that
+# moves one of them, so a value inverted under an earlier twin is known as such
+# (tests/scan/test_twin.py holds the numbers of this version and fails when the physics moves
+# them)
 TWIN_VERSION = 5
 
 # the leaves whose readings were inverted through the twin before readings carried the version

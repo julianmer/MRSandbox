@@ -2111,18 +2111,25 @@ class WaterReading:
     the carrier, the leak wherever the field puts it, and narrow ones within NARROW_PPM, the
     voxel's own; a narrow line farther off is a metabolite's) over the reference's mean FID
     at t = 0, both combined with the suppressed file's own weights;
-    the receiver delay as the phase of creatine against NAA over their distance, a
-    first-order phase, read on creatine alone, BEYOND the phase the sequence itself
-    gives creatine's peak (the coupled neighbours under 3.03 ppm evolve over the echo;
-    the twin says how much, `intrinsic_phase_deg`); and the residual's phase beyond the
-    line through NAA and creatine, whose side (past a quarter turn: inverted) signs it.
+    the receiver delay as the phase of NAA against the reference's water over their
+    distance, a first-order phase (NAA's peak in the suppressed FID with the reference's
+    phase taken out of it sample for sample, Klose 1990, Magn Reson Med 14:26, which takes
+    the eddy currents' phase with it and leaves a delay's), BEYOND the phase NAA's peak
+    carries with no delay (its coupled neighbours, the macromolecules and the residual's
+    wing lie under 2.01 ppm; the twin says how much, `intrinsic_phase_deg`); and the
+    residual's phase beyond the line through NAA and creatine, whose side (past a quarter
+    turn: inverted) signs it.
 
     Attributes:
         residual_over_full: The residual water at t = 0 over the reference's, positive.
         residual_over_dry_max: The same over the maximum of the FID without its water.
         water_phase_deg: The residual's phase against the metabolites, the line taken out.
-        creatine_phase_deg: Creatine's phase against NAA as measured.
-        creatine_offset_hz: Creatine's distance from NAA, the ppm way round, in hertz.
+        naa_phase_deg: NAA's phase against the reference's water as measured.
+        naa_offset_hz: NAA's distance from the reference's water, the ppm way round, in hertz
+            (negative).
+        common_phase: Whether the scan and its reference hold one phase, which the delay is
+            read against: not where each starts at a zero phase (a scanner's combined export
+            phases every file on its own first sample), nor where the caller says so.
         dry_amplitude: The FID without its water at t = 0, in the data's units, the twin's
             scale.
         residual_fid: The residual water as the data show it, its fitted components narrow and
@@ -2143,8 +2150,9 @@ class WaterReading:
     residual_over_full: float
     residual_over_dry_max: float
     water_phase_deg: float
-    creatine_phase_deg: float
-    creatine_offset_hz: float
+    naa_phase_deg: float
+    naa_offset_hz: float
+    common_phase: bool
     dry_amplitude: float
     residual_fid: np.ndarray
     water_t2star_s: float
@@ -2172,10 +2180,11 @@ class WaterReading:
     #   from arrays   #
     #*****************#
     @classmethod
-    def from_arrays(cls, data, reference, dwell_s, f0_mhz, header=None):
+    def from_arrays(cls, data, reference, dwell_s, f0_mhz, header=None, common_phase=True):
         """`data` and `reference` (npoints, coils, transients) of the same voxel, the
         suppressed run and its unsuppressed reference, in the standard's frame (the
-        carrier at 4.65 ppm)."""
+        carrier at 4.65 ppm); `common_phase` False for a reference acquired or exported
+        apart from its run, whose phase is not the run's: no delay is read against it."""
         suppressed = _combined(data, dwell_s=dwell_s, f0_mhz=f0_mhz).mean(axis=1)
         reference_fid = _combined(reference, like=data, dwell_s=dwell_s,
                                   f0_mhz=f0_mhz).mean(axis=1)
@@ -2208,15 +2217,22 @@ class WaterReading:
         lines = _lines(suppressed, dwell_s, f0_mhz, WATER_PPM)
         (naa, f_naa), (creatine, f_cr), (residual_line, f_water) = (lines["NAA"], lines["Cr"],
                                                                     lines["water"])
-        phase_cr = float(np.angle(creatine / naa))
-        slope = phase_cr / (f_cr - f_naa)                   # radians per hertz on creatine alone
+        slope = float(np.angle(creatine / naa)) / (f_cr - f_naa)    # radians per hertz
         beyond = float(np.degrees(np.angle(np.exp(
             1j * (np.angle(residual_line / naa) - slope * (f_water - f_naa))))))
         sign = _axis(suppressed, dwell_s, f0_mhz, WATER_PPM)[0]
+        # NAA against the unsuppressed water: its peak with the reference's phase taken out,
+        # which puts the water on the carrier
+        against, f_against = _lines(suppressed * np.exp(-1j * np.angle(reference_fid)), dwell_s,
+                                    f0_mhz, WATER_PPM)["NAA"]
         return cls(residual_over_full=abs(residual) / full,
                    residual_over_dry_max=abs(residual) / float(np.abs(dry).max()),
-                   water_phase_deg=beyond, creatine_phase_deg=float(np.degrees(phase_cr)),
-                   creatine_offset_hz=float(f_cr - f_naa),
+                   water_phase_deg=beyond,
+                   naa_phase_deg=float(np.degrees(np.angle(against))),
+                   naa_offset_hz=float(f_against - WATER_PPM * f0_mhz),
+                   common_phase=common_phase and not all(
+                       abs(np.angle(np.asarray(file)[0].sum())) < 1e-6
+                       for file in (data, reference)),
                    dry_amplitude=float(np.abs(dry[0])),
                    # in the engine's convention, as `_lines` reads the phases (a file stored as
                    # the conjugate: the FID conjugated), turned so its line has `beyond` against
@@ -2280,20 +2296,21 @@ class WaterReading:
     #   the delay   #
     #***************#
     def intrinsic_phase_deg(self, voxel, gauss_hz=None, seeds=3):
-        """The phase creatine's peak carries against NAA's with no delay: the twin's
-        sources but its water, rendered at a zero delay (as broad as `gauss_hz` says,
-        the acquisition's own width), plus the residual water as the data show it (its
-        fitted components, the broad ones the localization leaks among them, at their
-        phase against the metabolites, scaled by the FIDs without their water at t = 0),
-        the median over `seeds` draws. What the sequence's own evolution, the
-        macromolecules and the residual's wing put under 3.03 ppm, which a delay reading
-        must take out."""
+        """The phase NAA's peak carries against the unsuppressed water's with no delay: the
+        twin's sources but its water, rendered at a zero delay and a zero phase (as broad
+        as `gauss_hz` says, the acquisition's own width), plus the residual water as the
+        data show it (its fitted components, the broad ones the localization leaks among
+        them, at their phase against the metabolites, scaled by the FIDs without their
+        water at t = 0), the median over `seeds` draws. What the sequence's own evolution,
+        the macromolecules and the residual's wing put under 2.01 ppm, which a delay
+        reading must take out."""
         t = np.arange(self.npoints) * self.dwell_s
         # the twin into the standard's frame
         turn = np.exp(-2j * np.pi * WATER_PPM * voxel._f0_mhz() * t)
         phases = []
         for seed in range(seeds):
-            truth = _stated(voxel, seed)
+            truth = _stated(voxel, seed, {"acquisition.phase_deg": 0.0,
+                                          "acquisition.eddy_std_rad": 0.0})
             if gauss_hz is not None:
                 dict.__setitem__(truth.lineshape, "gauss_hz", float(gauss_hz))
             parts = voxel._component_fids(truth, self.npoints, self.dwell_s)
@@ -2301,15 +2318,15 @@ class WaterReading:
                       if name not in ("water", "oov")) * turn
             lines = _lines(dry + (abs(dry[0]) / self.dry_amplitude) * self.residual_fid,
                            self.dwell_s, voxel._f0_mhz(), WATER_PPM)
-            phases.append(np.degrees(np.angle(lines["Cr"][0] / lines["NAA"][0])))
+            phases.append(np.degrees(np.angle(lines["NAA"][0])))
         return float(np.median(phases))
 
     def delay_s(self, voxel, gauss_hz=None):
-        """The receiver delay: creatine's measured phase beyond the twin's intrinsic one,
-        over creatine's distance from NAA; negative when the first sample sits before
-        the echo top."""
-        return float(np.radians(self.creatine_phase_deg - self.intrinsic_phase_deg(voxel, gauss_hz))
-                     / (2.0 * np.pi * self.creatine_offset_hz))
+        """The receiver delay: NAA's measured phase against the reference's water beyond
+        the twin's intrinsic one, over NAA's distance from the water; negative when the
+        first sample sits before the echo top."""
+        return float(np.radians(self.naa_phase_deg - self.intrinsic_phase_deg(voxel, gauss_hz))
+                     / (2.0 * np.pi * self.naa_offset_hz))
 
     #*************#
     #   records   #
@@ -2381,30 +2398,35 @@ class WaterReading:
 
     def record_delay(self, voxel, dataset, presets=(), citation=None, url=None, gauss_hz=None,
                      seeds=3):
-        """The Calibration of acquisition.delay_s: creatine's phase against NAA beyond the
-        twin's intrinsic one (the twin as broad as `gauss_hz`, drawn `seeds` times), over
-        their distance, a delay of the samples against the echo top; no fallback, this
-        scanner's."""
+        """The Calibration of acquisition.delay_s: NAA's phase against the reference's water
+        beyond the twin's intrinsic one (the twin as broad as `gauss_hz`, drawn `seeds`
+        times), over their distance, a delay of the samples against the echo top; no
+        fallback, this scanner's."""
         intrinsic = self.intrinsic_phase_deg(voxel, gauss_hz, seeds)
-        delay = float(np.radians(self.creatine_phase_deg - intrinsic)
-                      / (2.0 * np.pi * self.creatine_offset_hz))
+        beyond = float(np.angle(np.exp(1j * np.radians(self.naa_phase_deg - intrinsic))))
+        delay = beyond / (2.0 * np.pi * self.naa_offset_hz)
         return Calibration(
             leaf="acquisition.delay_s", value=float(round(delay, 7)),
             prior=tuple(sorted((round(0.75 * delay, 7), round(1.25 * delay, 7)))),
-            measured={"statistic": "phase of creatine against NAA beyond the twin's intrinsic "
-                                   "phase, over their frequency difference, as seconds "
-                                   "(scan.calibrate.WaterReading)",
+            measured={"statistic": "phase of NAA against the water reference's water beyond the "
+                                   "twin's intrinsic phase, over their frequency difference, as "
+                                   "seconds (scan.calibrate.WaterReading)",
                       "delay_us": round(1e6 * delay, 1),
-                      "creatine_phase_deg": round(self.creatine_phase_deg, 1),
+                      "naa_phase_deg": round(self.naa_phase_deg, 1),
                       "intrinsic_phase_deg": round(intrinsic, 1), "twin": TWIN_VERSION,
-                      "creatine_offset_hz": round(self.creatine_offset_hz, 1)},
-            processing="NIfTI-MRS, noise-whitened SVD coil combination, the mean FID's spectrum "
-                       "sixteenfold zero filled, each peak's value the mean within 1.5 Hz of "
-                       "its maximum",
-            # the rule: past a quarter turn from the twin's, creatine's phase cannot tell a delay
-            # from an inverted or misplaced line (at 3 T about 2 ms, where the phase nears its wrap)
-            failed=("" if abs(self.creatine_phase_deg - intrinsic) <= 90.0 else
-                    "creatine's phase lies past a quarter turn from the twin's: an inverted or "
+                      "naa_offset_hz": round(self.naa_offset_hz, 1)},
+            processing="NIfTI-MRS, the suppressed file's noise-whitened SVD coil combination on "
+                       "both files, the reference's phase taken out of the suppressed mean FID "
+                       "sample for sample, its spectrum sixteenfold zero filled, the peak's "
+                       "value the mean within 1.5 Hz of its maximum",
+            # the rules: a scan and a reference that hold no common phase (each phased on its
+            # own first sample, or acquired apart) give no delay; past a quarter turn from the
+            # twin's, NAA's phase cannot tell a delay from an inverted or misplaced line (at 3 T
+            # under 1 ms, half way to the phase's wrap)
+            failed=("the scan and its reference hold no common phase (each phased on its own "
+                    "first sample, or acquired apart): no delay is read against it"
+                    if not self.common_phase else "" if abs(beyond) <= 0.5 * np.pi else
+                    "NAA's phase lies past a quarter turn from the twin's: an inverted or "
                     "misplaced line, not a delay"),
             presets=tuple(presets), fallback=False,
             **self._conditions(voxel, dataset, citation, url))

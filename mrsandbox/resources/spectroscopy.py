@@ -53,7 +53,7 @@ PRESS_35 = Press(te1_s=0.011, te2_s=0.024, tr_s=2.0)
 #   cohort   #
 #************#
 def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitations=1,
-            seeds=None, run_rows=True):
+            seeds=None, run_rows=True, common_phase=True):
     """One cohort. `twins` {key: (preset, sequence, place, size)}, each the package's preset
     playing the sequence, ideal, in the ICBM head at the dataset's voxel; `runs` [(subject,
     twin key, load, load_reference)], each loader giving (x, dwell_s, f0_mhz, header) and,
@@ -64,8 +64,10 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
     reading carries the stored SNR to one excitation, None where the receiver's band holds no
     signal-free stretch to read the floor on: no noise is read (the spectrum's twin then counts the
     excitations the header's "averages" states); `seeds` draws the twin fewer times
-    per reading (a semi-LASER twin plays its adiabatic pulses slowly). Every run gives its
-    profile (ScannerProfile.from_readings: the width, the noise, the channels' covariance
+    per reading (a semi-LASER twin plays its adiabatic pulses slowly); `common_phase` False
+    where the references are acquired or exported apart from their runs (no delay is read).
+    Every run gives its profile (ScannerProfile.from_readings: the width, the noise, the
+    channels' covariance
     against the helmet for 32 channels, the residual water, the delay, the leak, the eddy
     transient) and, with `run_rows`, the run's own rows (RunReading), cited `cited`
     (citation, url); the cohort is checked and its subjects' traits attached (`people`,
@@ -82,7 +84,8 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
         array = CoilArray.helmet() if x.shape[1] == 32 else None
         tail = np.moveaxis(x, 1, -1)[int(round(x.shape[0] * 0.875)):]
         water = (None if load_reference is None
-                 else WaterReading.from_arrays(x, load_reference()[0], dwell, f0, header))
+                 else WaterReading.from_arrays(x, load_reference()[0], dwell, f0, header,
+                                               common_phase))
         profile = ScannerProfile.from_readings(
             # a file with no noise reading counts its stored average's excitations in its header
             SpectrumReading.from_arrays(x, dwell, f0, header,
@@ -149,7 +152,8 @@ class BigGABA:
             runs = [(f"{f.split('/')[-3]}/{f.split('/')[-2]}", (lambda f=f: read_twix(f)),
                      (lambda f=f: read_twix(f.replace("_PRESS_35.dat", "_PRESS_35_H2O.dat"))))
                     for f in _found(root / "PRESS" / "S*_P" / "S*" / "S*_PRESS_35.dat")]
-            options = {}
+            # the H2O reference is a scan of its own
+            options = {"common_phase": False}
         elif vendor == "ge":
             preset = "ge_mr750_3t"
             what = "GE sites G1, G4 to G8 (each run with its water reference)"
@@ -175,8 +179,10 @@ class BigGABA:
             runs = [(f"{f.split('/')[-3]}/{f.split('/')[-2]}", (lambda f=f: cls._sdat(f)),
                      (lambda f=f: cls._sdat(f.replace("_act.SDAT", "_ref.SDAT"))))
                     for f in _found(root / "PRESS" / "P*_P" / "S*" / "S*_PRESS_35_act.SDAT")]
-            # one stored average: its statistics carried by the stated count, no run of its own
-            options = {"excitations": lambda x, header: header["averages"], "run_rows": False}
+            # one stored average: its statistics carried by the stated count, no run of its own;
+            # the reference an export of its own
+            options = {"excitations": lambda x, header: header["averages"], "run_rows": False,
+                       "common_phase": False}
         return _cohort(f"big_gaba_{vendor}", f"Big GABA, PRESS arm, {what}", cls.CITED,
                        {"parietal": (preset, PRESS_35) + cls.TWIN},
                        [(subject, "parietal", *loaders) for subject, *loaders in runs],
