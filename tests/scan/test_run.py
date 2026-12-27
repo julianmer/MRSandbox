@@ -210,6 +210,53 @@ class TestRunReading:
         assert "up in ppm" in mirrored.records("a run")[0].measured["statistic"]
         assert abs(RunReading.from_arrays(np.conj(data), dwell, tr).drift_hz_per_min + 0.6) < 0.05
 
+    def test_the_broadening_is_the_widths_rise_over_the_run(self):
+        # NAA and creatine at 3 T, a Gaussian line of 6 Hz, 128 transients 2 s apart, a
+        # Lorentzian width ramping to 2 Hz by the run's end: the reading gives the ramp back
+        # (a little high: the line's own Lorentzian part makes it widen more than a Gaussian
+        # line would), a run without the ramp reads about none, and a header without the field
+        # reads no broadening at all
+        rng = np.random.default_rng(1)
+        n, dwell, tr, f0 = 2048, 1.0 / 2000.0, 2.0, 42.5774785 * 3.0
+        t = np.arange(n) * dwell
+        fid = (np.exp(2j * np.pi * (2.008 - 4.65) * f0 * t)
+               + 0.6 * np.exp(2j * np.pi * (3.03 - 4.65) * f0 * t)) * np.exp(
+            -(np.pi * 6.0 * t) ** 2 / (4.0 * np.log(2.0)) - np.pi * t)
+
+        def run(end_hz):
+            data = np.stack([fid * np.exp(-np.pi * end_hz * k / 127.0 * t) for k in range(128)],
+                            axis=1)[:, None, :]
+            return data + 0.01 * (rng.standard_normal(data.shape)
+                                  + 1j * rng.standard_normal(data.shape))
+
+        header = {"MagneticFieldStrength": 3.0}
+        ramp = RunReading.from_arrays(run(2.0), dwell, tr, header)
+        assert 1.8 < ramp.broaden_hz < 2.8
+        record = {r.leaf: r for r in ramp.records("a run")}["run.broaden_hz"]
+        assert not record.failed and record.carried_by == "scanner"
+        assert record.measured["widths_hz"][1] > record.measured["widths_hz"][0]
+        assert RunReading.from_arrays(run(0.0), dwell, tr, header).broaden_hz < 0.3
+        assert "run.broaden_hz" not in {r.leaf for r in RunReading.from_arrays(
+            run(2.0), dwell, tr).records("a run")}
+
+    def test_the_runs_broadening_is_its_ramp_without_the_events(self):
+        # the synthesizer's motion events broaden the line for the rest of the run; the tracks
+        # keep its ramp alone, as the synthesizer draws it where no event falls
+        from augmentrum.augmentation import TransientSynthesizer
+
+        from mrsandbox.scan.multiplex import run_tracks
+
+        leaves = {"drift_hz_per_min": 0.1, "ar_sigma_hz": 0.1, "resp_freq_hz": 0.25,
+                  "resp_amp_hz": 0.1, "phase_jitter_deg": 1.0, "amp_jitter_frac": 0.01,
+                  "broaden_hz": 1.3, "events_per_min": 0.0}
+        synth = TransientSynthesizer(n_transients=64, tr_s=2.0, seed=3, **leaves)
+        still = synth.tracks(synth.rng.numpy_rng())[3]
+        (_, _, _, broaden), *_ = run_tracks({"run": leaves}, 64, 2.0, 64, 3, lambda: 0.1)
+        assert np.allclose(broaden, still) and broaden[-1] == pytest.approx(1.3)
+        (_, _, _, moved), synth, *_ = run_tracks(
+            {"run": {**leaves, "events_per_min": 3.0}}, 64, 2.0, 64, 3, lambda: 0.1)
+        assert synth.last_events_ and np.allclose(moved, still)
+
     def test_breathing_the_tr_folds_below_its_band_bounds_the_wander(self):
         # 64 transients 2 s apart sample up to 0.25 Hz: breathing near 0.3 Hz folds to 0.2 Hz, in
         # the band, and is read; near 0.42 Hz it folds to 0.08 Hz, into the wander, and the

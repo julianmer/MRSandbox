@@ -62,7 +62,8 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
     documentation states over its files'; `excitations` how many excitations one stored
     transient sums (a number, or a function of the data and header), by which the noise
     reading carries the stored SNR to one excitation, None where the receiver's band holds no
-    signal-free stretch to read the floor on: no noise is read; `seeds` draws the twin fewer times
+    signal-free stretch to read the floor on: no noise is read (the spectrum's twin then counts the
+    excitations the header's "averages" states); `seeds` draws the twin fewer times
     per reading (a semi-LASER twin plays its adiabatic pulses slowly). Every run gives its
     profile (ScannerProfile.from_readings: the width, the noise, the channels' covariance
     against the helmet for 32 channels, the residual water, the delay, the leak, the eddy
@@ -77,15 +78,17 @@ def _cohort(name, dataset, cited, twins, runs, people=None, forced=None, excitat
     for subject, key, load, load_reference in runs:
         x, dwell, f0, header, *places = load()
         header = {**header, **(forced or {})}
+        counted = excitations(x, header) if callable(excitations) else excitations
         array = CoilArray.helmet() if x.shape[1] == 32 else None
         tail = np.moveaxis(x, 1, -1)[int(round(x.shape[0] * 0.875)):]
         water = (None if load_reference is None
                  else WaterReading.from_arrays(x, load_reference()[0], dwell, f0, header))
         profile = ScannerProfile.from_readings(
-            SpectrumReading.from_arrays(x, dwell, f0, header),
-            None if excitations is None else NoiseReading.from_arrays(
-                x, dwell, f0, header,
-                excitations=excitations(x, header) if callable(excitations) else excitations),
+            # a file with no noise reading counts its stored average's excitations in its header
+            SpectrumReading.from_arrays(x, dwell, f0, header,
+                                        excitations=counted or header["averages"]),
+            None if counted is None else NoiseReading.from_arrays(x, dwell, f0, header,
+                                                                  excitations=counted),
             voxels[key], dataset,
             covariance=None if array is None else CovarianceReading.from_arrays(tail, header),
             array=array, load="a head", water=water, seeds=seeds)
@@ -446,7 +449,7 @@ class GRACE:
                                         Press(te1_s=0.011, te2_s=0.058, tr_s=1.5),
                                         (-26.0, -24.0, -14.0), (25.0, 40.0, 20.0))},
             runs, people, forced={"ManufacturersModelName": "Prisma",
-                                  "ReceiveCoilName": "HeadNeck_20"},
+                                  "ReceiveCoilName": "HeadNeck_20", "averages": 192},
             excitations=None, run_rows=False)
 
 
@@ -521,6 +524,7 @@ class Tinnitus:
                   "SoftwareVersions": fields["SoftwareVersion[0]"],
                   "SequenceName": fields["SequenceName"], "ProtocolName": fields["ProtocolName"],
                   "EchoTime": float(fields["TE"]) * 1e-3,
-                  "RepetitionTime": float(fields["TR"]) * 1e-3}
+                  "RepetitionTime": float(fields["TR"]) * 1e-3,
+                  "averages": int(float(fields["NumberOfAverages"]))}
         return ((values[0::2] + 1j * values[1::2]).reshape(-1, 1, 1),
                 float(fields["DwellTime"]) * 1e-6, float(fields["MRFrequency"]), header)

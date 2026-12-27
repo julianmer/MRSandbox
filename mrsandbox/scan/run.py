@@ -304,7 +304,9 @@ class RunReading:
     rms); the wander what is left of the frequency after the line and the band; the phase
     jitter the phase's spread about its own trend; the amplitude jitter the amplitude's
     spread over its mean; an event a step of the frequency or the phase past six times its
-    median step. The tracks run the engine's way round, a rising frequency a line moving up
+    median step; the broadening the rise of NAA's width from the run's first quarter to its
+    last, the transients registered as the readings register them (where the header gives the
+    field to find NAA by). The tracks run the engine's way round, a rising frequency a line moving up
     in ppm: a file stored as the mirror image (NAA on the other side of the carrier) is
     conjugated first, where the header gives the field to find NAA by.
 
@@ -324,6 +326,8 @@ class RunReading:
         header: What the file says of the scanner and the sequence.
         places: Each transient's place in the run, where the run holds others it does not
             read (an interleaved water reference's); None for one after the other.
+        widths_hz: NAA's width (calibrate SpectrumReading's) in the run's first and last
+            quarter, or None where the header gives no field.
     """
 
     frequency_hz: np.ndarray
@@ -333,6 +337,7 @@ class RunReading:
     header: dict
     places: np.ndarray = None
     error: tuple = None
+    widths_hz: tuple = None
 
     # the breathing's band, hertz
     BREATHING_HZ = (0.15, 0.5)
@@ -346,7 +351,7 @@ class RunReading:
     def from_arrays(cls, data, dwell_s, tr_s, header=None, window_s=0.1, places=None):
         """`data` (npoints, coils, transients) raw FIDs, the coils combined as the readings
         are; `places` the transients' places in the run where it holds others."""
-        from mrsandbox.scan.calibrate import WATER_PPM, _axis, _combined
+        from mrsandbox.scan.calibrate import WATER_PPM, _axis, _combined, _registered, _shape, _spectrum
 
         field_t = dict(header or {}).get("MagneticFieldStrength")
         f0_mhz = None if field_t is None else GAMMA_MHZ_PER_T["1H"] * float(field_t)
@@ -355,6 +360,14 @@ class RunReading:
             raise ValueError("a run reading needs at least eight transients apart")
         if f0_mhz is not None and _axis(x.mean(axis=1), dwell_s, f0_mhz, WATER_PPM)[0] < 0:
             x = np.conj(x)
+        # NAA's width in the run's first and last quarter, the transients registered as the
+        # readings register them: how the line broadens over the run
+        widths = None
+        if f0_mhz is not None:
+            fids, quarter = _registered(x, dwell_s, f0_mhz), x.shape[1] // 4
+            widths = tuple(_shape(*_spectrum(fids[:, part].mean(axis=1), dwell_s,
+                                             lambda hz: WATER_PPM + hz / f0_mhz), f0_mhz)[0]
+                           for part in (slice(0, quarter), slice(-quarter, None)))
         n = min(x.shape[0], int(round(window_s / dwell_s)))
         x = x[:n]
 
@@ -389,7 +402,8 @@ class RunReading:
                  2.0 * (np.abs(np.array([p for _, p in moved])) - np.abs(peak)))
         return cls(frequency_hz=frequency, phase_deg=np.degrees(np.angle(peak)),
                    amplitude=np.abs(peak), tr_s=float(tr_s), header=dict(header or {}),
-                   places=None if places is None else np.asarray(places), error=error)
+                   places=None if places is None else np.asarray(places), error=error,
+                   widths_hz=widths)
 
     @classmethod
     def from_nifti(cls, source, tr_s=None):
@@ -438,6 +452,16 @@ class RunReading:
     @property
     def drift_hz_per_min(self):
         return float(60.0 * self._line(self._steady(self.frequency_hz))[0])
+
+    @property
+    def broaden_hz(self):
+        """Where the line's broadening ramps to by the run's end (the synthesizer's broaden_hz,
+        a Lorentzian width growing linearly over the run): NAA's width in the last quarter less
+        the first, over the three quarters of the ramp the quarters' middles lie apart and the
+        0.5346 of a small Lorentzian width a Gaussian line's width takes on (Olivero and
+        Longbothum 1977's Voigt width); a line no broader at the end reads none."""
+        first, last = self.widths_hz
+        return max(0.0, float(last - first) / (0.75 * 0.5346))
 
     def _band(self, track):
         """A frequency track's part in the breathing band, and the rest without the line and
@@ -549,6 +573,14 @@ class RunReading:
                   "run.events_per_min": (self.events.size / self.minutes,
                                          "steps of the frequency or the phase past six times "
                                          "the median step, a minute")}
+        # the broadening where the header gives the field to find NAA by
+        read = self.widths_hz is not None and bool(np.all(np.isfinite(self.widths_hz)))
+        if self.widths_hz is not None:
+            values["run.broaden_hz"] = (
+                self.broaden_hz if read else 0.0,
+                "the end of a linear ramp of Lorentzian width: NAA's width in the run's last "
+                "quarter less its first, the transients registered, over 0.75 and 0.5346 (a "
+                "small Lorentzian width's share of a Gaussian line's)")
         # the rule: a registration whose wander passes 10 Hz or whose phase jitter passes 60
         # degrees did not register the transients (the stored transients carry a receiver cycle,
         # or water the loader did not part), read on the tracks as they are: every row fails
@@ -577,10 +609,13 @@ class RunReading:
                 leaf=leaf, value=value,
                 prior=tuple(sorted((round(0.75 * value, 6), round(1.25 * value, 6)))),
                 failed=failed or (unsampled if leaf in ("run.resp_amp_hz", "run.ar_sigma_hz")
-                                  else ""),
+                                  else "NAA's width was not read in a quarter of the run"
+                                  if leaf == "run.broaden_hz" and not read else ""),
                 measured={"statistic": f"{statistic} (scan.run.RunReading)",
                           "transients": int(self.frequency_hz.size),
                           "minutes": round(self.minutes, 2),
+                          **({"widths_hz": [round(float(w), 3) for w in self.widths_hz]}
+                             if leaf == "run.broaden_hz" else {}),
                           **({"with_registration_error":
                               round(getattr(tracks, leaf.split(".")[1]), 6)}
                              if cleared in statistic else {})},
@@ -592,7 +627,7 @@ class RunReading:
                 **{**conditions,
                    "carried_by": "scanner" if leaf in (
                        "run.drift_hz_per_min", "run.ar_sigma_hz", "run.phase_jitter_deg",
-                       "run.amp_jitter_frac") else "subject",
+                       "run.amp_jitter_frac", "run.broaden_hz") else "subject",
                    "note": conditions["note"] + (
                        f"; at a TR of {self.tr_s:g} s breathing faster than {folds:.3g} Hz "
                        f"folds below the breathing band {bound[leaf]}" if leaf in bound else "")}))

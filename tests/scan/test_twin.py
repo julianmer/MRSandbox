@@ -39,6 +39,10 @@ FINGERPRINTS = {
     # the downfield peaks at their relaxed levels, saturating at the scan's TR
     4: {"naa_fwhm_hz": 3.6583, "creatine_over_naa": 0.60301, "sigma": (2.3582, 1.6068),
         "peak_over_naa": (0.12816, 0.17094), "tops": (0.68073, 0.36132)},
+    # the run's blur on the twin as the data hold it (its leaves pinned), no events' broadening,
+    # the macromolecule peak anchor 3.41
+    5: {"naa_fwhm_hz": 3.9991, "creatine_over_naa": 0.60262, "sigma": (2.2819, 1.5971),
+        "peak_over_naa": (0.13185, 0.18148), "tops": (0.68073, 0.36132)},
 }
 
 
@@ -56,7 +60,13 @@ class TestTwin:
         expected = FINGERPRINTS[TWIN_VERSION]
         brain, scanner = Brain.load("icbm152"), Scanner.preset("generic_3t")
         place = dict(position_mm=(0.0, -20.0, 20.0), size_mm=20.0)
-        voxel = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0)).voxel(**place)
+        # the run's leaves pinned: the twin plays the scan's run, which the pooled rows move
+        run = Params(run=dict(drift_hz_per_min=0.3, ar_sigma_hz=0.15, resp_freq_hz=0.25,
+                              resp_amp_hz=0.15, phase_jitter_deg=1.5, amp_jitter_frac=0.01,
+                              broaden_hz=0.5, events_per_min=0.3, cardiac_hz=1.1,
+                              cardiac_amp_hz=0.1, cardiac_csf_amp=0.02))
+        voxel = VirtualScan(brain, scanner, Press(0.011, 0.019, tr_s=2.0),
+                            params=run).voxel(**place)
         f0 = voxel._f0_mhz()
         width = SpectrumReading(naa_fwhm_hz=8.0, creatine_over_naa=0.6, transients=64, coils=1,
                                 npoints=2048, bandwidth_hz=4000.0, f0_mhz=f0,

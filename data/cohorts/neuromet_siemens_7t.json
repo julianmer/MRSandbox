@@ -33,25 +33,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.91,
+      "value": 4.9,
       "prior": [
-       3.68,
-       6.14
+       3.67,
+       6.12
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 60.3,
-       "implied_value": 4.9,
+       "implied_value": 4.89,
        "naa_found_at_ppm": 1.976,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 218.6,
-        "implied_value": 4.91
+        "implied_value": 4.9
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.86
+        "lineshape.gauss_hz": 9.69
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -93,7 +93,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -102,16 +102,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.86,
+      "value": 9.69,
       "prior": [
-       7.39,
-       12.32
+       7.27,
+       12.11
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 14.22,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -139,6 +139,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -151,7 +152,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -202,7 +203,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -253,7 +254,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2091,8 +2092,8 @@
       "leaf": "noise.sigma",
       "value": 4.62,
       "prior": [
-       3.47,
-       5.78
+       3.46,
+       5.77
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
@@ -2105,9 +2106,9 @@
         "implied_value": 4.62
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 12.15
+        "lineshape.gauss_hz": 11.95
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -2149,7 +2150,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2158,16 +2159,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 12.15,
+      "value": 11.95,
       "prior": [
-       9.11,
-       15.19
+       8.96,
+       14.94
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 17.43,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -2195,6 +2196,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -2207,7 +2209,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2258,7 +2260,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2309,7 +2311,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4161,9 +4163,9 @@
         "implied_value": 4.92
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 12.37
+        "lineshape.gauss_hz": 12.16
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -4205,7 +4207,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4214,16 +4216,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 12.37,
+      "value": 12.16,
       "prior": [
-       9.28,
-       15.46
+       9.12,
+       15.2
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 17.74,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -4251,6 +4253,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -4263,7 +4266,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4314,7 +4317,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4365,7 +4368,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6201,25 +6204,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 30.68,
+      "value": 30.59,
       "prior": [
-       23.01,
-       38.35
+       22.94,
+       38.24
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 9.7,
-       "implied_value": 30.54,
+       "implied_value": 30.43,
        "naa_found_at_ppm": 2.127,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 35.0,
-        "implied_value": 30.68
+        "implied_value": 30.59
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.9
+        "lineshape.gauss_hz": 9.74
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -6261,25 +6264,25 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.01): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.9,
+      "value": 9.74,
       "prior": [
-       7.43,
-       12.38
+       7.3,
+       12.18
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 14.28,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -6307,6 +6310,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -6319,12 +6323,12 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.01): a failed acquisition"
      },
      {
       "leaf": "coils.partner_correlation",
@@ -6370,7 +6374,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6421,7 +6425,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8257,25 +8261,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 17.52,
+      "value": 17.46,
       "prior": [
-       13.14,
-       21.9
+       13.1,
+       21.83
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 13.2,
-       "implied_value": 21.24,
+       "implied_value": 21.14,
        "naa_found_at_ppm": 2.035,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 60.3,
-        "implied_value": 17.52
+        "implied_value": 17.46
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 10.82
+        "lineshape.gauss_hz": 10.69
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -8317,25 +8321,25 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.01): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 10.82,
+      "value": 10.69,
       "prior": [
-       8.12,
-       13.53
+       8.02,
+       13.36
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 15.6,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -8363,6 +8367,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -8375,12 +8380,12 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.01): a failed acquisition"
      },
      {
       "leaf": "coils.partner_correlation",
@@ -8426,7 +8431,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8477,7 +8482,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10313,25 +10318,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.4,
+      "value": 5.39,
       "prior": [
-       4.05,
-       6.75
+       4.04,
+       6.74
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 52.0,
-       "implied_value": 5.24,
+       "implied_value": 5.23,
        "naa_found_at_ppm": 2.054,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 193.8,
-        "implied_value": 5.4
+        "implied_value": 5.39
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 11.38
+        "lineshape.gauss_hz": 11.19
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -10373,7 +10378,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10382,16 +10387,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 11.38,
+      "value": 11.19,
       "prior": [
-       8.54,
-       14.23
+       8.39,
+       13.99
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 16.32,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -10419,6 +10424,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -10431,7 +10437,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10482,7 +10488,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10533,7 +10539,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12369,25 +12375,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 5.03,
+      "value": 5.01,
       "prior": [
-       3.77,
-       6.28
+       3.76,
+       6.26
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 63.2,
-       "implied_value": 4.9,
+       "implied_value": 4.87,
        "naa_found_at_ppm": 2.035,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 216.2,
-        "implied_value": 5.03
+        "implied_value": 5.01
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.13
+        "lineshape.gauss_hz": 8.98
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -12429,7 +12435,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12438,16 +12444,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.13,
+      "value": 8.98,
       "prior": [
-       6.85,
-       11.41
+       6.74,
+       11.23
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.25,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -12475,6 +12481,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -12487,7 +12494,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12538,7 +12545,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12589,7 +12596,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14425,25 +14432,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 31.81,
+      "value": 31.71,
       "prior": [
-       23.85,
-       39.76
+       23.78,
+       39.64
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 6.6,
-       "implied_value": 46.88,
+       "implied_value": 46.68,
        "naa_found_at_ppm": 2.054,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 34.2,
-        "implied_value": 31.81
+        "implied_value": 31.71
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 9.17
+        "lineshape.gauss_hz": 9.01
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -14485,25 +14492,25 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.01): a failed acquisition"
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 9.17,
+      "value": 9.01,
       "prior": [
-       6.88,
-       11.46
+       6.76,
+       11.26
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 13.3,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -14531,6 +14538,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -14543,12 +14551,12 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one acquisition; made by scan.calibrate",
-      "failed": "the run's noise reads over twice its cohort's median (5.03): a failed acquisition"
+      "failed": "the run's noise reads over twice its cohort's median (5.01): a failed acquisition"
      },
      {
       "leaf": "coils.partner_correlation",
@@ -14594,7 +14602,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14645,7 +14653,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16481,25 +16489,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 4.41,
+      "value": 4.39,
       "prior": [
-       3.31,
-       5.51
+       3.29,
+       5.49
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 72.7,
-       "implied_value": 4.33,
+       "implied_value": 4.31,
        "naa_found_at_ppm": 1.956,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 247.8,
-        "implied_value": 4.41
+        "implied_value": 4.39
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 8.86
+        "lineshape.gauss_hz": 8.71
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -16541,7 +16549,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16550,16 +16558,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 8.86,
+      "value": 8.71,
       "prior": [
-       6.64,
-       11.07
+       6.53,
+       10.89
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 12.93,
-       "twin_without_broadening_hz": 4.0,
-       "twin": 4
+       "twin_without_broadening_hz": 4.43,
+       "twin": 5
       },
       "source": {
        "dataset": "NeuroMET SPECIAL MRS reproducibility, the first hyperbolic secant scan of each subject's first session (CC BY-NC-SA 4.0)",
@@ -16587,6 +16595,7 @@
        "npoints": 2048,
        "bandwidth_hz": 4000.0,
        "transients": 32,
+       "excitations": 2,
        "measured_on": "the average"
       },
       "voxel": {
@@ -16599,7 +16608,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16650,7 +16659,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16701,7 +16710,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,

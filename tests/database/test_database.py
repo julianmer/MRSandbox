@@ -319,11 +319,11 @@ class TestFieldPriors:
             "mm.level_mm": "pooled", "mm.kappa": "pooled",
             **{path: "literature" for path in transfer},
             **{path: "literature" for path in studied}, **{path: "pooled" for path in read}}
-        # the run: the envelope until read; the head's move has no literature and the wander's is
-        # a stated range: the rows serve them
+        # the run: the envelope until read; the head's move has no literature and the wander's and
+        # the broadening's are stated ranges: the rows serve them
         assert {path: leaf.chosen for path, leaf in tree.sources().items()
                 if path.startswith("run.") and leaf.chosen == "pooled"} == {
-            "run.motion_mm": "pooled", "run.ar_sigma_hz": "pooled"}
+            "run.motion_mm": "pooled", "run.ar_sigma_hz": "pooled", "run.broaden_hz": "pooled"}
         assert tree.conc.Cr == Uniform(3.0, 5.5) and tree.lineshape.gauss_hz.literature == Uniform(2.0, 6.0)
         assert tree.noise.sigma.literature is None and tree.acquisition.delay_s.literature is None
         # the rows themselves, one subject per draw

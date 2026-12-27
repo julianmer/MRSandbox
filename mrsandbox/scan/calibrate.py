@@ -33,6 +33,7 @@ from mrsandbox.params.values import Tissues
 from mrsandbox.phantom.macromolecules import _echo_time_s
 from mrsandbox.phantom.solution import Phantom
 from mrsandbox.scan.calibrations import TWIN_VERSION, Calibration
+from mrsandbox.scan.multiplex import run_tracks
 from mrsandbox.scan.voxel import noise_scale
 
 # what a NIfTI-MRS header says of the scanner, coil, and sequence
@@ -67,19 +68,45 @@ def _hold(truth, held):
 # the twin the readers invert through stands at one stated profile: the leaves the readers read
 # off data are held here and a leaf drawn from the pooled rows draws its literature where it has
 # one, so a reading depends on the physics and the data alone, never on the pooled readings
-# before it
+# before it; the run's leaves, read straight off the transients' tracks and never through the
+# twin, it plays as the scan does, so the run the readings take off is the run the scan adds
 STATED = {"noise.sigma": 0.0, "acquisition.delay_s": 0.0, "acquisition.eddy_transient_rad": 0.0,
           "oov.fraction": 0.0, "water.adjusted_residual": 0.0}
 
 
 def _stated(voxel, seed, held=None):
     """One drawn subject of `voxel` at the stated profile (STATED, the pooled rows given way to
-    the literature, the operator's own values kept), `held` {path: value} the acquisition's own
-    readings on top of it."""
+    the literature but the run's, the operator's own values kept), `held` {path: value} the
+    acquisition's own readings on top of it."""
     params = voxel.scan.params
     literature = {path: "literature" for path, leaf in params.sources().items()
-                  if leaf.chosen in ("pooled", "mixed") and leaf.literature is not None}
+                  if not path.startswith("run.") and leaf.chosen in ("pooled", "mixed")
+                  and leaf.literature is not None}
     return _hold(params.select(**literature).sample(seed), {**STATED, **(held or {})})
+
+
+#*********#
+#   run   #
+#*********#
+def _run(voxel, truth, seed, frames, excitations, npoints, dwell_s, tr_s):
+    """The blur the run lays on the twin's clean FID, (npoints,) complex, for data of `frames`
+    stored transients each summing `excitations`: every excitation's tracks (run_tracks, the
+    truth's run leaves at `seed`, every `tr_s`) a factor on the FID, each stored transient's mean
+    frequency and phase taken out as the readers register them (a stored transient's own
+    excitations stay unregistered, as the scanner summed them), the run's mean factor; a run with
+    no TR stated, in the file or the twin's sequence, has no clock: none is played (1)."""
+    if tr_s is None:
+        return 1.0
+    total = frames * excitations
+    (freq_hz, phase_rad, amplitude, broaden_hz), *_ = run_tracks(
+        truth, total, tr_s, total, seed, lambda: voxel.fractions.csf)
+    t = np.arange(npoints) * dwell_s
+    factors = (amplitude[:, None] * np.exp(-np.pi * broaden_hz[:, None] * t)
+               * np.exp(1j * (2.0 * np.pi * freq_hz[:, None] * t + phase_rad[:, None])))
+    shift = freq_hz.reshape(frames, excitations).mean(axis=1)
+    turn = np.angle(np.exp(1j * phase_rad).reshape(frames, excitations).mean(axis=1))
+    registered = np.exp(-1j * (2.0 * np.pi * shift[:, None] * t + turn[:, None]))
+    return (factors.reshape(frames, excitations, npoints) * registered[:, None]).mean(axis=(0, 1))
 
 
 #*************#
@@ -474,10 +501,13 @@ class NoiseReading:
         ppm = np.fft.fftshift(np.fft.fftfreq(self.npoints, dwell_s)) / voxel._f0_mhz()
         scale = voxel.noise_place() * noise_scale(voxel.volume_ml, voxel.scan.engine.b0_t, dwell_s,
                                                   self.excitations)
+        tr_s = self.header.get("RepetitionTime") or voxel.scan.sequence.tr_s
         found = []
         for seed in range(seeds):
             truth = _stated(voxel, seed, held)
             _, fid = voxel._clean_fid(truth, self.npoints, dwell_s)
+            fid = np.asarray(fid) * _run(voxel, truth, seed, self.transients, self.excitations,
+                                         self.npoints, dwell_s, tr_s)
             row = []
             near = np.abs(ppm - LINES[self.line][0]) < LINES[self.line][1]
             # phased at the line's top as the data are, a phantom's water line under the apodization
@@ -546,7 +576,9 @@ class SpectrumReading:
 
     The coils are combined and the transients registered as for the noise reading, then
     averaged: a drifting run does not widen the line, its drift is the run's own. The
-    twin's spectrum is read the same way, noise off, so the two compare like for like:
+    twin's spectrum is read the same way, noise off, its run played as the data hold it (the
+    registered transients keep their excitations' jitter in amplitude and width, the scanner's
+    own average also their drift and phase), so the two compare like for like:
     the width checks the lineshape prior (lineshape.gauss_hz), the ratio the creatine
     range (scan.calibrations CREATINE_THREE_DATASETS_3T).
 
@@ -555,6 +587,8 @@ class SpectrumReading:
         creatine_over_naa: Height of the 3.03 ppm singlet over the NAA singlet's.
         transients, coils, npoints, bandwidth_hz, f0_mhz: What the data held.
         header: What the file says of the scanner, coil, and sequence.
+        excitations: How many excitations one stored transient sums (the scanner's own average
+            sums them all): the twin plays the run's blur as the data hold it.
     """
 
     naa_fwhm_hz: float
@@ -565,12 +599,13 @@ class SpectrumReading:
     bandwidth_hz: float
     f0_mhz: float
     header: dict
+    excitations: int = 1
 
     #*****************#
     #   from arrays   #
     #*****************#
     @classmethod
-    def from_arrays(cls, data, dwell_s, f0_mhz, header=None):
+    def from_arrays(cls, data, dwell_s, f0_mhz, header=None, excitations=1):
         """Read raw FIDs, (npoints, coils, transients) complex, the carrier on water."""
         x = np.asarray(data)
         ppm, real = _spectrum(_registered(_combined(x, dwell_s=dwell_s, f0_mhz=f0_mhz), dwell_s,
@@ -579,13 +614,13 @@ class SpectrumReading:
         width, creatine = _shape(ppm, real, f0_mhz)
         return cls(naa_fwhm_hz=width, creatine_over_naa=creatine, transients=x.shape[2],
                    coils=x.shape[1], npoints=x.shape[0], bandwidth_hz=1.0 / dwell_s,
-                   f0_mhz=float(f0_mhz), header=dict(header or {}))
+                   f0_mhz=float(f0_mhz), header=dict(header or {}), excitations=int(excitations))
 
     @classmethod
-    def from_nifti(cls, source):
+    def from_nifti(cls, source, excitations=1):
         """Read a NIfTI-MRS file (a path, or a loaded image) with DIM_COIL and DIM_DYN."""
         x, dwell_s, f0_mhz, header = _raw(source)
-        return cls.from_arrays(x, dwell_s, f0_mhz, header=header)
+        return cls.from_arrays(x, dwell_s, f0_mhz, header=header, excitations=excitations)
 
     #**********#
     #   twin   #
@@ -595,6 +630,7 @@ class SpectrumReading:
         {"naa_fwhm_hz": ..., "creatine_over_naa": ...}, each the median over `seeds`
         drawn subjects; `gauss_hz` holds the twin's Gaussian broadening at a value."""
         dwell_s, f0_mhz = 1.0 / self.bandwidth_hz, voxel._f0_mhz()
+        tr_s = self.header.get("RepetitionTime") or voxel.scan.sequence.tr_s
         rows = []
         for seed in range(seeds):
             truth = _stated(voxel, seed)
@@ -602,8 +638,9 @@ class SpectrumReading:
                 # a realized leaf, as drawn
                 dict.__setitem__(truth["lineshape"], "gauss_hz", float(gauss_hz))
             _, fid = voxel._clean_fid(truth, self.npoints, dwell_s)
-            rows.append(_shape(*_spectrum(np.asarray(fid), dwell_s, lambda hz: hz / f0_mhz),
-                               f0_mhz))
+            fid = np.asarray(fid) * _run(voxel, truth, seed, self.transients, self.excitations,
+                                         self.npoints, dwell_s, tr_s)
+            rows.append(_shape(*_spectrum(fid, dwell_s, lambda hz: hz / f0_mhz), f0_mhz))
         width, creatine = np.nanmedian(np.array(rows), axis=0)
         return {"naa_fwhm_hz": float(width), "creatine_over_naa": float(creatine)}
 
@@ -661,7 +698,8 @@ class SpectrumReading:
             sequence={"name": self.header.get("SequenceName") or type(sequence).__name__,
                       "family": type(sequence).__name__, "te_s": self.header.get("EchoTime")},
             acquisition={"npoints": self.npoints, "bandwidth_hz": self.bandwidth_hz,
-                         "transients": self.transients, "measured_on": "the average"},
+                         "transients": self.transients, "excitations": self.excitations,
+                         "measured_on": "the average"},
             voxel={"size_mm": voxel.size_mm, "simulated_brain": voxel.scan.brain.name,
                    "simulated_position_mm": tuple(voxel.position_mm)},
             processing="NIfTI-MRS, noise-whitened SVD coil combination, the transients "
@@ -1388,6 +1426,7 @@ class MacromoleculeReading:
     Args:
         peak_over_naa: The 0.9 ppm peak's height over NAA's, both over the 0.3 to 0.5 ppm
             level.
+        excitations: How many excitations one stored transient sums.
     """
 
     LIPID_SHARE = 0.2
@@ -1400,23 +1439,24 @@ class MacromoleculeReading:
     dwell_s: float
     f0_mhz: float
     header: dict
+    excitations: int = 1
 
     #*****************#
     #   from arrays   #
     #*****************#
     @classmethod
-    def from_arrays(cls, data, dwell_s, f0_mhz, header=None):
+    def from_arrays(cls, data, dwell_s, f0_mhz, header=None, excitations=1):
         """`data` (npoints, coils, transients) of the suppressed run, in the standard's
         frame (the carrier at 4.65 ppm)."""
         fid = _combined(data, dwell_s=dwell_s, f0_mhz=f0_mhz).mean(axis=1)
         return cls(peak_over_naa=cls._peak_over_naa(fid, dwell_s, f0_mhz),
                    transients=int(np.asarray(data).shape[2]), npoints=int(fid.size),
                    coils=int(np.asarray(data).shape[1]), dwell_s=float(dwell_s),
-                   f0_mhz=float(f0_mhz), header=dict(header or {}))
+                   f0_mhz=float(f0_mhz), header=dict(header or {}), excitations=int(excitations))
 
     @classmethod
-    def from_nifti(cls, source):
-        return cls.from_arrays(*_raw(source))
+    def from_nifti(cls, source, excitations=1):
+        return cls.from_arrays(*_raw(source), excitations=excitations)
 
     @staticmethod
     def _peak_over_naa(fid, dwell_s, f0_mhz):
@@ -1437,12 +1477,16 @@ class MacromoleculeReading:
         t = np.arange(self.npoints) * self.dwell_s
         turn = np.exp(-2j * np.pi * WATER_PPM * voxel._f0_mhz() * t)
         found = {"peak_over_naa": [], "lipid_share": []}
+        tr_s = self.header.get("RepetitionTime") or voxel.scan.sequence.tr_s
         for seed in range(seeds):
-            parts = voxel._component_fids(_stated(voxel, seed, held), self.npoints,
-                                          self.dwell_s)
-            total = sum(np.asarray(fid) for fid in parts.values()) * turn
+            truth = _stated(voxel, seed, held)
+            parts = voxel._component_fids(truth, self.npoints, self.dwell_s)
+            # the stored transients are averaged as they are, none registered
+            blur = turn * _run(voxel, truth, seed, 1, self.transients * self.excitations,
+                               self.npoints, self.dwell_s, tr_s)
+            total = sum(np.asarray(fid) for fid in parts.values()) * blur
             peak = self._peak_over_naa(total, self.dwell_s, voxel._f0_mhz())
-            lean = total - np.asarray(parts.get("lipids", 0.0)) * turn
+            lean = total - np.asarray(parts.get("lipids", 0.0)) * blur
             found["peak_over_naa"].append(peak)
             found["lipid_share"].append(
                 1.0 - self._peak_over_naa(lean, self.dwell_s, voxel._f0_mhz()) / peak)
@@ -1488,7 +1532,8 @@ class MacromoleculeReading:
                       "tr_s": self.header.get("RepetitionTime"),
                       "simulated_as": type(sequence).__name__},
             acquisition={"npoints": self.npoints, "bandwidth_hz": 1.0 / self.dwell_s,
-                         "transients": self.transients, "water_suppressed": True},
+                         "transients": self.transients, "excitations": self.excitations,
+                         "water_suppressed": True},
             voxel={"size_mm": voxel.size_mm, "simulated_brain": voxel.scan.brain.name,
                    "simulated_position_mm": tuple(voxel.position_mm),
                    "fractions": tuple(round(float(f), 3) for f in voxel.fractions)},

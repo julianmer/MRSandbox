@@ -35,25 +35,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.1,
+      "value": 8.06,
       "prior": [
-       6.07,
-       10.12
+       6.05,
+       10.08
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.1,
-       "implied_value": 7.65,
+       "implied_value": 7.62,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.3,
-        "implied_value": 8.1
+        "implied_value": 8.06
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.24
+        "lineshape.gauss_hz": 6.12
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -95,7 +95,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -104,16 +104,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.24,
+      "value": 6.12,
       "prior": [
-       4.68,
-       7.8
+       4.59,
+       7.65
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.71,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -141,6 +141,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -153,7 +154,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -204,7 +205,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -255,7 +256,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -301,7 +302,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -348,7 +349,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -395,7 +396,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -442,7 +443,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -489,7 +490,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -535,8 +536,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.753,
+        9.566
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -2093,25 +2144,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.14,
+      "value": 8.1,
       "prior": [
-       6.1,
-       10.17
+       6.07,
+       10.12
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.8,
-       "implied_value": 7.77,
+       "implied_value": 7.71,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.6,
-        "implied_value": 8.14
+        "implied_value": 8.1
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.84
+        "lineshape.gauss_hz": 5.76
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -2153,7 +2204,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2162,16 +2213,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.84,
+      "value": 5.76,
       "prior": [
-       4.38,
-       7.3
+       4.32,
+       7.2
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.25,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -2199,6 +2250,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -2211,7 +2263,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2262,7 +2314,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2313,7 +2365,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2359,7 +2411,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2406,7 +2458,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2453,7 +2505,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -2500,7 +2552,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2547,7 +2599,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -2593,8 +2645,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.369,
+        9.231
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -4151,25 +4253,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.25,
+      "value": 6.23,
       "prior": [
-       4.69,
-       7.82
+       4.67,
+       7.78
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.0,
-       "implied_value": 6.43,
+       "implied_value": 6.4,
        "naa_found_at_ppm": 1.946,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 154.9,
-        "implied_value": 6.25
+        "implied_value": 6.23
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.07
+        "lineshape.gauss_hz": 5.96
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -4211,7 +4313,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4220,16 +4322,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.07,
+      "value": 5.96,
       "prior": [
-       4.55,
-       7.59
+       4.47,
+       7.45
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.5,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -4257,6 +4359,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -4269,7 +4372,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4320,7 +4423,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4371,7 +4474,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4417,7 +4520,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4464,7 +4567,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4511,7 +4614,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -4558,7 +4661,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4605,7 +4708,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -4651,8 +4754,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.543,
+        9.464
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -6209,25 +6362,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.07,
+      "value": 7.04,
       "prior": [
-       5.3,
-       8.84
+       5.28,
+       8.8
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.8,
-       "implied_value": 7.16,
+       "implied_value": 7.12,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 136.9,
-        "implied_value": 7.07
+        "implied_value": 7.04
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.1
+        "lineshape.gauss_hz": 5.99
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -6269,7 +6422,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6278,16 +6431,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.1,
+      "value": 5.99,
       "prior": [
-       4.57,
-       7.62
+       4.49,
+       7.49
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.56,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -6315,6 +6468,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -6327,7 +6481,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6378,7 +6532,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6429,7 +6583,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6475,7 +6629,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6522,7 +6676,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6569,7 +6723,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -6616,7 +6770,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6663,7 +6817,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -6709,8 +6863,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.266699,
+      "prior": [
+       0.200024,
+       0.333374
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.419,
+        9.526
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -8267,25 +8471,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.58,
+      "value": 6.55,
       "prior": [
-       4.93,
-       8.22
+       4.91,
+       8.18
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.7,
-       "implied_value": 6.69,
+       "implied_value": 6.65,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 147.6,
-        "implied_value": 6.58
+        "implied_value": 6.55
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.99
+        "lineshape.gauss_hz": 5.88
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -8327,7 +8531,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8336,16 +8540,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.99,
+      "value": 5.88,
       "prior": [
-       4.49,
-       7.49
+       4.41,
+       7.35
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.44,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -8373,6 +8577,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -8385,7 +8590,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8436,7 +8641,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8487,7 +8692,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8533,7 +8738,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8580,7 +8785,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8627,7 +8832,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -8674,7 +8879,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8721,7 +8926,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -8767,8 +8972,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.092572,
+      "prior": [
+       0.069429,
+       0.115715
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.402,
+        9.439
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -10325,25 +10580,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.34,
+      "value": 7.31,
       "prior": [
-       5.51,
-       9.18
+       5.48,
+       9.14
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.0,
-       "implied_value": 7.31,
+       "implied_value": 7.26,
        "naa_found_at_ppm": 1.946,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 129.0,
-        "implied_value": 7.34
+        "implied_value": 7.31
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.13
+        "lineshape.gauss_hz": 7.05
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -10385,7 +10640,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10394,16 +10649,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.13,
+      "value": 7.05,
       "prior": [
-       5.35,
-       8.91
+       5.29,
+       8.81
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.83,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -10431,6 +10686,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -10443,7 +10699,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10494,7 +10750,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10545,7 +10801,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10591,7 +10847,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10638,7 +10894,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10685,7 +10941,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -10732,7 +10988,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10779,7 +11035,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -10825,8 +11081,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        10.888,
+        10.694
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -12383,25 +12689,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.79,
+      "value": 6.76,
       "prior": [
-       5.09,
-       8.49
+       5.07,
+       8.44
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.9,
-       "implied_value": 6.77,
+       "implied_value": 6.7,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 139.9,
-        "implied_value": 6.79
+        "implied_value": 6.76
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 7.01
+        "lineshape.gauss_hz": 6.97
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -12443,7 +12749,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12452,16 +12758,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 7.01,
+      "value": 6.97,
       "prior": [
-       5.26,
-       8.76
+       5.23,
+       8.71
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.71,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -12489,6 +12795,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -12501,7 +12808,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12552,7 +12859,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12603,7 +12910,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12649,7 +12956,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12696,7 +13003,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12743,7 +13050,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -12790,7 +13097,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12837,7 +13144,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -12883,8 +13190,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.017973,
+      "prior": [
+       0.01348,
+       0.022466
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        10.648,
+        10.655
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -14441,25 +14798,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.76,
+      "value": 6.72,
       "prior": [
-       5.07,
-       8.44
+       5.04,
+       8.4
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 37.3,
-       "implied_value": 6.53,
+       "implied_value": 6.48,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 141.7,
-        "implied_value": 6.76
+        "implied_value": 6.72
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.65
+        "lineshape.gauss_hz": 6.57
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -14501,7 +14858,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14510,16 +14867,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.65,
+      "value": 6.57,
       "prior": [
-       4.99,
-       8.31
+       4.93,
+       8.21
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.23,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -14547,6 +14904,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -14559,7 +14917,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14610,7 +14968,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14661,7 +15019,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14707,7 +15065,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14754,7 +15112,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14801,7 +15159,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -14848,7 +15206,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14895,7 +15253,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -14941,8 +15299,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        10.202,
+        10.16
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -16499,25 +16907,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.49,
+      "value": 8.45,
       "prior": [
-       6.37,
-       10.61
+       6.34,
+       10.56
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 32.0,
-       "implied_value": 8.79,
+       "implied_value": 8.74,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 114.1,
-        "implied_value": 8.49
+        "implied_value": 8.45
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.21
+        "lineshape.gauss_hz": 5.11
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -16559,7 +16967,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16568,16 +16976,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.21,
+      "value": 5.11,
       "prior": [
-       3.91,
-       6.51
+       3.83,
+       6.39
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.48,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -16605,6 +17013,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -16617,7 +17026,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16668,7 +17077,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16719,7 +17128,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16765,7 +17174,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16812,7 +17221,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16859,7 +17268,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -16906,7 +17315,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16953,7 +17362,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -16999,8 +17408,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.578,
+        8.349
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -18557,25 +19016,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.04,
+      "value": 8.0,
       "prior": [
-       6.03,
-       10.05
+       6.0,
+       10.0
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.7,
-       "implied_value": 8.45,
+       "implied_value": 8.39,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 120.7,
-        "implied_value": 8.04
+        "implied_value": 8.0
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.11
+        "lineshape.gauss_hz": 5.01
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -18617,7 +19076,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -18626,16 +19085,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.11,
+      "value": 5.01,
       "prior": [
-       3.83,
-       6.39
+       3.76,
+       6.26
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.36,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -18663,6 +19122,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -18675,7 +19135,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -18726,7 +19186,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -18777,7 +19237,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -18823,7 +19283,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -18870,7 +19330,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -18917,7 +19377,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -18964,7 +19424,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -19011,7 +19471,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -19057,8 +19517,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.41459,
+      "prior": [
+       0.310943,
+       0.518238
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.276,
+        8.442
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -20615,25 +21125,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.1,
+      "value": 7.07,
       "prior": [
-       5.33,
-       8.88
+       5.3,
+       8.83
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.9,
-       "implied_value": 6.79,
+       "implied_value": 6.74,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 135.7,
-        "implied_value": 7.1
+        "implied_value": 7.07
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.32
+        "lineshape.gauss_hz": 6.24
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -20675,7 +21185,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -20684,16 +21194,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.32,
+      "value": 6.24,
       "prior": [
-       4.74,
-       7.9
+       4.68,
+       7.8
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.83,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -20721,6 +21231,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -20733,7 +21244,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -20784,7 +21295,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -20835,7 +21346,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -20881,7 +21392,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -20928,7 +21439,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -20975,7 +21486,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -21022,7 +21533,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -21069,7 +21580,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -21115,8 +21626,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.906,
+        9.766
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -22673,25 +23234,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.34,
+      "value": 8.3,
       "prior": [
-       6.26,
-       10.43
+       6.23,
+       10.38
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.8,
-       "implied_value": 7.91,
+       "implied_value": 7.87,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 115.2,
-        "implied_value": 8.34
+        "implied_value": 8.3
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.65
+        "lineshape.gauss_hz": 5.54
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -22733,7 +23294,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -22742,16 +23303,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.65,
+      "value": 5.54,
       "prior": [
-       4.24,
-       7.06
+       4.16,
+       6.92
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.01,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -22779,6 +23340,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -22791,7 +23353,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -22842,7 +23404,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -22893,7 +23455,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -22939,7 +23501,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -22986,7 +23548,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -23033,7 +23595,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -23080,7 +23642,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -23127,7 +23689,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -23173,8 +23735,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.944542,
+      "prior": [
+       0.708406,
+       1.180678
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.781,
+        9.16
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -24731,25 +25343,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.07,
+      "value": 7.04,
       "prior": [
-       5.31,
-       8.84
+       5.28,
+       8.8
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.8,
-       "implied_value": 6.89,
+       "implied_value": 6.84,
        "naa_found_at_ppm": 1.965,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 135.7,
-        "implied_value": 7.07
+        "implied_value": 7.04
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.52
+        "lineshape.gauss_hz": 6.44
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -24791,7 +25403,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -24800,16 +25412,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.52,
+      "value": 6.44,
       "prior": [
-       4.89,
-       8.15
+       4.83,
+       8.05
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 10.08,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -24837,6 +25449,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -24849,7 +25462,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -24900,7 +25513,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -24951,7 +25564,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -24997,7 +25610,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -25044,7 +25657,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -25091,7 +25704,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -25138,7 +25751,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -25185,7 +25798,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -25231,8 +25844,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        10.155,
+        10.075
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -26789,25 +27452,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.4,
+      "value": 7.37,
       "prior": [
-       5.55,
-       9.26
+       5.53,
+       9.22
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.5,
-       "implied_value": 7.03,
+       "implied_value": 7.0,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.8,
-        "implied_value": 7.4
+        "implied_value": 7.37
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.09
+        "lineshape.gauss_hz": 5.98
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -26849,7 +27512,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -26858,16 +27521,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.09,
+      "value": 5.98,
       "prior": [
-       4.57,
-       7.61
+       4.49,
+       7.48
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.54,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -26895,6 +27558,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -26907,7 +27571,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -26958,7 +27622,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -27009,7 +27673,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -27055,7 +27719,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -27102,7 +27766,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -27149,7 +27813,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -27196,7 +27860,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -27243,7 +27907,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -27289,8 +27953,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.628,
+        9.535
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -28847,25 +29561,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.51,
+      "value": 7.48,
       "prior": [
-       5.63,
-       9.39
+       5.61,
+       9.35
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.6,
-       "implied_value": 7.11,
+       "implied_value": 7.08,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 129.4,
-        "implied_value": 7.51
+        "implied_value": 7.48
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.93
+        "lineshape.gauss_hz": 5.82
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -28907,7 +29621,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -28916,16 +29630,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.93,
+      "value": 5.82,
       "prior": [
-       4.45,
-       7.41
+       4.37,
+       7.28
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.34,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -28953,6 +29667,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -28965,7 +29680,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29016,7 +29731,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29067,7 +29782,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29113,7 +29828,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29160,7 +29875,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29207,7 +29922,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -29254,7 +29969,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29301,7 +30016,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -29347,8 +30062,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.351,
+        9.255
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -30905,25 +31670,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.52,
+      "value": 7.48,
       "prior": [
-       5.64,
-       9.4
+       5.61,
+       9.35
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.7,
-       "implied_value": 7.27,
+       "implied_value": 7.23,
        "naa_found_at_ppm": 2.004,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 127.7,
-        "implied_value": 7.52
+        "implied_value": 7.48
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.68
+        "lineshape.gauss_hz": 5.57
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -30965,7 +31730,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -30974,16 +31739,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.68,
+      "value": 5.57,
       "prior": [
-       4.26,
-       7.1
+       4.18,
+       6.96
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.05,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -31011,6 +31776,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -31023,7 +31789,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31074,7 +31840,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31125,7 +31891,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31171,7 +31937,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31218,7 +31984,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31265,7 +32031,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -31312,7 +32078,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31359,7 +32125,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -31405,8 +32171,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.049,
+        8.945
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -32963,25 +33779,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.97,
+      "value": 7.93,
       "prior": [
-       5.97,
-       9.96
+       5.95,
+       9.91
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.2,
-       "implied_value": 7.99,
+       "implied_value": 7.94,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 121.0,
-        "implied_value": 7.97
+        "implied_value": 7.93
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.46
+        "lineshape.gauss_hz": 5.36
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -33023,7 +33839,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33032,16 +33848,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.46,
+      "value": 5.36,
       "prior": [
-       4.09,
-       6.83
+       4.02,
+       6.7
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.76,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -33069,6 +33885,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -33081,7 +33898,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33132,7 +33949,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33183,7 +34000,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33229,7 +34046,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33276,7 +34093,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33323,7 +34140,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -33370,7 +34187,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33417,7 +34234,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -33463,8 +34280,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.762,
+        8.664
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -35021,25 +35888,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.21,
+      "value": 8.04,
       "prior": [
-       6.16,
-       10.26
+       6.03,
+       10.05
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 33.3,
-       "implied_value": 7.94,
+       "implied_value": 7.9,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 118.7,
-        "implied_value": 8.21
+        "implied_value": 8.04
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.76
+        "lineshape.gauss_hz": 5.65
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -35081,7 +35948,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35090,16 +35957,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.76,
+      "value": 5.65,
       "prior": [
-       4.32,
-       7.2
+       4.24,
+       7.06
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.13,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -35127,6 +35994,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -35139,7 +36007,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35190,7 +36058,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35241,7 +36109,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35287,7 +36155,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35334,7 +36202,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35381,7 +36249,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -35428,7 +36296,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35475,7 +36343,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -35521,8 +36389,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.432634,
+      "prior": [
+       0.324476,
+       0.540793
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.075,
+        9.248
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -37079,25 +37997,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.09,
+      "value": 7.06,
       "prior": [
-       5.32,
-       8.87
+       5.29,
+       8.82
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 38.4,
-       "implied_value": 7.09,
+       "implied_value": 7.05,
        "naa_found_at_ppm": 2.004,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 135.8,
-        "implied_value": 7.09
+        "implied_value": 7.06
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.5
+        "lineshape.gauss_hz": 5.4
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -37139,7 +38057,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37148,16 +38066,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.5,
+      "value": 5.4,
       "prior": [
-       4.12,
-       6.88
+       4.05,
+       6.75
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.83,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -37185,6 +38103,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -37197,7 +38116,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37248,7 +38167,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37299,7 +38218,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37345,7 +38264,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37392,7 +38311,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37439,7 +38358,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -37486,7 +38405,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37533,7 +38452,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -37579,8 +38498,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.959,
+        8.761
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -39137,25 +40106,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.45,
+      "value": 7.42,
       "prior": [
-       5.59,
-       9.32
+       5.57,
+       9.28
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 35.5,
-       "implied_value": 7.33,
+       "implied_value": 7.29,
        "naa_found_at_ppm": 1.994,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.3,
-        "implied_value": 7.45
+        "implied_value": 7.42
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.94
+        "lineshape.gauss_hz": 5.83
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -39197,7 +40166,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39206,16 +40175,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.94,
+      "value": 5.83,
       "prior": [
-       4.46,
-       7.43
+       4.37,
+       7.29
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.36,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -39243,6 +40212,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -39255,7 +40225,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39306,7 +40276,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39357,7 +40327,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39403,7 +40373,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39450,7 +40420,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39497,7 +40467,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -39544,7 +40514,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39591,7 +40561,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -39637,8 +40607,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.379,
+        9.34
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -41195,25 +42215,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.31,
+      "value": 6.28,
       "prior": [
-       4.73,
-       7.89
+       4.71,
+       7.85
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 42.3,
-       "implied_value": 6.19,
+       "implied_value": 6.14,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 154.1,
-        "implied_value": 6.31
+        "implied_value": 6.28
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.87
+        "lineshape.gauss_hz": 5.8
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -41255,7 +42275,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41264,16 +42284,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.87,
+      "value": 5.8,
       "prior": [
-       4.4,
-       7.34
+       4.35,
+       7.25
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.31,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -41301,6 +42321,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -41313,7 +42334,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41364,7 +42385,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41415,7 +42436,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41461,7 +42482,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41508,7 +42529,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41555,7 +42576,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -41602,7 +42623,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41649,7 +42670,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -41695,8 +42716,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.203554,
+      "prior": [
+       0.152666,
+       0.254443
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.294,
+        9.376
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -43253,25 +44324,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 6.66,
+      "value": 6.63,
       "prior": [
-       4.99,
-       8.32
+       4.97,
+       8.29
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 40.3,
-       "implied_value": 6.66,
+       "implied_value": 6.62,
        "naa_found_at_ppm": 1.975,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 144.3,
-        "implied_value": 6.66
+        "implied_value": 6.63
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.62
+        "lineshape.gauss_hz": 5.52
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -43313,7 +44384,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43322,16 +44393,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.62,
+      "value": 5.52,
       "prior": [
-       4.21,
-       7.03
+       4.14,
+       6.9
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.96,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -43359,6 +44430,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -43371,7 +44443,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43422,7 +44494,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43473,7 +44545,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43519,7 +44591,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43566,7 +44638,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43613,7 +44685,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -43660,7 +44732,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43707,7 +44779,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -43753,8 +44825,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.0,
+      "prior": [
+       0.0,
+       0.0
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.959,
+        8.914
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -45311,25 +46433,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.26,
+      "value": 8.22,
       "prior": [
-       6.19,
-       10.32
+       6.16,
+       10.27
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.7,
-       "implied_value": 7.56,
+       "implied_value": 7.52,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 117.9,
-        "implied_value": 8.26
+        "implied_value": 8.22
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.85
+        "lineshape.gauss_hz": 5.74
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -45371,7 +46493,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45380,16 +46502,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.85,
+      "value": 5.74,
       "prior": [
-       4.39,
-       7.31
+       4.3,
+       7.18
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.27,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -45417,6 +46539,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -45429,7 +46552,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45480,7 +46603,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45531,7 +46654,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45577,7 +46700,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45624,7 +46747,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45671,7 +46794,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -45718,7 +46841,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45765,7 +46888,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -45811,8 +46934,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.177017,
+      "prior": [
+       0.132763,
+       0.221271
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.239,
+        9.31
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -47369,25 +48542,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 8.13,
+      "value": 8.09,
       "prior": [
-       6.1,
-       10.17
+       6.07,
+       10.12
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 36.2,
-       "implied_value": 7.83,
+       "implied_value": 7.77,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 119.3,
-        "implied_value": 8.13
+        "implied_value": 8.09
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 5.14
+        "lineshape.gauss_hz": 5.05
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -47429,7 +48602,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47438,16 +48611,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 5.14,
+      "value": 5.05,
       "prior": [
-       3.85,
-       6.42
+       3.79,
+       6.31
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 8.42,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -47475,6 +48648,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -47487,7 +48661,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47538,7 +48712,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47589,7 +48763,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47635,7 +48809,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47682,7 +48856,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47729,7 +48903,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -47776,7 +48950,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47823,7 +48997,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -47869,8 +49043,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.117458,
+      "prior": [
+       0.088094,
+       0.146823
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        8.46,
+        8.507
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -49427,25 +50651,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.38,
+      "value": 7.35,
       "prior": [
-       5.54,
-       9.23
+       5.51,
+       9.19
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.3,
-       "implied_value": 7.36,
+       "implied_value": 7.33,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 130.8,
-        "implied_value": 7.38
+        "implied_value": 7.35
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.24
+        "lineshape.gauss_hz": 6.13
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -49487,7 +50711,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49496,16 +50720,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.24,
+      "value": 6.13,
       "prior": [
-       4.68,
-       7.8
+       4.6,
+       7.66
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.72,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -49533,6 +50757,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -49545,7 +50770,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49596,7 +50821,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49647,7 +50872,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49693,7 +50918,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49740,7 +50965,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49787,7 +51012,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -49834,7 +51059,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49881,7 +51106,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -49927,8 +51152,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.284771,
+      "prior": [
+       0.213578,
+       0.355964
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.639,
+        9.753
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",
@@ -51485,25 +52760,25 @@
     "records": [
      {
       "leaf": "noise.sigma",
-      "value": 7.26,
+      "value": 7.23,
       "prior": [
-       5.44,
-       9.07
+       5.42,
+       9.03
       ],
       "measured": {
        "statistic": "single-transient NAA SNR (scan.calibrate.NoiseReading)",
        "median": 34.7,
-       "implied_value": 7.25,
+       "implied_value": 7.22,
        "naa_found_at_ppm": 1.984,
        "apodized": {
         "statistic": "the same single-transient NAA SNR after a 10 Hz exponential apodization of data and simulation alike",
         "median": 132.9,
-        "implied_value": 7.26
+        "implied_value": 7.23
        },
        "twin_held_at": {
-        "lineshape.gauss_hz": 6.29
+        "lineshape.gauss_hz": 6.18
        },
-       "twin": 4
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -51545,7 +52820,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, SNR per transient, median",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51554,16 +52829,16 @@
      },
      {
       "leaf": "lineshape.gauss_hz",
-      "value": 6.29,
+      "value": 6.18,
       "prior": [
-       4.72,
-       7.86
+       4.63,
+       7.72
       ],
       "measured": {
        "statistic": "full width at half maximum of the NAA singlet in the averaged, coil-combined spectrum under 2 Hz apodization, in Hz (scan.calibrate.SpectrumReading)",
        "naa_fwhm_hz": 9.79,
-       "twin_without_broadening_hz": 3.63,
-       "twin": 4
+       "twin_without_broadening_hz": 3.67,
+       "twin": 5
       },
       "source": {
        "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
@@ -51591,6 +52866,7 @@
        "npoints": 4096,
        "bandwidth_hz": 5000.0,
        "transients": 64,
+       "excitations": 1,
        "measured_on": "the average"
       },
       "voxel": {
@@ -51603,7 +52879,7 @@
        ]
       },
       "processing": "NIfTI-MRS, noise-whitened SVD coil combination, the transients registered to their mean and averaged (a drifting scanner does not widen the line)",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51654,7 +52930,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51705,7 +52981,7 @@
        "load": "a head"
       },
       "processing": "sample covariance of the channels over all samples",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51751,7 +53027,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51798,7 +53074,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51845,7 +53121,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
       "presets": [],
       "fallback": true,
@@ -51892,7 +53168,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51939,7 +53215,7 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "scanner",
       "presets": [],
       "fallback": true,
@@ -51985,8 +53261,58 @@
       },
       "voxel": {},
       "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
-      "date": "03/12/26",
+      "date": "26/12/26",
       "carried_by": "subject",
+      "presets": [],
+      "fallback": true,
+      "note": "one run; made by scan.run",
+      "failed": ""
+     },
+     {
+      "leaf": "run.broaden_hz",
+      "value": 0.384823,
+      "prior": [
+       0.288617,
+       0.481029
+      ],
+      "measured": {
+       "statistic": "the end of a linear ramp of Lorentzian width: NAA's width in the run's last quarter less its first, the transients registered, over 0.75 and 0.5346 (a small Lorentzian width's share of a Gaussian line's) (scan.run.RunReading)",
+       "transients": 64,
+       "minutes": 2.13,
+       "widths_hz": [
+        9.743,
+        9.897
+       ]
+      },
+      "source": {
+       "dataset": "OpenNeuro ds006444, the sLASER scans of both sessions (CC0)",
+       "citation": "doi 10.18112/openneuro.ds006444.v1.0.9",
+       "url": "https://openneuro.org/datasets/ds006444"
+      },
+      "scanner": {
+       "vendor": "ge",
+       "model": "Discovery MR750",
+       "software": "27",
+       "field_t": 3.0
+      },
+      "coil": {
+       "channels": [],
+       "name": "32Ch Head"
+      },
+      "sequence": {
+       "name": "slaser",
+       "family": "",
+       "te_s": 0.035,
+       "tr_s": 2.0
+      },
+      "acquisition": {
+       "tr_s": 2.0,
+       "registration": "each transient to the mean on the first 100 ms"
+      },
+      "voxel": {},
+      "processing": "the coils combined as the readings are; the peak of each transient's cross spectrum with the mean",
+      "date": "26/12/26",
+      "carried_by": "scanner",
       "presets": [],
       "fallback": true,
       "note": "one run; made by scan.run",

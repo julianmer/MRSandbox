@@ -178,7 +178,7 @@ class TestScannerProfile:
                                     noise=samples)
         assert {r.leaf for r in vitro.records} == {
             "coils.partner_correlation", "run.drift_hz_per_min", "run.ar_sigma_hz",
-            "run.phase_jitter_deg", "run.amp_jitter_frac"}
+            "run.phase_jitter_deg", "run.amp_jitter_frac", "run.broaden_hz"}
         # four transients, too few for the tracks: the channels' record keeps the file's scanner,
         # and a scan of the profile states its departures from it
         short = tmp_path / "short.nii.gz"

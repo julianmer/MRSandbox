@@ -25,6 +25,12 @@ from mrsandbox.scan.calibrate import (CovarianceReading, DiffusionSeriesReading,
                                       _exponentials, _stated)
 from mrsandbox.scan.voxel import noise_scale
 
+# the run's leaves at zero: data made of one clean FID in every transient hold no run for the twin
+# to play
+STILL = dict(drift_hz_per_min=0.0, ar_sigma_hz=0.0, resp_amp_hz=0.0, phase_jitter_deg=0.0,
+             amp_jitter_frac=0.0, broaden_hz=0.0, events_per_min=0.0, cardiac_amp_hz=0.0,
+             cardiac_csf_amp=0.0)
+
 
 #**************************************************************************************************#
 #                                      Class TestRawReadings                                       #
@@ -124,7 +130,8 @@ class TestNoiseReading:
         # white noise at a known reference sigma: read as raw data, the twin gives it back
         calm = Params(spurious=dict(amplitude=0.0),
                       acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
-                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0),
+                      run=STILL)
         scan = VirtualScan(Brain.load("icbm152"), Scanner.preset("generic_3t"),
                            Press(te1_s=0.011, te2_s=0.024, tr_s=2.0), params=calm)
         voxel = scan.voxel(position_mm=(0.0, -45.0, 35.0), size_mm=30.0)
@@ -164,7 +171,8 @@ class TestNoiseReading:
 
         calm = Params(spurious=dict(amplitude=0.0),
                       acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
-                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0),
+                      run=STILL)
         scan = VirtualScan(Brain.load("icbm152"), Scanner.preset("generic_3t"),
                            Press(te1_s=0.011, te2_s=0.024, tr_s=2.0), params=calm)
         place, size = (0.0, -45.0, 35.0), 30.0
@@ -218,7 +226,8 @@ class TestNoiseReading:
         # the tails do not serve and the noise comes from samples taken with the RF off
         calm = Params(spurious=dict(amplitude=0.0),
                       acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
-                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0),
+                      run=STILL)
         scan = VirtualScan(Phantom.spectre(temperature_c=21.0), Scanner.preset("generic_3t"),
                            Press(te1_s=0.011, te2_s=0.024, tr_s=5.0), params=calm,
                            water=Unsuppressed())
@@ -430,7 +439,8 @@ class TestSpectrumReading:
         # with half the creatine reads half the ratio
         calm = Params(spurious=dict(amplitude=0.0),
                       acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
-                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0),
+                      run=STILL)
         pieces = (Brain.load("icbm152"), Scanner.preset("generic_3t"),
                   Press(te1_s=0.011, te2_s=0.024, tr_s=2.0))
         voxel = VirtualScan(*pieces, params=calm).voxel(position_mm=(0.0, -45.0, 35.0),
@@ -576,7 +586,8 @@ class TestMacromoleculeReading:
 
         calm = Params(spurious=dict(amplitude=0.0),
                       acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
-                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+                                       eddy_transient_rad=0.0), oov=dict(fraction=0.0),
+                      run=STILL)
         pieces = (Brain.load("icbm152"), Scanner.preset("generic_3t"),
                   Press(te1_s=0.011, te2_s=0.024, tr_s=2.0))
         n, dwell_s = 2048, 1.0 / 2000.0

@@ -128,7 +128,7 @@ class ScannerProfile:
                       if noise is not None
                       else None if array is None else CovarianceReading.from_nifti(source))
         return cls.from_readings(
-            None if in_vitro else SpectrumReading.from_nifti(source),
+            None if in_vitro else SpectrumReading.from_nifti(source, excitations),
             None if in_vitro else NoiseReading.from_nifti(source, excitations), voxel, dataset,
             covariance=covariance, array=array, load=load,
             water=(WaterReading.from_nifti(source, reference)
@@ -137,7 +137,7 @@ class ScannerProfile:
             # a run of fewer than eight transients, or with no TR stated, has no tracks to read
             run=(RunReading.from_nifti(source)
                  if transients.shape[2] >= 8 and header.get("RepetitionTime") else None),
-            mm=(MacromoleculeReading.from_nifti(source)
+            mm=(MacromoleculeReading.from_nifti(source, excitations)
                 if not in_vitro and voxel.scan.mm.LEVEL_LEAF is not None else None))
 
     #*******************#

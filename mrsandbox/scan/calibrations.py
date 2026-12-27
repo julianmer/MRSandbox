@@ -125,7 +125,7 @@ class Calibration:
 # creatine's phase and height against NAA), raised with every change that moves one of them, so a
 # value inverted under an earlier twin is known as such (tests/scan/test_twin.py holds the
 # numbers of this version and fails when the physics moves them)
-TWIN_VERSION = 4
+TWIN_VERSION = 5
 
 # the leaves whose readings were inverted through the twin before readings carried the version
 INVERTED = ("noise.sigma", "lineshape.gauss_hz", "acquisition.delay_s", "mm.level_mm",
@@ -290,22 +290,25 @@ CREATINE_THREE_DATASETS_3T = Calibration(
 # data agree: NAA's own height grows with the background beneath it, so that would be a fit.
 MM_MEASURED_LEVEL_3T = Calibration(
     leaf="mm.measured.peak_anchor",
-    value=3.34,
+    value=3.41,
     prior=(2.0, 3.5),
     measured={"statistic": "height of the 0.9 ppm peak (0.85 to 0.97 ppm) above the 0.3 to 0.5 "
                            "ppm baseline in the subjects' median spectrum, NAA height 1, 2 Hz "
-                           "apodization: measured over the MeasuredMM twin at the prior's level",
-              "fmrs_in_pain": (0.157, 0.0636), "cows_prefrontal": (0.177, 0.0530),
-              "big_gaba_siemens": (0.195, 0.0464), "ratios": (2.47, 3.34, 4.21),
-              "twin": 4},
+                           "apodization, the transients registered: measured over the MeasuredMM "
+                           "twin at the prior's level, its run registered the same way",
+              "fmrs_in_pain": (0.153, 0.0528), "cows_prefrontal": (0.178, 0.0522),
+              "big_gaba_siemens": (0.192, 0.0424), "ratios": (2.89, 3.41, 4.53),
+              "twin": 5},
     source=CREATINE_THREE_DATASETS_3T.source,
     scanner=CREATINE_THREE_DATASETS_3T.scanner,
     coil=CREATINE_THREE_DATASETS_3T.coil,
     sequence=CREATINE_THREE_DATASETS_3T.sequence,
     acquisition=CREATINE_THREE_DATASETS_3T.acquisition,
     voxel=CREATINE_THREE_DATASETS_3T.voxel,
-    processing=CREATINE_THREE_DATASETS_3T.processing,
-    date="04/12/26",
+    processing="as the noise records, each transient's frequency and phase fitted on the "
+               "metabolites (spectral registration) before the average, the subjects' median "
+               "spectrum",
+    date="26/12/26",
     carried_by="subject",
     note="the median of the three ratios; Big GABA's 27 mL PRESS voxel may hold lipid at 0.9 ppm",
 )

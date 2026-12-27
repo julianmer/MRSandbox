@@ -36,6 +36,62 @@ RUN_KEYS = ("drift_hz_per_min", "ar_sigma_hz", "resp_freq_hz", "resp_amp_hz", "p
             "amp_jitter_frac", "broaden_hz", "events_per_min")
 
 
+#****************#
+#   run tracks   #
+#****************#
+def run_tracks(truth, n, clock_s, total, seed, csf, times=None, synthesis=None):
+    """The last `n` transients' four tracks (frequency in Hz, phase in rad, amplitude, extra
+    Lorentzian broadening in Hz, the synthesizer's ramp alone) of a run of `total` transients on the clock of `clock_s`,
+    drawn by Augmentrum's TransientSynthesizer at `seed` from the truth's run leaves
+    (`synthesis` over them), read at `times` (the run's transient times in seconds so far;
+    None: one every `clock_s`), with the heart's swing on the frequency, on the phase through
+    the synthesizer's coupling and on the amplitude by the voxel's CSF fraction (`csf`, called
+    only when the heart swings it); the synthesizer, whose events the run reads; its arguments
+    and the heart's record (None when it swings nothing), as a header states them."""
+    from augmentrum.augmentation import TransientSynthesizer
+
+    drawn = {key: float(truth["run"][key]) for key in RUN_KEYS
+             if "run" in truth and key in truth["run"]}
+    synthesis = {**drawn, **dict(synthesis or {})}
+    # the heart beside the breathing: the frequency swings at the subject's rate (which the
+    # TR aliases), the phase follows it as the synthesizer couples it to the frequency, and
+    # the signal swings with the voxel's CSF, each from a phase of its own
+    # (its leaves ride with the synthesis arguments, so a still recipe pins them too)
+    heart = {key: float(synthesis.pop(f"cardiac_{key}",
+                                      truth.get("run", {}).get(f"cardiac_{key}", 0.0)))
+             for key in ("hz", "amp_hz", "csf_amp")}
+    synth = TransientSynthesizer(n_transients=total, tr_s=clock_s, seed=seed, **synthesis)
+    if times is not None and "times_s" not in inspect.signature(synth.tracks).parameters:
+        raise ImportError("a run in blocks needs an Augmentrum whose TransientSynthesizer "
+                          "draws its tracks at given times (tracks' times_s)")
+    # the realized tracks, which Augmentrum applies through the same factor: this call's
+    freq_hz, phase_rad, amplitude, _ = (track[-n:] for track in (
+        synth.tracks(synth.rng.numpy_rng()) if times is None
+        else synth.tracks(synth.rng.numpy_rng(), times)))
+    # the broadening its ramp alone, on the synthesizer's clock: its motion events broaden the
+    # line for the rest of the run, which runs read off data do not show (scan.run RunReading
+    # reads the ramp)
+    clock = (np.arange(total) * float(clock_s) if times is None
+             else np.asarray(times, dtype=np.float64))
+    broaden_hz = np.clip(synthesis["broaden_hz"] * clock
+                         / max((total - 1) * float(clock_s), float(clock_s)), 0.0, None)[-n:]
+    here = (np.arange(n) * float(clock_s) if times is None
+            else np.asarray(times, dtype=np.float64)[-n:])
+    cardiac = None
+    if heart["amp_hz"] > 0.0 or heart["csf_amp"] > 0.0:
+        beats = 2.0 * np.pi * heart["hz"] * here
+        turns = np.random.default_rng([seed, 3]).uniform(0.0, 2.0 * np.pi, 2)
+        swing = heart["amp_hz"] * np.cos(beats + turns[0])
+        freq_hz = freq_hz + swing
+        # the synthesizer draws its coupling inside its tracks: the middle of its range here
+        coupling = synth.phase_coupling_deg_per_hz
+        phase_rad = phase_rad + np.radians(float(np.mean(coupling))) * swing
+        amplitude = amplitude * (1.0 + heart["csf_amp"] * csf() * np.cos(beats + turns[1]))
+        cardiac = {"rate_hz": heart["hz"], "amp_hz": heart["amp_hz"],
+                   "csf_amp": heart["csf_amp"], "phase_deg": [float(np.degrees(t)) for t in turns]}
+    return (freq_hz, phase_rad, amplitude, broaden_hz), synth, synthesis, cardiac
+
+
 #**************************************************************************************************#
 #                                          Class Multiplex                                         #
 #**************************************************************************************************#
@@ -368,7 +424,6 @@ class Multiplex:
         """
         try:
             import augmentrum
-            from augmentrum.augmentation import TransientSynthesizer
         except ImportError as error:
             raise ImportError("transients need Augmentrum (pip install augmentrum)") from error
         from nifti_mrs.hdr_ext import Hdr_Ext
@@ -386,43 +441,17 @@ class Multiplex:
             times, clock = np.asarray(block[1], dtype=np.float64), float(block[3])
             total = max(1, int(float(block[2]) // clock))
         here = times[-n:]
-        # the run's leaves of the drawn truth are the synthesizer's arguments unless
-        # `synthesis` sets them
-        drawn = {key: float(truth["run"][key]) for key in RUN_KEYS
-                 if "run" in truth and key in truth["run"]}
-        synthesis = {**drawn, **dict(synthesis or {})}
         if motion_mm is None and "run" in truth and float(truth["run"].get("motion_mm", 0.0)) > 0.0:
             motion_mm = (float(truth["run"]["motion_mm"]), float(truth["run"]["motion_mm"]))
         synth_seed = int((rng if block is None else np.random.default_rng(
             np.random.SeedSequence(seed, spawn_key=(int(block[0]), 0)))).integers(2 ** 31))
-        # the heart beside the breathing: the frequency swings at the subject's rate (which the
-        # TR aliases), the phase follows it as the synthesizer couples it to the frequency, and
-        # the signal swings with the voxel's CSF, each from a phase of its own
-        # (its leaves ride with the synthesis arguments, so a still recipe pins them too)
-        heart = {key: float(synthesis.pop(f"cardiac_{key}",
-                                          truth.get("run", {}).get(f"cardiac_{key}", 0.0)))
-                 for key in ("hz", "amp_hz", "csf_amp")}
-        synth = TransientSynthesizer(n_transients=total, tr_s=clock, seed=synth_seed,
-                                     **synthesis)
-        if block is not None and "times_s" not in inspect.signature(synth.tracks).parameters:
-            raise ImportError("a run in blocks needs an Augmentrum whose TransientSynthesizer "
-                              "draws its tracks at given times (tracks' times_s)")
-        # the realized tracks, which Augmentrum applies through the same factor: this call's
-        freq_hz, phase_rad, amplitude, broaden_hz = (track[-n:] for track in (
-            synth.tracks(synth.rng.numpy_rng()) if block is None
-            else synth.tracks(synth.rng.numpy_rng(), times)))
+        # the run's leaves of the drawn truth are the synthesizer's arguments unless
+        # `synthesis` sets them
+        (freq_hz, phase_rad, amplitude, broaden_hz), synth, synthesis, cardiac = run_tracks(
+            truth, n, clock, total, synth_seed,
+            lambda: self.scans[schedule[0]].voxel(position_mm, size_mm).fractions.csf,
+            None if block is None else times, synthesis)
         freq_hz = freq_hz + float(frequency_start_hz)
-        if heart["amp_hz"] > 0.0 or heart["csf_amp"] > 0.0:
-            beats = 2.0 * np.pi * heart["hz"] * here
-            turns = np.random.default_rng([synth_seed, 3]).uniform(0.0, 2.0 * np.pi, 2)
-            swing = heart["amp_hz"] * np.cos(beats + turns[0])
-            freq_hz = freq_hz + swing
-            # the synthesizer draws its coupling inside its tracks: the middle of its range here
-            coupling = synth.phase_coupling_deg_per_hz
-            phase_rad = phase_rad + np.radians(float(np.mean(coupling))) * swing
-            csf = self.scans[schedule[0]].voxel(position_mm, size_mm).fractions.csf
-            amplitude = amplitude * (1.0 + heart["csf_amp"] * csf
-                                     * np.cos(beats + turns[1]))
 
         moved = np.zeros((n, 3))
         if motion_mm is not None:
@@ -551,11 +580,7 @@ class Multiplex:
              "motion_mm": None if motion_mm is None else [float(x) for x in motion_mm],
              "rotation_deg": None if rotation_deg is None else turned.tolist(),
              "pivot_mm": [float(x) for x in pivot],
-             "cardiac": ({"rate_hz": heart["hz"], "amp_hz": heart.get("amp_hz", 0.0),
-                          "csf_amp": heart.get("csf_amp", 0.0),
-                          "phase_deg": [float(np.degrees(t)) for t in turns]}
-                         if heart.get("amp_hz", 0.0) > 0.0 or heart.get("csf_amp", 0.0) > 0.0
-                         else None),
+             "cardiac": cardiac,
              "spurious": {"amplitude": [float(x) for x in size],
                           "phase_deg": [float(t) if c else None for t, c in zip(turn, carries)]},
              # a functional run: the task, how far the levels followed it, every course as the
