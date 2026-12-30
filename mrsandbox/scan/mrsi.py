@@ -18,6 +18,7 @@
 #   imports   #
 #*************#
 import concurrent.futures
+import copy
 import dataclasses
 import numbers
 import os
@@ -27,7 +28,7 @@ import numpy as np
 from mrsandbox.scan.multiplex import run_tracks
 from mrsandbox.scan.voxel import (CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise,
                                   scanner_fields, stream)
-from mrsandbox.sequences.events import Projection
+from mrsandbox.sequences.events import CoherenceFilter, Projection, Pulse, Sequence, ShapedPulse
 
 
 #**************************************************************************************************#
@@ -152,6 +153,26 @@ class MRSI:
     nominal places, as a scanner without a trajectory correction does. Gradient leaves
     of zero leave the samples where they are asked.
 
+    Under a field map the acquisition has one shim, as on a scanner: fitted over the
+    lattice's whole extent (or over the shim box the operator set on the map), at the
+    map's order, and every cell sits under its fields. A cell then keeps its own mean
+    offset, which moves its lines, and the part of the field's slope the one shim cannot
+    take, which broadens them; a frequency-selective pulse (a water suppression train
+    above all) plays at the cell's offsets where the scan plays the field into its
+    pulses (VirtualScan water_groups, field_groups). `shim="cells"` shims every cell on
+    its own, the idealization.
+
+    Saturation slabs before a design without a box (outer-volume suppression: a pulse
+    under a gradient followed by a filter keeping the longitudinal magnetization alone)
+    lie where the design puts them from the lattice's centre (`box_center_mm`), tilted
+    ones along their normals. Each slab is probed alone with uncoupled spins at the two
+    ends of the spectrum: a cell it takes nothing from (within SAME, anywhere within a
+    cell's edge of it, so the fat the cell renders counts) plays the design about the
+    centre and shares its lines with the others; a cell under a slab plays the design
+    at its own place, its metabolites, water and fat each through the slab's profile
+    there, displaced by their shifts, and recovering after it. Where a slab reaches the
+    centre itself every cell plays at its place.
+
     A three-long `matrix` makes the acquisition a 3D slab: nz phase-encoded partitions
     of thickness_mm each, spanning nz times thickness_mm around the centre, output
     (nx, ny, nz, npoints). The sampling, weighting, and averages maps then extend over
@@ -234,7 +255,8 @@ class MRSI:
             profile has died (under SILENT) stays silent; what remains, the cells at
             the box's edge where the displaced slabs part, is simulated place by
             place. An axis the lattice does not resolve (the slab of a slice) is one
-            place for every cell. Other designs excite every cell alike.
+            place for every cell. With saturation slabs and no box, the centre the
+            slabs are placed from. Other designs excite every cell alike.
         tr_s: The repetition time, the clock of the run over the excitations; None takes
             the design's, 2 s for a design played once from equilibrium.
         order: The order the excitations are played in, every row of `acquire_raw` once
@@ -246,6 +268,8 @@ class MRSI:
         limits: Whether the readout is held against the scanner's gradient amplitude and
             slew rate (`gradients`): one the scanner cannot play then refuses to
             acquire. False plays any readout.
+        shim: "lattice" (one shim over the lattice's extent, or over the field map's own
+            shim box) or "cells" (every cell shimmed on its own).
     """
 
     SAME, SILENT = 0.01, 0.01
@@ -258,9 +282,11 @@ class MRSI:
                  thickness_mm=None, oversampling=1, weighting=None, sampling=None,
                  profile=None, averages=None, trajectory=None, trajectory_params=None,
                  dead_time_s=0.0, odd_sweeps=None, box_center_mm=None, tr_s=None, order=None,
-                 run=True, limits=True):
+                 run=True, limits=True, shim="lattice"):
         if weighting not in (None, "hamming"):
             raise ValueError(f"unknown weighting {weighting!r}; known: None, hamming")
+        if shim not in ("lattice", "cells"):
+            raise ValueError(f"unknown shim {shim!r}; known: lattice, cells")
         if averages is not None and (not isinstance(averages, numbers.Real)
                                      or int(averages) != averages or averages < 1):
             raise ValueError(f"averages must be a positive integer, got {averages!r}")
@@ -312,10 +338,67 @@ class MRSI:
             self.profile.size if self.profile is not None else 1)
         sub = (source_mm, source_mm, span / nzr)
 
-        localized = any(isinstance(event, Projection) for event in scan.sequence.events)
+        # one shim for the acquisition, every cell under its fields: fitted over the lattice,
+        # or over the box the operator set on the map; "cells" shims each cell on its own
+        field = None if scan.field is None else copy.copy(scan.field)
+        if field is not None:
+            field.shim_box = (None if shim == "cells" else field.shim_box
+                              if field.shim_box is not None
+                              else (self.center_mm, (nx * source_mm, ny * source_mm, span)))
+        self.shim_box = None if field is None else field.shim_box
+
+        events = scan.sequence.events
+        localized = any(isinstance(event, Projection) for event in events)
+        # the saturation slabs of a design without a box: a pulse under a gradient, then a
+        # filter keeping the longitudinal magnetization alone
+        slabs = [] if localized else [
+            event for event, after in zip(events, events[1:])
+            if isinstance(event, ShapedPulse) and event.gradient_hz_per_mm
+            and isinstance(after, CoherenceFilter) and after.orders == (0,)]
         self.box_center_mm = (tuple(float(c) for c in (box_center_mm if box_center_mm is not None
-                                                       else center_mm)) if localized else None)
-        kind = self._excitation(scan, sub) if localized else (lambda position: ("whole", None, 1.0))
+                                                       else center_mm))
+                              if localized or slabs else None)
+        kind = (self._excitation(scan, sub) if localized
+                else (lambda position: ("whole", None, 1.0)))
+        if slabs:
+            from mrsandbox.spins import SpinSystem
+
+            # where along its normal each slab takes magnetization, probed with uncoupled
+            # spins at the two ends of the spectrum (their slabs lie displaced), each slab
+            # played alone and read by an ideal 90 against the 90 alone
+            reach = np.hypot(nx * source_mm, ny * source_mm) / 2.0 + span / 2.0 + 2.0 * max(sub)
+            grid = np.arange(-reach, reach + 0.25, 0.5)
+            taken = []
+            for slab in slabs:
+                upright = copy.copy(slab)
+                upright.gradient_normal = None
+                touched = np.zeros(grid.size, dtype=bool)
+                for ppm in (0.9, 4.7):
+                    probe = SpinSystem(name="probe", nucleus="1H", shifts_ppm=(ppm,),
+                                       j_hz=((0.0,),), scale=1.0,
+                                       gamma_mhz_t=scan.database.gamma("1H"))
+                    _, left = scan.engine.profile(
+                        Sequence(upright, CoherenceFilter(0), Pulse(90.0)), probe,
+                        slab.gradient_axis, grid)
+                    _, alone = scan.engine.lines(Sequence(Pulse(90.0)), probe)
+                    alone = np.asarray(alone)
+                    line = np.argmax(np.abs(alone))
+                    touched |= np.abs(left[:, line] / alone[line] - 1.0) > self.SAME
+                taken.append((np.eye(3)["xyz".index(slab.gradient_axis)]
+                              if slab.gradient_normal is None
+                              else np.asarray(slab.gradient_normal, dtype=np.float64), touched))
+
+            def reached(position):
+                # within a cell's edge of the place, so the fat a cell renders counts
+                place = np.subtract(position, self.box_center_mm)
+                return any(touched[np.abs(grid - place @ normal) <= np.abs(normal) @ sub].any()
+                           for normal, touched in taken)
+
+            # a cell no slab reaches plays the design about its centre, which the slabs
+            # leave alone, and shares its lines; a cell under a slab plays it at its place
+            free = not reached(self.box_center_mm)
+            kind = (lambda position: ("whole", position, 1.0) if free and not reached(position)
+                    else ("edge", self.box_center_mm, 1.0))
         self.cells = {"whole": 0, "interior": 0, "edge": 0, "silent": 0}
         self.silent, self.gains = set(), {}
 
@@ -328,7 +411,8 @@ class MRSI:
                 found, centre, gain = kind(position)
                 self.cells[found] += 1
                 voxels.append(scan.voxel(position, sub, compiled=True, box_center_mm=centre,
-                                         box_axes="xyz" if self.partitions > 1 else "xy"))
+                                         box_axes="xyz" if self.partitions > 1 else "xy",
+                                         field=field))
                 self.gains[voxels[-1]] = np.complex64(gain)
                 if found == "silent":
                     self.silent.add(voxels[-1])
@@ -868,6 +952,9 @@ class MRSI:
              else self.sampling,
              "profile": self.profile.tolist() if self.profile is not None else None,
              "averages": self.averages, "trajectory": self.trajectory,
+             **({"shim_box_mm": [list(edge) if np.ndim(edge) else float(edge)
+                                 for edge in self.shim_box[:2]]}
+                if self.shim_box is not None else {}),
              **({"box_center_mm": list(self.box_center_mm),
                  "cells": {k: v for k, v in self.cells.items() if k != "whole"}}
                 if self.box_center_mm is not None else {}),

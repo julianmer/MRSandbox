@@ -204,8 +204,10 @@ class Voxel:
     #   init   #
     #**********#
     def __init__(self, scan, position_mm, size_mm, compiled=False, box_center_mm=None,
-                 box_axes="xyz", shim_at_mm=None, turn=None):
+                 box_axes="xyz", shim_at_mm=None, turn=None, field=None):
         self.scan = scan
+        # the field map the voxel sits under: the scan's, or a lattice's with its one shim
+        self.field = scan.field if field is None else field
         # a turned voxel: its rotation from its own frame (the design's axes) to the world's;
         # the subject is read over the turned box, the design plays in the voxel's frame as
         # ever (its eddy currents too, a stated approximation)
@@ -400,9 +402,9 @@ class Voxel:
         theirs (an equal mix plays the draw, pure tissues the ratio), the CSF plays its
         drawn fraction of it (lineshape.csf)."""
         gauss = float(self.resolve(truth.lineshape.gauss_hz))
-        if self.scan.field is not None:
+        if self.field is not None:
             if "map width" not in self._kernels:
-                width = self.scan.field.linewidth(self.position_mm, self.size_mm,
+                width = self.field.linewidth(self.position_mm, self.size_mm,
                                                   shim_at_mm=self.shim_at_mm, turn=self.turn)
                 self._kernels["map width"] = max(width - 1.0, 0.0)     # less the Lorentzian's
             gauss = float(np.sqrt(max(gauss ** 2 - self._kernels["map width"] ** 2, 0.0)))
@@ -932,11 +934,11 @@ class Voxel:
                     self._diffusion_factor(truth)(truth.diffusion.mm))
             return fids
 
-        if self.scan.field is None:
+        if self.field is None:
             fids = sources(basis)
         elif self.scan.field_groups == 1:
             kernel = self._field_kernel(npoints, dwell_s, start_s)
-            groups = [] if self.scan.water_groups <= 1 else list(self.scan.field.groups(
+            groups = [] if self.scan.water_groups <= 1 else list(self.field.groups(
                 self.position_mm, self.size_mm, grid, self.scan.water_groups,
                 shim_at_mm=self.shim_at_mm, spread_hz=float(gauss_hz), turn=self.turn))
             if groups and self.compiled:
@@ -968,7 +970,7 @@ class Voxel:
             # the field inside the pulses: every group of the voxel's field distribution
             # plays the sequence at its own mean offset and dephases by its own kernel
             fids = {}
-            for mean_hz, weight, kernel in self.scan.field.groups(
+            for mean_hz, weight, kernel in self.field.groups(
                     self.position_mm, self.size_mm, grid, self.scan.field_groups,
                     shim_at_mm=self.shim_at_mm, turn=self.turn):
                 self._field_offset_hz = mean_hz
@@ -1073,7 +1075,7 @@ class Voxel:
         key = (npoints, dwell_s, start_s)
         if key not in self._kernels:
             t = start_s + np.arange(npoints) * dwell_s
-            self._kernels[key] = self.scan.field.kernel(self.position_mm, self.size_mm, t,
+            self._kernels[key] = self.field.kernel(self.position_mm, self.size_mm, t,
                                                         shim_at_mm=self.shim_at_mm,
                                                         turn=self.turn)
         return self._kernels[key]

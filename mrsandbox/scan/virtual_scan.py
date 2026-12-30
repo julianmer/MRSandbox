@@ -250,7 +250,7 @@ class VirtualScan:
     #   voxel   #
     #***********#
     def voxel(self, position_mm, size_mm, compiled=False, box_center_mm=None, box_axes="xyz",
-              shim_at_mm=None, turn=None):
+              shim_at_mm=None, turn=None, field=None):
         """Place a voxel (a size_mm cube, or an (x, y, z) box, turned by `turn`, its rotation
         from its own frame to the world's: phantom.turning) and get its acquisition handle.
 
@@ -261,10 +261,12 @@ class VirtualScan:
         training mode and the console turn it on); a one-shot look is faster plain.
         `box_center_mm` makes the voxel a cell of the box a localized
         design selects about that centre (an MRSI lattice places its cells so);
-        `shim_at_mm` keeps the shim fitted for that place (a head that moved since).
+        `shim_at_mm` keeps the shim fitted for that place (a head that moved since);
+        `field` is the field map the voxel sits under where it is not the scan's (a
+        lattice's cells under its one shim).
         """
         return Voxel(self, position_mm, size_mm, compiled=compiled, box_center_mm=box_center_mm,
-                     box_axes=box_axes, shim_at_mm=shim_at_mm, turn=turn)
+                     box_axes=box_axes, shim_at_mm=shim_at_mm, turn=turn, field=field)
 
     #**********#
     #   mrsi   #
@@ -273,7 +275,7 @@ class VirtualScan:
              thickness_mm=None, oversampling=1, weighting=None, sampling=None,
              profile=None, averages=None, trajectory=None, trajectory_params=None,
              dead_time_s=0.0, odd_sweeps=None, box_center_mm=None, tr_s=None, order=None,
-             run=True, limits=True):
+             run=True, limits=True, shim="lattice"):
         """Place an MRSI slice lattice and get its acquisition handle; see scan.mrsi.MRSI."""
         from mrsandbox.scan.mrsi import MRSI
 
@@ -283,7 +285,7 @@ class VirtualScan:
                     averages=averages, trajectory=trajectory,
                     trajectory_params=trajectory_params, dead_time_s=dead_time_s,
                     odd_sweeps=odd_sweeps, box_center_mm=box_center_mm, tr_s=tr_s,
-                    order=order, run=run, limits=limits)
+                    order=order, run=run, limits=limits, shim=shim)
 
     #**************#
     #   training   #

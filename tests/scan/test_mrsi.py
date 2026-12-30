@@ -1201,6 +1201,116 @@ class TestGradients:
 
 
 #**************************************************************************************************#
+#                                       Class TestSuppression                                      #
+#**************************************************************************************************#
+#                                                                                                  #
+# One shim serves the lattice, so a train misses the water where the field is off, and a           #
+# saturation slab lies where the lattice puts it.                                                  #
+#                                                                                                  #
+#**************************************************************************************************#
+class TestSuppression:
+
+    #*************#
+    #   helpers   #
+    #*************#
+    @staticmethod
+    def slab_scan(design, **kw):
+        """A uniform slab of grey matter holding the scyllo-inositol singlet, six cells of 8 mm
+        along x and y, under a field 60 Hz higher in the outer cells along x than in the four
+        between them (and bowed a little along y, so no cell is of one offset alone)."""
+        from mrsandbox import FieldMap, NoDownfield, NoLipids, NoMM, NoWater
+
+        gm = np.ones((64, 64, 9), dtype=np.float32)
+        affine = np.eye(4)
+        affine[:3, 3] = (-31.5, -31.5, -4.0)
+        brain = Brain.from_maps(gm=gm, wm=np.zeros_like(gm), csf=np.zeros_like(gm),
+                                affine=affine)
+        conc = {name: 0.0 for name in VirtualScan.default_params().conc}
+        conc["sIns"] = 5.0
+        x = np.arange(64) - 31.5
+        offsets = (7.0 + np.where(np.abs(x) > 16.0, 60.0, 0.0)[:, None, None]
+                   + 0.05 * (x * x)[None, :, None]) * gm
+        return VirtualScan(brain, Scanner.preset("generic_3t"), design, **(dict(
+            params=QUIET | Params(conc=conc, b1_scale=1.0), water=NoWater(), lipids=NoLipids(),
+            mm=NoMM(), downfield=NoDownfield(), field=FieldMap.from_map(offsets, affine)) | kw))
+
+    LATTICE = dict(run=False, center_mm=(0.0, 0.0, 0.0), voxel_mm=8.0)
+
+    #**************#
+    #   the shim   #
+    #**************#
+    def test_one_shim_serves_the_lattice(self):
+        from mrsandbox import PulseAcquire
+
+        scan = self.slab_scan(PulseAcquire())
+        mrsi = scan.mrsi(matrix=(6, 2), **self.LATTICE)
+        own = scan.mrsi(matrix=(6, 2), shim="cells", **self.LATTICE)
+        fields = [[lattice.voxels[i][0][0].field.offsets(lattice.position(i, 0), 8.0).mean()
+                   for i in range(6)] for lattice in (mrsi, own)]
+        # the shim takes the lattice's mean, 20 Hz: the outer cells sit 40 Hz up, the others
+        # 20 Hz down; shimmed on its own every cell sits at zero
+        np.testing.assert_allclose(fields[0], [40.0, -20.0, -20.0, -20.0, -20.0, 40.0], atol=1e-3)
+        np.testing.assert_allclose(fields[1], 0.0, atol=1e-3)
+        assert scan.field.shim_box is None  # the scan's own map is left as it was
+        data = mrsi.acquire(seed=3, npoints=256)
+        assert data.hdr_ext.to_dict()["SimulationGrid"]["shim_box_mm"] == [
+            [0.0, 0.0, 0.0], [48.0, 16.0, 8.0]]
+        # the singlet's line moves with its cell's field
+        hz = np.fft.fftfreq(4096, 1.0 / 4000.0)
+        peaks = [hz[np.abs(np.fft.fft(np.asarray(found[:])[:, 0, 0, :], 4096)).argmax(axis=-1)]
+                 for found in (data, own.acquire(seed=3, npoints=256))]
+        assert abs(abs(peaks[0][0] - peaks[0][2]) - 60.0) < 2.0
+        assert abs(peaks[1][0] - peaks[1][2]) < 2.0
+
+    def test_a_train_misses_the_water_where_the_field_is_off(self):
+        from mrsandbox import PulseAcquire, Unsuppressed, Wet
+
+        first = {}
+        for name, design in (("bare", PulseAcquire(tr_s=1.5)),
+                             ("wet", Wet() + PulseAcquire(tr_s=1.5))):
+            scan = self.slab_scan(design, water=Unsuppressed(), water_groups=2)
+            for shim in ("lattice", "cells"):
+                data = scan.mrsi(matrix=(6, 2), shim=shim, **self.LATTICE).acquire(
+                    seed=3, npoints=32)
+                first[name, shim] = np.abs(np.asarray(data[:])[:, 0, 0, 0])
+        left = first["wet", "lattice"] / first["bare", "lattice"]
+        # the train's band is 60 Hz wide: the cells 20 Hz off lose their water, the two
+        # 40 Hz off keep it
+        assert left[1:5].max() < 0.01 and left[[0, 5]].min() > 0.9
+        assert (first["wet", "cells"] / first["bare", "cells"]).max() < 0.01
+
+    #***************#
+    #   the slabs   #
+    #***************#
+    def test_a_saturation_slab_lies_where_the_lattice_puts_it(self):
+        from mrsandbox import OuterVolumeSuppression, PulseAcquire
+
+        f0_mhz = 3.0 * 42.5774785
+
+        def first(*bands):
+            design = PulseAcquire()
+            if bands:
+                design = OuterVolumeSuppression(bands, f0_mhz, extent_mm=8.0) + design
+            mrsi = self.slab_scan(design, field=None, isochromats=8).mrsi(
+                matrix=(2, 6), **self.LATTICE)
+            return mrsi, np.abs(np.asarray(mrsi.acquire(seed=3, npoints=32)[:])[:, :, 0, 0])
+
+        _, bare = first()
+        # a slab over y from 16 to 24 mm of the lattice's centre: its last row
+        mrsi, straight = first(("y", 20.0, 8.0))
+        left = straight / bare
+        assert left[:, 5].max() < 0.1
+        np.testing.assert_allclose(left[:, :5], 1.0, atol=0.02)
+        # the cells within an edge of the slab play at their own place, the rest share the centre
+        assert (mrsi.cells["edge"], mrsi.cells["whole"]) == (4, 8)
+        # tilted in the plane the slab cuts the last row's cells unequally
+        _, tilted = first(("y", 20.0, 8.0, (0.6, 0.8, 0.0)))
+        left = tilted / bare
+        assert left[1, 5] < 0.6 < left[0, 5] and left[1, 5] < left[1, 4]
+        np.testing.assert_allclose(left[:, :3], 1.0, atol=0.02)
+
+
+#**************************************************************************************************#
 #                                          Class TestBasis                                         #
 #**************************************************************************************************#
 #                                                                                                  #

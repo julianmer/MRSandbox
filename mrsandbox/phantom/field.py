@@ -68,6 +68,7 @@ class FieldMap:
         self.name = name
         self.shim = shim
         self.shim_box = None
+        self._fit = (None, None, None)
         # a Volume of what holds signal (a brain's water content per cell) weighs the cells of a
         # box; None counts every cell alike, so a box reaching into bone or air dephases by cells
         # that carry no signal
@@ -244,24 +245,33 @@ class FieldMap:
         # the operator's shim box stands square unless it carries a turn; the voxel's turns with it
         at, size, around = ((*self.shim_box, None)[:3] if self.shim_box is not None
                             else (position_mm, size_mm, turn))
-        values, weights = self.volume.box(at, size, around)
-        keep = (weights > 0.0) & (values != 0.0)     # the void beyond the map's head fits nothing
-        if shim == "none" or not keep.any() or len(xyz_mm) == 0:
-            return np.zeros(len(xyz_mm))
-        planned = self.volume.centres(at, size, around)[keep]
-        centre = np.average(planned, axis=0, weights=weights[keep])
 
-        def columns(xyz):
+        def columns(xyz, centre):
             x, y, z = (xyz - centre).T
             out = [np.ones(len(xyz)), x, y, z]
             if shim == "quadratic":
                 out += [2.0 * z * z - x * x - y * y, x * z, y * z, x * x - y * y, x * y]
             return np.stack(out if shim != "mean" else out[:1], axis=1)
 
-        root = np.sqrt(weights[keep])
-        fit, *_ = np.linalg.lstsq(columns(planned) * root[:, None],
-                                  values[keep].astype(np.float64) * root, rcond=None)
-        return columns(np.asarray(xyz_mm, dtype=np.float64)) @ fit
+        # the last fit is kept: every voxel under one shim box asks for the same one
+        key = (shim, tuple(np.ravel(at).tolist()), tuple(np.ravel(size).tolist()),
+               None if around is None else np.asarray(around).tobytes())
+        if self._fit[0] != key:
+            values, weights = self.volume.box(at, size, around)
+            keep = (weights > 0.0) & (values != 0.0)  # the void beyond the map's head fits nothing
+            if shim == "none" or not keep.any():
+                self._fit = (key, None, None)
+            else:
+                planned = self.volume.centres(at, size, around)[keep]
+                centre = np.average(planned, axis=0, weights=weights[keep])
+                root = np.sqrt(weights[keep])
+                fit, *_ = np.linalg.lstsq(columns(planned, centre) * root[:, None],
+                                          values[keep].astype(np.float64) * root, rcond=None)
+                self._fit = (key, centre, fit)
+        _, centre, fit = self._fit
+        if fit is None or len(xyz_mm) == 0:
+            return np.zeros(len(xyz_mm))
+        return columns(np.asarray(xyz_mm, dtype=np.float64), centre) @ fit
 
     #************#
     #   kernel   #
