@@ -249,7 +249,7 @@ class TestEncoding:
         mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0, oversampling=2)
         source = np.zeros(mrsi.source_matrix + (1,), dtype=np.complex64)
         source[6:8, 6:8] = 1.0
-        decoded = np.abs(mrsi._encode(source))[..., 0]
+        decoded = np.abs(mrsi._image(mrsi._kspace(source, 1, 1.0, 0), 1))[:, :, 0, 0]
         assert decoded[2, 3] == pytest.approx(decoded[4, 3], rel=1e-5)
         assert decoded[3, 2] == pytest.approx(decoded[3, 4], rel=1e-5)
 
@@ -755,6 +755,141 @@ class TestNonuniform:
                       trajectory_params=dict(n_shots=2))
         with pytest.raises(ValueError, match="Unknown trajectory"):
             scan.mrsi(matrix=(4, 4), voxel_mm=4.0, trajectory="helix_2d")
+
+
+#**************************************************************************************************#
+#                                           Class TestRaw                                          #
+#**************************************************************************************************#
+#                                                                                                  #
+# The raw output: k-space per excitation at its stated places, reconstructing to the acquisition,  #
+# its noise drawn per sample.                                                                      #
+#                                                                                                  #
+#**************************************************************************************************#
+class TestRaw:
+    ROSETTE = dict(trajectory="rosette_2d", trajectory_params=dict(n_shots=6, samples_per_shot=48))
+    SAMPLERS = [
+        dict(),
+        dict(oversampling=2, sampling="elliptical", weighting="hamming"),
+        dict(weighting="hamming", averages=8),
+        dict(trajectory="epsi-bidirectional", dead_time_s=0.5e-4,
+             odd_sweeps=dict(gain=0.9, phase_deg=40.0, delay_s=2e-6)),
+        pytest.param(ROSETTE, marks=pytest.mark.skipif(
+            importlib.util.find_spec("augmentrum") is None,
+            reason="Augmentrum not installed (mrsandbox[augment])")),
+    ]
+
+    #********************#
+    #   the round trip   #
+    #********************#
+    @pytest.mark.parametrize("kw", SAMPLERS)
+    def test_a_noiseless_raw_reconstructs_to_the_acquisition(self, scan, kw):
+        coiled = VirtualScan(scan.brain, scan.scanner, scan.sequence, params=QUIET,
+                             coils=CoilArray.ring(3))
+        for subject, matrix in ((scan, (6, 4)), (scan, (5, 4, 3)), (coiled, (6, 4))):
+            mrsi = subject.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=matrix, voxel_mm=20.0,
+                                thickness_mm=None if len(matrix) == 2 else 10.0, **kw)
+            acquired = mrsi.acquire(seed=7, npoints=16)
+            raw = mrsi.acquire_raw(seed=7, npoints=16)
+            back = mrsi.reconstruct(raw)
+            assert back.shape == acquired.shape
+            assert back.hdr_ext.to_dict() == acquired.hdr_ext.to_dict()
+            a, b = np.asarray(acquired[:]), np.asarray(back[:])
+            np.testing.assert_allclose(b, a, atol=1e-5 * np.abs(a).max())
+            excitations, samples, channels = raw.data.shape
+            assert channels == (3 if subject is coiled else 1)
+            assert raw.k_per_m.shape == (excitations, samples, len(matrix))
+            assert raw.t_s.shape == (samples,) and raw.dwell_s == 1.0 / 4000.0
+
+    #****************#
+    #   the places   #
+    #****************#
+    @pytest.mark.parametrize("kw, rtol", [
+        (dict(), 1e-5), (dict(trajectory="epsi-bidirectional"), 1e-5),
+        pytest.param(ROSETTE, 1e-2, marks=pytest.mark.skipif(
+            importlib.util.find_spec("augmentrum") is None,
+            reason="Augmentrum not installed (mrsandbox[augment])"))])
+    def test_a_sample_is_the_sum_over_the_cells_at_its_place(self, scan, kw, rtol):
+        # the first sample of every excitation is read at the first spectral point, where the
+        # cells hold what the bare lattice acquires: their sum under exp(-2 pi i k r), r each
+        # cell's place from the lattice's centre
+        for matrix in ((6, 4), (5, 4, 3)):
+            geometry = dict(center_mm=(0.0, -20.0, 5.0), matrix=matrix, voxel_mm=20.0,
+                            thickness_mm=None if len(matrix) == 2 else 10.0)
+            cells = np.asarray(scan.mrsi(**geometry).acquire(seed=7, npoints=4)[:])[:, :, :, 0]
+            raw = scan.mrsi(**geometry, **kw).acquire_raw(seed=7, npoints=4)
+            pitch = np.array([0.020, 0.020, 0.010][:len(matrix)])
+            places = np.stack(np.meshgrid(*[np.arange(n) - (n - 1) / 2.0 for n in matrix],
+                                          indexing="ij"), axis=-1).reshape(-1, len(matrix)) * pitch
+            want = np.exp(-2j * np.pi * (raw.k_per_m[:, 0] @ places.T)) @ cells.reshape(-1)
+            assert raw.t_s[0] == 0.0
+            np.testing.assert_allclose(raw.data[:, 0, 0], want, atol=rtol * np.abs(want).max())
+
+    def test_the_rows_follow_the_readout(self, scan):
+        kw = dict(center_mm=(0.0, -20.0, 5.0), matrix=(6, 4), voxel_mm=20.0)
+        step = 1.0 / (6 * 0.020)  # one k step along x, in cycles per metre
+        # phase encoding: one FID per measured encode, held at its place
+        csi = scan.mrsi(**kw, sampling="elliptical")
+        raw = csi.acquire_raw(seed=7, npoints=8)
+        assert len(raw.data) == int(csi._sampling_mask().sum()) < 24
+        assert np.all(raw.k_per_m == raw.k_per_m[:, :1])
+        np.testing.assert_allclose(raw.t_s, np.arange(8) / 4000.0)
+        np.testing.assert_allclose(np.unique(raw.k_per_m[..., 0]), (np.arange(6) - 3) * step)
+        # EPSI: one train per ky line, the sweeps alternating, the dead time unread
+        epsi = scan.mrsi(**kw, trajectory="epsi-bidirectional", dead_time_s=0.5e-4)
+        raw = epsi.acquire_raw(seed=7, npoints=8)
+        assert raw.data.shape == (4, 8 * 6, 1)
+        up = (np.arange(6) - 3) * step
+        np.testing.assert_allclose(raw.k_per_m[0, :12, 0], np.concatenate([up, up[::-1]]))
+        assert np.all(raw.k_per_m[..., 1] == raw.k_per_m[:, :1, 1])
+        dead = raw.header.to_dict()["SimulationGrid"]["dead_time_s"]
+        fine = (1.0 / 4000.0 - dead) / 6
+        np.testing.assert_allclose(raw.t_s[:6], np.arange(6) * fine)
+        np.testing.assert_allclose(raw.t_s[6], 1.0 / 4000.0)
+
+    #***************#
+    #   the noise   #
+    #***************#
+    def test_the_noise_is_drawn_per_sample_at_the_readouts_bandwidth(self):
+        from mrsandbox import NoLipids, NoMM, NoWater
+        from mrsandbox.scan.voxel import noise_scale
+
+        gm = np.zeros((16, 16, 3), dtype=np.float32)
+        affine = np.eye(4)
+        affine[:3, 3] = (-7.5, -7.5, -1.0)
+        brain = Brain.from_maps(gm=gm, wm=np.zeros_like(gm), csf=np.zeros_like(gm),
+                                affine=affine)
+        scan = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
+                           params=Params(noise=dict(sigma=2.0)), water=NoWater(),
+                           lipids=NoLipids(), mm=NoMM())
+        sigma = 2.0 * noise_scale(0.064, 3.0, 1.0 / 4000.0)  # one excitation's, per FID point
+
+        def levels(**kw):
+            mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, **kw)
+            raw = mrsi.acquire_raw(seed=3, npoints=512)
+            acquired = np.asarray(mrsi.acquire(seed=3, npoints=512)[:])
+            # one draw serves both: the acquisition is the raw's standard reconstruction
+            np.testing.assert_allclose(np.asarray(mrsi.reconstruct(raw)[:]), acquired,
+                                       atol=1e-5 * np.abs(acquired).max())
+            return np.std(raw.data.real) / sigma, np.std(acquired.real) / sigma
+
+        # an encode's FID holds one excitation's noise and the sixteen encodes average in a
+        # voxel; a train reads four samples per spectral dwell, five with the dead time, at that
+        # many times the band, and its four lines average
+        assert levels() == pytest.approx((1.0, 0.25), rel=0.05)
+        assert levels(trajectory="epsi") == pytest.approx((2.0, 0.5), rel=0.05)
+        assert levels(trajectory="epsi", dead_time_s=0.5e-4) == pytest.approx(
+            (np.sqrt(5.0), 0.5 * np.sqrt(5.0 / 4.0)), rel=0.05)
+        # under averages an encode sums its transients over the centre's count
+        assert levels(averages=4) == pytest.approx((0.5, 0.125), rel=0.05)
+        # a weighting without averages filters the noise with the signal, by the window's rms
+        window = 0.54 + 0.46 * np.cos(np.pi * (np.arange(4) - 2) / 2.0)
+        assert levels(weighting="hamming") == pytest.approx(
+            (1.0, 0.25 * np.mean(window ** 2)), rel=0.05)
+        if importlib.util.find_spec("augmentrum") is not None:
+            # a rosette's density compensation costs noise over its four shots' average
+            sample, voxel = levels(trajectory="rosette_2d",
+                                   trajectory_params=dict(n_shots=4, samples_per_shot=64))
+            assert sample == pytest.approx(8.0, rel=0.05) and 1.05 < voxel / 0.5 < 1.3
 
 
 #**************************************************************************************************#

@@ -18,6 +18,7 @@
 #   imports   #
 #*************#
 import concurrent.futures
+import dataclasses
 import numbers
 import os
 
@@ -26,6 +27,41 @@ import numpy as np
 from mrsandbox.scan.voxel import (CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise,
                                   scanner_fields, stream)
 from mrsandbox.sequences.events import Projection
+
+
+#**************************************************************************************************#
+#                                             Class Raw                                            #
+#**************************************************************************************************#
+#                                                                                                  #
+# What the scanner hands over of one MRSI acquisition: k-space before any reconstruction.          #
+#                                                                                                  #
+#**************************************************************************************************#
+@dataclasses.dataclass
+class Raw:
+    """What the scanner hands over of one MRSI acquisition: k-space before any reconstruction.
+
+    One row per excitation, its samples in the order the receiver reads them. A sample at
+    k is the sum over the cells of their signal times exp(-2 pi i k r), r the cell's place
+    from the lattice's centre (a uniform object of unit cells gives the cell count at the
+    centre of k), in the engine's frame, 0 ppm on the carrier; `MRSI.reconstruct` gives
+    the file `MRSI.acquire` gives.
+
+    Args:
+        data: The samples, (excitations, samples, coils) complex64; one channel without an
+            array.
+        k_per_m: Where each sample lies in k-space, (excitations, samples, 2 or 3) in cycles
+            per metre along x, y and, for a slab, z.
+        t_s: When each sample of an excitation is read, (samples,) in seconds from the
+            first.
+        dwell_s: The spectral dwell, the time between two visits of one place in k-space.
+        header: The NIfTI-MRS header extension of the acquisition (MRSI.acquire's).
+    """
+
+    data: np.ndarray
+    k_per_m: np.ndarray
+    t_s: np.ndarray
+    dwell_s: float
+    header: object
 
 
 #**************************************************************************************************#
@@ -81,9 +117,9 @@ class MRSI:
     proportional to sqrt(NA(k)) (encodes rounded to zero are never measured and
     contribute neither signal nor noise), and the header records the realized map and
     the total transient count, the scan time currency. Without `averages` the
-    weighting stays the ideal continuous multiplication with white per-voxel noise.
-    Either way a voxel's noise is the drawn sigma at the cell's volume, one excitation's,
-    over the root of the number of excitations the reconstruction averages.
+    weighting is the reconstruction's filter on k, on the signal and the noise alike.
+    Either way the noise is drawn per k-space sample (`acquire_raw`), one excitation's
+    at the cell's volume, and a voxel holds what the reconstruction makes of it.
 
     A three-long `matrix` makes the acquisition a 3D slab: nz phase-encoded partitions
     of thickness_mm each, spanning nz times thickness_mm around the centre, output
@@ -365,15 +401,15 @@ class MRSI:
         of one subject take their own noise.
         The clean source grid is phase encoded (spatial FFT), truncated to the central
         acquisition matrix of k with the optional weighting, and decoded back; receiver
-        noise is drawn per acquired voxel and per coil, or, with `averages`, per encode
-        in k-space with the acquisition-weighted scheme's per-count scaling. The channels
-        lie on DIM_COIL, a CoilArray's or the one ideal channel.
+        noise is drawn per k-space sample and per coil and reconstructed with the signal:
+        the standard reconstruction of `acquire_raw` with the same arguments. The
+        channels lie on DIM_COIL, a CoilArray's or the one ideal channel.
         """
         seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         data, _, n_dead = self._decoded(truth, npoints, dwell_s)
-        noise = self._noise(truth, rng, npoints, dwell_s)
+        noise = self._noise(truth, rng, npoints, dwell_s, n_dead)
         if noise is not None:
-            data = data + noise
+            data = data + self._image(noise, npoints)
         if self.scan.coils is None:
             data = data[..., None]
         hdr = self._header(seed, step, truth, dwell_s, n_dead)
@@ -389,9 +425,9 @@ class MRSI:
         linear). The second file of a training pair (Voxel.acquire_components)."""
         seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         data, names, n_dead = self._decoded(truth, npoints, dwell_s, components=True)
-        noise = self._noise(truth, rng, npoints, dwell_s)
-        if noise is None:
-            noise = np.zeros(data.shape[:-1], dtype=np.complex64)
+        noise = self._noise(truth, rng, npoints, dwell_s, n_dead)
+        noise = (np.zeros(data.shape[:-1], dtype=np.complex64) if noise is None
+                 else self._image(noise, npoints))
         data = np.concatenate([data, noise[..., None]], axis=-1)
         if self.scan.coils is None:
             data = data[..., None, :]
@@ -404,12 +440,63 @@ class MRSI:
                          "the acquisition of the same seed.")
         return nifti_mrs(data, dwell_s, hdr, affine=self.affine)
 
+    def acquire_raw(self, seed=None, npoints=512, dwell_s=1.0 / 4000.0, step=0):
+        """Acquire the lattice as the scanner hands it over, a `Raw`: the subject and the
+        header of `acquire` with the same arguments, k-space before any reconstruction.
+
+        A phase encoded acquisition gives one FID per measured encode (the sum of its
+        transients over the centre's count under `averages`), an EPSI one echo train per
+        ky and kz line, an Augmentrum trajectory one train per shot and kz partition.
+        Receiver noise is drawn per sample, one excitation's at the cell's volume and
+        at the readout's own bandwidth (a train reads its samples per period times as
+        fast as the spectral dwell, dead time included, and takes that much more noise
+        power), per channel of an array, so what a reconstruction makes of it, its
+        filter on k and a trajectory's density compensation included, is in the
+        reconstructed noise."""
+        seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
+        source, _, n_dead = self._source(truth, npoints, dwell_s)
+        data = self._kspace(source, npoints, dwell_s, n_dead)[..., 0]
+        noise = self._noise(truth, rng, npoints, dwell_s, n_dead)
+        if noise is not None:
+            data = data + noise
+        if self.scan.coils is None:
+            data = data[..., None]
+        k, t = self._readout(npoints, dwell_s, n_dead)
+        # the transforms count their phases from a cell, the samples from the lattice's centre
+        data = data * np.exp(-2j * np.pi * (k @ self._transform_origin()))[..., None]
+        return Raw(data.astype(np.complex64), k, t, dwell_s,
+                   self._header(seed, step, truth, dwell_s, n_dead))
+
+    def reconstruct(self, raw):
+        """The standard reconstruction of a `Raw` of this lattice, as NIfTI-MRS: the inverse
+        transform of a phase encoded grid (encodes never measured stay zero), of an EPSI
+        its lines taken at their nominal places, of a trajectory the density compensated
+        adjoint, each ignoring when a sample was read as an uncorrected reconstruction
+        would. The `Raw` of `acquire_raw` gives the data of `acquire`."""
+        rows = raw.data * np.exp(2j * np.pi * (raw.k_per_m @ self._transform_origin()))[..., None]
+        samples = 1 if self.trajectory is None else self.samples_per_period
+        return nifti_mrs(self._image(rows, raw.t_s.size // samples), raw.dwell_s, raw.header,
+                         affine=self.affine)
+
     def _decoded(self, truth, npoints, dwell_s, components=False):
         """The clean decoded lattice of one truth, (nx, ny, nz, npoints[, coils]) or with
         `components` a trailing axis over the signal components, as (data, the
         component names, the dead points per period)."""
+        source, names, n_dead = self._source(truth, npoints, dwell_s, components)
+        # box voxels fully phase encoded decode to themselves
+        if (self.trajectory is None and self.oversampling == 1 and self.weighting is None
+                and self.sampling is None and self.averages is None):
+            data = source.reshape(self.matrix[:2] + (self.partitions,)
+                                  + source.shape[len(self.dims):])
+        else:
+            data = self._image(self._kspace(source, npoints, dwell_s, n_dead), npoints)
+        return (data if components else data[..., 0]), names, n_dead
+
+    def _source(self, truth, npoints, dwell_s, components=False):
+        """The clean source grid of one truth before any encoding, (sx, sy[, nz], fine
+        points[, coils], components) with one component, the sum, unless `components`, as
+        (source, the component names, the dead points per period)."""
         coils = self.scan.coils
-        nx, ny = self.matrix[0], self.matrix[1]
         nz = self.partitions
         sx, sy = self.source_matrix
         # a trajectory samples every kx line once per spectral dwell, so the sources
@@ -478,18 +565,7 @@ class MRSI:
                             * fid[None, :])
                         source[i, j, l, ..., k] = channel
 
-        if self.trajectory is None:
-            encoded = self._encode(source)
-        elif self.shots is None:
-            encoded = self._sample_trajectory(source, npoints, n_dead, dwell_s)
-        else:
-            encoded = self._sample_nonuniform(source, npoints, n_dead)
-        data = np.zeros((nx, ny, nz) + tail + (len(names),), dtype=np.complex64)
-        if nz == 1:
-            data[:, :, 0] = encoded
-        else:
-            data[:] = encoded
-        return (data if components else data[..., 0]), components_names, n_dead
+        return source, components_names, n_dead
 
     #*************#
     #   warm up   #
@@ -520,65 +596,66 @@ class MRSI:
         return stream((self.scan.sequence,), self.center_mm, self.matrix, self.voxel_mm,
                       self.thickness_mm)
 
-    def _noise(self, truth, rng, npoints, dwell_s):
-        """The receiver noise of one acquisition, (nx, ny, nz, npoints[, coils]), or
-        None when the drawn sigma is zero."""
-        coils = self.scan.coils
-        nx, ny = self.matrix[0], self.matrix[1]
-        nz = self.partitions
-        tail = (npoints,) + ((len(coils),) if coils is not None else ())
-        # the drawn sigma scaled to the acquired cell (its in-plane size times the
-        # slab thickness), the field, and the spectral bandwidth: one excitation's; the
-        # averages enter per encode below
+    def _noise(self, truth, rng, npoints, dwell_s, n_dead):
+        """The receiver noise of one acquisition where `_kspace` holds its samples,
+        (excitations, samples[, coils]), or None when the drawn sigma is zero: drawn per
+        sample, one excitation's at the acquired cell's volume (its in-plane size times
+        the slab thickness), the field and the readout's own bandwidth (a train reads
+        its samples per period times as fast as the spectral dwell, dead time included,
+        and takes that much more noise power), per channel of an array; under `averages`
+        an encode sums its transients over the centre's count, sigma sqrt(NA) over
+        NA(0)."""
+        coils, receiver = self.scan.coils, self.scan.receiver
+        period = 1 if self.trajectory is None else self.samples_per_period + n_dead
         sigma = truth.noise.sigma * noise_scale(
-            self.voxel_mm ** 2 * self.thickness_mm / 1000.0, self.scan.engine.b0_t, dwell_s)
+            self.voxel_mm ** 2 * self.thickness_mm / 1000.0, self.scan.engine.b0_t,
+            dwell_s / period)
         if sigma <= 0.0:
             return None
-        # the reconstruction averages the excitations' noise, so a voxel holds sigma over the
-        # root of their number: every encode of a CSI, the ky and kz lines of an EPSI (its ADC
-        # nx times as wide), the shots of a trajectory (its density compensation's penalty
-        # left out)
+        k, t = self._readout(npoints, dwell_s, n_dead)
+        scale = np.ones(len(k))
+        if self.averages is not None:
+            counts = self._averages_map()
+            scale = np.sqrt(counts[self._measured()]) / counts[tuple(n // 2 for n in self.dims)]
+        noise = np.stack([receiver_noise(rng, sigma * factor, t.size, receiver, coils)
+                          for factor in scale])
+        # the receiver reads about the lattice's centre (the transforms count their phases
+        # from a cell), and its filter leaves its band about its own centre, not about 0 ppm
+        turn = np.exp(2j * np.pi * (k @ self._transform_origin()))
+        if receiver is not None:
+            turn = turn * np.exp(2j * np.pi * CARRIER_PPM * self.voxels[0][0][0]._f0_mhz() * t)
+        return noise * turn if coils is None else np.swapaxes(noise, 1, 2) * turn[..., None]
+
+    def _readout(self, npoints, dwell_s, n_dead):
+        """Where and when an acquisition's samples are read, as (k, t): k (excitations,
+        samples, 2 or 3) in cycles per metre from the centre of k, an encode staying at
+        its place and a train moving along its path; t (samples,) in seconds from the
+        first sample."""
+        samples = 1 if self.trajectory is None else self.samples_per_period
+        t = ((np.arange(npoints)[:, None] * (samples + n_dead) + np.arange(samples)).ravel()
+             * dwell_s / (samples + n_dead))
+        ndim = len(self.dims)
+        centre = np.array(self.dims) // 2
+        spans = np.array(self.dims) * np.array([self.voxel_mm, self.voxel_mm,
+                                                self.thickness_mm][:ndim]) / 1000.0
         if self.trajectory is None:
-            excitations = int(np.prod(self.dims))
-        elif self.shots is None:
-            excitations = int(np.prod(self.dims[1:]))
+            encodes = (np.argwhere(self._measured()) - centre) / spans
+            return np.broadcast_to(encodes[:, None, :], (len(encodes), npoints, ndim)), t
+        encoded = self.dims[1:] if self.shots is None else self.dims[2:]
+        lines = ((np.argwhere(np.ones(encoded, dtype=bool)) - centre[ndim - len(encoded):])
+                 / spans[ndim - len(encoded):])
+        if self.shots is None:
+            sweep = (np.arange(self.matrix[0]) - centre[0]) / spans[0]
+            path = np.concatenate([
+                sweep[::-1] if n % 2 and self.trajectory == "epsi-bidirectional" else sweep
+                for n in range(npoints)])[None, :, None]
         else:
-            excitations = int(self.shots.shape[0]) * nz
-        noise = np.zeros((nx, ny, nz) + tail, dtype=np.complex64)
-        # a receiver's filter leaves its band about the receiver's centre, not about 0 ppm
-        centred = 1.0 if self.scan.receiver is None else np.exp(
-            2j * np.pi * CARRIER_PPM * self.voxels[0][0][0]._f0_mhz() * dwell_s
-            * np.arange(npoints)).astype(np.complex64).reshape((npoints,) + (1,) * (len(tail) - 1))
-        if self.averages is None:
-            for index in np.ndindex(nx, ny, nz):
-                drawn = receiver_noise(rng, sigma / np.sqrt(excitations), npoints,
-                                       self.scan.receiver, coils)
-                noise[index] = drawn if coils is None else np.transpose(drawn)
-            return noise * centred
-        # per-encode noise, summed over the NA(k) transients and normalized by
-        # the centre count like the signal: std sigma sqrt(NA) over NA(0) in the centred k
-        # frame (the inverse transform averages the encodes), nothing where never measured
-        counts = self._averages_map()
-        centre = tuple(n // 2 for n in self.dims)
-        scale = sigma * np.sqrt(counts) / counts[centre]
-        receiver = self.scan.receiver
-        if coils is None:
-            # the draw of `receiver_noise`, every encode at once
-            n = npoints if receiver is None else receiver.noise_points(npoints)
-            noise_k = scale[..., None] * (
-                rng.standard_normal(self.dims + (n,))
-                + 1j * rng.standard_normal(self.dims + (n,)))
-            if receiver is not None:
-                noise_k = receiver.colour(noise_k * np.sqrt(receiver.oversampling))
-        else:
-            noise_k = np.zeros(self.dims + (npoints, len(coils)), dtype=np.complex64)
-            for index in np.ndindex(*self.dims):
-                if counts[index] > 0:
-                    noise_k[index] = np.transpose(
-                        receiver_noise(rng, float(scale[index]), npoints, receiver, coils))
-        axes = tuple(range(len(self.dims)))
-        image = np.fft.ifftn(np.fft.ifftshift(noise_k, axes=axes), axes=axes)
-        return image.reshape((nx, ny, nz) + tail).astype(np.complex64) * centred
+            path = np.tile(self.shots * 1000.0 / self.voxel_mm, (1, npoints, 1))
+        both = (len(path), len(lines), t.size)
+        k = np.concatenate([np.broadcast_to(path[:, None], both + path.shape[-1:]),
+                            np.broadcast_to(lines[None, :, None], both + lines.shape[-1:])],
+                           axis=-1).reshape(-1, t.size, ndim)
+        return k, t
 
     def _header(self, seed, step, truth, dwell_s, n_dead):
         """The header extension every acquisition of the lattice carries."""
@@ -627,22 +704,64 @@ class MRSI:
     #**************#
     #   encoding   #
     #**************#
-    def _encode(self, source):
-        """Phase encode the source grid and decode the central k-space matrix.
+    def _kspace(self, source, npoints, dwell_s, n_dead):
+        """The k-space an acquisition measures of the source grid, one row per excitation
+        with its samples in the order they are read, (excitations, samples, ...): a
+        sample is the sum of the cells' signals under its encoding phase.
 
-        With oversampling 1, no weighting, and full sampling this is exactly the
-        identity (ideal box voxels). Otherwise the truncation to the acquired matrix
-        imprints the point spread function. The forward FFT runs over the oversampled
-        source grid and the inverse over the acquired grid, so dividing by
-        oversampling^2 makes a uniform object keep its amplitude exactly; the sampling
-        mask and the DC-centred weighting (w(0) = 1) both preserve that identity.
-        """
-        if (self.oversampling == 1 and self.weighting is None and self.sampling is None
-                and self.averages is None):
-            return source
-        axes = tuple(range(len(self.dims)))
-        k = np.fft.fftshift(np.fft.fftn(source, axes=axes), axes=axes)
+        Phase encoding transforms the oversampled source grid and keeps the central
+        matrix of k, each measured encode one row (under `averages` the sum of its
+        transients over the centre's count). An EPSI takes every kx line at its visit
+        time inside each spectral period (exact FID values, no interpolation; a finite
+        dead time occupies the last n_dead fine samples of every period, so the visits
+        compress into its front), one row per ky and kz line. An Augmentrum trajectory
+        reads slot s of every period at the shots' s-th coordinates by the gridding
+        NUFFT's forward transform, one row per shot and kz partition."""
         nx, ny = self.matrix[0], self.matrix[1]
+        axes = tuple(range(len(self.dims)))
+        tail = source.shape[len(axes) + 1:]
+        if self.shots is not None:
+            from augmentrum.sampling.kspace_reconstructor import GriddingNUFFT
+
+            n_shots, samples = self.shots.shape[0], self.shots.shape[1]
+            nufft = GriddingNUFFT((nx, ny))
+            kdata = None
+            for s in range(samples):
+                slot = np.take(source, np.arange(npoints) * (samples + n_dead) + s,
+                               axis=len(axes))
+                image = np.moveaxis(slot, (0, 1), (-2, -1))  # (..., nx, ny)
+                read = nufft.forward(image.reshape((-1, nx, ny)), self.shots[:, s, :])
+                if kdata is None:
+                    kdata = np.empty((read.shape[0], n_shots, samples), dtype=np.complex64)
+                kdata[:, :, s] = np.asarray(read)
+            kdata = kdata.reshape(image.shape[:-2] + (n_shots, samples)) * self._nufft_scale()
+            if self.partitions > 1:
+                kdata = np.fft.fftshift(np.fft.fft(kdata, axis=0), axes=0)
+            rows = np.moveaxis(kdata, (-2, -1), (0, len(axes)))
+            return rows.reshape((-1, npoints * samples) + tail)
+        k = np.fft.fftshift(np.fft.fftn(source, axes=axes), axes=axes)
+        if self.trajectory is not None:
+            period = nx + n_dead
+            kdata = np.empty(self.dims + (npoints,) + tail, dtype=np.complex64)
+            places = np.ix_(*(np.arange(n) for n in self.dims))
+            for n in range(npoints):
+                slots = n * period + self._visit_order(n % 2)
+                kdata[(slice(None),) * len(axes) + (n,)] = k[
+                    places + (slots.reshape((nx,) + (1,) * (len(axes) - 1)),)]
+            if self.odd_sweeps is not None:
+                # the odd sweeps' own gain and phase, and their k lines read off place by
+                # the delay over the time one k step takes (a linear phase across x, none at
+                # the lattice's centre)
+                odd = (slice(None),) * len(self.dims) + (slice(1, None, 2),)
+                factor = (self.odd_sweeps["gain"]
+                          * np.exp(1j * np.radians(self.odd_sweeps["phase_deg"])))
+                steps = self.odd_sweeps["delay_s"] / (dwell_s / period)  # in k steps
+                ramp = np.exp(2j * np.pi * steps * (np.arange(nx) - (nx - 1) / 2.0) / nx)
+                ramp = ramp.reshape((nx,) + (1,) * (kdata[odd].ndim - 1))
+                lines = np.fft.ifft(np.fft.ifftshift(kdata[odd], axes=0), axis=0) * ramp
+                kdata[odd] = factor * np.fft.fftshift(np.fft.fft(lines, axis=0), axes=0)
+            return np.moveaxis(self._swept(kdata), 0, len(axes)).reshape(
+                (-1, npoints * nx) + tail)
         sx, sy = self.source_matrix
         cx, cy = sx // 2, sy // 2
         k = k[cx - nx // 2:cx - nx // 2 + nx, cy - ny // 2:cy - ny // 2 + ny]
@@ -651,17 +770,82 @@ class MRSI:
         for axis, (n, fine) in enumerate(((nx, sx), (ny, sy))):
             ramp = np.exp(1j * np.pi * (self.oversampling - 1) * (np.arange(n) - n // 2) / fine)
             k = k * ramp.reshape([n if a == axis else 1 for a in range(k.ndim)])
-        pad = [1] * (k.ndim - len(self.dims))
+        # the fine cells of one acquired cell sum to it
+        k = k / self.oversampling ** 2
         if self.averages is not None:
             counts = self._averages_map()
-            centre = tuple(n // 2 for n in self.dims)
-            k = k * (counts / counts[centre]).reshape(*self.dims, *pad)
+            k = k * (counts / counts[tuple(n // 2 for n in self.dims)]).reshape(
+                self.dims + (1,) * (k.ndim - len(axes)))
+        return k[self._measured()]
+
+    def _image(self, rows, npoints):
+        """The standard reconstruction of `_kspace`'s rows, (nx, ny, nz, npoints, ...),
+        ignoring when a sample was read as an uncorrected reconstruction would.
+
+        A phase encoded grid takes the inverse transform over the acquired matrix
+        (encodes never measured stay zero, a weighting without `averages` filters k):
+        with oversampling 1 and every encode measured unweighted this is exactly the
+        identity (ideal box voxels), otherwise the truncation imprints the point spread
+        function, a uniform object keeping its amplitude (the weighting is 1 at the
+        centre of k). An EPSI takes its lines at their nominal places. A trajectory
+        takes the density compensated (Pipe) adjoint of all samples, divided by the
+        gridding gain of a uniform object (one scalar, stated)."""
+        nx, ny = self.matrix[0], self.matrix[1]
+        axes = tuple(range(len(self.dims)))
+        tail = rows.shape[2:]
+        lattice = (nx, ny, self.partitions, npoints) + tail
+        if self.shots is not None:
+            from augmentrum.sampling.kspace_reconstructor import GriddingNUFFT
+
+            n_shots, samples = self.shots.shape[0], self.shots.shape[1]
+            kdata = np.moveaxis(
+                rows.reshape((n_shots,) + self.dims[2:] + (npoints, samples) + tail),
+                (0, len(axes)), (-2, -1))
+            if self.partitions > 1:
+                kdata = np.fft.ifft(np.fft.ifftshift(kdata, axes=0), axis=0)
+            lead = kdata.shape[:-2]
+            nufft = GriddingNUFFT((nx, ny))
+            coords = self.shots.reshape(-1, 2)
+            weights = nufft.density_weights(coords)[None, :]
+            image = np.asarray(nufft.adjoint(
+                (kdata.reshape(-1, n_shots * samples) / self._nufft_scale()
+                 * weights).astype(np.complex64), coords))
+            # the gain of a uniform unit object through the same sampling and reconstruction
+            ones = np.ones((1, nx, ny), dtype=np.complex64)
+            gain = np.asarray(nufft.adjoint(
+                np.asarray(nufft.forward(ones, coords)) * weights, coords))
+            image = image / np.abs(gain).mean()
+            decoded = np.moveaxis(image.reshape(lead + (nx, ny)), (-2, -1), (0, 1))
+            return decoded.astype(np.complex64).reshape(lattice)
+        if self.trajectory is not None:
+            k = self._swept(np.moveaxis(
+                rows.reshape(self.dims[1:] + (npoints, nx) + tail), len(axes), 0))
         else:
+            k = np.zeros(self.dims + rows.shape[1:], dtype=rows.dtype)
+            k[self._measured()] = rows
             weight = self._weight_map()
-            if weight is not None:
-                k = k * weight.reshape(*self.dims, *pad)
+            if self.averages is None and weight is not None:
+                k = k * weight.reshape(self.dims + (1,) * (k.ndim - len(axes)))
         decoded = np.fft.ifftn(np.fft.ifftshift(k, axes=axes), axes=axes)
-        return (decoded / self.oversampling ** 2).astype(np.complex64)
+        return decoded.astype(np.complex64).reshape(lattice)
+
+    def _transform_origin(self):
+        """Where `_kspace` counts its phases from, in metres from the lattice's centre
+        along each encoded axis: the first cell, or cell n // 2 in the plane of an
+        Augmentrum trajectory."""
+        cell = np.array([n // 2 if self.shots is not None and axis < 2 else 0
+                         for axis, n in enumerate(self.dims)])
+        pitch = np.array([self.voxel_mm, self.voxel_mm, self.thickness_mm][:len(self.dims)])
+        return (cell - (np.array(self.dims) - 1) / 2.0) * pitch / 1000.0
+
+    def _measured(self):
+        """The phase encodes an acquisition measures, a boolean map on the encoded k
+        grid: under `averages` the encodes of a nonzero count, else those the sampling
+        mask keeps."""
+        if self.averages is not None:
+            return self._averages_map() > 0
+        mask = self._sampling_mask()
+        return np.ones(self.dims, dtype=bool) if mask is None else mask != 0
 
     def _sampling_mask(self):
         """The sampling mask on the encoded k grid as float32, or None for full
@@ -768,80 +952,23 @@ class MRSI:
             return order[::-1].copy()
         return order
 
-    def _sample_trajectory(self, source, npoints, n_dead=0, dwell_s=None):
-        """Sample the EPSI readout and decode it the standard way.
+    def _swept(self, kdata):
+        """EPSI k data, (nx, ny[, nz], npoints, ...), between its kx places and the order
+        its sweeps read them in (its own inverse): the odd periods of a bidirectional
+        readout run from high to low kx."""
+        if self.trajectory != "epsi-bidirectional":
+            return kdata
+        odd = (slice(None),) * len(self.dims) + (slice(1, None, 2),)
+        swept = kdata.copy()
+        swept[odd] = kdata[::-1][odd]
+        return swept
 
-        The fine-grid sources are spatially Fourier transformed, every kx line is
-        taken at its visit time inside each spectral period (exact FID values, no
-        interpolation; a finite dead time occupies the last n_dead fine samples of
-        every period, so the visits compress into its front), and the k data is
-        decoded ignoring the visit times, exactly as an uncorrected reconstruction
-        would. A slab phase encodes ky and kz per excitation, so every partition
-        shares the kx visit clock."""
-        nx, ny = self.matrix[0], self.matrix[1]
-        nz = self.partitions
-        axes = tuple(range(len(self.dims)))
-        k = np.fft.fftshift(np.fft.fftn(source, axes=axes), axes=axes)
-        period = nx + n_dead
-        kdata = np.empty(self.dims + (npoints,) + source.shape[len(axes) + 1:],
-                         dtype=np.complex64)
-        rows = np.arange(nx)
-        cols = np.arange(ny)
-        for n in range(npoints):
-            slots = n * period + self._visit_order(n % 2)
-            if nz == 1:
-                kdata[:, :, n] = k[rows[:, None], cols[None, :], slots[:, None]]
-            else:
-                kdata[:, :, :, n] = k[rows[:, None, None], cols[None, :, None],
-                                      np.arange(nz)[None, None, :], slots[:, None, None]]
-        if self.odd_sweeps is not None:
-            # the odd sweeps' own gain and phase, and their k lines read off place by
-            # the delay over the time one k step takes (a linear phase across x, none at
-            # the lattice's centre)
-            odd = (slice(None),) * len(self.dims) + (slice(1, None, 2),)
-            factor = self.odd_sweeps["gain"] * np.exp(1j * np.radians(self.odd_sweeps["phase_deg"]))
-            steps = self.odd_sweeps["delay_s"] / (dwell_s / period)  # in k steps
-            ramp = np.exp(2j * np.pi * steps * (np.arange(nx) - (nx - 1) / 2.0) / nx)
-            ramp = ramp.reshape((nx,) + (1,) * (kdata[odd].ndim - 1))
-            lines = np.fft.ifft(np.fft.ifftshift(kdata[odd], axes=0), axis=0) * ramp
-            kdata[odd] = factor * np.fft.fftshift(np.fft.fft(lines, axis=0), axes=0)
-        decoded = np.fft.ifftn(np.fft.ifftshift(kdata, axes=axes), axes=axes)
-        return decoded.astype(np.complex64)
-
-    def _sample_nonuniform(self, source, npoints, n_dead=0):
-        """Sample an Augmentrum trajectory and reconstruct it the standard way.
-
-        Slot s of every spectral period is the fine sample every shot reads at its
-        s-th coordinate: the fine-grid sources at those times form one image whose
-        channels are the spectral points (and partitions, and coils), read off at
-        the shots' s-th coordinates by the gridding NUFFT's forward transform, so
-        every sample is the exact FID value at its visit time. The acquired grid is
-        the density compensated (Pipe) adjoint of all samples, decoded ignoring the
-        visit times as an uncorrected reconstruction would, and divided by the
-        gridding gain of a uniform object (one scalar, stated)."""
+    def _nufft_scale(self):
+        """What turns the gridding NUFFT's forward samples into sums over the cells: the
+        cell count over its sample of a uniform unit object at the centre of k."""
         from augmentrum.sampling.kspace_reconstructor import GriddingNUFFT
 
         nx, ny = self.matrix[0], self.matrix[1]
-        n_shots, samples = self.shots.shape[0], self.shots.shape[1]
-        period = samples + n_dead
-        nufft = GriddingNUFFT((nx, ny))
-        # the fine time axis is the third (slice) or fourth (slab) axis of the source
-        time_axis = 2 if self.partitions == 1 else 3
-        kdata = None
-        for s in range(samples):
-            slot = np.take(source, np.arange(npoints) * period + s, axis=time_axis)
-            image = np.moveaxis(slot, (0, 1), (-2, -1))  # (..., nx, ny)
-            lead = image.shape[:-2]
-            read = nufft.forward(image.reshape((-1, nx, ny)), self.shots[:, s, :])  # (C, shots)
-            if kdata is None:
-                kdata = np.empty((read.shape[0], n_shots, samples), dtype=np.complex64)
-            kdata[:, :, s] = np.asarray(read)
-        coords = self.shots.reshape(-1, 2)
-        weights = nufft.density_weights(coords)[None, :]
-        image = np.asarray(nufft.adjoint(kdata.reshape(kdata.shape[0], -1) * weights, coords))
-        # the gain of a uniform unit object through the same sampling and reconstruction
-        ones = np.ones((1, nx, ny), dtype=np.complex64)
-        gain = np.asarray(nufft.adjoint(np.asarray(nufft.forward(ones, coords)) * weights, coords))
-        image = image / np.abs(gain).mean()
-        decoded = np.moveaxis(image.reshape(lead + (nx, ny)), (-2, -1), (0, 1))
-        return decoded.astype(np.complex64)
+        centre = GriddingNUFFT((nx, ny)).forward(
+            np.ones((1, nx, ny), dtype=np.complex64), np.zeros((1, 2), dtype=np.float32))
+        return nx * ny / float(np.abs(np.asarray(centre)).ravel()[0])
