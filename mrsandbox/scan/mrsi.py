@@ -50,8 +50,9 @@ class Raw:
     Args:
         data: The samples, (excitations, samples, coils) complex64; one channel without an
             array.
-        k_per_m: Where each sample lies in k-space, (excitations, samples, 2 or 3) in cycles
-            per metre along x, y and, for a slab, z.
+        k_per_m: Where each sample is asked to lie in k-space, (excitations, samples, 2 or
+            3) in cycles per metre along x, y and, for a slab, z: the nominal places (the
+            gradients' response takes the samples themselves off them).
         t_s: When each sample of an excitation is read, (samples,) in seconds from the
             first.
         dwell_s: The spectral dwell, the time between two visits of one place in k-space.
@@ -138,6 +139,18 @@ class MRSI:
     spurious echo stays whole in every excitation. The header records the realized
     tracks per transient, so corrections can be scored against the truth; `run=False`
     is the still scanner and subject.
+
+    A readout that runs through k (an EPSI's sweeps, a trajectory) is held against the
+    scanner's gradients: `gradients` states the amplitude and the slew rate it asks, and
+    one past the scanner's limits refuses to acquire (`limits=False` plays it anyway).
+    Its own waveform also passes the scan's gradient response, the one the voxels play
+    their design through (a measured impulse response, VirtualScan girf, else the
+    truth's drawn exponential terms): what that induces from the readout's start takes
+    every sample off its nominal place (the first-order terms, about the isocentre)
+    and turns it (the B0 term), and each sample holds the cells as they are at its own
+    time at the place it was taken to. The reconstruction, and `Raw.k_per_m`, keep the
+    nominal places, as a scanner without a trajectory correction does. Gradient leaves
+    of zero leave the samples where they are asked.
 
     A three-long `matrix` makes the acquisition a 3D slab: nz phase-encoded partitions
     of thickness_mm each, spanning nz times thickness_mm around the centre, output
@@ -230,6 +243,9 @@ class MRSI:
             other at its turn.
         run: Whether the scanner and the subject evolve over the excitations (see
             above); False holds both still.
+        limits: Whether the readout is held against the scanner's gradient amplitude and
+            slew rate (`gradients`): one the scanner cannot play then refuses to
+            acquire. False plays any readout.
     """
 
     SAME, SILENT = 0.01, 0.01
@@ -242,7 +258,7 @@ class MRSI:
                  thickness_mm=None, oversampling=1, weighting=None, sampling=None,
                  profile=None, averages=None, trajectory=None, trajectory_params=None,
                  dead_time_s=0.0, odd_sweeps=None, box_center_mm=None, tr_s=None, order=None,
-                 run=True):
+                 run=True, limits=True):
         if weighting not in (None, "hamming"):
             raise ValueError(f"unknown weighting {weighting!r}; known: None, hamming")
         if averages is not None and (not isinstance(averages, numbers.Real)
@@ -350,7 +366,7 @@ class MRSI:
                              f"phase_deg")
         self.odd_sweeps = None if odd_sweeps is None else {
             "delay_s": 0.0, "gain": 1.0, "phase_deg": 0.0, **odd_sweeps}
-        self.run = bool(run)
+        self.run, self.limits = bool(run), bool(limits)
         self.tr_s = float(next(tr for tr in (tr_s, scan.sequence.tr_s, 2.0) if tr is not None))
         excitations = len(self._readout(1, 1.0, 0)[0])
         self.order = np.arange(excitations) if order is None else np.asarray(order, dtype=int)
@@ -389,15 +405,28 @@ class MRSI:
         geometry = {"matrix": (nx, ny, self.partitions),
                     "fov_mm": (nx * self.voxel_mm, ny * self.voxel_mm,
                                self.partitions * self.thickness_mm)}
-        shots, meta = TrajectoryRegistry.create(name, **self.trajectory_params).generate(geometry)
-        counts = {int(np.asarray(shot).shape[0]) for shot in shots}
-        if len(counts) != 1:
-            raise ValueError(f"every shot must carry the same sample count per spectral dwell "
-                             f"(the shared visit clock); {name!r} gave {sorted(counts)}: set "
-                             f"its per-shot sample parameter in trajectory_params")
-        kmax = np.asarray(meta["kmax"], dtype=np.float64)[:2]
-        stacked = np.stack([np.asarray(shot, dtype=np.float64)[:, :2] for shot in shots])
-        return (stacked / (2.0 * kmax)).astype(np.float32), meta
+
+        def generated(params):
+            shots, meta = TrajectoryRegistry.create(name, **params).generate(geometry)
+            counts = {int(np.asarray(shot).shape[0]) for shot in shots}
+            if len(counts) != 1:
+                raise ValueError(f"every shot must carry the same sample count per spectral "
+                                 f"dwell (the shared visit clock); {name!r} gave "
+                                 f"{sorted(counts)}: set its per-shot sample parameter in "
+                                 f"trajectory_params")
+            kmax = np.asarray(meta["kmax"], dtype=np.float64)[:2]
+            stacked = np.stack([np.asarray(shot, dtype=np.float64)[:, :2] for shot in shots])
+            return (stacked / (2.0 * kmax)).astype(np.float32), meta
+
+        shots, meta = generated(self.trajectory_params)
+        if np.allclose(shots[:, 0], shots[:, -1], atol=1e-6):
+            # a closed path comes with both its ends, its last sample the first again: taken
+            # with one sample more and without the last, it runs on from period to period
+            key = ("samples_per_ring" if "samples_per_ring" in self.trajectory_params
+                   else "samples_per_shot")
+            shots, meta = generated({**self.trajectory_params, key: shots.shape[1] + 1})
+            shots = shots[:, :-1]
+        return shots, meta
 
     def position(self, i, j, l=0):
         """World position of acquired grid point (i, j, l), the lattice centred on
@@ -422,6 +451,43 @@ class MRSI:
         affine = np.diag([self.voxel_mm, self.voxel_mm, self.thickness_mm, 1.0])
         affine[:3, 3] = self.position(0, 0, 0)
         return affine
+
+    #***************#
+    #   gradients   #
+    #***************#
+    def gradients(self, dwell_s=1.0 / 4000.0):
+        """What the readout asks of the scanner's gradients, as {"waveform_mt_m", "t_s",
+        "peak_mt_m", "slew_t_m_s", "problems"}.
+
+        Between two consecutive samples of an excitation the gradient is at least the
+        mean one that carries k from the one to the other (a sample at k holds the cells
+        under exp(-2 pi i k r), a gradient G turns them by exp(2 pi i gamma G r t), so
+        it is minus the step in k over gamma and the time): `waveform_mt_m` holds it,
+        (excitations, steps, 2 or 3) along x, y and a slab's z, over two spectral periods
+        of the readout's steady state (a bidirectional sweep's even and odd) with the
+        steps into and out of them, the dead time part of the step that spans it;
+        `t_s` is when each step starts. `peak_mt_m` is the largest along any axis and
+        `slew_t_m_s` the largest change between consecutive steps over the time between
+        their middles, in tesla per metre per second; `problems` says in words where
+        either passes the scanner's limit, empty for a readout the scanner can play.
+        These are lower bounds (a real waveform also ramps). A phase encoded lattice
+        reads without a gradient: its encoding lobes come before the readout."""
+        k, t = self._readout(4, dwell_s, self._dead_points(dwell_s))
+        steps = slice(t.size // 4 - 1, 3 * (t.size // 4) + 1)
+        k, t = k[:, steps], t[steps]
+        waveform = -(np.diff(k, axis=1) / np.diff(t)[None, :, None]
+                     / (1e3 * self.scan.database.gamma("1H")))
+        middles = 0.5 * (t[1:] + t[:-1])
+        slew = np.diff(waveform, axis=1) / np.diff(middles)[None, :, None] / 1e3
+        peak, slew = float(np.abs(waveform).max()), float(np.abs(slew).max(initial=0.0))
+        scanner = self.scan.scanner
+        problems = tuple(
+            f"the readout needs {round(needs, 1):g} {unit}, the scanner gives {limit:g}"
+            for needs, limit, unit in ((peak, scanner.max_grad_mt_m, "mT/m"),
+                                       (slew, scanner.max_slew_t_m_s, "T/m/s"))
+            if needs > limit)
+        return {"waveform_mt_m": waveform, "t_s": t[:-1], "peak_mt_m": peak,
+                "slew_t_m_s": slew, "problems": problems}
 
     #*****************#
     #   acquisition   #
@@ -536,7 +602,7 @@ class MRSI:
         readout's times, its move a phase ramp over k, the heart's swing of the signal
         by each cell's CSF; an encode under `averages` is the mean of its transients'."""
         if not self.run:
-            return self._kspace(source, npoints, dwell_s, n_dead), None
+            return self._kspace(source, truth, npoints, dwell_s, n_dead), None
         import augmentrum
 
         k, t = self._readout(npoints, dwell_s, n_dead)
@@ -571,7 +637,7 @@ class MRSI:
             csf = csf if self.partitions > 1 else csf @ weights / weights.sum()
             source = np.stack([source, source * csf.reshape(
                 csf.shape + (1,) * (source.ndim - csf.ndim))], axis=-1)
-        rows = self._kspace(source, npoints, dwell_s, n_dead)
+        rows = self._kspace(source, truth, npoints, dwell_s, n_dead)
         factor = np.zeros((2, len(k), t.size), dtype=np.complex128)
         for j, e in enumerate(excitation):
             one = amplitude[j] / counts[e] * np.exp(
@@ -600,22 +666,17 @@ class MRSI:
         """The clean source grid of one truth before any encoding, (sx, sy[, nz], fine
         points[, coils], components) with one component, the sum, unless `components`, as
         (source, the component names, the dead points per period)."""
+        problems = self.gradients(dwell_s)["problems"] if self.limits else ()
+        if problems:
+            raise ValueError("the scanner cannot play this readout: " + "; ".join(problems)
+                             + " (a longer dwell, larger cells or a dead time ease it; "
+                             "limits=False plays it anyway)")
         coils = self.scan.coils
         nz = self.partitions
         sx, sy = self.source_matrix
         # a trajectory samples every kx line once per spectral dwell, so the sources
-        # render on the fine ADC grid and the sampler picks each line's visit times;
-        # a finite dead time appends n_dead unread fine samples to every period
-        # (the dead time quantized to fine-grid samples: the nx visits occupy dwell - dead,
-        # so the fine step is dwell / (nx + n_dead) and the realized dead time is n_dead of
-        # those steps)
-        n_dead = 0
-        if self.trajectory is not None:
-            if not self.dead_time_s < dwell_s:
-                raise ValueError(f"dead_time_s must stay below the spectral dwell: got "
-                                 f"{self.dead_time_s} at dwell {dwell_s}")
-            n_dead = int(round(self.dead_time_s * self.samples_per_period
-                               / (dwell_s - self.dead_time_s)))
+        # render on the fine ADC grid and the sampler picks each line's visit times
+        n_dead = self._dead_points(dwell_s)
         period = self.samples_per_period + n_dead
         fine = npoints if self.trajectory is None else npoints * period
         step = dwell_s if self.trajectory is None else dwell_s / period
@@ -730,6 +791,19 @@ class MRSI:
             turn = turn * np.exp(2j * np.pi * CARRIER_PPM * self.voxels[0][0][0]._f0_mhz() * t)
         return noise * turn if coils is None else np.swapaxes(noise, 1, 2) * turn[..., None]
 
+    def _dead_points(self, dwell_s):
+        """The unread fine samples a finite dead time appends to every spectral period:
+        the dead time quantized to fine-grid samples (the visits occupy dwell - dead, so
+        the fine step is dwell over the visits plus these, and the realized dead time is
+        this many of those steps); zero without a trajectory."""
+        if self.trajectory is None:
+            return 0
+        if not self.dead_time_s < dwell_s:
+            raise ValueError(f"dead_time_s must stay below the spectral dwell: got "
+                             f"{self.dead_time_s} at dwell {dwell_s}")
+        return int(round(self.dead_time_s * self.samples_per_period
+                         / (dwell_s - self.dead_time_s)))
+
     def _readout(self, npoints, dwell_s, n_dead):
         """Where and when an acquisition's samples are read, as (k, t): k (excitations,
         samples, 2 or 3) in cycles per metre from the centre of k, an encode staying at
@@ -818,64 +892,98 @@ class MRSI:
     #**************#
     #   encoding   #
     #**************#
-    def _kspace(self, source, npoints, dwell_s, n_dead):
+    def _kspace(self, source, truth, npoints, dwell_s, n_dead):
         """The k-space an acquisition measures of the source grid, one row per excitation
         with its samples in the order they are read, (excitations, samples, ...): a
         sample is the sum of the cells' signals under its encoding phase.
 
         Phase encoding transforms the oversampled source grid and keeps the central
         matrix of k, each measured encode one row (under `averages` the sum of its
-        transients over the centre's count). An EPSI takes every kx line at its visit
-        time inside each spectral period (exact FID values, no interpolation; a finite
-        dead time occupies the last n_dead fine samples of every period, so the visits
-        compress into its front), one row per ky and kz line. An Augmentrum trajectory
-        reads slot s of every period at the shots' s-th coordinates by the gridding
-        NUFFT's forward transform, one row per shot and kz partition."""
+        transients over the centre's count). A train (an EPSI's line per ky and kz, an
+        Augmentrum trajectory's shot per kz) reads every sample at its own time (exact
+        FID values, no interpolation; a finite dead time occupies the last n_dead fine
+        samples of every period, so the visits compress into its front) and at the
+        place the gradients take it to, the sum over the cells there: the nominal place
+        moved by what the readout's own waveform induces through the scan's gradient
+        response (the voxels', a measured one or the drawn exponential terms: the
+        first-order terms about the isocentre, the B0 term a phase), and for the odd
+        sweeps of a bidirectional EPSI by their delay, about the lattice's centre, with
+        their gain and phase."""
         nx, ny = self.matrix[0], self.matrix[1]
         axes = tuple(range(len(self.dims)))
         tail = source.shape[len(axes) + 1:]
-        if self.shots is not None:
-            from augmentrum.sampling.kspace_reconstructor import GriddingNUFFT
-
-            n_shots, samples = self.shots.shape[0], self.shots.shape[1]
-            nufft = GriddingNUFFT((nx, ny))
-            kdata = None
-            for s in range(samples):
-                slot = np.take(source, np.arange(npoints) * (samples + n_dead) + s,
-                               axis=len(axes))
-                image = np.moveaxis(slot, (0, 1), (-2, -1))  # (..., nx, ny)
-                read = nufft.forward(image.reshape((-1, nx, ny)), self.shots[:, s, :])
-                if kdata is None:
-                    kdata = np.empty((read.shape[0], n_shots, samples), dtype=np.complex64)
-                kdata[:, :, s] = np.asarray(read)
-            kdata = kdata.reshape(image.shape[:-2] + (n_shots, samples)) * self._nufft_scale()
-            if self.partitions > 1:
-                kdata = np.fft.fftshift(np.fft.fft(kdata, axis=0), axes=0)
-            rows = np.moveaxis(kdata, (-2, -1), (0, len(axes)))
-            return rows.reshape((-1, npoints * samples) + tail)
-        k = np.fft.fftshift(np.fft.fftn(source, axes=axes), axes=axes)
         if self.trajectory is not None:
-            period = nx + n_dead
-            kdata = np.empty(self.dims + (npoints,) + tail, dtype=np.complex64)
-            places = np.ix_(*(np.arange(n) for n in self.dims))
-            for n in range(npoints):
-                slots = n * period + self._visit_order(n % 2)
-                kdata[(slice(None),) * len(axes) + (n,)] = k[
-                    places + (slots.reshape((nx,) + (1,) * (len(axes) - 1)),)]
+            samples, period = self.samples_per_period, self.samples_per_period + n_dead
+            paths, along = (1, 1) if self.shots is None else (len(self.shots), 2)
+            # the nominal places along each path, (paths, npoints, samples, axes)
+            k = self._readout(npoints, dwell_s, n_dead)[0].reshape(
+                paths, -1, npoints, samples, len(axes))[:, 0]
+            # what the readout's gradients induce, integrated from its start to each sample:
+            # the places' move in cycles per metre along x, y, z and the B0 term's cycles
+            moved, turn = np.zeros(k.shape[:3] + (3,)), np.zeros(k.shape[:3])
+            response = self.voxels[0][0][0]._response(truth)
+            if response is not None:
+                step, gamma = dwell_s / period, 1e3 * self.scan.database.gamma("1H")
+                at = (np.arange(npoints)[:, None] * period + np.arange(samples)).ravel()
+                for path in range(paths):
+                    fields = {}
+                    for axis in range(along):
+                        # the mean gradient on every fine step, the dead ones the way back
+                        line = np.interp(np.arange(npoints * period + 1), at,
+                                         k[path, :, :, axis].ravel())
+                        induced = response[1]("xyz"[axis], -np.diff(line) / step / gamma, step,
+                                              1.0 / step)
+                        for term, field in induced.items():
+                            fields[term] = fields.get(term, 0.0) + field
+                    for term, field in fields.items():
+                        until = (step * np.concatenate([[0.0], np.cumsum(field)])[at]).reshape(
+                            npoints, samples)
+                        if term == "b0":
+                            turn[path] = until
+                        else:
+                            moved[path, ..., "xyz".index(term)] = -gamma * until
+            factor = np.exp(2j * np.pi * (turn - moved @ (np.array(self.center_mm) / 1000.0)))
             if self.odd_sweeps is not None:
                 # the odd sweeps' own gain and phase, and their k lines read off place by
                 # the delay over the time one k step takes (a linear phase across x, none at
                 # the lattice's centre)
-                odd = (slice(None),) * len(self.dims) + (slice(1, None, 2),)
-                factor = (self.odd_sweeps["gain"]
-                          * np.exp(1j * np.radians(self.odd_sweeps["phase_deg"])))
-                steps = self.odd_sweeps["delay_s"] / (dwell_s / period)  # in k steps
-                ramp = np.exp(2j * np.pi * steps * (np.arange(nx) - (nx - 1) / 2.0) / nx)
-                ramp = ramp.reshape((nx,) + (1,) * (kdata[odd].ndim - 1))
-                lines = np.fft.ifft(np.fft.ifftshift(kdata[odd], axes=0), axis=0) * ramp
-                kdata[odd] = factor * np.fft.fftshift(np.fft.fft(lines, axis=0), axes=0)
-            return np.moveaxis(self._swept(kdata), 0, len(axes)).reshape(
-                (-1, npoints * nx) + tail)
+                factor[:, 1::2] *= (self.odd_sweeps["gain"]
+                                    * np.exp(1j * np.radians(self.odd_sweeps["phase_deg"])))
+                moved[:, 1::2, :, 0] -= (self.odd_sweeps["delay_s"] / (dwell_s / period)
+                                         / (nx * self.voxel_mm / 1000.0))
+            # the cells' places as the transforms count them
+            pitch = np.array([self.voxel_mm, self.voxel_mm, self.thickness_mm]) / 1000.0
+            origin = self._transform_origin()
+            places = [(np.arange(n) - (n - 1) / 2.0) * pitch[axis] - origin[axis]
+                      for axis, n in enumerate(self.dims)]
+            factor = factor * np.exp(-2j * np.pi * (moved[..., :len(axes)] @ origin))
+            k = k + moved[..., :len(axes)]
+            encoded = tuple(range(2, 2 + len(axes) - along))
+            fids = np.moveaxis(source, len(axes), 0)  # (fine, nx, ny[, nz], ...)
+            rows = np.empty((paths,) + self.dims[along:] + (npoints, samples) + tail,
+                            dtype=np.complex64)
+            for n in range(npoints):
+                read = fids[n * period:n * period + samples]
+                # along the path the sum over the cells at each sample's own place
+                across = (factor[:, n, :, None] * np.exp(
+                    -2j * np.pi * k[:, n, :, 0, None] * places[0])).astype(np.complex64)
+                if along == 1:
+                    line = np.einsum("hsx,sx...->hs...", across, read)
+                else:
+                    down = np.exp(-2j * np.pi * k[:, n, :, 1, None] * places[1])
+                    line = np.einsum("hsx,hsx...->hs...", across, np.einsum(
+                        "hsy,sxy...->hsx...", down.astype(np.complex64), read))
+                # across the encoded axes the move's ramp, then the encodes' own transform
+                for axis in encoded:
+                    ramp = np.exp(-2j * np.pi * moved[:, n, :, axis - 2 + along, None]
+                                  * places[axis - 2 + along])
+                    line = line * ramp.reshape(ramp.shape[:2] + tuple(
+                        -1 if a == axis else 1 for a in range(2, line.ndim)))
+                line = np.fft.fftshift(np.fft.fftn(line, axes=encoded), axes=encoded)
+                rows[(slice(None),) * (1 + len(encoded)) + (n,)] = np.moveaxis(
+                    line, 1, 1 + len(encoded))
+            return rows.reshape((-1, npoints * samples) + tail)
+        k = np.fft.fftshift(np.fft.fftn(source, axes=axes), axes=axes)
         sx, sy = self.source_matrix
         cx, cy = sx // 2, sy // 2
         k = k[cx - nx // 2:cx - nx // 2 + nx, cy - ny // 2:cy - ny // 2 + ny]
@@ -921,19 +1029,27 @@ class MRSI:
             nufft = GriddingNUFFT((nx, ny))
             coords = self.shots.reshape(-1, 2)
             weights = nufft.density_weights(coords)[None, :]
-            image = np.asarray(nufft.adjoint(
-                (kdata.reshape(-1, n_shots * samples) / self._nufft_scale()
-                 * weights).astype(np.complex64), coords))
-            # the gain of a uniform unit object through the same sampling and reconstruction
+            # the adjoint takes samples as the gridding NUFFT's forward gives them: of a
+            # uniform unit object at the centre of k its own number, not the cell count
             ones = np.ones((1, nx, ny), dtype=np.complex64)
+            scale = float(np.abs(np.asarray(nufft.forward(
+                ones, np.zeros((1, 2), dtype=np.float32)))).ravel()[0]) / (nx * ny)
+            image = np.asarray(nufft.adjoint(
+                (kdata.reshape(-1, n_shots * samples) * scale * weights).astype(np.complex64),
+                coords))
+            # the gain of a uniform unit object through the same sampling and reconstruction
             gain = np.asarray(nufft.adjoint(
                 np.asarray(nufft.forward(ones, coords)) * weights, coords))
             image = image / np.abs(gain).mean()
             decoded = np.moveaxis(image.reshape(lead + (nx, ny)), (-2, -1), (0, 1))
             return decoded.astype(np.complex64).reshape(lattice)
         if self.trajectory is not None:
-            k = self._swept(np.moveaxis(
-                rows.reshape(self.dims[1:] + (npoints, nx) + tail), len(axes), 0))
+            read = np.moveaxis(rows.reshape(self.dims[1:] + (npoints, nx) + tail), len(axes), 0)
+            k = read.copy()
+            if self.trajectory == "epsi-bidirectional":
+                # the odd periods ran from high to low kx
+                odd = (slice(None),) * len(axes) + (slice(1, None, 2),)
+                k[odd] = read[::-1][odd]
         else:
             k = np.zeros(self.dims + rows.shape[1:], dtype=rows.dtype)
             k[self._measured()] = rows
@@ -1065,24 +1181,3 @@ class MRSI:
         if self.trajectory == "epsi-bidirectional" and parity == 1:
             return order[::-1].copy()
         return order
-
-    def _swept(self, kdata):
-        """EPSI k data, (nx, ny[, nz], npoints, ...), between its kx places and the order
-        its sweeps read them in (its own inverse): the odd periods of a bidirectional
-        readout run from high to low kx."""
-        if self.trajectory != "epsi-bidirectional":
-            return kdata
-        odd = (slice(None),) * len(self.dims) + (slice(1, None, 2),)
-        swept = kdata.copy()
-        swept[odd] = kdata[::-1][odd]
-        return swept
-
-    def _nufft_scale(self):
-        """What turns the gridding NUFFT's forward samples into sums over the cells: the
-        cell count over its sample of a uniform unit object at the centre of k."""
-        from augmentrum.sampling.kspace_reconstructor import GriddingNUFFT
-
-        nx, ny = self.matrix[0], self.matrix[1]
-        centre = GriddingNUFFT((nx, ny)).forward(
-            np.ones((1, nx, ny), dtype=np.complex64), np.zeros((1, 2), dtype=np.float32))
-        return nx * ny / float(np.abs(np.asarray(centre)).ravel()[0])

@@ -3101,7 +3101,7 @@ class Session:
                 sampling=None if card.mrsi_sampling == "full" else card.mrsi_sampling,
                 profile=None if card.mrsi_profile == "box" else card.mrsi_profile,
                 trajectory=None if card.mrsi_readout == "phase encoded" else card.mrsi_readout,
-                tr_s=card.tr_ms / 1000.0)
+                tr_s=card.tr_ms / 1000.0, limits=False)
             exam.data = grid.acquire(seed=seed, npoints=card.npoints,
                                      dwell_s=1.0 / card.bandwidth_hz,
                                      step=self.queue.index(exam) + 1 if exam in self.queue else 0)

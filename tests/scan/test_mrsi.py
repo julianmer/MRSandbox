@@ -27,7 +27,9 @@ pytestmark = pytest.mark.render
 
 QUIET = Params(noise=dict(sigma=0.0), spurious=dict(amplitude=0.0),
                acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
-                                eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+                                eddy_transient_rad=0.0), oov=dict(fraction=0.0),
+               gradients=dict(b0_short_hz_per_mt_m=0.0, b0_long_hz_per_mt_m=0.0,
+                              linear_short=0.0, linear_long=0.0))
 
 
 #*************#
@@ -250,7 +252,7 @@ class TestEncoding:
                          oversampling=2)
         source = np.zeros(mrsi.source_matrix + (1,), dtype=np.complex64)
         source[6:8, 6:8] = 1.0
-        decoded = np.abs(mrsi._image(mrsi._kspace(source, 1, 1.0, 0), 1))[:, :, 0, 0]
+        decoded = np.abs(mrsi._image(mrsi._kspace(source, None, 1, 1.0, 0), 1))[:, :, 0, 0]
         assert decoded[2, 3] == pytest.approx(decoded[4, 3], rel=1e-5)
         assert decoded[3, 2] == pytest.approx(decoded[3, 4], rel=1e-5)
 
@@ -564,7 +566,8 @@ class TestTrajectory:
                            downfield=NoDownfield())
 
     def acquired(self, scan, npoints=64, **kw):
-        data = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, **kw)
+        data = scan.mrsi(run=False, limits=False, center_mm=(0.0, 0.0, 0.0), matrix=(4, 4),
+                         voxel_mm=4.0, **kw)
         # back in the engine's frame (0 ppm on the carrier), where the singlet falls on a bin and
         # its ghost half the band away
         turn = np.exp(2j * np.pi * 4.65 * 3.0 * 42.5774785 * np.arange(npoints) / 4000.0)
@@ -606,8 +609,8 @@ class TestTrajectory:
     #****************#
     def test_odd_sweeps_carry_their_own_gain_phase_and_delay(self):
         # the decode is linear per spectral period: a gain and a phase on the odd
-        # sweeps multiply the odd FID points and leave the even ones, a delay turns
-        # them by a linear phase across x, and the ghost at half the width grows
+        # sweeps multiply the odd FID points and leave the even ones, a delay reads
+        # their samples off place, and the ghost at half the width grows
         scan = self.singlet_scan()
         _, plain = self.acquired(scan, trajectory="epsi-bidirectional")
         mrsi, off = self.acquired(scan, trajectory="epsi-bidirectional",
@@ -625,9 +628,21 @@ class TestTrajectory:
         _, late = self.acquired(scan, trajectory="epsi-bidirectional",
                                 odd_sweeps=dict(delay_s=0.5 * (1.0 / 4000.0) / 4))
         np.testing.assert_array_equal(late[..., 0::2], plain[..., 0::2])
-        ramp = np.exp(2j * np.pi * 0.5 * (np.arange(4) - 1.5) / 4)  # none at the centre
-        np.testing.assert_allclose(late[..., 1::2], ramp[:, None, None] * plain[..., 1::2],
-                                   atol=1e-5 * np.abs(plain).max())
+        # every sample of an odd sweep holds the cells, as they are at its own time, half a
+        # step short of its nominal place, about the lattice's centre
+        still = dict(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, run=False)
+        raw = scan.mrsi(**still, limits=False, trajectory="epsi-bidirectional",
+                        odd_sweeps=dict(delay_s=0.5 * (1.0 / 4000.0) / 4)).acquire_raw(
+            seed=3, npoints=8)
+        cells = np.asarray(scan.mrsi(**still).acquire(seed=3, npoints=32,
+                                                     dwell_s=(1.0 / 4000.0) / 4)[:])
+        cells = cells.reshape(16, 32) * np.exp(2j * np.pi * 4.65 * 3.0 * 42.5774785 * raw.t_s)
+        places = 0.004 * np.stack(np.meshgrid(np.arange(4) - 1.5, np.arange(4) - 1.5,
+                                              indexing="ij"), axis=-1).reshape(16, 2)
+        k = raw.k_per_m.copy()
+        k[:, (np.arange(32) // 4) % 2 == 1, 0] -= 0.5 / (4 * 0.004)
+        want = np.einsum("eic,ci->ei", np.exp(-2j * np.pi * (k @ places.T)), cells)
+        np.testing.assert_allclose(raw.data[..., 0], want, atol=1e-5 * np.abs(want).max())
         with pytest.raises(ValueError):
             scan.mrsi(matrix=(4, 4), voxel_mm=4.0, trajectory="epsi", odd_sweeps=dict(gain=0.9))
 
@@ -669,7 +684,7 @@ class TestTrajectory:
         gm[:, :, 6:] = 1.0  # tissue only in the upper third of the maps
         scan = TestSliceProfile.synthetic_scan(gm)
         mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 3), voxel_mm=4.0,
-                         thickness_mm=2.0, trajectory="epsi")
+                         thickness_mm=2.0, trajectory="epsi", limits=False)
         data = mrsi.acquire(seed=3, npoints=16)
         assert data.shape == (2, 2, 3, 16, 1)
         power = np.abs(np.asarray(data[:])).sum(axis=(0, 1, 3))
@@ -739,11 +754,26 @@ class TestNonuniform:
         scan = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
                            params=QUIET, water=NoWater(), lipids=NoLipids(), mm=NoMM())
         mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
-                         trajectory="concentric_rings_2d",
+                         trajectory="concentric_rings_2d", limits=False,
                          trajectory_params=dict(n_rings=4, samples_per_ring=48))
         power = np.abs(np.asarray(mrsi.acquire(seed=3, npoints=32)[:])[:, :, 0]).sum(axis=-1)
         assert np.unravel_index(np.argmax(power), power.shape) == (4, 4)
         assert power[4, 4] > 3.0 * np.sort(power.ravel())[-2]  # the peak stands clear
+
+    #******************#
+    #   closed paths   #
+    #******************#
+    def test_a_closed_path_runs_on_from_period_to_period(self):
+        # sixteen samples around every ring, the last a step short of the first
+        scan = TestTrajectory.singlet_scan()
+        rings = scan.mrsi(matrix=(4, 4), voxel_mm=4.0, trajectory="concentric_rings_2d",
+                          trajectory_params=dict(n_rings=2, samples_per_ring=16))
+        assert rings.shots.shape == (2, 16, 2)
+        steps = np.linalg.norm(np.diff(rings.shots, axis=1, append=rings.shots[:, :1]), axis=-1)
+        np.testing.assert_allclose(steps, steps[:, :1] * np.ones(16), rtol=1e-5)
+        radii = np.linalg.norm(rings.shots, axis=-1)
+        np.testing.assert_allclose(radii, radii[:, :1] * np.ones(16), rtol=1e-5)
+        assert radii[1, 0] == pytest.approx(0.5)  # the outer ring at the edge of k
 
     #****************#
     #   the guards   #
@@ -768,7 +798,8 @@ class TestNonuniform:
 #                                                                                                  #
 #**************************************************************************************************#
 class TestRaw:
-    ROSETTE = dict(trajectory="rosette_2d", trajectory_params=dict(n_shots=6, samples_per_shot=48))
+    ROSETTE = dict(trajectory="rosette_2d", limits=False,
+                   trajectory_params=dict(n_shots=6, samples_per_shot=48))
     SAMPLERS = [
         dict(),
         dict(oversampling=2, sampling="elliptical", weighting="hamming"),
@@ -867,7 +898,7 @@ class TestRaw:
 
         def levels(**kw):
             mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, run=False,
-                             **kw)
+                             limits=False, **kw)
             raw = mrsi.acquire_raw(seed=3, npoints=512)
             acquired = np.asarray(mrsi.acquire(seed=3, npoints=512)[:])
             # one draw serves both: the acquisition is the raw's standard reconstruction
@@ -1037,6 +1068,136 @@ class TestRun:
         deep = power[(tissue > 0.7) & (lipid == 0.0)]
         outside = power[(tissue < 0.01) & (lipid == 0.0)]
         assert outside.max() > 0.1 * deep.min()
+
+
+#**************************************************************************************************#
+#                                        Class TestGradients                                       #
+#**************************************************************************************************#
+#                                                                                                  #
+# What a readout asks of the scanner's gradients: the mean gradient between consecutive samples    #
+# and its change, held against the scanner's limits.                                               #
+#                                                                                                  #
+#**************************************************************************************************#
+class TestGradients:
+    # four cells of 4 mm on the generic 3 T system (40 mT/m, 200 T/m/s)
+    KW = dict(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0)
+
+    #***************#
+    #   the sweep   #
+    #***************#
+    def test_an_epsi_sweep_states_its_gradient_and_its_turns(self):
+        scan = TestTrajectory.singlet_scan()
+        # phase encoding reads without a gradient
+        encoded = scan.mrsi(**self.KW).gradients()
+        assert not np.any(encoded["waveform_mt_m"]) and encoded["problems"] == ()
+        # a flyback sweep crosses one k step, 1 / (4 x 4 mm), per quarter dwell, and all three
+        # back in the next
+        fine = (1.0 / 4000.0) / 4
+        step = 62.5 / (42.5774785e3 * fine)  # mT/m
+        flyback = scan.mrsi(**self.KW, trajectory="epsi").gradients()
+        assert flyback["waveform_mt_m"].shape == (4, 9, 2)
+        np.testing.assert_allclose(flyback["waveform_mt_m"][0, :5, 0],
+                                   [3 * step, -step, -step, -step, 3 * step], rtol=1e-6)
+        np.testing.assert_allclose(flyback["t_s"][:3], fine * np.array([3, 4, 5]))
+        assert not np.any(flyback["waveform_mt_m"][..., 1])  # ky is phase encoded
+        assert flyback["peak_mt_m"] == pytest.approx(3 * step)
+        assert flyback["slew_t_m_s"] == pytest.approx(4 * step / fine / 1e3)
+        assert flyback["problems"][0] == "the readout needs 70.5 mT/m, the scanner gives 40"
+        assert flyback["problems"][1].endswith("T/m/s, the scanner gives 200")
+        # a dead time is the flyback's to take: seven fine steps a dwell, four of them back
+        rested = scan.mrsi(**self.KW, trajectory="epsi", dead_time_s=1e-4).gradients()
+        np.testing.assert_allclose(rested["waveform_mt_m"][0, :2, 0],
+                                   np.array([3 / 4, -1]) * step * 7 / 4, rtol=1e-6)
+        # a bidirectional sweep turns where it stands; slower, with a dead time, it is playable
+        turning = scan.mrsi(**self.KW, trajectory="epsi-bidirectional").gradients()
+        np.testing.assert_allclose(turning["waveform_mt_m"][0, :6, 0],
+                                   [0, step, step, step, 0, -step], rtol=1e-6, atol=1e-9)
+        assert len(turning["problems"]) == 1 and "T/m/s" in turning["problems"][0]
+        assert scan.mrsi(**self.KW, trajectory="epsi-bidirectional",
+                         dead_time_s=2e-4).gradients(1.0 / 1250.0)["problems"] == ()
+
+    #***************#
+    #   the rings   #
+    #***************#
+    @pytest.mark.skipif(importlib.util.find_spec("augmentrum") is None,
+                        reason="Augmentrum not installed (mrsandbox[augment])")
+    def test_a_ring_asks_more_the_faster_it_turns(self):
+        scan = TestTrajectory.singlet_scan()
+        rings = scan.mrsi(**self.KW, trajectory="concentric_rings_2d",
+                          trajectory_params=dict(n_rings=2, samples_per_ring=16))
+        slow, fast = rings.gradients(1.0 / 400.0), rings.gradients(1.0 / 4000.0)
+        # the outer ring's chords: sixteen samples around 1 / (2 x 4 mm), running on
+        chord = 2.0 * 125.0 * np.sin(np.pi / 16.0) / (42.5774785e3 * (1.0 / 400.0) / 16)
+        assert np.linalg.norm(slow["waveform_mt_m"], axis=-1).max() == pytest.approx(
+            chord, rel=1e-4)
+        assert slow["problems"] == () and len(fast["problems"]) == 2
+        assert fast["peak_mt_m"] == pytest.approx(10.0 * slow["peak_mt_m"], rel=1e-4)
+        assert fast["slew_t_m_s"] == pytest.approx(100.0 * slow["slew_t_m_s"], rel=1e-4)
+
+
+    #****************#
+    #   the limits   #
+    #****************#
+    def test_a_readout_the_scanner_cannot_play_refuses_to_acquire(self):
+        scan = TestTrajectory.singlet_scan()
+        fast = dict(**self.KW, trajectory="epsi", run=False)
+        with pytest.raises(ValueError, match="cannot play this readout: the readout needs 70.5"):
+            scan.mrsi(**fast).acquire(seed=3, npoints=8)
+        with pytest.raises(ValueError, match="limits=False plays it anyway"):
+            scan.mrsi(**fast).acquire_raw(seed=3, npoints=8)
+        assert scan.mrsi(**fast, limits=False).acquire(seed=3, npoints=8).shape == (4, 4, 1, 8, 1)
+        # slower, turning in a dead time, the scanner plays it
+        slow = scan.mrsi(**self.KW, trajectory="epsi-bidirectional", dead_time_s=2e-4, run=False)
+        assert slow.acquire(seed=3, npoints=8, dwell_s=1.0 / 1250.0).shape == (4, 4, 1, 8, 1)
+
+    #******************#
+    #   the response   #
+    #******************#
+    def test_the_gradients_response_moves_the_samples(self, scan):
+        # terms far slower than the readout follow its gradient: the first-order one takes
+        # the fraction off it, so a sample falls that much short of the way from the readout's
+        # first place, about the isocentre; the B0 one turns it by its hertz per mT/m over
+        # the gradient's integral. Each sample then holds the cells, as they are at its own
+        # time, at the place it was taken to
+        fraction, b0 = 0.02, 3.0
+        slow = VirtualScan(scan.brain, scan.scanner, scan.sequence, params=QUIET | Params(
+            gradients=dict(tau_short_s=1e6, tau_long_s=1e6, b0_short_hz_per_mt_m=0.0,
+                           b0_long_hz_per_mt_m=b0, linear_short=0.0, linear_long=fraction)))
+        centre = (10.0, -20.0, 5.0)
+        cases = [(dict(trajectory="epsi", dead_time_s=0.5e-4), (6, 4), 1),
+                 (dict(trajectory="epsi-bidirectional"), (5, 4, 3), 1)]
+        if importlib.util.find_spec("augmentrum") is not None:
+            cases.append((dict(trajectory="concentric_rings_2d",
+                               trajectory_params=dict(n_rings=3, samples_per_ring=24)),
+                          (5, 4, 3), 2))
+        for kw, matrix, along in cases:
+            still = dict(center_mm=centre, matrix=matrix, voxel_mm=20.0, run=False,
+                         thickness_mm=None if len(matrix) == 2 else 10.0)
+            mrsi = slow.mrsi(**still, limits=False, **kw)
+            raw = mrsi.acquire_raw(seed=7, npoints=8, dwell_s=1.0 / 2000.0)
+            period = mrsi.samples_per_period + mrsi._dead_points(1.0 / 2000.0)
+            cells = np.asarray(slow.mrsi(**still).acquire(
+                seed=7, npoints=8 * period, dwell_s=(1.0 / 2000.0) / period)[:])
+            f0_mhz = raw.header.to_dict()["SpectrometerFrequency"][0]
+            read = np.rint(raw.t_s * 2000.0 * period).astype(int)  # the samples' fine points
+            cells = (cells.reshape(-1, 8 * period)[:, read]
+                     * np.exp(2j * np.pi * 4.65 * f0_mhz * raw.t_s))
+            pitch = np.array([0.020, 0.020, 0.010][:len(matrix)])
+            places = np.stack(np.meshgrid(*[np.arange(n) - (n - 1) / 2.0 for n in matrix],
+                                          indexing="ij"), axis=-1).reshape(-1, len(matrix)) * pitch
+            gone = np.zeros(raw.k_per_m.shape)
+            gone[..., :along] = raw.k_per_m[..., :along] - raw.k_per_m[:, :1, :along]
+            moved = -fraction * gone
+            turn = -b0 * gone.sum(axis=-1) / 42.5774785e3
+            want = np.einsum("eic,ci->ei", np.exp(-2j * np.pi * (
+                (raw.k_per_m + moved) @ places.T
+                + (moved @ (np.array(centre)[:len(matrix)] / 1000.0))[..., None])), cells)
+            want = want * np.exp(2j * np.pi * turn)
+            nominal = scan.mrsi(**still, limits=False, **kw).acquire_raw(
+                seed=7, npoints=8, dwell_s=1.0 / 2000.0).data
+            top = np.abs(want).max()
+            assert np.abs(raw.data - nominal).max() > 0.01 * top  # the response is in the data
+            np.testing.assert_allclose(raw.data[..., 0], want, atol=1e-5 * top)
 
 
 #**************************************************************************************************#
