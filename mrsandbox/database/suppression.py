@@ -97,10 +97,11 @@ COWS = {
 # of Big GABA site S1: sSpecPara.lRFExcitationBandwidth 50 Hz, and the amplitudes of ss_rf_ws1,
 # ws2, ws3 in a fixed ratio (the scanner's water suppression adjustment scales all three at once).
 # The third pulse overtips, as WET's last one does, so the water recovering through the last gap
-# crosses zero at the excitation whatever its T1. The header holds no timing: the 30 ms spacing
-# (a pulse of about 26 ms and its spoiler) is STATED.
+# crosses zero at the excitation whatever its T1. The header holds no timing: the 60 ms gap after
+# each pulse is STATED, long enough that the adjusted train reaches a small residual on either
+# side of its null (svs_se files show both, upright on a Prisma and inverted on a Trio).
 SIEMENS_SVS_SE = {"bandwidth_hz": 50.0, "amplitude_ratios": (1.0, 0.935, 1.803),
-                  "spacing_s": 0.030}
+                  "spacing_s": 0.060}
 BACON_2026_NON_SUPPRESSED = {
     "semi_laser": {
         "tNAA": (1.156, 0.051), "tCr": (1.535, 0.160), "mI": (1.242, 0.100),

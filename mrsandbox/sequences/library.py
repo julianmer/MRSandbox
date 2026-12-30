@@ -872,7 +872,7 @@ class SiemensChess(SuppressionTrain):
     50 Hz wide (database.suppression SIEMENS_SVS_SE, read from Big GABA headers); like
     WET's last pulse the third one turns the water past zero so that what recovers through
     the last gap crosses zero at the excitation, whatever the T1. The scanner's adjustment
-    scales all three at once (`scaled`). The spacing is a stated 30 ms. Played real, the
+    scales all three at once (`scaled`). The spacing is a stated 60 ms. Played real, the
     pulses are Gaussians of 24.4 ms: the header holds no shape or duration, and that is
     what a 10 percent Gaussian takes for the header's 50 Hz (`gaussian_for`), stated.
 

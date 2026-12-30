@@ -133,7 +133,7 @@ class TestNamedSchemes:
         train = SiemensChess()
         assert train.flips_deg == tuple(
             90.0 * r for r in suppression.SIEMENS_SVS_SE["amplitude_ratios"])
-        assert train.bandwidth_hz == 50.0 and train.delays_s == (0.030,) * 3
+        assert train.bandwidth_hz == 50.0 and train.delays_s == (0.060,) * 3
         assert train.scaled(0.9).flips_deg == pytest.approx(tuple(0.9 * f for f in train.flips_deg))
         assert train.scaled(0.9).delays_s == train.delays_s
         for t1 in (0.9, 1.3, 4.0):

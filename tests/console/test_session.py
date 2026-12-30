@@ -314,14 +314,14 @@ class TestSession:
         session.prescan = False
         assert session.run(session.plan(), seed=3).adjustment == 1.0
         # the train played real: its Gaussians' own band and the relaxation through them put its
-        # null a little above the ideal one and leave more there than the record says, so the
-        # prescan searches the engine's steady state and lands on that null
-        session.prescan, session.protocol.real = True, True
+        # null a little above the ideal one, so the prescan searches the engine's steady state; at
+        # the first exam's state (its place in the queue) it lands on the same record
+        session.prescan, session.protocol.real, session.queue = True, True, []
         played = session.run(session.plan(), seed=3)
         assert exam.adjustment < played.adjustment < 1.5
-        water, start = residual(played.data)
-        assert 0.3 < abs(water) < 3.0
-        assert abs(np.angle(water / start)) > np.pi / 2
+        again, start = residual(played.data)
+        assert abs(again) == pytest.approx(abs(water), rel=0.2)
+        assert abs(np.angle(again / start)) > np.pi / 2
 
     def test_a_played_localization_displaces_water_and_lipid_and_an_ideal_one_does_not(self):
         session = Session(ICBM)
