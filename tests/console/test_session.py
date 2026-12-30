@@ -1546,6 +1546,40 @@ class TestSession:
         # a cell in the brain shows NAA
         assert abs(exam.ppm[exam.cells[3, 3, 0].argmax()] - 2.01) < 0.05
 
+    def test_an_image_plays_the_train_the_slabs_and_an_inversion(self):
+        from mrsandbox import Wet
+        from mrsandbox.sequences.events import Delay, Pulse
+
+        session = Session(ICBM)
+        session.protocol.sequence, session.protocol.water_suppression = "MRSI PRESS", "off"
+        session.position_mm, session.size_mm = [0.0, -20.0, 5.0], [20.0, 20.0, 15.0]
+        bare = len(session.sequence().events)
+        (session.protocol.water_suppression, session.protocol.ovs,
+         session.protocol.ovs_gap_mm) = "WET", True, 2.0
+        # eight slabs along the scalp round the slice, the tilted ones with their normals
+        slabs = session.slabs()
+        assert len(slabs) == 8 and sorted(len(slab) for slab in slabs) == [3] * 4 + [4] * 4
+        assert all(80.0 < abs(centre) < 120.0 for _, centre, *_ in slabs)
+        played = session.sequence().events
+        assert len(played) == bare + len(Wet().events) + 16  # a filter after each slab
+        # an inversion leads, the train and the slabs inside its time
+        session.protocol.inversion_ms = 600.0
+        preludes = session.preludes(session.protocol)
+        assert list(preludes) == ["inversion", "WET", "OVS"]
+        first, _, wait = session.sequence().events[:3]
+        assert isinstance(first, Pulse) and first.flip_deg == 180.0 and isinstance(wait, Delay)
+        assert sum(float(prelude.duration_s) for prelude in preludes.values()) == pytest.approx(
+            0.600)
+        assert [name for _, _, name in session.diagram()["groups"]] == ["inversion", "WET", "OVS"]
+        assert not any("inversion" in problem for problem in session.outlook()["violations"])
+        # a time shorter than the train and the slabs take is not met, and said
+        session.protocol.inversion_ms = 100.0
+        assert any(problem.startswith("the inversion comes")
+                   for problem in session.outlook()["violations"])
+        session.subject = "Phantom, Braino sphere"  # no scalp to lay the slabs along
+        assert session.slabs() == [] and list(session.preludes(session.protocol)) == [
+            "inversion", "WET"]
+
     def test_the_scanner_runs_at_the_operators_field(self):
         # the field beside the scanner: the preset's name, limits and records stay, the spins
         # precess at the new field, the exam keeps the field in its room, and the preset's own

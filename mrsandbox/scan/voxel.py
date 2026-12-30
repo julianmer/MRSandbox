@@ -204,10 +204,15 @@ class Voxel:
     #   init   #
     #**********#
     def __init__(self, scan, position_mm, size_mm, compiled=False, box_center_mm=None,
-                 box_axes="xyz", shim_at_mm=None, turn=None, field=None):
+                 box_axes="xyz", shim_at_mm=None, turn=None, field=None, water_groups=None):
         self.scan = scan
         # the field map the voxel sits under: the scan's, or a lattice's with its one shim
         self.field = scan.field if field is None else field
+        # the field groups the water alone plays the sequence at: the scan's, one unless set
+        self.water_groups = int(water_groups or scan.water_groups or 1)
+        # (a voxel, weights of a truth): the metabolite basis is that voxel's, each row
+        # weighed (a lattice's cell under a saturation slab); None renders its own
+        self.metabolites_from = None
         # a turned voxel: its rotation from its own frame (the design's axes) to the world's;
         # the subject is read over the turned box, the design plays in the voxel's frame as
         # ever (its eddy currents too, a stated approximation)
@@ -705,6 +710,10 @@ class Voxel:
         this voxel's resolved frame, so a lattice of voxels sharing one truth renders the
         metabolites once and forms every cell as `metabolite_weights` @ basis. The frame is
         `frame(truth)` plus the grid and the tissue."""
+        if self.metabolites_from is not None:
+            other, weights = self.metabolites_from
+            return (other.metabolite_basis(truth, npoints, dwell_s, tissue)
+                    * weights(truth)[:, None].astype(np.float32))
         lines = self._metabolite_lines(truth)
         names = tuple(truth.conc)
         if not any(isinstance(truth.t2[name], Tissues) for name in names):
@@ -938,8 +947,8 @@ class Voxel:
             fids = sources(basis)
         elif self.scan.field_groups == 1:
             kernel = self._field_kernel(npoints, dwell_s, start_s)
-            groups = [] if self.scan.water_groups <= 1 else list(self.field.groups(
-                self.position_mm, self.size_mm, grid, self.scan.water_groups,
+            groups = [] if self.water_groups <= 1 else list(self.field.groups(
+                self.position_mm, self.size_mm, grid, self.water_groups,
                 shim_at_mm=self.shim_at_mm, spread_hz=float(gauss_hz), turn=self.turn))
             if groups and self.compiled:
                 # the water's rows at the voxel's and at every group's offset in one replay

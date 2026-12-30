@@ -514,6 +514,9 @@ class Protocol:
     ovs: bool = False
     ovs_mm: float = 30.0
     ovs_gap_mm: float = 10.0
+    # an inversion of everything that long before the excitation (the fat is nulled at its T1
+    # times ln 2), or as long before it as the water suppression and the slabs take; 0: none
+    inversion_ms: float = 0.0
     # the six slabs, a pair along every axis: on or off, a gap and thickness of their own (None:
     # the card's), and a tilt toward the first and the second of the other two axes in x, y, z
     # order, in degrees; replaced as a whole, never changed in place, so a planned exam keeps
@@ -2115,8 +2118,11 @@ class Session:
         if card.sequence in EDITING:
             return next(iter(self.editing(card).values()))
         if card.sequence == MRSI:
-            return SEQUENCES["PRESS"](card.te_ms / 1000.0, card.tr_ms / 1000.0, None, None, None,
-                                      None, card)
+            design = SEQUENCES["PRESS"](card.te_ms / 1000.0, card.tr_ms / 1000.0, None, None,
+                                        None, None, card)
+            for prelude in reversed(self.preludes(card).values()):
+                design = prelude + design
+            return design
         scanner = self.profile().scanner
         # what the design depends on
         key = (dataclasses.astuple(card), self.condition, repr(self.designs), scanner.b0_t,
@@ -2271,7 +2277,8 @@ class Session:
         suppression block of its own."""
         card = self.protocol
         skip = (sum(len(prelude.events) for prelude in self.preludes(card).values())
-                if REAL.get(card.sequence, card.sequence) in (*SEQUENCES, *EDITING, "Custom")
+                if REAL.get(card.sequence, card.sequence) in (*SEQUENCES, *EDITING, "Custom",
+                                                              MRSI)
                 else 0)
         self.design = self._blocks(self.sequence().events[skip:])
 
@@ -2328,8 +2335,15 @@ class Session:
         pulse (122 Hz per mm on a 30 mm slab) NAA's slab lies 2.8 mm nearer on one side, the
         lipids' 3.5 mm, with a transition band of about a millimetre more. A tilted slab carries
         its unit normal fourth, its axis tipped toward the other two by its tilt, the centre
-        along the normal; the voxel then plays as a whole (Sequence.unfolded)."""
+        along the normal; the voxel then plays as a whole (Sequence.unfolded). A spectroscopic
+        image's slabs lie along the scalp round its slice (phantom.Brain.saturation_slabs, the
+        card's gap beyond the brain), from the grid's centre; none on a phantom."""
         card = self.protocol if card is None else card
+        if card.sequence == MRSI:
+            body = self.body()
+            return (list(body.saturation_slabs(self.position_mm, self.size_mm[2] * card.slices,
+                                               gap_mm=card.ovs_gap_mm))
+                    if isinstance(body, Brain) else [])
         found = []
         for slab in card.ovs_slabs:
             if not slab["on"]:
@@ -2381,15 +2395,23 @@ class Session:
         found = {}
         if card.water_suppression in SUPPRESSION:
             found[card.water_suppression] = SUPPRESSION[card.water_suppression](real=card.real)
-        if card.ovs:
+        slabs = self.slabs(card) if card.ovs else []
+        if slabs:
             scanner = self.profile().scanner
             # the slab pulse played longer where the transmitter is short of its peak
             probe = ShapedPulse.slr(90.0, 0.003, OuterVolumeSuppression.TIME_BANDWIDTH,
                                     "excitation")
             grow = max(1.0, probe.played_peak_hz / (42.5774785 * scanner.peak_b1_ut))
-            found["OVS"] = OuterVolumeSuppression(self.slabs(card), 42.5774785 * scanner.b0_t,
+            found["OVS"] = OuterVolumeSuppression(slabs, 42.5774785 * scanner.b0_t,
                                                   duration_s=0.003 * grow,
                                                   extent_mm=float(max(self.size_mm)))
+        if card.inversion_ms and card.inversion_ms > 0.0:
+            # the inversion leads: the train and the slabs play inside its inversion time, and
+            # where they take longer the excitation follows them at once
+            wait = card.inversion_ms / 1000.0 - sum(float(prelude.duration_s)
+                                                    for prelude in found.values())
+            found = {"inversion": Sequence(Pulse(180.0), CoherenceFilter(0),
+                                           *((Delay(wait),) if wait > 0.0 else ())), **found}
         return found
 
     @property
@@ -2408,7 +2430,8 @@ class Session:
         moved = [0.0, 0.0, 0.0]
         card = self.protocol
         skip = (sum(len(prelude.events) for prelude in self.preludes(card).values())
-                if REAL.get(card.sequence, card.sequence) in (*SEQUENCES, *EDITING, "Custom")
+                if REAL.get(card.sequence, card.sequence) in (*SEQUENCES, *EDITING, "Custom",
+                                                              MRSI)
                 else 0)
         for event in self.sequence().events[skip:]:
             if isinstance(event, ShapedPulse) and event.gradient_hz_per_mm:
@@ -2453,7 +2476,8 @@ class Session:
         given)."""
         if preludes is None:
             preludes = (self.preludes(self.protocol) if sequence is None
-                        and self.protocol.sequence in (*SEQUENCES, *EDITING, "Custom") else {})
+                        and self.protocol.sequence in (*SEQUENCES, *EDITING, "Custom", MRSI)
+                        else {})
         sequence = sequence if sequence is not None else self.sequence()
         spans = [list(span) for span in event_spans(sequence)]
         # a prelude without duration (an ideal CHESS: selective pulses and filters that take no
@@ -2832,6 +2856,9 @@ class Session:
         scan = self.twin(sequence, profile=profile)
         voxel = scan.voxel(tuple(self.position_mm), tuple(self.size_mm), turn=self.turn)
         fractions, limits, drawn = voxel.fractions, profile.scanner, voxel.sample(self.seed)
+        # how long the water suppression and the slabs take after an inversion
+        after = sum(float(prelude.duration_s) for name, prelude in self.preludes(card).items()
+                    if name != "inversion")
         return {"subject": {"concentrations (mM)": {
                                 name: float(drawn["conc"][name])
                                 for name in ("NAA", "Cr", "PCr", "PCho", "GPC", "Ins", "Glu",
@@ -2868,6 +2895,10 @@ class Session:
                     if card.tr_ms / 1000.0 < float(event_spans(sequence)[-1][1])
                     + card.npoints / card.bandwidth_hz
                     else ()) + (
+                    (f"the inversion comes {1000.0 * after:.0f} ms before the excitation, not "
+                     f"{card.inversion_ms:g} ms: the water suppression and the OVS take that "
+                     "long",)
+                    if 0.0 < card.inversion_ms < 1000.0 * after - 1e-6 else ()) + (
                     self.encoding()["problems"] if self.encoding() else ()),
                 "records": {leaf: record.record(scan)
                             for leaf, record in profile.calibrations().items()}}
@@ -3361,10 +3392,12 @@ class Session:
             return 1.0
         preludes = self.preludes(card)
         train = preludes[card.water_suppression]
+        # an inversion leads the train (the search itself is of the train without it)
+        first = len(preludes["inversion"].events) if "inversion" in preludes else 0
         n = len(train.events)
         if not train.adjusted or any(
-                len(design.events) < n
-                or not isinstance(design.events[0], (SelectivePulse, ShapedPulse))
+                len(design.events) < first + n
+                or not isinstance(design.events[first], (SelectivePulse, ShapedPulse))
                 for design in exam.conditions.values()):
             return 1.0
 
@@ -3374,7 +3407,8 @@ class Session:
 
             def adjusted(design):
                 design = copy.copy(design)
-                design.events = (*train_events, *design.events[n:])
+                design.events = (*design.events[:first], *train_events,
+                                 *design.events[first + n:])
                 return design
 
             exam.conditions = {name: adjusted(design) for name, design in exam.conditions.items()}

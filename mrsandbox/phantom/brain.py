@@ -329,6 +329,41 @@ class Brain:
                                  name=self.name + "/scalp")
         return self._shell
 
+    #**********************#
+    #   saturation slabs   #
+    #**********************#
+    def saturation_slabs(self, center_mm, thickness_mm, count=8, gap_mm=2.0):
+        """The outer-volume suppression slabs of an axial slice, laid along the scalp as an
+        operator lays them: `count` slabs with their normals evenly round the slice's plane,
+        each from `gap_mm` beyond the outermost tissue along its normal (a face tangent to the
+        brain, which it leaves alone) to `gap_mm` beyond the outermost fat, ((axis, centre_mm,
+        thickness_mm[, normal]), ...) in mm from `center_mm`, as
+        sequences.OuterVolumeSuppression takes them; a slab along x or y stands on its axis,
+        the others carry their normal. The fat in the corners between two slabs' faces and
+        the brain stays, as it does on a scanner. Empty where the slice holds no tissue."""
+        centre = np.asarray(center_mm, dtype=np.float64)
+        box = (1.0e4, 1.0e4, float(thickness_mm))
+        held = []
+        for volume in (self.maps, self.layer):
+            values, weights = volume.box(centre, box)
+            there = (values.sum(axis=-1) if values.ndim == 4 else values) * weights > 0.5
+            held.append(volume.centres(centre, box)[there] - centre)
+        brain, fat = held
+        slabs = []
+        for angle in 2.0 * np.pi * np.arange(count) / count:
+            normal = np.round([np.cos(angle), np.sin(angle), 0.0], 12)
+            if not brain.size or not fat.size:
+                continue
+            inner, outer = (brain @ normal).max() + gap_mm, (fat @ normal).max() + gap_mm
+            if outer <= inner:
+                continue
+            axis = int(abs(normal[1]) > abs(normal[0]))
+            slabs.append(("xy"[axis], float(normal[axis] * (inner + outer) / 2.0),
+                          float(outer - inner)) if abs(normal[axis]) == 1.0
+                         else ("xy"[axis], float((inner + outer) / 2.0), float(outer - inner),
+                               tuple(float(n) for n in normal)))
+        return tuple(slabs)
+
     def lipid_cells(self, position_mm, size_mm, turn=None):
         """The fat inside a box, cell by cell: (offsets, volumes) with the cell centres
         in mm from the box centre along the box's own axes, (n, 3), and the fat each

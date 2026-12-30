@@ -1268,7 +1268,7 @@ class TestSuppression:
         first = {}
         for name, design in (("bare", PulseAcquire(tr_s=1.5)),
                              ("wet", Wet() + PulseAcquire(tr_s=1.5))):
-            scan = self.slab_scan(design, water=Unsuppressed(), water_groups=2)
+            scan = self.slab_scan(design, water=Unsuppressed())
             for shim in ("lattice", "cells"):
                 data = scan.mrsi(matrix=(6, 2), shim=shim, **self.LATTICE).acquire(
                     seed=3, npoints=32)
@@ -1301,7 +1301,8 @@ class TestSuppression:
         left = straight / bare
         assert left[:, 5].max() < 0.1
         np.testing.assert_allclose(left[:, :5], 1.0, atol=0.02)
-        # the cells within an edge of the slab play at their own place, the rest share the centre
+        # the row under the slab and the row its edge reaches play at their own place, the
+        # rest share the centre
         assert (mrsi.cells["edge"], mrsi.cells["whole"]) == (4, 8)
         # tilted in the plane the slab cuts the last row's cells unequally
         _, tilted = first(("y", 20.0, 8.0, (0.6, 0.8, 0.0)))

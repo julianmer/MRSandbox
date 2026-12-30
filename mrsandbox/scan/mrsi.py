@@ -28,7 +28,8 @@ import numpy as np
 from mrsandbox.scan.multiplex import run_tracks
 from mrsandbox.scan.voxel import (CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise,
                                   scanner_fields, stream)
-from mrsandbox.sequences.events import CoherenceFilter, Projection, Pulse, Sequence, ShapedPulse
+from mrsandbox.sequences.events import (CoherenceFilter, Delay, Projection, Pulse, Sequence,
+                                        ShapedPulse)
 
 
 #**************************************************************************************************#
@@ -157,21 +158,25 @@ class MRSI:
     lattice's whole extent (or over the shim box the operator set on the map), at the
     map's order, and every cell sits under its fields. A cell then keeps its own mean
     offset, which moves its lines, and the part of the field's slope the one shim cannot
-    take, which broadens them; a frequency-selective pulse (a water suppression train
-    above all) plays at the cell's offsets where the scan plays the field into its
-    pulses (VirtualScan water_groups, field_groups). `shim="cells"` shims every cell on
-    its own, the idealization.
+    take, which broadens them. The water plays the design in eight groups of the cell's
+    field, each at its own offset (VirtualScan water_groups, eight for a lattice unless
+    set), so a water suppression train misses the water where the field puts it off the
+    train's band; the other sources see the field in their pulses with VirtualScan
+    field_groups. `shim="cells"` shims every cell on its own, the idealization.
 
     Saturation slabs before a design without a box (outer-volume suppression: a pulse
     under a gradient followed by a filter keeping the longitudinal magnetization alone)
     lie where the design puts them from the lattice's centre (`box_center_mm`), tilted
-    ones along their normals. Each slab is probed alone with uncoupled spins at the two
-    ends of the spectrum: a cell it takes nothing from (within SAME, anywhere within a
-    cell's edge of it, so the fat the cell renders counts) plays the design about the
-    centre and shares its lines with the others; a cell under a slab plays the design
-    at its own place, its metabolites, water and fat each through the slab's profile
-    there, displaced by their shifts, and recovering after it. Where a slab reaches the
-    centre itself every cell plays at its place.
+    ones along their normals. Each slab is probed alone with an uncoupled spin: what it
+    leaves of the longitudinal magnetization along its normal, displaced for another
+    shift by its distance over the slab's gradient. A cell the slabs take nothing from
+    (within SAME, for the two ends of the spectrum) plays the design without the slabs'
+    pulses, their time kept, and shares its lines with the others. A cell under a slab
+    plays the design at its own place: its water and its fat through the slabs' pulses
+    there, recovering after them, and its metabolites as the lines without the slabs,
+    each weighed by what the slabs leave of its spins over the cell at the cell's
+    transmit field (a factor per metabolite, the mean over the spins its lines hold;
+    their recovery in the few milliseconds after the slabs left out).
 
     A three-long `matrix` makes the acquisition a 3D slab: nz phase-encoded partitions
     of thickness_mm each, spanning nz times thickness_mm around the centre, output
@@ -273,6 +278,7 @@ class MRSI:
     """
 
     SAME, SILENT = 0.01, 0.01
+    PROBE_PPM = 4.7
     WORKERS = 2
 
     #**********#
@@ -360,45 +366,41 @@ class MRSI:
                               if localized or slabs else None)
         kind = (self._excitation(scan, sub) if localized
                 else (lambda position: ("whole", None, 1.0)))
+        self.slabs, bare = [], scan
         if slabs:
             from mrsandbox.spins import SpinSystem
 
-            # where along its normal each slab takes magnetization, probed with uncoupled
-            # spins at the two ends of the spectrum (their slabs lie displaced), each slab
-            # played alone and read by an ideal 90 against the 90 alone
+            # each slab as `_saturated` probes it: its normal, the shift of its place per ppm,
+            # and the slab played alone and upright before an ideal 90; over this reach, with
+            # an uncoupled spin at PROBE_PPM
+            gamma = scan.database.gamma("1H")
             reach = np.hypot(nx * source_mm, ny * source_mm) / 2.0 + span / 2.0 + 2.0 * max(sub)
-            grid = np.arange(-reach, reach + 0.25, 0.5)
-            taken = []
+            self._probe = (SpinSystem(name="probe", nucleus="1H", shifts_ppm=(self.PROBE_PPM,),
+                                      j_hz=((0.0,),), scale=1.0, gamma_mhz_t=gamma),
+                           np.arange(-reach, reach + 0.125, 0.25), {})
             for slab in slabs:
                 upright = copy.copy(slab)
                 upright.gradient_normal = None
-                touched = np.zeros(grid.size, dtype=bool)
-                for ppm in (0.9, 4.7):
-                    probe = SpinSystem(name="probe", nucleus="1H", shifts_ppm=(ppm,),
-                                       j_hz=((0.0,),), scale=1.0,
-                                       gamma_mhz_t=scan.database.gamma("1H"))
-                    _, left = scan.engine.profile(
-                        Sequence(upright, CoherenceFilter(0), Pulse(90.0)), probe,
-                        slab.gradient_axis, grid)
-                    _, alone = scan.engine.lines(Sequence(Pulse(90.0)), probe)
-                    alone = np.asarray(alone)
-                    line = np.argmax(np.abs(alone))
-                    touched |= np.abs(left[:, line] / alone[line] - 1.0) > self.SAME
-                taken.append((np.eye(3)["xyz".index(slab.gradient_axis)]
-                              if slab.gradient_normal is None
-                              else np.asarray(slab.gradient_normal, dtype=np.float64), touched))
-
-            def reached(position):
-                # within a cell's edge of the place, so the fat a cell renders counts
-                place = np.subtract(position, self.box_center_mm)
-                return any(touched[np.abs(grid - place @ normal) <= np.abs(normal) @ sub].any()
-                           for normal, touched in taken)
-
-            # a cell no slab reaches plays the design about its centre, which the slabs
-            # leave alone, and shares its lines; a cell under a slab plays it at its place
-            free = not reached(self.box_center_mm)
-            kind = (lambda position: ("whole", position, 1.0) if free and not reached(position)
-                    else ("edge", self.box_center_mm, 1.0))
+                self.slabs.append((
+                    np.eye(3)["xyz".index(slab.gradient_axis)] if slab.gradient_normal is None
+                    else np.asarray(slab.gradient_normal, dtype=np.float64),
+                    gamma * scan.engine.b0_t / float(slab.gradient_hz_per_mm),
+                    Sequence(upright, CoherenceFilter(0), Pulse(90.0)), slab.gradient_axis))
+            # the points a cell is read at: 32 along every edge a slab's normal has a part of
+            steps = (np.arange(32) + 0.5) / 32.0 - 0.5
+            points = np.stack(np.meshgrid(*(
+                steps * edge if any(normal[k] for normal, *_ in self.slabs) else np.zeros(1)
+                for k, edge in enumerate(sub)), indexing="ij"), axis=-1).reshape(-1, 3)
+            # the design without its slabs' pulses, their time kept: what a cell the slabs take
+            # nothing from plays, and every cell's metabolites
+            still = copy.copy(scan.sequence)
+            still.events = tuple(Delay(event.duration_s)
+                                 if any(event is slab for slab in slabs) else event
+                                 for event in events)
+            bare = scan.playing(still)
+            kind = (lambda position: ("edge", self.box_center_mm, 1.0) if any(
+                np.abs(self._saturated(np.subtract(position, self.box_center_mm) + points, ppm)
+                       - 1.0).max() > self.SAME for ppm in (0.9, 4.7)) else ("whole", None, 1.0))
         self.cells = {"whole": 0, "interior": 0, "edge": 0, "silent": 0}
         self.silent, self.gains = set(), {}
 
@@ -410,10 +412,35 @@ class MRSI:
                 position = (x, y, float(z))
                 found, centre, gain = kind(position)
                 self.cells[found] += 1
-                voxels.append(scan.voxel(position, sub, compiled=True, box_center_mm=centre,
-                                         box_axes="xyz" if self.partitions > 1 else "xy",
-                                         field=field))
+                voxels.append((bare if found == "whole" else scan).voxel(
+                    position, sub, compiled=True, box_center_mm=centre,
+                    box_axes="xyz" if self.partitions > 1 else "xy", field=field,
+                    water_groups=scan.water_groups or 8))
                 self.gains[voxels[-1]] = np.complex64(gain)
+                if self.slabs and found == "edge":
+                    # under a slab the water and the fat play the slabs at the cell's place; the
+                    # metabolites take the lines without the slabs, each weighed by what the
+                    # slabs leave of its spins over the cell
+                    places = np.subtract(position, self.box_center_mm) + points
+
+                    def weights(truth, places=places, voxel=voxels[-1]):
+                        # the spins the render keeps: the resonant nucleus, below the cutoff
+                        # of an empirical downfield source
+                        cutoff = scan.downfield.replaces_above_ppm
+                        spins = [[(system.scale, ppm) for system in scan.systems(name)
+                                  for k, ppm in enumerate(system.shifts_ppm)
+                                  if (system.nuclei is None
+                                      or system.nuclei[k] == system.nucleus)
+                                  and (cutoff is None or ppm <= cutoff)]
+                                 for name in truth.conc]
+                        b1 = voxel.b1_scale(truth)
+                        return np.array([
+                            sum(scale * self._saturated(places, ppm, b1).mean()
+                                for scale, ppm in held)
+                            / sum(scale for scale, _ in held) for held in spins])
+
+                    voxels[-1].metabolites_from = (
+                        bare.voxel(position, sub, compiled=True, field=field), weights)
                 if found == "silent":
                     self.silent.add(voxels[-1])
             return voxels
@@ -815,6 +842,30 @@ class MRSI:
                         source[i, j, l, ..., k] = channel
 
         return source, components_names, n_dead
+
+    #***************#
+    #   the slabs   #
+    #***************#
+    def _saturated(self, places, ppm, b1_scale=1.0):
+        """What the saturation slabs leave of the longitudinal magnetization of a spin at
+        `ppm`, at `places` (n, 3) in mm from the centre the slabs are placed from, under
+        the transmit scale `b1_scale`: the product of the slabs' profiles along their
+        normals, each the slab played alone and read by an ideal 90 against the 90 alone
+        for the probe spin (kept per transmit scale), displaced from the probe's by the
+        shift's distance from it over the slab's gradient."""
+        probe, grid, profiles = self._probe
+        left = np.ones(len(places))
+        for k, (normal, mm_per_ppm, played, axis) in enumerate(self.slabs):
+            key = (k, round(float(b1_scale), 4))
+            if key not in profiles:
+                _, amps = self.scan.engine.profile(played, probe, axis, grid, key[1])
+                _, alone = self.scan.engine.lines(Sequence(Pulse(90.0)), probe, b1_scale=key[1])
+                alone = np.asarray(alone)
+                line = np.argmax(np.abs(alone))
+                profiles[key] = (amps[:, line] / alone[line]).real
+            left = left * np.interp(places @ normal - (self.PROBE_PPM - ppm) * mm_per_ppm,
+                                    grid, profiles[key])
+        return left
 
     #*************#
     #   warm up   #

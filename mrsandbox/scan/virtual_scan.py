@@ -15,6 +15,8 @@
 #*************#
 #   imports   #
 #*************#
+import copy
+
 from mrsandbox.database import Database, tissue
 from mrsandbox.engine import Engine
 from mrsandbox.params import Normal, Params
@@ -75,9 +77,10 @@ class VirtualScan:
             keep `field_groups`): a suppression pulse misses the water where the field is off
             its band, which the voxel's mean offset cannot show, and the microscopic spread
             (lineshape.gauss_hz) goes into the groups rather than onto the result, so a
-            train a few hertz wide leaves what the spread puts in or out of it. One (the
-            default) plays the water at the mean like everything else; the water is one
-            spin, so more costs little.
+            train a few hertz wide leaves what the spread puts in or out of it. One plays
+            the water at the mean like everything else; the water is one spin, so more
+            costs little. None (the default) is one for a voxel and eight for the cells of
+            a lattice (`mrsi`), whose one shim leaves every cell its own offset.
         transmit: A phantom.Volume of the relative transmit field B1+ (1.0 nominal);
             every voxel runs its pulses at the drawn b1_scale times its local value.
             None gives the nominal field everywhere.
@@ -140,7 +143,7 @@ class VirtualScan:
     def __init__(self, brain, scanner, sequence, params=None, database=None, water=None,
                  lipids=None, coils=None, field=None, transmit=None, mm=None, downfield=None,
                  girf=None, receiver=None, isochromats=32, engine=None, temperature_c=None,
-                 ph=None, field_groups=1, water_groups=1, noise_map=None,
+                 ph=None, field_groups=1, water_groups=None, noise_map=None,
                  noise_reference_mm=(0.0, -45.0, 35.0), records=(), subject=None, within=(),
                  spins=None, temperature_spread=False, threads=None, spurious=None, place=None,
                  voxel_mm=None, uniform_pulses=True):
@@ -163,7 +166,7 @@ class VirtualScan:
         self.coils = coils
         self.field = field
         self.field_groups = int(field_groups)
-        self.water_groups = int(water_groups)
+        self.water_groups = None if water_groups is None else int(water_groups)
         self.noise_map = noise_map
         self.noise_reference_mm = tuple(float(x) for x in noise_reference_mm)
         self.transmit = transmit
@@ -250,7 +253,7 @@ class VirtualScan:
     #   voxel   #
     #***********#
     def voxel(self, position_mm, size_mm, compiled=False, box_center_mm=None, box_axes="xyz",
-              shim_at_mm=None, turn=None, field=None):
+              shim_at_mm=None, turn=None, field=None, water_groups=None):
         """Place a voxel (a size_mm cube, or an (x, y, z) box, turned by `turn`, its rotation
         from its own frame to the world's: phantom.turning) and get its acquisition handle.
 
@@ -263,10 +266,23 @@ class VirtualScan:
         design selects about that centre (an MRSI lattice places its cells so);
         `shim_at_mm` keeps the shim fitted for that place (a head that moved since);
         `field` is the field map the voxel sits under where it is not the scan's (a
-        lattice's cells under its one shim).
+        lattice's cells under its one shim), `water_groups` the scan's for this voxel.
         """
         return Voxel(self, position_mm, size_mm, compiled=compiled, box_center_mm=box_center_mm,
-                     box_axes=box_axes, shim_at_mm=shim_at_mm, turn=turn, field=field)
+                     box_axes=box_axes, shim_at_mm=shim_at_mm, turn=turn, field=field,
+                     water_groups=water_groups)
+
+    #*************#
+    #   playing   #
+    #*************#
+    def playing(self, sequence):
+        """This scan playing another design: the same subject, scanner, sources and tree,
+        with caches of its own."""
+        other = copy.copy(self)
+        other.sequence = sequence
+        other._lines, other._frame_lines, other._transfer = {}, {}, {}
+        other._basis = other._eddy = other._b_value = None
+        return other
 
     #**********#
     #   mrsi   #

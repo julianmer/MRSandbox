@@ -2956,14 +2956,16 @@ async def console(client: Client, loading):
             # (Big GABA: 320 at TR 2 s, eleven minutes); a spectroscopic image takes one per point
             # of k-space
             session.protocol.averages = 320 if name in EDITING else 1 if name == MRSI else 64
-            # a spectroscopic image is read shorter and narrower than a single voxel, and has no
-            # reference exam
+            # a spectroscopic image is read shorter and narrower than a single voxel, has no
+            # reference exam, and lays its slabs close beyond the brain
             if name == MRSI:
                 (session.protocol.npoints, session.protocol.bandwidth_hz,
-                 session.protocol.water_reference) = 1024, 2000.0, 0
+                 session.protocol.water_reference, session.protocol.ovs_gap_mm) = (
+                    1024, 2000.0, 0, 2.0)
             elif was == MRSI:  # and a single voxel after it has its readout and its reference back
                 (session.protocol.npoints, session.protocol.bandwidth_hz,
-                 session.protocol.water_reference) = 2048, 4000.0, 1
+                 session.protocol.water_reference, session.protocol.ovs_gap_mm) = (
+                    2048, 4000.0, 1, 10.0)
             chosen["snr"] = None
             dialog.close()
             draw()
@@ -3937,6 +3939,16 @@ async def console(client: Client, loading):
                                                     "centred on; every other shift lies displaced "
                                                     "by its distance from it. Empty: the "
                                                     "sequence's own")
+                                                ui.number("inversion time (ms)", step=10.0,
+                                                          min=0.0,
+                                                          on_change=changed("inversion_ms", "card")
+                                                          ).bind_value(card, "inversion_ms").props(
+                                                    "dense outlined dark").classes(
+                                                    "w-full").tooltip(
+                                                    "an inversion of everything this long before "
+                                                    "the excitation: the fat is nulled at its T1 "
+                                                    "times ln 2, and the metabolites pay for it. "
+                                                    "0: none")
                                                 ui.number("OVS gap to the voxel (mm)", step=1.0,
                                                           min=0.0,
                                                           on_change=changed("ovs_gap_mm", "card")

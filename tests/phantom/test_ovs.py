@@ -104,6 +104,29 @@ class TestShift:
                                    atol=0.1)
         assert bare.lipid_weight((12.0, 0.0, 0.0), 6.0) == 0.0  # no brain in the box: not a voxel
 
+    def test_saturation_slabs_lie_along_the_scalp_round_the_slice(self):
+        # a round head of 30 mm radius, its scalp the shell 9 to 15 mm beyond: every slab
+        # from the gap beyond the brain to the gap beyond the fat, along its own normal
+        shape = (50, 50, 5)
+        affine = np.diag([2.0, 2.0, 2.0, 1.0])
+        affine[:3, 3] = (-49.0, -49.0, -4.0)
+        x, y = np.meshgrid(*(2.0 * np.arange(50) - 49.0,) * 2, indexing="ij")
+        gm = np.broadcast_to((np.hypot(x, y) < 30.0)[:, :, None], shape).astype(np.float32)
+        zeros = np.zeros(shape, dtype=np.float32)
+        head = Brain.from_maps(gm=gm, wm=zeros, csf=zeros, affine=affine)
+        slabs = head.saturation_slabs((0.0, 0.0, 0.0), 10.0, gap_mm=3.0)
+        assert [slab[0] for slab in slabs] == ["x", "x", "y", "x", "x", "x", "y", "x"]
+        for k, (axis, centre, thickness, *normal) in enumerate(slabs):
+            away = np.array([np.cos(np.pi * k / 4.0), np.sin(np.pi * k / 4.0), 0.0])
+            # a straight slab stands on its axis, its centre signed; a tilted one carries
+            # its normal and its centre along it
+            np.testing.assert_allclose(normal[0] if normal else
+                                       np.sign(centre) * np.eye(3)["xy".index(axis)],
+                                       away, atol=1e-9)
+            assert abs(centre) - thickness / 2.0 == pytest.approx(30.0 + 3.0, abs=2.0)
+            assert abs(centre) + thickness / 2.0 == pytest.approx(30.0 + 15.0 + 3.0, abs=2.0)
+        assert head.saturation_slabs((0.0, 0.0, 40.0), 10.0) == ()  # no tissue in the slice
+
 
 #**************************************************************************************************#
 #                                         Class TestLipids                                         #
