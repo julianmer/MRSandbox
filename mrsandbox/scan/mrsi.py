@@ -24,6 +24,7 @@ import os
 
 import numpy as np
 
+from mrsandbox.scan.multiplex import run_tracks
 from mrsandbox.scan.voxel import (CARRIER_PPM, draw, nifti_mrs, noise_scale, receiver_noise,
                                   scanner_fields, stream)
 from mrsandbox.sequences.events import Projection
@@ -121,6 +122,23 @@ class MRSI:
     Either way the noise is drawn per k-space sample (`acquire_raw`), one excitation's
     at the cell's volume, and a voxel holds what the reconstruction makes of it.
 
+    An acquisition takes its excitations one repetition time apart, and the scanner and
+    the subject evolve across them as over a single voxel's transients
+    (Multiplex.transients): Augmentrum's TransientSynthesizer draws, from the truth's
+    run leaves, a frequency, a phase, an amplitude and a Lorentzian broadening per
+    transient (the drift, the wander, the breathing, the jitters, the motion events'
+    kicks) with the heart's swings on them, and each multiplies its excitation's
+    samples in k-space, a exp(-pi L t) exp(i (2 pi f t + phi)) over the readout's own
+    times. The heart's swing of the signal goes by each cell's CSF (a cell's sub-slabs
+    share their mean). With run.motion_mm above zero every motion event also moves the
+    head by a step of that size in a random direction, for the event's transients and
+    for good when it is persistent: along the encoded axes the tissue moves as the
+    cells hold it, a phase ramp over k (through a slice, and under a localized
+    design's box, which stays with the scanner, the move is not played). The exam's
+    spurious echo stays whole in every excitation. The header records the realized
+    tracks per transient, so corrections can be scored against the truth; `run=False`
+    is the still scanner and subject.
+
     A three-long `matrix` makes the acquisition a 3D slab: nz phase-encoded partitions
     of thickness_mm each, spanning nz times thickness_mm around the centre, output
     (nx, ny, nz, npoints). The sampling, weighting, and averages maps then extend over
@@ -204,6 +222,14 @@ class MRSI:
             the box's edge where the displaced slabs part, is simulated place by
             place. An axis the lattice does not resolve (the slab of a slice) is one
             place for every cell. Other designs excite every cell alike.
+        tr_s: The repetition time, the clock of the run over the excitations; None takes
+            the design's, 2 s for a design played once from equilibrium.
+        order: The order the excitations are played in, every row of `acquire_raw` once
+            (its j-th entry the excitation played j-th); None plays them as the rows
+            lie, line by line. Under `averages` an encode's transients follow each
+            other at its turn.
+        run: Whether the scanner and the subject evolve over the excitations (see
+            above); False holds both still.
     """
 
     SAME, SILENT = 0.01, 0.01
@@ -215,7 +241,8 @@ class MRSI:
     def __init__(self, scan, center_mm=(0.0, 0.0, 0.0), matrix=(16, 16), voxel_mm=10.0,
                  thickness_mm=None, oversampling=1, weighting=None, sampling=None,
                  profile=None, averages=None, trajectory=None, trajectory_params=None,
-                 dead_time_s=0.0, odd_sweeps=None, box_center_mm=None):
+                 dead_time_s=0.0, odd_sweeps=None, box_center_mm=None, tr_s=None, order=None,
+                 run=True):
         if weighting not in (None, "hamming"):
             raise ValueError(f"unknown weighting {weighting!r}; known: None, hamming")
         if averages is not None and (not isinstance(averages, numbers.Real)
@@ -323,6 +350,12 @@ class MRSI:
                              f"phase_deg")
         self.odd_sweeps = None if odd_sweeps is None else {
             "delay_s": 0.0, "gain": 1.0, "phase_deg": 0.0, **odd_sweeps}
+        self.run = bool(run)
+        self.tr_s = float(next(tr for tr in (tr_s, scan.sequence.tr_s, 2.0) if tr is not None))
+        excitations = len(self._readout(1, 1.0, 0)[0])
+        self.order = np.arange(excitations) if order is None else np.asarray(order, dtype=int)
+        if not np.array_equal(np.sort(self.order), np.arange(excitations)):
+            raise ValueError(f"order must hold each of the {excitations} excitations once")
 
     #**************#
     #   geometry   #
@@ -406,13 +439,13 @@ class MRSI:
         channels lie on DIM_COIL, a CoilArray's or the one ideal channel.
         """
         seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
-        data, _, n_dead = self._decoded(truth, npoints, dwell_s)
+        data, _, n_dead, played = self._decoded(truth, seed, step, npoints, dwell_s)
         noise = self._noise(truth, rng, npoints, dwell_s, n_dead)
         if noise is not None:
             data = data + self._image(noise, npoints)
         if self.scan.coils is None:
             data = data[..., None]
-        hdr = self._header(seed, step, truth, dwell_s, n_dead)
+        hdr = self._header(seed, step, truth, dwell_s, n_dead, played)
         return nifti_mrs(data, dwell_s, hdr, affine=self.affine)
 
     def acquire_components(self, seed=None, npoints=512, dwell_s=1.0 / 4000.0, step=0):
@@ -424,7 +457,8 @@ class MRSI:
         its own, so the components sum to the acquisition exactly (the encoding is
         linear). The second file of a training pair (Voxel.acquire_components)."""
         seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
-        data, names, n_dead = self._decoded(truth, npoints, dwell_s, components=True)
+        data, names, n_dead, played = self._decoded(truth, seed, step, npoints, dwell_s,
+                                                    components=True)
         noise = self._noise(truth, rng, npoints, dwell_s, n_dead)
         noise = (np.zeros(data.shape[:-1], dtype=np.complex64) if noise is None
                  else self._image(noise, npoints))
@@ -432,7 +466,7 @@ class MRSI:
         if self.scan.coils is None:
             data = data[..., None, :]
         names = names + ["noise"]
-        hdr = self._header(seed, step, truth, dwell_s, n_dead)
+        hdr = self._header(seed, step, truth, dwell_s, n_dead, played)
         hdr.set_dim_info(1, "DIM_USER_0",
                          info="MRSandbox: the signal components named in SimulationComponents.")
         hdr.set_user_def("SimulationComponents", {"names": names},
@@ -455,7 +489,8 @@ class MRSI:
         reconstructed noise."""
         seed, truth, rng = draw(self.scan.params, seed, step, self._stream())
         source, _, n_dead = self._source(truth, npoints, dwell_s)
-        data = self._kspace(source, npoints, dwell_s, n_dead)[..., 0]
+        data, played = self._played(source, truth, seed, step, npoints, dwell_s, n_dead)
+        data = data[..., 0]
         noise = self._noise(truth, rng, npoints, dwell_s, n_dead)
         if noise is not None:
             data = data + noise
@@ -465,7 +500,7 @@ class MRSI:
         # the transforms count their phases from a cell, the samples from the lattice's centre
         data = data * np.exp(-2j * np.pi * (k @ self._transform_origin()))[..., None]
         return Raw(data.astype(np.complex64), k, t, dwell_s,
-                   self._header(seed, step, truth, dwell_s, n_dead))
+                   self._header(seed, step, truth, dwell_s, n_dead, played))
 
     def reconstruct(self, raw):
         """The standard reconstruction of a `Raw` of this lattice, as NIfTI-MRS: the inverse
@@ -478,19 +513,88 @@ class MRSI:
         return nifti_mrs(self._image(rows, raw.t_s.size // samples), raw.dwell_s, raw.header,
                          affine=self.affine)
 
-    def _decoded(self, truth, npoints, dwell_s, components=False):
+    def _decoded(self, truth, seed, step, npoints, dwell_s, components=False):
         """The clean decoded lattice of one truth, (nx, ny, nz, npoints[, coils]) or with
         `components` a trailing axis over the signal components, as (data, the
-        component names, the dead points per period)."""
+        component names, the dead points per period, the run's record)."""
         source, names, n_dead = self._source(truth, npoints, dwell_s, components)
-        # box voxels fully phase encoded decode to themselves
+        # still box voxels fully phase encoded decode to themselves
         if (self.trajectory is None and self.oversampling == 1 and self.weighting is None
-                and self.sampling is None and self.averages is None):
+                and self.sampling is None and self.averages is None and not self.run):
+            played = None
             data = source.reshape(self.matrix[:2] + (self.partitions,)
                                   + source.shape[len(self.dims):])
         else:
-            data = self._image(self._kspace(source, npoints, dwell_s, n_dead), npoints)
-        return (data if components else data[..., 0]), names, n_dead
+            rows, played = self._played(source, truth, seed, step, npoints, dwell_s, n_dead)
+            data = self._image(rows, npoints)
+        return (data if components else data[..., 0]), names, n_dead, played
+
+    def _played(self, source, truth, seed, step, npoints, dwell_s, n_dead):
+        """The k-space of `_kspace` as the run over the excitations leaves it, with the
+        run's record for the header (None for a still scanner): every transient's
+        frequency, phase, amplitude and broadening on its excitation's samples over the
+        readout's times, its move a phase ramp over k, the heart's swing of the signal
+        by each cell's CSF; an encode under `averages` is the mean of its transients'."""
+        if not self.run:
+            return self._kspace(source, npoints, dwell_s, n_dead), None
+        import augmentrum
+
+        k, t = self._readout(npoints, dwell_s, n_dead)
+        # the excitation of every transient: an encode's averages follow each other
+        counts = (self._averages_map()[self._measured()] if self.averages is not None
+                  else np.ones(len(k), dtype=int))
+        excitation = np.repeat(self.order, counts[self.order])
+        n = excitation.size
+        # the course is the acquisition's own, beside its noise
+        course = int(np.random.default_rng(np.random.SeedSequence(
+            seed, spawn_key=(int(step), int(self._stream()), 1))).integers(2 ** 31))
+        (freq_hz, phase_rad, amplitude, broaden_hz), synth, synthesis, cardiac = run_tracks(
+            truth, n, self.tr_s, n, course, lambda: 0.0)
+        moved = np.zeros((n, 3))
+        size_mm = float(truth["run"].get("motion_mm", 0.0)) if "run" in truth else 0.0
+        if size_mm > 0.0:
+            steps = np.random.default_rng([course, 1])
+            for event in synth.last_events_:
+                direction = steps.standard_normal(3)
+                moved[event["start"]:None if event["persistent"] else event["stop"]] += (
+                    size_mm * direction / np.linalg.norm(direction))
+        swing, pulsing = np.zeros(n), cardiac is not None and cardiac["csf_amp"] > 0.0
+        if pulsing:
+            swing = cardiac["csf_amp"] * np.cos(
+                2.0 * np.pi * cardiac["rate_hz"] * self.tr_s * np.arange(n)
+                + np.radians(cardiac["phase_deg"][1]))
+            # the cells' own CSF: a second k-space of the sources weighted by it
+            weights = (self.profile if self.profile is not None
+                       else np.ones(len(self.voxels[0][0])))
+            csf = np.array([[[voxel.fractions.csf for voxel in cell] for cell in column]
+                            for column in self.voxels])
+            csf = csf if self.partitions > 1 else csf @ weights / weights.sum()
+            source = np.stack([source, source * csf.reshape(
+                csf.shape + (1,) * (source.ndim - csf.ndim))], axis=-1)
+        rows = self._kspace(source, npoints, dwell_s, n_dead)
+        factor = np.zeros((2, len(k), t.size), dtype=np.complex128)
+        for j, e in enumerate(excitation):
+            one = amplitude[j] / counts[e] * np.exp(
+                -np.pi * broaden_hz[j] * t + 1j * (2.0 * np.pi * freq_hz[j] * t + phase_rad[j])
+                - 2j * np.pi * (k[e] @ moved[j, :k.shape[-1]]) / 1000.0)
+            factor[0, e] += one
+            factor[1, e] += swing[j] * one
+        parts = (rows[..., 0], rows[..., 1]) if pulsing else (rows,)
+        factor = factor.reshape(factor.shape + (1,) * (parts[0].ndim - 2))
+        rows = sum(each * part for each, part in zip(factor, parts))
+        return rows, {
+            "tr_s": self.tr_s, "excitation": excitation.tolist(),
+            "synthesis": {"module": "augmentrum.augmentation.TransientSynthesizer",
+                          "version": augmentrum.__version__, "seed": course,
+                          **{key: (list(value) if isinstance(value, tuple) else value)
+                             for key, value in synthesis.items()}},
+            "frequency_hz": [float(x) for x in freq_hz],
+            "phase_deg": [float(np.degrees(x)) for x in phase_rad],
+            "amplitude": [float(x) for x in amplitude],
+            "broadening_hz": [float(x) for x in broaden_hz],
+            # a head that never moved: none
+            "displacement_mm": moved.tolist() if np.any(moved) else None,
+            "cardiac": cardiac}
 
     def _source(self, truth, npoints, dwell_s, components=False):
         """The clean source grid of one truth before any encoding, (sx, sy[, nz], fine
@@ -657,19 +761,29 @@ class MRSI:
                            axis=-1).reshape(-1, t.size, ndim)
         return k, t
 
-    def _header(self, seed, step, truth, dwell_s, n_dead):
-        """The header extension every acquisition of the lattice carries."""
+    def _header(self, seed, step, truth, dwell_s, n_dead, played):
+        """The header extension every acquisition of the lattice carries, the run's
+        record (`_played`) in it."""
         from nifti_mrs.hdr_ext import Hdr_Ext
 
         period = self.samples_per_period + n_dead
         hdr = Hdr_Ext(self.voxels[0][0][0]._f0_mhz(), "1H")
         hdr.set_dim_info(0, "DIM_COIL")
-        scanner_fields(hdr, self.scan.scanner, self.scan.sequence)
+        scanner_fields(hdr, self.scan.scanner, self.scan.sequence,
+                       tr_s=None if played is None else self.tr_s)
         hdr.set_user_def(
             "SimulationGroundTruth",
             {"seed": seed, "step": int(step), "params": truth.to_dict()},
             "MRSandbox: the realized parameter tree of this acquisition.",
         )
+        if played is not None:
+            hdr.set_user_def(
+                "SimulationRun", played,
+                "MRSandbox: the run over the excitations: per transient, one every tr_s, the "
+                "excitation it plays (the raw's row) and the realized Augmentrum instability "
+                "tracks (the heart's swings inside them, its rate and amplitudes under "
+                "cardiac), and where the head is from its planned place.",
+            )
         hdr.set_user_def(
             "SimulationGrid",
             {"brain": self.scan.brain.name, "center_mm": list(self.center_mm),

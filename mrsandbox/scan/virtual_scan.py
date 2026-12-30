@@ -272,7 +272,8 @@ class VirtualScan:
     def mrsi(self, center_mm=(0.0, 0.0, 0.0), matrix=(16, 16), voxel_mm=10.0,
              thickness_mm=None, oversampling=1, weighting=None, sampling=None,
              profile=None, averages=None, trajectory=None, trajectory_params=None,
-             dead_time_s=0.0, odd_sweeps=None, box_center_mm=None):
+             dead_time_s=0.0, odd_sweeps=None, box_center_mm=None, tr_s=None, order=None,
+             run=True):
         """Place an MRSI slice lattice and get its acquisition handle; see scan.mrsi.MRSI."""
         from mrsandbox.scan.mrsi import MRSI
 
@@ -281,7 +282,8 @@ class VirtualScan:
                     weighting=weighting, sampling=sampling, profile=profile,
                     averages=averages, trajectory=trajectory,
                     trajectory_params=trajectory_params, dead_time_s=dead_time_s,
-                    odd_sweeps=odd_sweeps, box_center_mm=box_center_mm)
+                    odd_sweeps=odd_sweeps, box_center_mm=box_center_mm, tr_s=tr_s,
+                    order=order, run=run)
 
     #**************#
     #   training   #

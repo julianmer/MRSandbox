@@ -41,7 +41,7 @@ def scan():
 
 @pytest.fixture(scope="module")
 def acquisition(scan):
-    mrsi = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(8, 8), voxel_mm=20.0)
+    mrsi = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(8, 8), voxel_mm=20.0)
     return mrsi, mrsi.acquire(seed=7, npoints=128)
 
 
@@ -54,7 +54,7 @@ class TestLattice:
     #   geometry   #
     #**************#
     def test_grid_is_centred_and_the_affine_matches(self, scan):
-        mrsi = scan.mrsi(center_mm=(10.0, -20.0, 5.0), matrix=(8, 8), voxel_mm=20.0)
+        mrsi = scan.mrsi(run=False, center_mm=(10.0, -20.0, 5.0), matrix=(8, 8), voxel_mm=20.0)
         positions = np.array([[mrsi.position(i, j) for j in range(8)] for i in range(8)])
         assert np.allclose(positions.mean(axis=(0, 1)), (10.0, -20.0, 5.0))
         # the affine maps grid indices to world positions
@@ -72,14 +72,14 @@ class TestLattice:
     #**************#
     def test_source_voxels_keep_the_slab_thickness(self, scan):
         # oversampling refines in plane only: every source voxel spans the full slab
-        fine = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=8.0,
+        fine = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=8.0,
                          oversampling=2)
         assert fine.voxels[0][0][0].size_mm == (4.0, 4.0, 8.0)
-        thick = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=8.0,
+        thick = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=8.0,
                           thickness_mm=12.0)
         assert thick.voxels[0][0][0].size_mm == (8.0, 8.0, 12.0)
         # a profile splits the slab into that many sub-slabs, centres spanning it
-        shaped = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=8.0,
+        shaped = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=8.0,
                            thickness_mm=12.0, profile=np.ones(3))
         cell = shaped.voxels[0][0]
         assert [v.size_mm for v in cell] == [(8.0, 8.0, 4.0)] * 3
@@ -147,7 +147,7 @@ class TestSeeds:
     #   determinism   #
     #*****************#
     def test_same_seed_reproduces_the_slice(self, scan):
-        mrsi = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
         a = np.asarray(mrsi.acquire(seed=3, npoints=64)[:])
         b = np.asarray(mrsi.acquire(seed=3, npoints=64)[:])
         np.testing.assert_array_equal(a, b)
@@ -156,7 +156,7 @@ class TestSeeds:
         # two acquisitions of one subject in a session take their own noise, and say which
         noisy = VirtualScan(scan.brain, scan.scanner, scan.sequence,
                             params=QUIET | Params(noise=dict(sigma=1.0)))
-        mrsi = noisy.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
+        mrsi = noisy.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
         first, second = (mrsi.acquire(seed=3, npoints=64, step=step) for step in (0, 1))
         assert (first.hdr_ext["SimulationGroundTruth"]["params"]
                 == second.hdr_ext["SimulationGroundTruth"]["params"])
@@ -169,7 +169,7 @@ class TestSeeds:
     def test_coils_add_their_dimension(self, scan):
         coiled = VirtualScan(scan.brain, scan.scanner, scan.sequence, params=QUIET,
                              coils=CoilArray.ring(4))
-        mrsi = coiled.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
+        mrsi = coiled.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
         data = mrsi.acquire(seed=3, npoints=64)
         assert data.shape == (3, 3, 1, 64, 4)
         assert data.dim_tags[0] == "DIM_COIL"
@@ -181,7 +181,7 @@ class TestSeeds:
         brain = scan.brain
         for params, coils in ((QUIET, None), (Params(), None), (Params(), CoilArray.ring(4))):
             noisy = VirtualScan(brain, scan.scanner, scan.sequence, params=params, coils=coils)
-            mrsi = noisy.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0,
+            mrsi = noisy.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0,
                               weighting="hamming")
             whole = mrsi.acquire(seed=3, npoints=64)
             parts = mrsi.acquire_components(seed=3, npoints=64)
@@ -228,7 +228,7 @@ class TestEncoding:
         brain = self.point_brain()
         scan = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
                            params=QUIET, water=NoWater(), lipids=NoLipids(), mm=NoMM())
-        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
                          oversampling=2, weighting=weighting)
         data = mrsi.acquire(seed=3, npoints=32)
         return np.abs(np.asarray(data[:])[:, :, 0]).sum(axis=-1)
@@ -246,7 +246,8 @@ class TestEncoding:
     def test_an_oversampled_lattice_sits_on_its_affine(self, scan):
         # a source filling the fine cells of one acquired cell is centred on that cell, so it
         # bleeds the same into the neighbours on either side
-        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0, oversampling=2)
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
+                         oversampling=2)
         source = np.zeros(mrsi.source_matrix + (1,), dtype=np.complex64)
         source[6:8, 6:8] = 1.0
         decoded = np.abs(mrsi._image(mrsi._kspace(source, 1, 1.0, 0), 1))[:, :, 0, 0]
@@ -278,8 +279,9 @@ class TestEncoding:
         scan = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
                            params=QUIET, water=NoWater(), lipids=NoLipids(), mm=NoMM())
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0)
-        a = np.asarray(scan.mrsi(**kw).acquire(seed=3, npoints=16)[:])[:, :, 0]
-        b = np.asarray(scan.mrsi(**kw, weighting="hamming").acquire(seed=3, npoints=16)[:])[:, :, 0]
+        a = np.asarray(scan.mrsi(run=False, **kw).acquire(seed=3, npoints=16)[:])[:, :, 0]
+        b = np.asarray(scan.mrsi(run=False, **kw, weighting="hamming").acquire(
+            seed=3, npoints=16)[:])[:, :, 0]
         # a uniform object lives at DC alone, where the centred window is exactly one;
         # a window peaking between samples (numpy's) attenuates this by 4.6 percent
         np.testing.assert_allclose(b, a, rtol=1e-4, atol=1e-6 * np.abs(a).max())
@@ -296,8 +298,8 @@ class TestEncoding:
         u = (np.arange(8) - 4) / 4.0
         mask = ((u[:, None] ** 2 + u[None, :] ** 2) <= 1.0 + 1e-9).astype(np.float32)
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0, oversampling=2)
-        named = scan.mrsi(**kw, sampling="elliptical").acquire(seed=3, npoints=32)
-        custom = scan.mrsi(**kw, sampling=mask).acquire(seed=3, npoints=32)
+        named = scan.mrsi(run=False, **kw, sampling="elliptical").acquire(seed=3, npoints=32)
+        custom = scan.mrsi(run=False, **kw, sampling=mask).acquire(seed=3, npoints=32)
         np.testing.assert_array_equal(np.asarray(custom[:]), np.asarray(named[:]))
         assert custom.hdr_ext.to_dict()["SimulationGrid"]["sampling"] == mask.tolist()
 
@@ -312,7 +314,7 @@ class TestEncoding:
                            params=QUIET, water=NoWater(), lipids=NoLipids(), mm=NoMM())
         volumes = {}
         for sampling in (None, "elliptical"):
-            mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
+            mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
                              oversampling=2, sampling=sampling)
             data = mrsi.acquire(seed=3, npoints=32)
             assert data.hdr_ext.to_dict()["SimulationGrid"]["sampling"] == sampling
@@ -328,11 +330,11 @@ class TestEncoding:
     #   normalization   #
     #*******************#
     def test_ideal_and_encoded_agree_deep_inside_the_brain(self, scan):
-        ideal = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=16.0)
-        encoded = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=16.0,
+        ideal = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=16.0)
+        encoded = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=16.0,
                             oversampling=2)
         elliptical = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(4, 4), voxel_mm=16.0,
-                               oversampling=2, sampling="elliptical")
+                               oversampling=2, sampling="elliptical", run=False)
         # a central 4x4 patch deep in the brain is nearly uniform, so encoding at twice
         # the source resolution must reproduce the ideal amplitudes closely; dropping
         # the k corners barely moves a smooth object (Maudsley's argument); how uniform the
@@ -377,11 +379,11 @@ class TestSliceProfile:
     def test_flat_profile_is_the_box_and_gaussian_keeps_its_mean(self):
         scan = self.synthetic_scan(np.ones((64, 64, 9), dtype=np.float32))
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2), voxel_mm=4.0)
-        box = np.asarray(scan.mrsi(**kw).acquire(seed=3, npoints=32)[:])[:, :, 0]
-        flat = np.asarray(scan.mrsi(**kw, profile=np.ones(3)).acquire(
+        box = np.asarray(scan.mrsi(run=False, **kw).acquire(seed=3, npoints=32)[:])[:, :, 0]
+        flat = np.asarray(scan.mrsi(run=False, **kw, profile=np.ones(3)).acquire(
             seed=3, npoints=32)[:])[:, :, 0]
         np.testing.assert_allclose(flat, box, rtol=1e-5, atol=1e-6 * np.abs(box).max())
-        soft = scan.mrsi(**kw, profile="gaussian")
+        soft = scan.mrsi(run=False, **kw, profile="gaussian")
         data = soft.acquire(seed=3, npoints=32)
         gaussian = np.asarray(data[:])[:, :, 0]
         # every sub-slab of a uniform object is identical, so the soft slab keeps
@@ -398,9 +400,9 @@ class TestSliceProfile:
         gm[:, :, 6:] = 1.0  # tissue only above the slab centre
         scan = self.synthetic_scan(gm)
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2), voxel_mm=4.0, thickness_mm=6.0)
-        bottom = np.asarray(scan.mrsi(**kw, profile=[1.0, 0.0, 0.0])
+        bottom = np.asarray(scan.mrsi(run=False, **kw, profile=[1.0, 0.0, 0.0])
                             .acquire(seed=3, npoints=32)[:])[:, :, 0]
-        top = np.asarray(scan.mrsi(**kw, profile=[0.0, 0.0, 1.0])
+        top = np.asarray(scan.mrsi(run=False, **kw, profile=[0.0, 0.0, 1.0])
                          .acquire(seed=3, npoints=32)[:])[:, :, 0]
         assert np.abs(top).max() > 0.0  # the upper sub-slab reaches the tissue
         assert np.abs(bottom).max() < 1e-12 * np.abs(top).max()  # the lower never does
@@ -422,11 +424,11 @@ class TestAcquisitionWeighting:
     def test_realized_counts_weight_the_signal_and_the_header(self):
         scan = TestSliceProfile.synthetic_scan(np.ones((64, 64, 9), dtype=np.float32))
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=2.0)
-        plain = scan.mrsi(**kw)
-        weighted = scan.mrsi(**kw, weighting="hamming", averages=8)
+        plain = scan.mrsi(run=False, **kw)
+        weighted = scan.mrsi(run=False, **kw, weighting="hamming", averages=8)
         for bad in ("four", 0, 2.5):  # non-numeric included: always the stated error
             with pytest.raises(ValueError, match="positive integer"):
-                scan.mrsi(**kw, averages=bad)
+                scan.mrsi(run=False, **kw, averages=bad)
         counts = weighted._averages_map()
         assert counts[4, 4] == 8  # the k-space centre gets the full count
         assert counts[0, 0] == 0  # the hamming corner rounds to unmeasured
@@ -455,8 +457,8 @@ class TestAcquisitionWeighting:
                            params=Params(noise=dict(sigma=2.0)), water=NoWater(),
                            lipids=NoLipids(), mm=NoMM())
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2), voxel_mm=4.0)
-        single = np.asarray(scan.mrsi(**kw, averages=1).acquire(seed=3, npoints=256)[:])
-        four = np.asarray(scan.mrsi(**kw, averages=4).acquire(seed=5, npoints=256)[:])
+        single = np.asarray(scan.mrsi(run=False, **kw, averages=1).acquire(seed=3, npoints=256)[:])
+        four = np.asarray(scan.mrsi(run=False, **kw, averages=4).acquire(seed=5, npoints=256)[:])
         # the drawn sigma scaled to the acquired cell (a 4 mm cube is 0.064 mL against the 8 mL
         # reference) is one excitation's; the reconstruction averages the four encodes' noise
         # (a voxel holds sigma over the root of their number), and four transients halve it again
@@ -484,7 +486,7 @@ class TestSlab3D:
         gm = np.zeros((16, 16, 9), dtype=np.float32)
         gm[:, :, 6:] = 1.0  # tissue only in the upper third of the maps
         scan = TestSliceProfile.synthetic_scan(gm)
-        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 3), voxel_mm=4.0,
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 3), voxel_mm=4.0,
                          thickness_mm=2.0)
         data = mrsi.acquire(seed=3, npoints=16)
         assert data.shape == (2, 2, 3, 16, 1)
@@ -502,13 +504,13 @@ class TestSlab3D:
         scan = TestSliceProfile.synthetic_scan(np.ones((64, 64, 9), dtype=np.float32))
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 4), voxel_mm=4.0,
                   thickness_mm=1.0)
-        mask = scan.mrsi(**kw, sampling="elliptical")._sampling_mask()
+        mask = scan.mrsi(run=False, **kw, sampling="elliptical")._sampling_mask()
         assert mask.shape == (2, 2, 4)
         assert mask[0, 0, 0] == 0.0  # the ellipsoid corner is never measured
         assert mask[0, 1, 2] == 1.0  # the axis edge stays measured
         # a uniform object lives at DC alone, where every 3D map normalizes to one
-        plain = np.asarray(scan.mrsi(**kw).acquire(seed=3, npoints=8)[:])
-        soft = np.asarray(scan.mrsi(**kw, weighting="hamming", averages=8)
+        plain = np.asarray(scan.mrsi(run=False, **kw).acquire(seed=3, npoints=8)[:])
+        soft = np.asarray(scan.mrsi(run=False, **kw, weighting="hamming", averages=8)
                           .acquire(seed=3, npoints=8)[:])
         np.testing.assert_allclose(soft, plain, rtol=1e-4, atol=1e-6 * np.abs(plain).max())
 
@@ -519,15 +521,15 @@ class TestSlab3D:
         scan = TestSliceProfile.synthetic_scan(np.ones((64, 64, 9), dtype=np.float32))
         kw = dict(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 3), voxel_mm=4.0,
                   thickness_mm=1.0)
-        box = np.asarray(scan.mrsi(**kw).acquire(seed=3, npoints=8)[:])
-        shaped = scan.mrsi(**kw, profile="gaussian")
+        box = np.asarray(scan.mrsi(run=False, **kw).acquire(seed=3, npoints=8)[:])
+        shaped = scan.mrsi(run=False, **kw, profile="gaussian")
         assert shaped.profile.size == 3  # sampled at the partition centres
         data = np.asarray(shaped.acquire(seed=3, npoints=8)[:])
         for l in range(3):  # a uniform object realizes the profile weight exactly
             np.testing.assert_allclose(data[:, :, l], shaped.profile[l] * box[:, :, l],
                                        rtol=1e-4, atol=1e-6 * np.abs(box).max())
         with pytest.raises(ValueError, match="per partition"):
-            scan.mrsi(**kw, profile=np.ones(5))
+            scan.mrsi(run=False, **kw, profile=np.ones(5))
 
 
 #**************************************************************************************************#
@@ -562,7 +564,7 @@ class TestTrajectory:
                            downfield=NoDownfield())
 
     def acquired(self, scan, npoints=64, **kw):
-        data = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, **kw)
+        data = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, **kw)
         # back in the engine's frame (0 ppm on the carrier), where the singlet falls on a bin and
         # its ghost half the band away
         turn = np.exp(2j * np.pi * 4.65 * 3.0 * 42.5774785 * np.arange(npoints) / 4000.0)
@@ -666,7 +668,7 @@ class TestTrajectory:
         gm = np.zeros((16, 16, 9), dtype=np.float32)
         gm[:, :, 6:] = 1.0  # tissue only in the upper third of the maps
         scan = TestSliceProfile.synthetic_scan(gm)
-        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 3), voxel_mm=4.0,
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(2, 2, 3), voxel_mm=4.0,
                          thickness_mm=2.0, trajectory="epsi")
         data = mrsi.acquire(seed=3, npoints=16)
         assert data.shape == (2, 2, 3, 16, 1)
@@ -685,9 +687,9 @@ class TestTrajectory:
         for bad in (dict(weighting="hamming"), dict(oversampling=2), dict(averages=4),
                     dict(sampling="elliptical")):
             with pytest.raises(ValueError, match="conventional CSI"):
-                scan.mrsi(**kw, trajectory="epsi", **bad)
+                scan.mrsi(run=False, **kw, trajectory="epsi", **bad)
         with pytest.raises(ValueError, match="needs a trajectory"):
-            scan.mrsi(**kw, dead_time_s=1e-5)
+            scan.mrsi(run=False, **kw, dead_time_s=1e-5)
         with pytest.raises(ValueError, match="below the spectral dwell"):
             scan.mrsi(**kw, trajectory="epsi", dead_time_s=1.0).acquire(seed=3, npoints=8)
 
@@ -736,7 +738,7 @@ class TestNonuniform:
         brain = TestEncoding.point_brain()  # the hot cell lies in source cell (4, 4)
         scan = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
                            params=QUIET, water=NoWater(), lipids=NoLipids(), mm=NoMM())
-        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(8, 8), voxel_mm=4.0,
                          trajectory="concentric_rings_2d",
                          trajectory_params=dict(n_rings=4, samples_per_ring=48))
         power = np.abs(np.asarray(mrsi.acquire(seed=3, npoints=32)[:])[:, :, 0]).sum(axis=-1)
@@ -749,12 +751,12 @@ class TestNonuniform:
     def test_unequal_shots_are_refused(self):
         scan = TestTrajectory.singlet_scan()
         with pytest.raises(ValueError, match="same sample count"):
-            scan.mrsi(matrix=(4, 4), voxel_mm=4.0, trajectory="concentric_rings_2d")
+            scan.mrsi(run=False, matrix=(4, 4), voxel_mm=4.0, trajectory="concentric_rings_2d")
         with pytest.raises(ValueError, match="trajectory_params"):
-            scan.mrsi(matrix=(4, 4), voxel_mm=4.0, trajectory="epsi",
+            scan.mrsi(run=False, matrix=(4, 4), voxel_mm=4.0, trajectory="epsi",
                       trajectory_params=dict(n_shots=2))
         with pytest.raises(ValueError, match="Unknown trajectory"):
-            scan.mrsi(matrix=(4, 4), voxel_mm=4.0, trajectory="helix_2d")
+            scan.mrsi(run=False, matrix=(4, 4), voxel_mm=4.0, trajectory="helix_2d")
 
 
 #**************************************************************************************************#
@@ -787,7 +789,7 @@ class TestRaw:
                              coils=CoilArray.ring(3))
         for subject, matrix in ((scan, (6, 4)), (scan, (5, 4, 3)), (coiled, (6, 4))):
             mrsi = subject.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=matrix, voxel_mm=20.0,
-                                thickness_mm=None if len(matrix) == 2 else 10.0, **kw)
+                                thickness_mm=None if len(matrix) == 2 else 10.0, run=False, **kw)
             acquired = mrsi.acquire(seed=7, npoints=16)
             raw = mrsi.acquire_raw(seed=7, npoints=16)
             back = mrsi.reconstruct(raw)
@@ -814,7 +816,7 @@ class TestRaw:
         # cell's place from the lattice's centre
         for matrix in ((6, 4), (5, 4, 3)):
             geometry = dict(center_mm=(0.0, -20.0, 5.0), matrix=matrix, voxel_mm=20.0,
-                            thickness_mm=None if len(matrix) == 2 else 10.0)
+                            thickness_mm=None if len(matrix) == 2 else 10.0, run=False)
             cells = np.asarray(scan.mrsi(**geometry).acquire(seed=7, npoints=4)[:])[:, :, :, 0]
             raw = scan.mrsi(**geometry, **kw).acquire_raw(seed=7, npoints=4)
             pitch = np.array([0.020, 0.020, 0.010][:len(matrix)])
@@ -828,14 +830,14 @@ class TestRaw:
         kw = dict(center_mm=(0.0, -20.0, 5.0), matrix=(6, 4), voxel_mm=20.0)
         step = 1.0 / (6 * 0.020)  # one k step along x, in cycles per metre
         # phase encoding: one FID per measured encode, held at its place
-        csi = scan.mrsi(**kw, sampling="elliptical")
+        csi = scan.mrsi(run=False, **kw, sampling="elliptical")
         raw = csi.acquire_raw(seed=7, npoints=8)
         assert len(raw.data) == int(csi._sampling_mask().sum()) < 24
         assert np.all(raw.k_per_m == raw.k_per_m[:, :1])
         np.testing.assert_allclose(raw.t_s, np.arange(8) / 4000.0)
         np.testing.assert_allclose(np.unique(raw.k_per_m[..., 0]), (np.arange(6) - 3) * step)
         # EPSI: one train per ky line, the sweeps alternating, the dead time unread
-        epsi = scan.mrsi(**kw, trajectory="epsi-bidirectional", dead_time_s=0.5e-4)
+        epsi = scan.mrsi(run=False, **kw, trajectory="epsi-bidirectional", dead_time_s=0.5e-4)
         raw = epsi.acquire_raw(seed=7, npoints=8)
         assert raw.data.shape == (4, 8 * 6, 1)
         up = (np.arange(6) - 3) * step
@@ -864,7 +866,8 @@ class TestRaw:
         sigma = 2.0 * noise_scale(0.064, 3.0, 1.0 / 4000.0)  # one excitation's, per FID point
 
         def levels(**kw):
-            mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, **kw)
+            mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=4.0, run=False,
+                             **kw)
             raw = mrsi.acquire_raw(seed=3, npoints=512)
             acquired = np.asarray(mrsi.acquire(seed=3, npoints=512)[:])
             # one draw serves both: the acquisition is the raw's standard reconstruction
@@ -893,6 +896,150 @@ class TestRaw:
 
 
 #**************************************************************************************************#
+#                                           Class TestRun                                          #
+#**************************************************************************************************#
+#                                                                                                  #
+# The run over the excitations: each takes its transient's frequency, phase, amplitude,            #
+# broadening and move, the header's record reproduces the raw, and the lipid ring smears.          #
+#                                                                                                  #
+#**************************************************************************************************#
+class TestRun:
+    GEOMETRY = dict(center_mm=(0.0, -20.0, 5.0), voxel_mm=20.0)
+    OFF = dict(drift_hz_per_min=0.0, ar_sigma_hz=0.0, resp_amp_hz=0.0, phase_jitter_deg=0.0,
+               amp_jitter_frac=0.0, broaden_hz=0.0, events_per_min=0.0, motion_mm=0.0,
+               cardiac_amp_hz=0.0, cardiac_csf_amp=0.0)
+
+    #*************#
+    #   helpers   #
+    #*************#
+    @staticmethod
+    def replayed(raw, still, pulsing=None):
+        # the still raw under the run the header records: every transient's factor on its
+        # excitation's samples, the tissue at r read at r plus the head's move, the heart's
+        # swing on the CSF's share (`pulsing`, its k-space), an encode the mean of its transients
+        run = raw.header.to_dict()["SimulationRun"]
+        t, k = raw.t_s, raw.k_per_m
+        count = np.bincount(run["excitation"], minlength=len(k))
+        moved = run["displacement_mm"] or np.zeros((len(run["excitation"]), 3))
+        want = np.zeros(still.data.shape, dtype=complex)
+        for j, e in enumerate(run["excitation"]):
+            factor = run["amplitude"][j] * np.exp(
+                -np.pi * run["broadening_hz"][j] * t
+                + 1j * (2.0 * np.pi * run["frequency_hz"][j] * t + np.radians(run["phase_deg"][j]))
+                - 2j * np.pi * (k[e] @ np.asarray(moved[j])[:k.shape[-1]]) / 1000.0)
+            row = still.data[e]
+            if pulsing is not None:
+                heart = run["cardiac"]
+                row = row + pulsing[e] * heart["csf_amp"] * np.cos(
+                    2.0 * np.pi * heart["rate_hz"] * run["tr_s"] * j
+                    + np.radians(heart["phase_deg"][1]))
+            want[e] += factor[:, None] * row / count[e]
+        return want, run
+
+    #****************#
+    #   the record   #
+    #****************#
+    def test_the_recorded_run_reproduces_the_raw(self, scan):
+        live = VirtualScan(scan.brain, scan.scanner, scan.sequence, params=QUIET | Params(
+            run=dict(motion_mm=3.0, events_per_min=3.0, cardiac_csf_amp=0.0)))
+        cases = [dict(matrix=(6, 4)), dict(matrix=(5, 4, 3), thickness_mm=10.0),
+                 dict(matrix=(6, 4), weighting="hamming", averages=4),
+                 dict(matrix=(6, 4), order=np.arange(24)[::-1]),
+                 dict(matrix=(6, 4), trajectory="epsi-bidirectional", dead_time_s=0.5e-4)]
+        if importlib.util.find_spec("augmentrum") is not None:
+            cases.append(dict(matrix=(6, 4), **TestRaw.ROSETTE))
+        moved = []
+        for kw in cases:
+            mrsi = live.mrsi(**self.GEOMETRY, **kw, tr_s=1.5)
+            raw = mrsi.acquire_raw(seed=7, npoints=16)
+            still = live.mrsi(**self.GEOMETRY, **kw, run=False).acquire_raw(seed=7, npoints=16)
+            want, run = self.replayed(raw, still)
+            top = np.abs(want).max()
+            assert np.abs(raw.data - still.data).max() > 0.005 * top  # the run is in the data
+            np.testing.assert_allclose(raw.data, want, atol=1e-5 * top)
+            # one transient per excitation in the order asked, an encode's averages in a row
+            counts = (mrsi._averages_map()[mrsi._measured()] if "averages" in kw
+                      else np.ones(len(raw.data), dtype=int))
+            order = kw.get("order", np.arange(len(raw.data)))
+            assert run["excitation"] == np.repeat(order, counts[order]).tolist()
+            assert run["tr_s"] == raw.header.to_dict()["RepetitionTime"] == 1.5
+            assert "SimulationRun" not in still.header.to_dict()
+            # the acquisition and its components are the raw's reconstruction
+            acquired = np.asarray(mrsi.acquire(seed=7, npoints=16)[:])
+            np.testing.assert_allclose(np.asarray(mrsi.reconstruct(raw)[:]), acquired,
+                                       atol=1e-5 * np.abs(acquired).max())
+            parts = np.asarray(mrsi.acquire_components(seed=7, npoints=16)[:]).sum(axis=-1)
+            np.testing.assert_allclose(parts.reshape(acquired.shape), acquired,
+                                       atol=1e-5 * np.abs(acquired).max())
+            moved.append(run["displacement_mm"] is not None)
+        assert any(moved)  # a motion event moved the head in some case
+
+    def test_the_heart_swings_each_cell_by_its_csf(self, scan):
+        heart = VirtualScan(scan.brain, scan.scanner, scan.sequence, params=QUIET | Params(
+            run={**self.OFF, "cardiac_csf_amp": 0.05}))
+        for matrix in ((6, 4), (5, 4, 3)):
+            kw = dict(**self.GEOMETRY, matrix=matrix,
+                      thickness_mm=None if len(matrix) == 2 else 10.0)
+            mrsi = heart.mrsi(**kw, averages=2)
+            raw = mrsi.acquire_raw(seed=7, npoints=16)
+            still = heart.mrsi(**kw, averages=2, run=False).acquire_raw(seed=7, npoints=16)
+            # the cells' own signals in the engine's frame, and their CSF's share in k-space
+            cells = np.asarray(heart.mrsi(**kw, run=False).acquire(seed=7, npoints=16)[:])
+            f0_mhz = raw.header.to_dict()["SpectrometerFrequency"][0]
+            cells = cells.reshape(-1, 16) * np.exp(2j * np.pi * 4.65 * f0_mhz * raw.t_s)
+            csf = np.array([[[voxel.fractions.csf for voxel in cell] for cell in column]
+                            for column in mrsi.voxels]).reshape(-1)
+            pitch = np.array([0.020, 0.020, 0.010][:len(matrix)])
+            places = np.stack(np.meshgrid(*[np.arange(n) - (n - 1) / 2.0 for n in matrix],
+                                          indexing="ij"), axis=-1).reshape(-1, len(matrix)) * pitch
+            pulsing = np.exp(-2j * np.pi * (raw.k_per_m[:, 0] @ places.T)) @ (csf[:, None] * cells)
+            want, _ = self.replayed(raw, still, pulsing[..., None])
+            top = np.abs(want).max()
+            assert np.abs(raw.data - still.data).max() > 0.0005 * top
+            np.testing.assert_allclose(raw.data, want, atol=1e-5 * top)
+
+    #***************#
+    #   the still   #
+    #***************#
+    def test_a_run_of_zeroed_leaves_is_the_still_scanner(self, scan):
+        calm = VirtualScan(scan.brain, scan.scanner, scan.sequence,
+                           params=QUIET | Params(run=self.OFF))
+        for kw in (dict(), dict(trajectory="epsi-bidirectional")):
+            played = calm.mrsi(**self.GEOMETRY, matrix=(6, 4), **kw).acquire(seed=7, npoints=16)
+            still = np.asarray(calm.mrsi(**self.GEOMETRY, matrix=(6, 4), run=False, **kw).acquire(
+                seed=7, npoints=16)[:])
+            np.testing.assert_allclose(np.asarray(played[:]), still,
+                                       atol=1e-5 * np.abs(still).max())
+            run = played.hdr_ext.to_dict()["SimulationRun"]
+            assert not np.any(run["frequency_hz"]) and not np.any(run["phase_deg"])
+            assert run["amplitude"] == [1.0] * len(run["amplitude"])
+
+    def test_the_order_holds_every_excitation_once(self, scan):
+        for order in ([0, 1, 2], np.zeros(24, dtype=int), np.arange(1, 25)):
+            with pytest.raises(ValueError, match="each of the 24 excitations once"):
+                scan.mrsi(**self.GEOMETRY, matrix=(6, 4), order=order)
+
+    #***************#
+    #   the smear   #
+    #***************#
+    def test_the_run_smears_the_lipid_ring_over_the_lattice(self, scan, acquisition):
+        # the scalp's lipids outweigh the tissue, so what the run's instabilities scatter of
+        # them over the encodes lands on every cell: the cells outside the head, silent on a
+        # still scanner, read a good part of the deep tissue's level
+        still, _ = acquisition
+        power = np.abs(np.asarray(scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(8, 8),
+                                            voxel_mm=20.0).acquire(seed=7, npoints=128)[:])
+                       [:, :, 0]).sum(axis=-1)
+        tissue = np.array([[sum(scan.brain.fractions(still.position(i, j), 20.0)[:2])
+                            for j in range(8)] for i in range(8)])
+        lipid = np.array([[scan.brain.lipid_weight(still.position(i, j), 20.0)
+                           for j in range(8)] for i in range(8)])
+        deep = power[(tissue > 0.7) & (lipid == 0.0)]
+        outside = power[(tissue < 0.01) & (lipid == 0.0)]
+        assert outside.max() > 0.1 * deep.min()
+
+
+#**************************************************************************************************#
 #                                          Class TestBasis                                         #
 #**************************************************************************************************#
 #                                                                                                  #
@@ -911,7 +1058,7 @@ class TestBasis:
         pieces = (Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019))
         for params in (QUIET, Params(noise=dict(sigma=0.0))):
             scan = VirtualScan(brain, *pieces, params=params)
-            mrsi = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
+            mrsi = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
             truth = scan.params.sample(seed=5)
             for row in mrsi.voxels:
                 for cell in row:
@@ -932,7 +1079,7 @@ class TestBasis:
         params = QUIET | Params(t1=dict(NAA=PerTissue(gm=0.3, wm=3.0)), b1_scale=0.8)
         scan = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019),
                            params=params)
-        mrsi = scan.mrsi(center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
+        mrsi = scan.mrsi(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(3, 3), voxel_mm=20.0)
         truth = scan.params.sample(seed=5)
         for row in mrsi.voxels:
             for cell in row:
@@ -974,7 +1121,8 @@ class TestExcitedBox:
         scan = VirtualScan(brain, Scanner.preset("generic_3t"), design, params=params,
                            water=NoWater(), lipids=NoLipids(), mm=NoMM(), downfield=NoDownfield(),
                            isochromats=4)
-        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=10.0, thickness_mm=15.0)
+        mrsi = scan.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=10.0,
+                         thickness_mm=15.0, run=False)
         data = mrsi.acquire(seed=3, npoints=64)
         first = np.abs(np.asarray(data[:])[:, :, 0, 0])
         inner, outer = first[1:3, 1:3], np.concatenate([first[0], first[3], first[1:3, 0],
@@ -997,6 +1145,6 @@ class TestExcitedBox:
         plain = VirtualScan(brain, Scanner.preset("generic_3t"), Press(te1_s=0.015, te2_s=0.015),
                             params=params, water=NoWater(), lipids=NoLipids(), mm=NoMM(),
                             downfield=NoDownfield())
-        lattice = plain.mrsi(center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=10.0,
+        lattice = plain.mrsi(run=False, center_mm=(0.0, 0.0, 0.0), matrix=(4, 4), voxel_mm=10.0,
                              thickness_mm=15.0)
         assert lattice.box_center_mm is None and lattice.cells["whole"] == 16
