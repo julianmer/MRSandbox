@@ -123,6 +123,33 @@ class TestNamedSchemes:
             residual = total_amplitude(engine, Wet() + PulseAcquire(), water)
             assert residual < 0.005 * full
 
+    #****************************#
+    #   inversion in the train   #
+    #****************************#
+    def test_an_inversion_inside_the_train_nulls_the_fat_and_keeps_the_timing(self, engine):
+        from mrsandbox.sequences.events import Delay, Pulse
+
+        # the fat's null, T1 ln 2, falls in the train's last gap but one: the gap is split
+        fat = SpinSystem(name="fat", nucleus="1H", shifts_ppm=(1.3,), j_hz=((0.0,),), scale=1.0,
+                         gamma_mhz_t=42.5774785).with_relaxation(t1_s=0.3, t2_s=0.05)
+        train = Wet().replaced(inversion_s=0.3 * math.log(2.0))
+        assert train.inversion_s == pytest.approx(0.3 * math.log(2.0))
+        assert float(train.duration_s) == pytest.approx(float(Wet().duration_s))
+        assert len(train.events) == len(Wet().events) + 3  # the 180, its filter, the split gap
+        full = total_amplitude(engine, PulseAcquire(), fat)
+        plain = total_amplitude(engine, Wet() + PulseAcquire(), fat)
+        assert plain == pytest.approx(full, rel=1e-3)
+        assert total_amplitude(engine, train + PulseAcquire(), fat) < 0.005 * full
+        # the adjustment's scaling keeps it; a time inside a played pulse goes before the pulse
+        assert train.scaled(1.1).inversion_s == train.inversion_s
+        played = Wet(real=True)
+        last = next(event for event in reversed(played.events) if isinstance(event, ShapedPulse))
+        inside = played.replaced(inversion_s=0.060 + last.duration_s / 2.0)
+        assert inside.inversion_s == pytest.approx(0.060 + last.duration_s)
+        k = inside.events.index(next(e for e in inside.events if type(e) is Pulse))
+        assert isinstance(inside.events[k - 1], Delay) and isinstance(inside.events[k + 2],
+                                                                    ShapedPulse)
+
     #*********************#
     #   siemens product   #
     #*********************#

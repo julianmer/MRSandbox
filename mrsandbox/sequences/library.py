@@ -183,13 +183,17 @@ class SuppressionTrain(Sequence):
         lobes: The sinc's zero crossings a side.
         adjusted: Whether the scanner's water suppression adjustment scales this train
             per voxel (a product's does; a scheme played at its nominal flips is not).
+        inversion_s: Optional ideal inversion of everything where the train has this long
+            left to play (inversion recovery, the fat nulled at its T1 times ln 2): inside
+            the gap that holds that time, or before the pulse that does. The attribute is
+            the time it then has left.
     """
 
     #**********#
     #   init   #
     #**********#
     def __init__(self, flips_deg, offset_ppm=4.65, bandwidth_hz=60.0, delays_s=None, pulse_s=None,
-                 shape="gaussian", truncation=0.1, lobes=2, adjusted=True):
+                 shape="gaussian", truncation=0.1, lobes=2, adjusted=True, inversion_s=None):
         self.flips_deg = tuple(flips_deg)
         self.offset_ppm = offset_ppm
         self.bandwidth_hz = bandwidth_hz
@@ -209,19 +213,37 @@ class SuppressionTrain(Sequence):
             events.append(CoherenceFilter(0))
             if delay > 0.0:
                 events.append(Delay(delay))
+        self.inversion_s = inversion_s
+        if inversion_s is not None:
+            # back from the train's end to the event that holds the inversion's time
+            left, k = float(inversion_s), len(events)
+            while k > 0 and left > 1e-9:
+                k -= 1
+                left -= float(Sequence(events[k]).duration_s)
+            inversion = [Pulse(180.0), CoherenceFilter(0)]
+            if left < -1e-9 and isinstance(events[k], Delay):
+                inversion = [Delay(-left), *inversion, Delay(events[k].t_s + left)]
+                events[k:k + 1], left = inversion, 0.0
+            else:
+                events[k:k] = inversion
+            self.inversion_s = float(inversion_s) - left
         super().__init__(*events)
 
     #**************#
     #   adjusted   #
     #**************#
+    def replaced(self, **changes):
+        """This train with some of its settings changed."""
+        return SuppressionTrain(**(dict(
+            flips_deg=self.flips_deg, offset_ppm=self.offset_ppm, bandwidth_hz=self.bandwidth_hz,
+            delays_s=self.delays_s, pulse_s=self.pulse_s, shape=self.shape,
+            truncation=self.truncation, lobes=self.lobes, adjusted=self.adjusted,
+            inversion_s=self.inversion_s) | changes))
+
     def scaled(self, factor):
         """This train with every flip times `factor`: what the scanner's water suppression
         adjustment does to the pulses' power."""
-        return SuppressionTrain(tuple(flip * factor for flip in self.flips_deg),
-                                offset_ppm=self.offset_ppm, bandwidth_hz=self.bandwidth_hz,
-                                delays_s=self.delays_s, pulse_s=self.pulse_s, shape=self.shape,
-                                truncation=self.truncation, lobes=self.lobes,
-                                adjusted=self.adjusted)
+        return self.replaced(flips_deg=tuple(flip * factor for flip in self.flips_deg))
 
 
 #*****************#

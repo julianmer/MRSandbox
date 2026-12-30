@@ -1026,8 +1026,8 @@ class TestSession:
         session.protocol.water_suppression = "off"
         bare = len(session.sequence().events)
         session.protocol.water_suppression, session.protocol.ovs = "VAPOR", True
-        # six slabs, a filter after each
-        assert len(session.sequence().events) == bare + len(Vapor().events) + 12
+        # six slabs, a filter after each, in the train's last gap: its 18 ms, taken whole
+        assert len(session.sequence().events) == bare + len(Vapor().events) - 1 + 12
         drawn = session.diagram()
         assert [name for _, _, name in drawn["groups"]] == ["VAPOR", "OVS"]
         assert (drawn["groups"][0][1] == pytest.approx(drawn["groups"][1][0])
@@ -1562,6 +1562,10 @@ class TestSession:
         assert all(80.0 < abs(centre) < 120.0 for _, centre, *_ in slabs)
         played = session.sequence().events
         assert len(played) == bare + len(Wet().events) + 16  # a filter after each slab
+        # the slabs take the train's last gap: the excitation comes when the train has it
+        assert sum(float(prelude.duration_s)
+                   for prelude in session.preludes(session.protocol).values()) == pytest.approx(
+            float(Wet(real=session.protocol.real).duration_s))
         # an inversion leads, the train and the slabs inside its time
         session.protocol.inversion_ms = 600.0
         preludes = session.preludes(session.protocol)
@@ -1572,13 +1576,19 @@ class TestSession:
             0.600)
         assert [name for _, _, name in session.diagram()["groups"]] == ["inversion", "WET", "OVS"]
         assert not any("inversion" in problem for problem in session.outlook()["violations"])
-        # a time shorter than the train and the slabs take is not met, and said
+        # a time shorter than the train and the slabs take: the inversion inside the train
         session.protocol.inversion_ms = 100.0
+        preludes = session.preludes(session.protocol)
+        assert list(preludes) == ["WET", "OVS"] and (
+            preludes["WET"].inversion_s + float(preludes["OVS"].duration_s)
+            == pytest.approx(0.100))
+        assert not any("inversion" in problem for problem in session.outlook()["violations"])
+        # a time the slabs themselves take is not met, and said
+        session.protocol.inversion_ms = 10.0
         assert any(problem.startswith("the inversion comes")
                    for problem in session.outlook()["violations"])
         session.subject = "Phantom, Braino sphere"  # no scalp to lay the slabs along
-        assert session.slabs() == [] and list(session.preludes(session.protocol)) == [
-            "inversion", "WET"]
+        assert session.slabs() == [] and list(session.preludes(session.protocol)) == ["WET"]
 
     def test_the_scanner_runs_at_the_operators_field(self):
         # the field beside the scanner: the preset's name, limits and records stay, the spins

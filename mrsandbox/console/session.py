@@ -515,7 +515,7 @@ class Protocol:
     ovs_mm: float = 30.0
     ovs_gap_mm: float = 10.0
     # an inversion of everything that long before the excitation (the fat is nulled at its T1
-    # times ln 2), or as long before it as the water suppression and the slabs take; 0: none
+    # times ln 2), inside the water suppression train where the train takes longer; 0: none
     inversion_ms: float = 0.0
     # the six slabs, a pair along every axis: on or off, a gap and thickness of their own (None:
     # the card's), and a tilt toward the first and the second of the other two axes in x, y, z
@@ -2391,27 +2391,39 @@ class Session:
         return design
 
     def preludes(self, card):
-        """What a timed card plays before its localization, in order, {name: design}."""
-        found = {}
-        if card.water_suppression in SUPPRESSION:
-            found[card.water_suppression] = SUPPRESSION[card.water_suppression](real=card.real)
-        slabs = self.slabs(card) if card.ovs else []
+        """What a timed card plays before its localization, in order, {name: design}. The OVS
+        slabs take the last gap of the water suppression train, so the excitation comes when
+        the train's design has it (where the gap is shorter than the slabs, that much later).
+        An inversion plays as long before the excitation as the card says: ahead of the rest,
+        or, where the train and the slabs take longer, inside the train (SuppressionTrain
+        inversion_s)."""
+        found, slabs, after = {}, self.slabs(card) if card.ovs else [], 0.0
         if slabs:
             scanner = self.profile().scanner
             # the slab pulse played longer where the transmitter is short of its peak
             probe = ShapedPulse.slr(90.0, 0.003, OuterVolumeSuppression.TIME_BANDWIDTH,
                                     "excitation")
             grow = max(1.0, probe.played_peak_hz / (42.5774785 * scanner.peak_b1_ut))
-            found["OVS"] = OuterVolumeSuppression(slabs, 42.5774785 * scanner.b0_t,
-                                                  duration_s=0.003 * grow,
-                                                  extent_mm=float(max(self.size_mm)))
+            ovs = OuterVolumeSuppression(slabs, 42.5774785 * scanner.b0_t,
+                                         duration_s=0.003 * grow,
+                                         extent_mm=float(max(self.size_mm)))
+            after = float(ovs.duration_s)
+        if card.water_suppression in SUPPRESSION:
+            train = SUPPRESSION[card.water_suppression](real=card.real)
+            found[card.water_suppression] = train.replaced(delays_s=(
+                *train.delays_s[:-1], max(round(train.delays_s[-1] - after, 9), 0.0)))
+        if slabs:
+            found["OVS"] = ovs
         if card.inversion_ms and card.inversion_ms > 0.0:
-            # the inversion leads: the train and the slabs play inside its inversion time, and
-            # where they take longer the excitation follows them at once
             wait = card.inversion_ms / 1000.0 - sum(float(prelude.duration_s)
                                                     for prelude in found.values())
-            found = {"inversion": Sequence(Pulse(180.0), CoherenceFilter(0),
-                                           *((Delay(wait),) if wait > 0.0 else ())), **found}
+            train = found.get(card.water_suppression)
+            if wait < 0.0 and train is not None and float(train.duration_s) > 0.0:
+                found[card.water_suppression] = train.replaced(
+                    inversion_s=max(card.inversion_ms / 1000.0 - after, 0.0))
+            else:
+                found = {"inversion": Sequence(Pulse(180.0), CoherenceFilter(0),
+                                               *((Delay(wait),) if wait > 0.0 else ())), **found}
         return found
 
     @property
@@ -2856,9 +2868,12 @@ class Session:
         scan = self.twin(sequence, profile=profile)
         voxel = scan.voxel(tuple(self.position_mm), tuple(self.size_mm), turn=self.turn)
         fractions, limits, drawn = voxel.fractions, profile.scanner, voxel.sample(self.seed)
-        # how long the water suppression and the slabs take after an inversion
-        after = sum(float(prelude.duration_s) for name, prelude in self.preludes(card).items()
-                    if name != "inversion")
+        # how long before the excitation the card's inversion is played: ahead of the other
+        # preludes, or inside the train (the slabs after it)
+        preludes = self.preludes(card)
+        inside = getattr(preludes.get(card.water_suppression), "inversion_s", None)
+        inverted = 1000.0 * sum(float(prelude.duration_s) for name, prelude in preludes.items()
+                                if inside is None or name == "OVS") + 1000.0 * (inside or 0.0)
         return {"subject": {"concentrations (mM)": {
                                 name: float(drawn["conc"][name])
                                 for name in ("NAA", "Cr", "PCr", "PCho", "GPC", "Ins", "Glu",
@@ -2895,10 +2910,10 @@ class Session:
                     if card.tr_ms / 1000.0 < float(event_spans(sequence)[-1][1])
                     + card.npoints / card.bandwidth_hz
                     else ()) + (
-                    (f"the inversion comes {1000.0 * after:.0f} ms before the excitation, not "
-                     f"{card.inversion_ms:g} ms: the water suppression and the OVS take that "
-                     "long",)
-                    if 0.0 < card.inversion_ms < 1000.0 * after - 1e-6 else ()) + (
+                    (f"the inversion comes {inverted:.0f} ms before the excitation, not "
+                     f"{card.inversion_ms:g} ms: the water suppression or the OVS plays then",)
+                    if card.inversion_ms > 0.0 and abs(inverted - card.inversion_ms) > 1e-3
+                    else ()) + (
                     self.encoding()["problems"] if self.encoding() else ()),
                 "records": {leaf: record.record(scan)
                             for leaf, record in profile.calibrations().items()}}
@@ -3392,7 +3407,7 @@ class Session:
             return 1.0
         preludes = self.preludes(card)
         train = preludes[card.water_suppression]
-        # an inversion leads the train (the search itself is of the train without it)
+        # an inversion may lead the train (the ideal train's search is of the train without it)
         first = len(preludes["inversion"].events) if "inversion" in preludes else 0
         n = len(train.events)
         if not train.adjusted or any(
