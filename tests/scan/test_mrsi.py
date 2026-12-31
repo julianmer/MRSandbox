@@ -1303,6 +1303,23 @@ class TestSuppression:
         assert left[1:5].max() < 0.01 and left[[0, 5]].min() > 0.9
         assert (first["wet", "cells"] / first["bare", "cells"]).max() < 0.01
 
+    def test_the_cells_water_plays_in_one_replay(self, monkeypatch):
+        from mrsandbox import PulseAcquire, Unsuppressed, Wet
+
+        scan = self.slab_scan(Wet() + PulseAcquire(tr_s=1.5), water=Unsuppressed())
+        rows, plain = [], scan.engine.replay_draws
+
+        def counted(sequence, groups, **kwargs):
+            replay, kept = plain(sequence, groups, **kwargs)
+            if groups[0][0].name != "water":
+                return replay, kept
+            return (lambda *draws: (rows.append(len(draws[0])), replay(*draws))[1]), kept
+
+        monkeypatch.setattr(scan.engine, "replay_draws", counted)
+        scan.mrsi(matrix=(6, 2), **self.LATTICE).acquire(seed=3, npoints=32)
+        # every cell at rest and at its eight field groups: one replay, not one a cell
+        assert len(rows) == 1 and rows[0] > 9
+
     #***************#
     #   the slabs   #
     #***************#

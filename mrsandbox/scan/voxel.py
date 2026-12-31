@@ -720,7 +720,7 @@ class Voxel:
         """The unit FIDs of every metabolite on a time grid, (K, npoints) complex64 in
         truth.conc order: each metabolite's lines at its resolved linewidth (in `tissue`
         where its T2 is drawn per tissue, `_decay`) with the downfield cutoff applied,
-        rendered in one call (Engine.render_fids) and cached per truth on the scan under
+        rendered metabolite by metabolite (`_render_lines`) and cached per truth on the scan under
         this voxel's resolved frame, so a lattice of voxels sharing one truth renders the
         metabolites once and forms every cell as `metabolite_weights` @ basis. The frame is
         `frame(truth)` plus the grid and the tissue."""
@@ -742,7 +742,8 @@ class Voxel:
             return cached[1][frame]
         cutoff = self.scan.downfield.replaces_above_ppm
         f0_mhz = self._f0_mhz()
-        freqs, amps, lw, rows = [], [], [], []
+        # every metabolite's own lines as one bucket: a row costs its lines, not every line
+        basis = np.zeros((len(names), npoints), dtype=np.complex64)
         for k, name in enumerate(names):
             if name not in lines:              # absent: its row stays zero
                 continue
@@ -750,24 +751,11 @@ class Voxel:
             if cutoff is not None:
                 a = np.where(f > cutoff * f0_mhz, np.complex64(0.0), a)
             keep = np.abs(a) > 1e-7 * np.abs(a).max() if a.size else np.zeros(0, bool)
-            lw_hz, echo = self._decay(truth, name, tissue)
-            freqs.append(f[keep])
-            amps.append(a[keep] * echo)
-            lw.append(np.full(int(keep.sum()), lw_hz, dtype=np.float32))
-            rows.append(np.full(int(keep.sum()), k, dtype=np.int64))
-        freqs, amps, rows = np.concatenate(freqs), np.concatenate(amps), np.concatenate(rows)
-        lw = np.concatenate(lw)
-        amps = amps * self._advance(freqs, lw, start_s)
-        # one amplitude row per metabolite over the shared line list, padded to a
-        # stable bucket so the jitted graph keeps its shapes across draws
-        pad = -(-freqs.size // 512) * 512 - freqs.size
-        matrix = np.zeros((len(names), freqs.size + pad), dtype=np.complex64)
-        matrix[rows, np.arange(freqs.size)] = amps
-        _, fids = self.scan.engine.render_fids(
-            ops.convert_to_tensor(np.pad(freqs, (0, pad))), ops.convert_to_tensor(matrix),
-            npoints=npoints, dwell_s=dwell_s,
-            lw_hz=ops.convert_to_tensor(np.pad(lw, (0, pad), constant_values=1.0)))
-        basis = np.asarray(ops.convert_to_numpy(fids), dtype=np.complex64)
+            if keep.any():
+                lw_hz, echo = self._decay(truth, name, tissue)
+                basis[k] = self._render_lines(
+                    (f[keep], a[keep] * echo, np.full(int(keep.sum()), lw_hz, dtype=np.float32)),
+                    npoints, dwell_s, start_s)
         cached[1][frame] = basis
         return basis
 
@@ -919,7 +907,6 @@ class Voxel:
         # the microscopic field distribution: a Gaussian envelope on the spin-system
         # components, each bucket of lines at its tissue's width (the measured MM and
         # downfield widths already carry theirs)
-        gauss_hz = self.gauss_hz(truth)
         def sources(basis):
             fids = {}
             if basis is not None:
@@ -961,13 +948,11 @@ class Voxel:
             fids = sources(basis)
         elif self.scan.field_groups == 1:
             kernel = self._field_kernel(npoints, dwell_s, start_s)
-            groups = [] if self.water_groups <= 1 else list(self.field.groups(
-                self.position_mm, self.size_mm, grid, self.water_groups,
-                shim_at_mm=self.shim_at_mm, spread_hz=float(gauss_hz), turn=self.turn))
+            groups = self._water_groups(truth, npoints, dwell_s)
             if groups and self.compiled:
                 # the water's rows at the voxel's and at every group's offset in one replay
-                self.scan.water.prepare(self.scan.engine, self.design(truth), self, [truth],
-                                        self._f0_mhz(), [0.0, *(mean for mean, _, _ in groups)])
+                self.scan.water.prepare(self.scan.engine, self.design(truth), [self], [truth],
+                                        self._f0_mhz(), [[0.0, *(mean for mean, _, _ in groups)]])
             fids = {name: fid * kernel for name, fid in sources(basis).items()}
             if "water" in fids and groups:
                 # the water alone at every field group's own offset under its own dephasing
@@ -1094,6 +1079,19 @@ class Voxel:
                                                  gauss_hz=padded)
         return np.asarray(ops.convert_to_numpy(fid), dtype=np.complex64)
 
+    def _water_groups(self, truth, npoints, dwell_s):
+        """The groups of this voxel's field the water plays the design at, [(mean_hz,
+        weight, kernel)] on the readout's grid (FieldMap.groups, under the microscopic
+        spread), none where the water plays as one; kept through a lattice's render."""
+        held, key = self._of(truth), ("groups", npoints, float(dwell_s))
+        if key not in held:
+            grid = float(truth.acquisition.delay_s) + np.arange(npoints) * dwell_s
+            held[key] = [] if self.water_groups <= 1 else list(self.field.groups(
+                self.position_mm, self.size_mm, grid, self.water_groups,
+                shim_at_mm=self.shim_at_mm, spread_hz=float(self.gauss_hz(truth)),
+                turn=self.turn))
+        return held[key]
+
     def _field_kernel(self, npoints, dwell_s, start_s=0.0):
         """The cached intra-voxel B0 dephasing kernel of this voxel on this time grid."""
         key = (npoints, dwell_s, start_s)
@@ -1113,15 +1111,17 @@ class Voxel:
 
         if self.scan.girf is not None:
             return ("girf", self.scan.girf.name), self.scan.girf
-        g = truth.gradients
-        terms = ((float(g.tau_short_s), float(g.tau_long_s)),
-                 (float(g.b0_short_hz_per_mt_m), float(g.b0_long_hz_per_mt_m)),
-                 (float(g.linear_short), float(g.linear_long)))
-        if not any(terms[1]) and not any(terms[2]):
-            return None
-        tr_s = self.scan.sequence.tr_s
-        tr_s = None if tr_s is None else float(tr_s)
-        return ("gradients", tr_s) + terms, exponential_response(*terms, tr_s=tr_s)
+        held = self._of(truth)
+        if "response" not in held:
+            g = truth.gradients
+            terms = ((float(g.tau_short_s), float(g.tau_long_s)),
+                     (float(g.b0_short_hz_per_mt_m), float(g.b0_long_hz_per_mt_m)),
+                     (float(g.linear_short), float(g.linear_long)))
+            tr_s = self.scan.sequence.tr_s
+            tr_s = None if tr_s is None else float(tr_s)
+            held["response"] = (None if not any(terms[1]) and not any(terms[2]) else (
+                ("gradients", tr_s) + terms, exponential_response(*terms, tr_s=tr_s)))
+        return held["response"]
 
     def _scanner(self):
         """The scan's scanner with its limits (a bare field strength gets the generic
@@ -1172,14 +1172,20 @@ class Voxel:
         on), the position and the response once it carries kicks (they depend on both)
         or once the voxel is a cell of a box (its place in the box decides what the
         design leaves)."""
-        response = self._response(truth)
-        kicked = () if response is None else (self.position_mm,) + response[0]
-        if self.box_center_mm is not None:
-            # cells at one place in the box (every interior cell sits at its centre)
-            # and of one size share their lines
-            placed = ("cell", self.size_mm) + tuple(round(v, 6) for v in self.shift_mm.values())
-            return placed + kicked
-        return kicked if kicked and self.design(truth) is not self.scan.sequence else ()
+        held = self._of(truth)
+        if "design key" not in held:
+            response = self._response(truth)
+            kicked = () if response is None else (self.position_mm,) + response[0]
+            if self.box_center_mm is not None:
+                # cells at one place in the box (every interior cell sits at its centre)
+                # and of one size share their lines
+                placed = ("cell", self.size_mm) + tuple(round(v, 6)
+                                                        for v in self.shift_mm.values())
+                held["design key"] = placed + kicked
+            else:
+                held["design key"] = (kicked if kicked and self.design(truth)
+                                      is not self.scan.sequence else ())
+        return held["design key"]
 
     def _gradient_kernel(self, truth, npoints, dwell_s, start_s=0.0):
         """The cached eddy-current kernel of this voxel's readout (scan.eddy), the
@@ -1559,8 +1565,8 @@ class Voxel:
                             for i, name in enumerate(names)})
             self.scan.mm.prepare(engine, design, self, [truth for truth, _, _ in members],
                                  self._f0_mhz())
-            self.scan.water.prepare(engine, design, self, [truth for truth, _, _ in members],
-                                    self._f0_mhz())
+            self.scan.water.prepare(engine, design, [self] * len(members),
+                                    [truth for truth, _, _ in members], self._f0_mhz())
             if npoints is None or self.scan.field_groups != 1:
                 continue
             # the draws' metabolite FIDs as `_grouped` and `_render_lines` would make them one

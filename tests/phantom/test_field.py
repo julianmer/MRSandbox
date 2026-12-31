@@ -76,6 +76,15 @@ class TestKernel:
             exponentials(weights, rates, t[0], 1.0 / 32000.0, t.size),
             (weights[:, None] * np.exp(rates[:, None] * t)).sum(axis=0),
             atol=1e-6 * weights.sum())
+        # terms slow against a block (a field's offsets on a train's fine grid) take their
+        # Taylor form there, to rounding; and one time is one block
+        slow, fine = rates / 8.0, 0.0003 + np.arange(16384) / 64000.0
+        np.testing.assert_allclose(
+            exponentials(weights, slow, fine[0], 1.0 / 64000.0, fine.size),
+            (weights[:, None] * np.exp(slow[:, None] * fine)).sum(axis=0),
+            atol=1e-10 * weights.sum())
+        np.testing.assert_allclose(exponentials(weights, slow, 0.3, 1e-3, 1),
+                                   [(weights * np.exp(0.3 * slow)).sum()], atol=1e-12)
 
     #******************#
     #   linear field   #
@@ -443,7 +452,7 @@ class TestFieldGroups:
         voxel = scan.voxel(position_mm=(10.0, -20.0, 5.0), size_mm=20.0, compiled=True)
         truth = voxel.sample(seed=3)
         engine, f0_mhz, water = scan.engine, 42.5774785 * scan.scanner.b0_t, scan.water
-        water.prepare(engine, scan.sequence, voxel, [truth], f0_mhz, [0.0, 5.0, -5.0])
+        water.prepare(engine, scan.sequence, [voxel], [truth], f0_mhz, [[0.0, 5.0, -5.0]])
         rows = water._lines[id(truth)][1]
         assert len(rows) == 3 * len(water.relaxations(voxel, truth)) > 3
         lone = engine.compiled(scan.sequence, WaterSource.system(f0_mhz / engine.b0_t),

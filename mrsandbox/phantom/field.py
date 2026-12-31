@@ -16,6 +16,8 @@
 #*************#
 #   imports   #
 #*************#
+import math
+
 import numpy as np
 import scipy.fft
 
@@ -30,12 +32,27 @@ def exponentials(weights, rates, start, step, n):
     per second, complex128. The exponential of a time is that of its block's start times
     that of its place in the block (exp(a + b) = exp(a) exp(b)), so the sum is one matrix
     product of the terms over the blocks and over a block, in place of an exponential per
-    term and time."""
+    term and time. Terms slow against a block (a field's offsets on a train's fine grid)
+    are, within a block, their Taylor series about its middle to rounding: the terms then
+    sum once per power and block, and the powers spread over the block."""
     block = int(np.ceil(np.sqrt(n)))
     rates = np.asarray(rates, dtype=np.complex128)[:, None]
-    starts = np.asarray(weights)[:, None] * np.exp(
-        rates * (start + step * block * np.arange(-(-n // block)))[None, :])
-    return (starts.T @ np.exp(rates * (step * np.arange(block))[None, :])).ravel()[:n]
+    at = start + step * block * np.arange(-(-n // block))
+    half = step * (block - 1) / 2.0
+    reach = float(np.abs(rates).max(initial=0.0)) * half
+    order = next((m for m in range(2, 13) if reach ** m < 1e-10 * math.factorial(m)), None)
+    if order is None:
+        starts = np.asarray(weights)[:, None] * np.exp(rates * at[None, :])
+        return (starts.T @ np.exp(rates * (step * np.arange(block))[None, :])).ravel()[:n]
+    # the terms at the blocks' middles, each block's from the one before
+    middles = np.cumprod(np.concatenate([
+        np.asarray(weights)[:, None] * np.exp(rates * (start + half)),
+        np.broadcast_to(np.exp(rates * (step * block)), (len(rates), at.size - 1))], axis=1),
+        axis=1)
+    powers = np.arange(order)
+    within = ((np.arange(block) / (max(block - 1, 1) / 2.0) - 1.0)[None, :] ** powers[:, None]
+              / np.array([math.factorial(m) for m in powers])[:, None])
+    return ((middles.T @ (rates * half) ** powers) @ within).ravel()[:n]
 
 
 #**************************************************************************************************#

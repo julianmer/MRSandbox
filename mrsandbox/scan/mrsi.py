@@ -820,22 +820,32 @@ class MRSI:
         cells, names = {}, []
         try:
             self._warm(truth, fine, step)
+
+            def rendered(voxel):
+                basis = voxel.metabolite_basis(truth, fine, step)
+                fids = (voxel._component_fids(truth, fine, step, basis=basis) if components
+                        else {"": voxel._clean_fid(truth, fine, step, basis=basis)[1]})
+                gain = self.gains[voxel]
+                return fids if gain == 1.0 else {name: fid * gain for name, fid in fids.items()}
+
+            # a cell that plays the design at its own place (inside a box, under a slab)
+            # waits on the engine, and such cells are independent: after the first (it
+            # compiles and opens the truth's caches) the rest render side by side in
+            # `WORKERS` threads, the backends releasing the interpreter while they compute.
+            # The results are the same to the last bit
+            own = [voxel for row in self.voxels for cell in row for voxel in cell
+                   if voxel not in self.silent and voxel.box_center_mm is not None]
+            ready = {voxel: rendered(voxel) for voxel in own[:1]}
+            with concurrent.futures.ThreadPoolExecutor(
+                    min(self.WORKERS, os.cpu_count() or 1)) as pool:
+                ready.update(zip(own[1:], pool.map(rendered, own[1:])))
             for i in range(sx):
                 for j in range(sy):
-                    cells[i, j] = []
-                    for voxel in self.voxels[i][j]:
-                        if voxel in self.silent:
-                            cells[i, j].append({})
-                            continue
-                        basis = voxel.metabolite_basis(truth, fine, step)
-                        if components:
-                            fids = voxel._component_fids(truth, fine, step, basis=basis)
-                            names += [n for n in fids if n not in names]
-                        else:
-                            fids = {"": voxel._clean_fid(truth, fine, step, basis=basis)[1]}
-                        gain = self.gains[voxel]
-                        cells[i, j].append(fids if gain == 1.0 else
-                                           {name: fid * gain for name, fid in fids.items()})
+                    cells[i, j] = [{} if voxel in self.silent else ready[voxel]
+                                   if voxel in ready else rendered(voxel)
+                                   for voxel in self.voxels[i][j]]
+                    for fids in cells[i, j]:
+                        names += [name for name in fids if components and name not in names]
         finally:
             for voxel in twins:
                 voxel._held = (None, {})
@@ -897,23 +907,25 @@ class MRSI:
     #   warm up   #
     #*************#
     def _warm(self, truth, npoints, dwell_s):
-        """The cells of an excited box each play the design at their own place, the
-        whole cost of such a lattice, and they are independent: after the first (it
-        compiles and opens the truth's cache) the rest render side by side in
-        `WORKERS` threads, the backends releasing the interpreter while they compute.
-        Two threads suit it: a cell is bound by memory traffic, not by cores, so more
-        threads only crowd it. The results are the same to the last bit. `_decoded`
-        then finds every cell's basis in the cache. Without a box the cells share one
-        rendering and there is nothing to spread."""
-        if self.box_center_mm is None:
+        """The water of every cell at its field groups' offsets, ahead of the cells'
+        renders: the cells that play one design at one place (all those outside a box and
+        clear of the slabs) in one replay."""
+        if self.scan.field is None or self.scan.field_groups != 1:
             return
-        live = [voxel for row in self.voxels for cell in row for voxel in cell
-                if voxel not in self.silent]
-        if len(live) < 2:
-            return
-        live[0].metabolite_basis(truth, npoints, dwell_s)
-        with concurrent.futures.ThreadPoolExecutor(min(self.WORKERS, os.cpu_count() or 1)) as pool:
-            list(pool.map(lambda voxel: voxel.metabolite_basis(truth, npoints, dwell_s), live[1:]))
+        receiver = self.scan.receiver
+        grid = (npoints, dwell_s) if receiver is None else receiver.grid(npoints, dwell_s)
+        alike = {}
+        for voxel in (voxel for row in self.voxels for cell in row for voxel in cell
+                      if voxel not in self.silent):
+            fields = [mean for mean, _, _ in voxel._water_groups(truth, *grid)]
+            if fields:
+                alike.setdefault((id(voxel.design(truth)), str(voxel.shift_mm)),
+                                 []).append((voxel, [0.0, *fields]))
+        for cells in alike.values():
+            first = cells[0][0]
+            self.scan.water.prepare(self.scan.engine, first.design(truth),
+                                    [voxel for voxel, _ in cells], [truth] * len(cells),
+                                    first._f0_mhz(), [fields for _, fields in cells])
 
     #***********#
     #   noise   #

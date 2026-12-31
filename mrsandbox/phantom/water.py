@@ -37,6 +37,8 @@ from mrsandbox.spins import SpinSystem
 class WaterSource(abc.ABC):
     """How the voxel's water enters the acquisition."""
 
+    ROWS = 512
+
     #***********#
     #   lines   #
     #***********#
@@ -95,7 +97,7 @@ class WaterSource(abc.ABC):
                 return held[1][key]
             if not voxel.compiled:
                 break
-            self.prepare(engine, sequence, voxel, [truth], f0_mhz)
+            self.prepare(engine, sequence, [voxel], [truth], f0_mhz)
         fn = engine.compiled(sequence, self.system(f0_mhz / engine.b0_t), shift_mm=voxel.shift_mm)
         return fn(*(ops.convert_to_tensor(np.float32(v)) for v in
                     (t1_s, t2_s, voxel.b1_input(truth), offset_hz)))
@@ -111,16 +113,18 @@ class WaterSource(abc.ABC):
     #*************#
     #   prepare   #
     #*************#
-    def prepare(self, engine, sequence, voxel, truths, f0_mhz, field_hz=(0.0,)):
-        """The water lines of many draws in one replay mapped over the draws
-        (Engine.replay_draws), every draw's relaxation pairs (`relaxations`) at every
-        field offset of `field_hz` (the voxel's field groups, Voxel._field_offset_hz) a
-        row, left for `_engine_lines` as numpy rows (one transfer for the batch, and the
-        voxel's arithmetic on them stays on the host); a draw with a transmit profile
-        keeps its own replay."""
+    def prepare(self, engine, sequence, voxels, truths, f0_mhz, fields_hz=None):
+        """The water lines of many draws, each a voxel and its truth, in one replay mapped
+        over the draws (Engine.replay_draws): every draw's relaxation pairs (`relaxations`)
+        at every field offset of its entry in `fields_hz` (the voxel's field groups,
+        Voxel._field_offset_hz; None plays every draw at rest) a row, left for
+        `_engine_lines` as numpy rows (one transfer for the batch, and the voxel's
+        arithmetic on them stays on the host); a draw with a transmit profile keeps its own
+        replay. The voxels play the one design at one place (a voxel's draws, or a
+        lattice's cells that share their design)."""
         held = self.__dict__.setdefault("_lines", {})
-        members = []
-        for truth in truths:
+        fresh = {}
+        for n, (voxel, truth) in enumerate(zip(voxels, truths)):
             if voxel.b1_profile(truth) is not None:
                 continue
             entry = held.get(id(truth))
@@ -130,25 +134,28 @@ class WaterSource(abc.ABC):
                 entry = held[id(truth)] = (truth, {})
             # the offset summed as `_engine_lines` sums it, so the keys are the same floats
             offset_hz, warm = voxel.offset_hz(truth), voxel.water_shift_hz(truth)
+            transmit, b1 = voxel.frame(truth)[3], voxel.b1_input(truth)
             for t1_s, t2_s in self.relaxations(voxel, truth):
-                for field in field_hz:
-                    key = (engine, sequence, t1_s, t2_s, voxel.frame(truth)[3],
-                           (offset_hz - field) + warm)
+                for field in (0.0,) if fields_hz is None else fields_hz[n]:
+                    key = (engine, sequence, t1_s, t2_s, transmit, (offset_hz - field) + warm)
                     if key not in entry[1]:
-                        members.append((truth, key, entry[1]))
-        if not members:
+                        fresh[id(truth), key] = (key, b1, entry[1])
+        if not fresh:
             return
         replay, _ = engine.replay_draws(sequence, ((self.system(f0_mhz / engine.b0_t),),),
-                                        shift_mm=voxel.shift_mm)
-        t1, t2, b1, offset = (
-            ops.convert_to_tensor(np.asarray(values, dtype=np.float32)) for values in (
-                [[key[2]] for _, key, _ in members], [[key[3]] for _, key, _ in members],
-                [voxel.b1_input(truth) for truth, _, _ in members],
-                [key[5] for _, key, _ in members]))
-        freqs, amps = (np.asarray(ops.convert_to_numpy(value))
-                       for value in replay(t1, t2, b1, offset))
-        for row, (_, key, cache) in enumerate(members):
-            cache[key] = (freqs[row], amps[row])
+                                        shift_mm=voxels[0].shift_mm)
+        rows = list(fresh.values())
+        # so many rows a replay: a mapped pass holds every row's state
+        for first in range(0, len(rows), self.ROWS):
+            members = rows[first:first + self.ROWS]
+            t1, t2, b1, offset = (
+                ops.convert_to_tensor(np.asarray(values, dtype=np.float32)) for values in (
+                    [[key[2]] for key, _, _ in members], [[key[3]] for key, _, _ in members],
+                    [b1 for _, b1, _ in members], [key[5] for key, _, _ in members]))
+            freqs, amps = (np.asarray(ops.convert_to_numpy(value))
+                           for value in replay(t1, t2, b1, offset))
+            for row, (key, _, cache) in enumerate(members):
+                cache[key] = (freqs[row], amps[row])
 
 
 #**************************************************************************************************#
