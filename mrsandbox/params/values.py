@@ -247,6 +247,12 @@ class Clipped(Value):
             drawn = min(drawn, self.high)
         return drawn
 
+    def __getattr__(self, name):
+        # the provider's own numbers (a Normal's mean and sd) read through the bounds
+        if name in ("value", "low", "high") or name.startswith("__"):
+            raise AttributeError(name)
+        return getattr(self.value, name)
+
 
 #**************************************************************************************************#
 #                                           Class Mapped                                           #

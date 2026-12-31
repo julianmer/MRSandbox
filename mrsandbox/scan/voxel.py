@@ -875,7 +875,7 @@ class Voxel:
 
     def _rendered_fids(self, truth, npoints, dwell_s, basis=None):
         """Every component's noise-free FID on the grid, {name: complex64} in the order
-        metabolites, water, lipids, mm, downfield, spurious (silent ones left out):
+        metabolites, water, lipids, mm, downfield, spurious, baseline (silent ones left out):
         each source's lines rendered on their own, with the B0 dephasing, the drawn
         eddy-current phase, frequency shift, and zero-order phase applied to every
         one alike, and the spurious echo (drawn relative to the maximum of the summed
@@ -1000,6 +1000,24 @@ class Voxel:
         echo = self.scan.spurious.fid(self, truth, fids, npoints, dwell_s, start_s)
         if echo is not None:
             fids["spurious"] = echo
+        baseline = truth.get("baseline")
+        if baseline and baseline.fraction > 0.0:
+            # the drawn baseline (scan.defaults baseline), built on the spectrum as a file
+            # shows it (the carrier at CARRIER_PPM) and sized against it without the water
+            from augmentrum.augmentation import BaselineAugmentation
+
+            drawn = BaselineAugmentation(
+                mode="bspline", baseline_frac=float(baseline.fraction),
+                ed_per_ppm=float(baseline.ed_per_ppm), phase_deg=float(baseline.phase_deg),
+                seed=int(baseline.seed))
+            turn = np.exp(-2j * np.pi * CARRIER_PPM * self._f0_mhz() * dwell_s
+                          * np.arange(npoints))
+            spectrum = np.fft.fftshift(np.fft.ifft(turn * sum(
+                (fid for name, fid in fids.items() if name != "water"),
+                np.zeros(npoints, dtype=np.complex64))))
+            added = np.asarray(drawn.process_tensor(
+                spectrum[None, :], sw_hz=sw_hz, sf_mhz=self._f0_mhz())[0][0]) - spectrum
+            fids["baseline"] = (np.fft.fft(np.fft.ifftshift(added)) / turn).astype(np.complex64)
         modulation = np.exp(1j * (2.0 * np.pi * self.resolve(acquisition.shift_hz) * grid
                                   + np.radians(acquisition.phase_deg)))
         if acquisition.eddy_transient_rad:

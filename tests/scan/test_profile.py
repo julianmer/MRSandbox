@@ -20,6 +20,7 @@ import numpy as np
 import pytest
 
 from mrsandbox import Brain, CoilArray, Params, Press, Scanner, ScannerProfile, VirtualScan
+from mrsandbox.params.values import Empirical
 from mrsandbox.scan import cohort as cohorts
 from mrsandbox.scan.calibrate import WaterReading, _raw, _stated
 from mrsandbox.scan.calibrations import calibrations
@@ -100,6 +101,20 @@ class TestScannerProfile:
         assert all(record.source["dataset"].endswith(": big_gaba_trio") for record in trio.records)
         assert trio.calibrations()["noise.sigma"] == cohorts.pooled(
             "noise.sigma", Scanner.preset("siemens_trio_3t"), within=("big_gaba_trio",))
+        # its scans draw a leaf as the cohort's subjects fall, not flat over their range
+        design = Press(te1_s=0.011, te2_s=0.024)
+        sigma = trio.scan(Brain.load("icbm152"), design).params.noise.sigma
+        rows = trio.calibrations()["noise.sigma"].measured
+        assert sigma.chosen == "own" and sigma.own == Empirical(rows["values"], rows["weights"])
+        # and without a played train leave the residual water the cohort's suppression left; a
+        # scanner without a record of it keeps the stated range
+        prisma = ScannerProfile.preset("siemens_prisma_3t", cohort="cows_prisma")
+        water = prisma.scan(Brain.load("icbm152"), design).params.water
+        assert water.residual_fraction.chosen == "own"
+        assert water.residual_fraction.own == water.adjusted_residual.own
+        plain = ScannerProfile(Scanner.preset("siemens_prisma_3t")).scan(
+            Brain.load("icbm152"), design).params.water
+        assert (plain.residual_fraction.low, plain.residual_fraction.high) == (1e-4, 3e-3)
         assert "big_gaba_trio" in cohorts.holding(Scanner.preset("siemens_trio_3t"))
         assert cohorts.holding(Scanner("unnamed", 11.7)) == []  # nothing at the field
         assert set(cohorts.holding(Scanner.preset("generic_3t"))) >= {

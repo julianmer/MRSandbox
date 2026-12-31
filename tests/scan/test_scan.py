@@ -550,6 +550,44 @@ class TestAcquisitionImperfections:
             1j * 2.0 * np.pi * 2.5 * f0_mhz * t)
         assert np.abs((fid1 - fid0) - echo).max() < 1e-4 * np.abs(fid0).max()
 
+    #**************#
+    #   baseline   #
+    #**************#
+    def test_a_drawn_baseline_is_a_smooth_component_of_its_own(self, scan):
+        brain, pieces = scan.brain, (Scanner.preset("generic_3t"), Press(te1_s=0.011, te2_s=0.019))
+        still = dict(noise=dict(sigma=0.0), spurious=dict(amplitude=0.0),
+                     acquisition=dict(shift_hz=0.0, phase_deg=0.0, eddy_std_rad=0.0, delay_s=0.0,
+                                      eddy_transient_rad=0.0), oov=dict(fraction=0.0))
+        n, dwell_s = 1024, 1.0 / 4000.0
+        off = VirtualScan(brain, *pieces, params=Params(**still)).voxel((10, -20, 5), 20)
+        on = VirtualScan(brain, *pieces, params=Params(
+            **still, baseline=dict(fraction=0.1, ed_per_ppm=2.0))).voxel((10, -20, 5), 20)
+        # off unless asked for; asked for, the last component, the others as they were
+        plain = off._component_fids(off.sample(seed=7), n, dwell_s)
+        truth = on.sample(seed=7)
+        parts = on._component_fids(truth, n, dwell_s)
+        assert "baseline" not in plain and list(parts) == [*plain, "baseline"]
+        assert all(np.array_equal(parts[name], fid) for name, fid in plain.items())
+        assert np.allclose(on.fid(seed=7, npoints=n)[1], sum(parts.values()), atol=1e-6)
+        # as a file shows it: a real curve peaking at a tenth of the largest real peak of the
+        # spectrum without its water, smooth (it turns a few times a ppm, where noise would
+        # turn at two bins of three)
+        turn = np.exp(-2j * np.pi * CARRIER_PPM * 42.5774785 * 3.0 * dwell_s * np.arange(n))
+        rest = np.fft.fftshift(np.fft.ifft(turn * sum(
+            fid for name, fid in plain.items() if name != "water")))
+        curve = np.fft.fftshift(np.fft.ifft(turn * parts["baseline"]))
+        peak = np.abs(curve.real).max()
+        assert peak == pytest.approx(0.1 * np.abs(rest.real).max(), rel=1e-3)
+        steps = np.diff(curve.real)
+        assert np.sum(np.sign(steps[1:]) != np.sign(steps[:-1])) < n // 10
+        # causal: its FID lies at the start, nothing wrapped to the end
+        assert np.abs(parts["baseline"][n // 2:]).max() < 0.02 * np.abs(parts["baseline"]).max()
+        # the truth regenerates it; another subject draws another curve
+        again = on._component_fids(truth, n, dwell_s)["baseline"]
+        other = on._component_fids(on.sample(seed=8), n, dwell_s)["baseline"]
+        assert np.array_equal(again, parts["baseline"])
+        assert np.abs(other - again).max() > 0.1 * np.abs(again).max()
+
 
 #**************************************************************************************************#
 #                                          Class TestMaps                                          #

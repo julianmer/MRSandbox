@@ -14,6 +14,7 @@
 #*************#
 #   imports   #
 #*************#
+import numpy as np
 import pytest
 
 from mrsandbox.database.gudmundson import Gudmundson
@@ -119,6 +120,10 @@ class TestPooling:
         ratio = (db.pooled_t2("NAA", tesla=7.0, tissues=("WM",)).mean_s
                  / db.pooled_t2("NAA", tesla=7.0).mean_s)
         assert leaf.wm.mean == pytest.approx(ratio * db.pooled_t2("NAA", tesla=9.4).mean_s)
+        # a draw stays at or above the stated floor, a wide row's too
+        gly, rng = Priors.gudmundson_t2(("Gly",), tesla=3.0).Gly, np.random.default_rng(0)
+        assert gly.gm.sd > 0.25 * gly.gm.mean
+        assert min(gly.gm.sample(rng) for _ in range(2000)) == 0.02
         # no row anywhere: the stated fallback, one value for every tissue
         assert Priors.gudmundson_t2(("Ser",), tesla=3.0).Ser.value == pytest.approx(0.160)
 

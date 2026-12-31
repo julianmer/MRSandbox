@@ -22,7 +22,7 @@ import numpy as np
 from mrsandbox.database import Database, concentrations, regional
 from mrsandbox.database.gudmundson import Gudmundson
 from mrsandbox.params.trees import Params
-from mrsandbox.params.values import Empirical, Fixed, Normal, PerTissue, Uniform
+from mrsandbox.params.values import Clipped, Empirical, Fixed, Normal, PerTissue, Uniform
 
 #********************#
 #   challenge rows   #
@@ -74,6 +74,7 @@ class Priors:
         pool times the tissue's own over every tissue's at the field closest to `tesla` with
         rows of that tissue (the field itself where it has them, so there the tissue's own
         pooled mean), PerTissue(gm, wm); a tissue without rows at any field takes the pool.
+        A draw clips at a stated 0.02 s floor (a wide row's Normal reaches zero otherwise).
         Without any rows, the Fixed stated assumption. Requires the externals/mrs-database
         submodule; without it, everything falls back.
 
@@ -100,7 +101,8 @@ class Priors:
                 at = min(own, key=lambda f: abs(f - tesla)) if own else None
                 ratio = (source.pooled_t2(name, tesla=at, tissues=(label,)).mean_s
                          / source.pooled_t2(name, tesla=at).mean_s) if own else 1.0
-                tissues[label.lower()] = Normal(ratio * pooled.mean_s, ratio * pooled.sd_s)
+                tissues[label.lower()] = Clipped(
+                    Normal(ratio * pooled.mean_s, ratio * pooled.sd_s), low=0.02)
             leaves[name] = PerTissue(**tissues)
         return Params(leaves)
 

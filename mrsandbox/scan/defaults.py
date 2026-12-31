@@ -384,6 +384,17 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
                       phase_deg=(0.0, 360.0),
                       rate=Clipped(Normal(0.15, 0.3), low=0.0, high=1.0),
                       spread=(0.2, 0.4)),
+        # baseline: a smooth additive curve under the spectrum that no source above
+        #   explains, for training data that must cover what the fitting tools call
+        #   baseline; off by default (fraction 0.0). The curve is Augmentrum's
+        #   BaselineAugmentation in its B-spline mode: white noise through a P-spline
+        #   smoother with ed_per_ppm effective degrees of freedom per ppm (fewer are
+        #   smoother), made causal by its Hilbert transform, its real part peaking at
+        #   fraction of the largest real peak of the spectrum without its water, turned
+        #   by phase_deg, regenerated from the drawn seed. Every number is the user's to
+        #   state; the component comes back as "baseline" beside the others.
+        baseline=dict(fraction=0.0, ed_per_ppm=3.0, phase_deg=0.0,
+                      seed=(0.0, 2.0 ** 31 - 1.0)),
         # transients: the instabilities across repeated transients (drift, breathing,
         #   jitter, motion) come from Augmentrum's TransientSynthesizer, configured
         #   per acquisition in scan.Multiplex.transients, not from this tree.
@@ -530,14 +541,23 @@ def default_params(database=None, b0_t=3.0, scanner=None, records=(), channels=N
     # a scanner's own record of any leaf of the tree is its own source (the operator's scan) or its
     # dataset source (a cohort subject's reading), chosen: a reading made on a given scan outranks
     # the pool; a record of the hardware outside the tree (the array's noise share) is the
-    # hardware's to read; a failed or stale record sets nothing (its leaf keeps the pool)
-    for record in filter(serves, records):
+    # hardware's to read; a failed or stale record sets nothing (its leaf keeps the pool). The
+    # residual a scan without a played train leaves (water.residual_fraction) is the scanner's
+    # adjusted residual where it has a record of it, in place of the stated range
+    own = list(filter(serves, records))
+    own += [dataclasses.replace(record, leaf="water.residual_fraction") for record in own
+            if record.leaf == "water.adjusted_residual"]
+    for record in own:
         *branch, leaf = record.leaf.split(".")
         nodes = [tree]
         for key in branch:
             nodes.append(nodes[-1].get(key, {}))
         node = nodes[-1]
-        measured = (Uniform(*record.prior) if record.prior[0] < record.prior[1]
+        # a cohort's pooled record, its prior still its rows' own range, is drawn as its
+        # subjects fall (`_spread`); any other record as its range
+        rows = record.measured.get("percentiles", {}) if isinstance(record.measured, dict) else {}
+        measured = (_spread(record, Uniform) if record.prior == (rows.get("5"), rows.get("95"))
+                    else Uniform(*record.prior) if record.prior[0] < record.prior[1]
                     else Fixed(record.value))
         # a cohort's subject names itself (Member.fixed)
         slot = "dataset" if str(record.source.get("dataset", "")).startswith("subject ") else "own"
