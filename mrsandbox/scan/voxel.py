@@ -26,6 +26,7 @@ from keras import ops
 
 from mrsandbox.database.tissue import CADY_1995
 from mrsandbox.params import Params, Tissues
+from mrsandbox.phantom.field import exponentials
 from mrsandbox.phantom.volume import Volume
 from mrsandbox.scan.calibrations import calibrations
 from mrsandbox.sequences.diffusion import attenuation
@@ -235,6 +236,7 @@ class Voxel:
         self._kernels = {}
         self._field_offset_hz = 0.0  # the field group the sequence is being played for
         self._locals = {}
+        self._held = (None, {})  # what this voxel resolved of a truth held still (`_of`)
         self._transmit = 1.0 if scan.transmit is None else self.resolve(scan.transmit)
 
     #*************#
@@ -252,6 +254,12 @@ class Voxel:
                 self._locals[value] = 0.0 if mean is None else float(mean)
             return self._locals[value]
         return value
+
+    def _of(self, truth):
+        """What this voxel has resolved of the truth a lattice holds still through its render
+        (`MRSI._source`), {name: value}: the render asks for the same values many times over.
+        Any other truth may have been changed in place, so nothing of it is kept."""
+        return self._held[1] if self._held[0] is truth else {}
 
     def local(self, truth, path=()):
         """Every map-valued leaf of a realized tree resolved at this voxel, keyed by
@@ -331,14 +339,16 @@ class Voxel:
         response, this voxel's position and the response, `_design_key`) it is the complete key of a
         rendered basis, so a caller caching bases across voxels or draws keys them
         by this tuple."""
-        names = tuple(name for name, concentration in truth.conc.items()
-                      if float(np.max(np.abs(self.resolve(concentration)))) > 0.0)
-        profile = self.b1_profile(truth)
-        transmit = (self.b1_scale(truth) if profile is None
-                    else (self.b1_scale(truth), profile.tobytes()))
-        return (names, tuple(self.t1(truth, name) for name in names),
-                tuple(self.t2(truth, name) for name in names),
-                transmit, self.offset_hz(truth))
+        held = self._of(truth)
+        if "frame" not in held:
+            names = tuple(name for name, concentration in truth.conc.items()
+                          if float(np.max(np.abs(self.resolve(concentration)))) > 0.0)
+            profile = self.b1_profile(truth)
+            transmit = (self.b1_scale(truth) if profile is None
+                        else (self.b1_scale(truth), profile.tobytes()))
+            held["frame"] = (names, tuple(self.t1(truth, name) for name in names),
+                             tuple(self.t2(truth, name) for name in names), transmit)
+        return held["frame"] + (self.offset_hz(truth),)
 
     #***********#
     #   noise   #
@@ -680,6 +690,9 @@ class Voxel:
         {name: factor} with "water": empty where the tree carries no transfer or the voxel no
         bound pool (CSF, a solution). The pulses' responses stay on the scan per design and
         transmit scale, read to two percent (stated)."""
+        held = self._of(truth)
+        if "transfer" in held:
+            return held["transfer"]
         mt = getattr(truth, "mt", None)
         fraction = 0.0 if mt is None else float(self.resolve(mt.pool_fraction))
         if fraction <= 0.0:
@@ -691,13 +704,14 @@ class Voxel:
                  if name in truth.conc}
         model = Transfer(fraction, float(self.resolve(mt.exchange_hz)),
                          round(float(self.resolve(mt.t2_s)), 7))
-        return model.factors(
+        held["transfer"] = model.factors(
             self.scan.engine, self.design(truth),
             WaterSource.system(self._f0_mhz() / self.scan.engine.b0_t),
             float(self.resolve(truth.water.t1_s)), rates,
             {name: self.t1(truth, name) for name in rates},
             b1_scale=round(float(np.mean(self.b1_scale(truth))) / 0.02) * 0.02,
             kept=self.scan._transfer, compiled=self.compiled)
+        return held["transfer"]
 
     #***********#
     #   basis   #
@@ -1051,14 +1065,15 @@ class Voxel:
         freqs, amps, lw = bucket[0], bucket[1], bucket[2]
         gauss = bucket[3] if len(bucket) > 3 else None
         if freqs.size <= 64:
-            t = start_s + np.arange(npoints, dtype=np.float64) * dwell_s
             rate = 1j * 2.0 * np.pi * freqs.astype(np.float64) - np.pi * lw.astype(np.float64)
-            phase = rate[:, None] * t[None, :]
-            if gauss is not None:
-                g = (np.pi * gauss.astype(np.float64)) ** 2 / (4.0 * np.log(2.0))
-                phase = phase - g[:, None] * t[None, :] ** 2
-            return ((amps.astype(np.complex128)[:, None] * np.exp(phase)).sum(axis=0)
-                    .astype(np.complex64))
+            amps = amps.astype(np.complex128)
+            if gauss is None:
+                return exponentials(amps, rate, start_s, dwell_s, npoints).astype(np.complex64)
+            # the lines of one Gaussian width summed under its envelope
+            t = start_s + np.arange(npoints, dtype=np.float64) * dwell_s
+            g = (np.pi * gauss.astype(np.float64)) ** 2 / (4.0 * np.log(2.0))
+            return sum(exponentials(amps[g == width], rate[g == width], start_s, dwell_s, npoints)
+                       * np.exp(-width * t * t) for width in np.unique(g)).astype(np.complex64)
         if start_s:
             amps = amps * self._advance(freqs, lw, start_s)
             if gauss is not None:

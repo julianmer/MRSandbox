@@ -1102,6 +1102,16 @@ class TestComponents:
         assert set(voxel._metabolite_lines(truth)) == set(names)
         # and the draw's temperature
         assert (False, truth.water.temperature_c) + voxel.frame(truth) in scan._frame_lines
+        # a truth held still (a lattice's render) keeps its frame, the offset read each time;
+        # any other truth's frame is resolved anew
+        other, fresh = voxel.sample(seed=4), scan.voxel(position_mm=(10.0, -20.0, 5.0),
+                                                        size_mm=20.0)
+        voxel._held = (other, {})
+        assert voxel.frame(other) == fresh.frame(other) != voxel.frame(truth)
+        assert "frame" in voxel._held[1]
+        voxel._field_offset_hz = 7.0
+        assert voxel.frame(other)[4] == fresh.frame(other)[4] - 7.0
+        voxel._field_offset_hz, voxel._held = 0.0, (None, {})
         # set, it plays
         valine = VirtualScan(scan.brain, scan.scanner, scan.sequence,
                              params=Params(conc=dict(Val=1.0)))

@@ -205,6 +205,7 @@ class VirtualScan:
         # magnetization transfer: the design's pulses' responses (Voxel.transfer)
         self._transfer = {}
         self._basis = None
+        self._lattice = None  # the last source grid a lattice rendered (MRSI._source)
         self._eddy = None
         self._systems = {}
         self._b_value = None
@@ -281,7 +282,7 @@ class VirtualScan:
         other = copy.copy(self)
         other.sequence = sequence
         other._lines, other._frame_lines, other._transfer = {}, {}, {}
-        other._basis = other._eddy = other._b_value = None
+        other._basis = other._eddy = other._b_value = other._lattice = None
         return other
 
     #**********#

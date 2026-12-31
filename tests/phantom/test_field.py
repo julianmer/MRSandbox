@@ -21,6 +21,7 @@ import pytest
 
 from mrsandbox import Brain, FieldMap, Press, Scanner, VirtualScan
 from mrsandbox.phantom import Volume
+from mrsandbox.phantom.field import exponentials
 from mrsandbox.phantom.volume import turning
 from mrsandbox.resources import Resources
 
@@ -56,6 +57,25 @@ class TestKernel:
         assert np.abs(kernel - np.exp(2j * np.pi * 5.0 * T)).max() < 1e-5
         # and the shim nulls it entirely
         assert np.abs(field.kernel(**BOX, t_s=T) - 1.0).max() < 1e-5
+
+    #*************#
+    #   the sum   #
+    #*************#
+    def test_the_sum_over_an_even_time_grid_is_the_direct_sum(self):
+        rng = np.random.default_rng(0)
+        weights, centres = rng.random(200), rng.normal(0.0, 40.0, 200)
+        # an even grid from a late start (one matrix product), and an uneven one (direct)
+        for t in (0.0003 + np.arange(4097) / 32000.0, np.sort(rng.random(300))):
+            direct = (weights[:, None] * np.exp(2j * np.pi * centres[:, None] * t)).sum(axis=0)
+            np.testing.assert_allclose(FieldMap._summed(weights, centres, t), direct,
+                                       atol=1e-6 * weights.sum())
+        # terms that decay, as a line does
+        rates = 2j * np.pi * centres - np.pi * rng.uniform(1.0, 20.0, 200)
+        t = 0.0003 + np.arange(4097) / 32000.0
+        np.testing.assert_allclose(
+            exponentials(weights, rates, t[0], 1.0 / 32000.0, t.size),
+            (weights[:, None] * np.exp(rates[:, None] * t)).sum(axis=0),
+            atol=1e-6 * weights.sum())
 
     #******************#
     #   linear field   #

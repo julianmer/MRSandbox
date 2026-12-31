@@ -20,6 +20,7 @@
 import concurrent.futures
 import copy
 import dataclasses
+import json
 import numbers
 import os
 
@@ -424,20 +425,24 @@ class MRSI:
                     places = np.subtract(position, self.box_center_mm) + points
 
                     def weights(truth, places=places, voxel=voxels[-1]):
-                        # the spins the render keeps: the resonant nucleus, below the cutoff
-                        # of an empirical downfield source
-                        cutoff = scan.downfield.replaces_above_ppm
-                        spins = [[(system.scale, ppm) for system in scan.systems(name)
-                                  for k, ppm in enumerate(system.shifts_ppm)
-                                  if (system.nuclei is None
-                                      or system.nuclei[k] == system.nucleus)
-                                  and (cutoff is None or ppm <= cutoff)]
-                                 for name in truth.conc]
-                        b1 = voxel.b1_scale(truth)
-                        return np.array([
-                            sum(scale * self._saturated(places, ppm, b1).mean()
-                                for scale, ppm in held)
-                            / sum(scale for scale, _ in held) for held in spins])
+                        held = voxel._of(truth)
+                        if "slabs" not in held:
+                            # the spins the render keeps: the resonant nucleus, below the
+                            # cutoff of an empirical downfield source
+                            cutoff = scan.downfield.replaces_above_ppm
+                            spins = [[(system.scale, ppm) for system in scan.systems(name)
+                                      for k, ppm in enumerate(system.shifts_ppm)
+                                      if (system.nuclei is None
+                                          or system.nuclei[k] == system.nucleus)
+                                      and (cutoff is None or ppm <= cutoff)]
+                                     for name in truth.conc]
+                            shifts = np.unique([ppm for own in spins for _, ppm in own])
+                            left = dict(zip(shifts, self._saturated(
+                                places, shifts, voxel.b1_scale(truth)).mean(axis=-1)))
+                            held["slabs"] = np.array([
+                                sum(scale * left[ppm] for scale, ppm in own)
+                                / sum(scale for scale, _ in own) for own in spins])
+                        return held["slabs"]
 
                     voxels[-1].metabolites_from = (
                         bare.voxel(position, sub, compiled=True, field=field), weights)
@@ -700,7 +705,7 @@ class MRSI:
                 and self.sampling is None and self.averages is None and not self.run):
             played = None
             data = source.reshape(self.matrix[:2] + (self.partitions,)
-                                  + source.shape[len(self.dims):])
+                                  + source.shape[len(self.dims):]).copy()
         else:
             rows, played = self._played(source, truth, seed, step, npoints, dwell_s, n_dead)
             data = self._image(rows, npoints)
@@ -792,29 +797,48 @@ class MRSI:
         fine = npoints if self.trajectory is None else npoints * period
         step = dwell_s if self.trajectory is None else dwell_s / period
         tail = (npoints,) + ((len(coils),) if coils is not None else ())
+        # the source grid is the subject's under this lattice, whatever the sampling, the
+        # weighting, the averages or the noise: the scan keeps the last one, for the next
+        # acquisition of that subject
+        key = (json.dumps(truth.to_dict(), sort_keys=True, default=str), self.center_mm,
+               self.matrix, self.voxel_mm, self.thickness_mm, self.oversampling,
+               len(self.voxels[0][0]), None if self.profile is None else self.profile.tobytes(),
+               repr(self.shim_box), self.box_center_mm, fine, step, components)
+        if self.scan._lattice is not None and self.scan._lattice[0] == key:
+            return (*self.scan._lattice[1], n_dead)
         weights = (self.profile if self.profile is not None
                    else np.ones(len(self.voxels[0][0])))
         # every cell's FIDs, {component: fid} per voxel of the cell (one component,
         # the sum, without `components`), the metabolites rendered once per truth
         # (and resolved frame) as unit FIDs every voxel forms its own from
-        self._warm(truth, fine, step)
+        # the truth stays as it is through the render, so the voxels keep what they resolve
+        # of it (`Voxel._of`)
+        twins = [voxel for row in self.voxels for cell in row for voxel in cell]
+        twins += [voxel.metabolites_from[0] for voxel in twins if voxel.metabolites_from]
+        for voxel in twins:
+            voxel._held = (truth, {})
         cells, names = {}, []
-        for i in range(sx):
-            for j in range(sy):
-                cells[i, j] = []
-                for voxel in self.voxels[i][j]:
-                    if voxel in self.silent:
-                        cells[i, j].append({})
-                        continue
-                    basis = voxel.metabolite_basis(truth, fine, step)
-                    if components:
-                        fids = voxel._component_fids(truth, fine, step, basis=basis)
-                        names += [n for n in fids if n not in names]
-                    else:
-                        fids = {"": voxel._clean_fid(truth, fine, step, basis=basis)[1]}
-                    gain = self.gains[voxel]
-                    cells[i, j].append(fids if gain == 1.0 else
-                                       {name: fid * gain for name, fid in fids.items()})
+        try:
+            self._warm(truth, fine, step)
+            for i in range(sx):
+                for j in range(sy):
+                    cells[i, j] = []
+                    for voxel in self.voxels[i][j]:
+                        if voxel in self.silent:
+                            cells[i, j].append({})
+                            continue
+                        basis = voxel.metabolite_basis(truth, fine, step)
+                        if components:
+                            fids = voxel._component_fids(truth, fine, step, basis=basis)
+                            names += [n for n in fids if n not in names]
+                        else:
+                            fids = {"": voxel._clean_fid(truth, fine, step, basis=basis)[1]}
+                        gain = self.gains[voxel]
+                        cells[i, j].append(fids if gain == 1.0 else
+                                           {name: fid * gain for name, fid in fids.items()})
+        finally:
+            for voxel in twins:
+                voxel._held = (None, {})
         components_names = names
         names = names or [""]
         zero = np.zeros(fine, dtype=np.complex64)
@@ -841,6 +865,7 @@ class MRSI:
                             * fid[None, :])
                         source[i, j, l, ..., k] = channel
 
+        self.scan._lattice = (key, (source, components_names))
         return source, components_names, n_dead
 
     #***************#
@@ -848,13 +873,15 @@ class MRSI:
     #***************#
     def _saturated(self, places, ppm, b1_scale=1.0):
         """What the saturation slabs leave of the longitudinal magnetization of a spin at
-        `ppm`, at `places` (n, 3) in mm from the centre the slabs are placed from, under
-        the transmit scale `b1_scale`: the product of the slabs' profiles along their
-        normals, each the slab played alone and read by an ideal 90 against the 90 alone
-        for the probe spin (kept per transmit scale), displaced from the probe's by the
-        shift's distance from it over the slab's gradient."""
+        `ppm` (or of each of several, a leading axis), at `places` (n, 3) in mm from the
+        centre the slabs are placed from, under the transmit scale `b1_scale`: the product
+        of the slabs' profiles along their normals, each the slab played alone and read by
+        an ideal 90 against the 90 alone for the probe spin (kept per transmit scale),
+        displaced from the probe's by the shift's distance from it over the slab's
+        gradient."""
         probe, grid, profiles = self._probe
-        left = np.ones(len(places))
+        away = (self.PROBE_PPM - np.asarray(ppm, dtype=np.float64))[..., None]
+        left = 1.0
         for k, (normal, mm_per_ppm, played, axis) in enumerate(self.slabs):
             key = (k, round(float(b1_scale), 4))
             if key not in profiles:
@@ -863,8 +890,7 @@ class MRSI:
                 alone = np.asarray(alone)
                 line = np.argmax(np.abs(alone))
                 profiles[key] = (amps[:, line] / alone[line]).real
-            left = left * np.interp(places @ normal - (self.PROBE_PPM - ppm) * mm_per_ppm,
-                                    grid, profiles[key])
+            left = left * np.interp(places @ normal - away * mm_per_ppm, grid, profiles[key])
         return left
 
     #*************#

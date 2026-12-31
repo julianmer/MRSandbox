@@ -168,6 +168,30 @@ class TestSeeds:
     #***********#
     #   coils   #
     #***********#
+    def test_a_subjects_source_grid_is_rendered_once(self, scan, monkeypatch):
+        from mrsandbox.scan.voxel import Voxel
+
+        rendered, clean = [], Voxel._clean_fid
+        monkeypatch.setattr(Voxel, "_clean_fid", lambda voxel, *args, **kwargs: (
+            rendered.append(voxel), clean(voxel, *args, **kwargs))[1])
+        lattice = dict(run=False, center_mm=(0.0, -20.0, 5.0), matrix=(6, 6), voxel_mm=24.0)
+        mrsi = scan.mrsi(**lattice)
+        first = np.asarray(mrsi.acquire(seed=5, npoints=64)[:])
+        cells = len(rendered)
+        assert cells > 0
+        # the same subject again, and under another sampling on a lattice of its own: no render
+        again = np.asarray(mrsi.acquire(seed=5, npoints=64)[:])
+        scan.mrsi(sampling="elliptical", **lattice).acquire(seed=5, npoints=64)
+        assert len(rendered) == cells and np.array_equal(first, again)
+        # a file's data is its own: changed, it leaves the kept grid as it was
+        first[...] = 0.0
+        assert np.array_equal(np.asarray(mrsi.acquire(seed=5, npoints=64)[:]), again)
+        # another subject, another readout, another lattice: each rendered anew
+        mrsi.acquire(seed=6, npoints=64)
+        mrsi.acquire(seed=6, npoints=32)
+        scan.mrsi(**(lattice | dict(center_mm=(0.0, -20.0, 15.0)))).acquire(seed=6, npoints=32)
+        assert len(rendered) == 4 * cells
+
     def test_coils_add_their_dimension(self, scan):
         coiled = VirtualScan(scan.brain, scan.scanner, scan.sequence, params=QUIET,
                              coils=CoilArray.ring(4))

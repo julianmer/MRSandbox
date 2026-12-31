@@ -22,6 +22,22 @@ import scipy.fft
 from mrsandbox.phantom.volume import Volume
 
 
+#******************#
+#   exponentials   #
+#******************#
+def exponentials(weights, rates, start, step, n):
+    """sum_k w_k exp(r_k t) at the `n` times start + step * arange(n), the rates complex
+    per second, complex128. The exponential of a time is that of its block's start times
+    that of its place in the block (exp(a + b) = exp(a) exp(b)), so the sum is one matrix
+    product of the terms over the blocks and over a block, in place of an exponential per
+    term and time."""
+    block = int(np.ceil(np.sqrt(n)))
+    rates = np.asarray(rates, dtype=np.complex128)[:, None]
+    starts = np.asarray(weights)[:, None] * np.exp(
+        rates * (start + step * block * np.arange(-(-n // block)))[None, :])
+    return (starts.T @ np.exp(rates * (step * np.arange(block))[None, :])).ravel()[:n]
+
+
 #**************************************************************************************************#
 #                                          Class FieldMap                                          #
 #**************************************************************************************************#
@@ -350,10 +366,8 @@ class FieldMap:
             inside = part > 0.0
             if inside.any():
                 w, centres = part[inside] * weight.sum(), moment[inside] / weight[inside]
-                kernel = ((w / w.sum())[:, None]
-                          * np.exp(2j * np.pi * centres[:, None] * t[None, :])).sum(axis=0)
                 out.append((float((w * centres).sum() / w.sum()), float(w.sum() / weight.sum()),
-                            kernel.astype(np.complex64)))
+                            self._summed(w / w.sum(), centres, t)))
         return out
 
     @staticmethod
@@ -363,6 +377,16 @@ class FieldMap:
         sums, _ = np.histogram(offsets, bins=edges, weights=overlap * offsets)
         filled = counts > 0
         centres = sums[filled] / counts[filled]  # per-bin mean, exact for narrow content
-        weights = counts[filled] / counts.sum()
-        kernel = (weights[:, None] * np.exp(2j * np.pi * centres[:, None] * t[None, :])).sum(axis=0)
-        return kernel.astype(np.complex64)
+        return FieldMap._summed(counts[filled] / counts.sum(), centres, t)
+
+    @staticmethod
+    def _summed(weights, centres, t):
+        """sum_b w_b exp(i 2 pi f_b t) over the times `t`, complex64: on an even time grid
+        as one matrix product (`exponentials`), otherwise an exponential per bin and time."""
+        n = t.size
+        step = (t[-1] - t[0]) / max(n - 1, 1)
+        if n < 64 or not np.allclose(t, t[0] + step * np.arange(n), rtol=0.0,
+                                     atol=1e-9 * abs(step)):
+            return (weights[:, None] * np.exp(2j * np.pi * centres[:, None] * t[None, :])
+                    ).sum(axis=0).astype(np.complex64)
+        return exponentials(weights, 2j * np.pi * centres, t[0], step, n).astype(np.complex64)
