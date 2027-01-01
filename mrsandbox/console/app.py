@@ -22,6 +22,7 @@ import io
 import multiprocessing
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -84,6 +85,8 @@ color: {INK} !important; }}
 LOGO = next((path for path in (pathlib.Path(__file__).parents[2] / "assets" / "logo" / "logo.png",
                                pathlib.Path(sys.prefix) / "share" / "mrsandbox" / "logo.png")
              if path.exists()), None)
+# where a Mac keeps its applications (`main`, the shortcut)
+APPLICATIONS = pathlib.Path("/Applications")
 
 
 #**********#
@@ -140,8 +143,8 @@ def main():
     browser at that port instead (MRSANDBOX_CONSOLE_HEADLESS: without opening one).
 
     `mrsandbox-console --install-shortcut` instead puts the console among this computer's
-    applications with the logo, started from this Python environment: an app in ~/Applications
-    on macOS, a menu entry in ~/.local/share/applications on Linux, a Start menu shortcut on
+    applications with the logo, started from this Python environment: an app in /Applications
+    on macOS (in ~/Applications where that is not writable), a menu entry in ~/.local/share/applications on Linux, a Start menu shortcut on
     Windows. Run it again after moving the environment; an environment that disappears (uvx's)
     leaves a shortcut that starts nothing. `mrsandbox-console --warm` builds the library's
     designs' graphs into this machine's cache in the terminal (what a launch does in the
@@ -159,7 +162,13 @@ def main():
         if sys.platform == "darwin":
             import plistlib
 
-            bundle = pathlib.Path.home() / "Applications" / f"{name}.app"
+            # the computer's applications, where Finder and System Settings look; the user's
+            # own where that folder is not theirs to write. An earlier shortcut in the user's
+            # goes, so one app stands
+            home = pathlib.Path.home() / "Applications" / f"{name}.app"
+            bundle = APPLICATIONS / f"{name}.app" if os.access(APPLICATIONS, os.W_OK) else home
+            if bundle != home and home.exists():
+                shutil.rmtree(home)
             (bundle / "Contents" / "MacOS").mkdir(parents=True, exist_ok=True)
             (bundle / "Contents" / "Resources").mkdir(exist_ok=True)
             launcher = bundle / "Contents" / "MacOS" / "console"

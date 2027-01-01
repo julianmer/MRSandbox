@@ -281,10 +281,17 @@ class TestShortcut:
         monkeypatch.setenv("HOME", str(tmp_path))
         monkeypatch.setattr(sys, "platform", platform)
         monkeypatch.setattr(sys, "argv", ["mrsandbox-console", "--install-shortcut"])
+        # a Mac's own applications folder stands in tmp: first missing (not writable), then there
+        monkeypatch.setattr(app, "APPLICATIONS", tmp_path / "computer")
         app.main()
         command = f'"{sys.executable}" -m mrsandbox.console.app'
         if platform == "darwin":
             contents = tmp_path / "Applications" / "MRSandbox Console.app" / "Contents"
+            # with the computer's folder writable the app goes there and the user's copy goes
+            (tmp_path / "computer").mkdir()
+            app.main()
+            assert not contents.parent.exists()
+            contents = tmp_path / "computer" / "MRSandbox Console.app" / "Contents"
             plist = plistlib.loads((contents / "Info.plist").read_bytes())
             launcher = contents / "MacOS" / plist["CFBundleExecutable"]
             assert command in launcher.read_text() and launcher.stat().st_mode & 0o111
