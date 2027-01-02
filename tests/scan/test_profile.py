@@ -222,10 +222,24 @@ class TestScannerProfile:
     def test_a_vendors_receiver_colours_the_noise_as_its_raw_data_do(self):
         # GE's noise rolls off to half power at the band's edges (Big GABA, the four dwell
         # filter), Siemens' stays flat since its files are cropped from twice the band: the GE
-        # presets carry a receiver, the Siemens none
-        from mrsandbox import NoDownfield, NoLipids, NoMM, NoWater, Params
+        # presets carry a filter, the Siemens the crop, which leaves the first point of a FID
+        # at about three quarters and the ones away from the record's two ends as they were
+        from mrsandbox import NoDownfield, NoLipids, NoMM, NoWater, Params, Receiver
 
-        assert ScannerProfile.preset("siemens_prisma_3t").receiver is None
+        siemens = ScannerProfile.preset("siemens_prisma_3t")
+        assert siemens.receiver == Receiver(oversampling=2, span_dwells=None)
+        assert ScannerProfile.from_dict(siemens.to_dict()).receiver == siemens.receiver
+        press = Press(te1_s=0.011, te2_s=0.024)
+        cropped, plain = (scan.voxel(position_mm=(0.0, -45.0, 35.0), size_mm=20.0)
+                          for scan in (profile.scan(Brain.load("icbm152"), press, params=CALM)
+                                       for profile in
+                                       (siemens, dataclasses.replace(siemens, receiver=None))))
+        truth = cropped.sample(0)
+        turn = np.exp(-2j * np.pi * CARRIER_PPM * cropped._f0_mhz() * np.arange(1024) / 4000.0)
+        fids = [sum(voxel._component_fids(truth, 1024, 1.0 / 4000.0).values()) * turn
+                for voxel in (cropped, plain)]
+        assert 0.65 < abs(fids[0][0] / fids[1][0]) < 0.85
+        assert np.abs(fids[0][32:-32] - fids[1][32:-32]).max() < 0.01 * np.abs(fids[1]).max()
         profile = ScannerProfile.preset("ge_mr750_3t")
         assert profile.receiver.span_dwells == 4
         quiet = Params(conc={name: 0.0 for name in ScannerProfile.preset("ge_mr750_3t").scan(

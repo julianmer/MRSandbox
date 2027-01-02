@@ -47,6 +47,32 @@ class TestFilter:
         np.testing.assert_allclose(out[16:], line(256, 2.5e-4)[16:], atol=5e-3)
         assert np.abs(np.angle(out[16:64] / line(256, 2.5e-4)[16:64])).max() < 1e-4
 
+    def test_the_crop_keeps_the_middle_of_the_records_spectrum(self):
+        # no filter on the receiver's grid: the record at twice the band, the middle half of
+        # its spectrum kept, as a Siemens file is read; a decaying line comes out with its
+        # first point at about three quarters, the next ones ringing about the line and
+        # falling off, and the rest where they went in
+        receiver = Receiver(oversampling=2, span_dwells=None)
+        assert receiver.grid(1024, 2.5e-4) == (2048, 1.25e-4)
+        line = lambda n, dwell: np.exp((2j * np.pi * 120.0 - 20.0) * np.arange(n) * dwell)
+        fine = line(2048, 1.25e-4)
+        out = receiver.decimate(fine, 1024)
+        spectrum = np.fft.fftshift(np.fft.fft(fine))[512:1536]
+        np.testing.assert_allclose(out, np.fft.ifft(np.fft.ifftshift(spectrum)) / 2.0, atol=1e-6)
+        ratio = out / line(1024, 2.5e-4)
+        assert 0.70 < ratio[0].real < 0.80 and 1.04 < ratio[1].real < 1.10
+        assert 0.94 < ratio[2].real < 0.98 and 1.01 < ratio[3].real < 1.05
+        np.testing.assert_allclose(np.abs(ratio[64:512]), 1.0, atol=5e-3)
+        # noise stays white at its density
+        rng = np.random.default_rng(0)
+        white = rng.standard_normal((64, receiver.noise_points(1024))) + 1j * rng.standard_normal(
+            (64, receiver.noise_points(1024)))
+        power = (np.abs(np.fft.fftshift(np.fft.fft(receiver.colour(np.sqrt(2.0) * white)),
+                                        axes=-1)) ** 2).mean(axis=0) / 1024
+        assert abs(power.mean() / 2.0 - 1.0) < 0.05
+        assert abs(power[:100].mean() / power[462:562].mean() - 1.0) < 0.1
+        np.testing.assert_allclose(receiver.power(np.linspace(-0.5, 0.5, 11)), 1.0)
+
 
     def test_noise_keeps_its_density_and_rolls_off_at_the_band_edges(self):
         # white noise at the receiver's rate, filtered with no onset: the centre of

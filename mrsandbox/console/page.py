@@ -2792,8 +2792,9 @@ async def console(client: Client, loading):
                     receiver = session.profile().receiver
                     with row("receiver"):
                         ui.label("acquires at the card's bandwidth" + (
-                            f", oversampled {receiver.oversampling} times, a filter of "
-                            f"{receiver.span_dwells} dwells"
+                            f", oversampled {receiver.oversampling} times, "
+                            + ("the band's middle kept" if receiver.span_dwells is None
+                               else f"a filter of {receiver.span_dwells} dwells")
                             if receiver is not None
                             else ", flat: the raw data of this system show no filter")).classes(
                             "value").style("width: 520px")

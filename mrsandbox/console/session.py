@@ -1508,7 +1508,8 @@ class Session:
                            + ("in vitro, the hardware alone: the channels' noise correlation, "
                               if in_vitro else "the scanner's noise level and line width, ")
                            + "its drift and jitters, "
-                           + ("no receiver filter in the band" if receiver is None else
+                           + ("no receiver filter in the band"
+                              if receiver is None or receiver.span_dwells is None else
                               f"its receiver filter ({receiver.span_dwells} dwells a side)") + (
                 f", and with {reference.path.name} the residual water, the receiver delay, the "
                 "eddy transient, the leaked water" if reference and not in_vitro else "")))
